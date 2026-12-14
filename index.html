@@ -3273,7 +3273,8 @@ function renderYouth() {
     </div>`).join('');
 }
 
-// ── #FACESOFHD TAB ────────────────────────────────────────────────────────let facesQueue = [];
+// ── #FACESOFHD TAB ────────────────────────────────────────────────────────
+let facesQueue = [];
 
 function handleFacesDrop(e) {
   e.preventDefault();
@@ -3347,56 +3348,119 @@ async function submitFaces() {
   }
 }
 
-async function renderMural() {
+const FACES_CACHE_KEY = 'hdva_faces_cache_v1';
+let muralLoading = null;
+
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+
+function fetchWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(function() { ctrl.abort(); }, ms);
+  return fetch(url, { cache: 'no-cache', signal: ctrl.signal }).finally(function() { clearTimeout(t); });
+}
+
+// Try the Worker proxy (twice), then Cloudinary's public tag list directly.
+async function fetchFacesList() {
+  const sources = [
+    PROXY_BASE + '/api/cloudinary',
+    PROXY_BASE + '/api/cloudinary',
+    'https://res.cloudinary.com/' + CLOUDINARY_CLOUD + '/image/list/' + CLOUDINARY_TAG + '.json?t=' + Date.now()
+  ];
+  let lastErr;
+  for (let i = 0; i < sources.length; i++) {
+    try {
+      const res = await fetchWithTimeout(sources[i], 8000);
+      if (!res.ok) throw new Error('fetch failed ' + res.status);
+      const data = await res.json();
+      if (data && Array.isArray(data.resources)) return data.resources;
+      throw new Error('unexpected response');
+    } catch (e) {
+      lastErr = e;
+      if (i === 0) await new Promise(function(r) { setTimeout(r, 800); });
+    }
+  }
+  throw lastErr || new Error('no source');
+}
+
+function facesFromResources(list) {
+  return (list || []).map(function(r) {
+    const ctx = (r.context && r.context.custom) ? r.context.custom : {};
+    const safeDecode = function(v) { try { return decodeURIComponent(v); } catch (e) { return v; } };
+    return {
+      url: 'https://res.cloudinary.com/' + CLOUDINARY_CLOUD + '/image/upload/w_400,c_fill,q_auto,f_auto/' + r.public_id,
+      name: ctx.name ? safeDecode(ctx.name) : 'Anonymous',
+      caption: ctx.caption ? safeDecode(ctx.caption) : '',
+      created: r.created_at || ''
+    };
+  }).sort(function(a, b) { return (b.created || '').localeCompare(a.created || ''); });
+}
+
+// If an image fails, retry it twice with a cache-buster before giving up on it.
+function faceImgError(img) {
+  const tries = +(img.dataset.tries || 0);
+  if (tries < 2) {
+    img.dataset.tries = tries + 1;
+    setTimeout(function() {
+      img.src = img.dataset.src + (img.dataset.src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+    }, 1000 * (tries + 1));
+  } else {
+    const card = img.closest('.face-card');
+    if (card) card.style.display = 'none';
+  }
+}
+
+function paintMural(faces) {
   const mural = document.getElementById('faces-mural');
   const empty = document.getElementById('faces-empty');
   const stats = document.getElementById('faces-stats');
-  if (stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:13px">Loading mural...</span>';
-
-  try {
-    // Fetch photos from Cloudinary folder via Worker proxy
-    const cloudinaryUrl = 'https://res.cloudinary.com/' + CLOUDINARY_CLOUD + '/image/list/' + CLOUDINARY_TAG + '.json';
-    const res = await fetch(
-      PROXY_BASE + '/api/cloudinary',
-      { cache: 'no-cache' }
-    );
-    if (!res.ok) throw new Error('fetch failed ' + res.status);
-    const data = await res.json();
-    const faces = (data.resources || []).map(function(r) {
-      const ctx = (r.context && r.context.custom) ? r.context.custom : {};
-      const name = ctx.name ? decodeURIComponent(ctx.name) : 'Anonymous';
-      const caption = ctx.caption ? decodeURIComponent(ctx.caption) : '';
-      const date = r.created_at ? new Date(r.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
-      const url = 'https://res.cloudinary.com/' + CLOUDINARY_CLOUD + '/image/upload/w_400,c_fill,q_auto,f_auto/' + r.public_id;
-      return { url: url, name: name, caption: caption, date: date };
-    });
-
-    if (!faces.length) {
-      mural.innerHTML = '';
-      if (empty) empty.style.display = 'block';
-      if (stats) stats.textContent = '';
-      return;
-    }
-
-    if (empty) empty.style.display = 'none';
-    if (stats) stats.innerHTML = '<strong style="color:#5b2d8e">' + faces.length + '</strong> face' + (faces.length !== 1 ? 's' : '') + ' in the mural';
-
-    mural.innerHTML = faces.map(function(face) {
-      return '<div style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(91,45,142,0.15);background:white;display:flex;flex-direction:column">' +
-        '<div style="aspect-ratio:1/1;overflow:hidden;flex-shrink:0">' +
-        '<img src="' + face.url + '" alt="' + face.name + '" loading="lazy" style="width:100%;height:100%;display:block;object-fit:cover" onerror="this.closest(\'[style*=flex-direction]\').style.display=\'none\'"/>' +
-        '</div>' +
-        '<div style="padding:10px 12px 12px;flex:1">' +
-        '<div style="font-size:13px;font-weight:700;color:#1e1b4b;line-height:1.3">' + face.name + '</div>' +
-        (face.caption ? '<div style="font-size:12px;color:#4b5563;margin-top:4px;line-height:1.5">' + face.caption + '</div>' : '') +
-        (face.date ? '<div style="font-size:11px;color:#9ca3af;margin-top:4px">' + face.date + '</div>' : '') +
-        '</div></div>';
-    }).join('');
-
-  } catch(e) {
-    console.log('Cloudinary fetch error:', e.message, e);
-    if (stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:12px">Could not load photos — try refreshing. If this persists, text your photo to (804) 396-3568.</span>';
+  if (!faces.length) {
+    mural.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    if (stats) stats.textContent = '';
+    return;
   }
+  if (empty) empty.style.display = 'none';
+  if (stats) stats.innerHTML = '<strong style="color:#5b2d8e">' + faces.length + '</strong> face' + (faces.length !== 1 ? 's' : '') + ' in the mural';
+  mural.innerHTML = faces.map(function(face, i) {
+    const date = face.created ? new Date(face.created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
+    return '<div class="face-card" style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(91,45,142,0.15);background:white;display:flex;flex-direction:column">' +
+      '<div style="aspect-ratio:1/1;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#f3e8ff,#fce7f3)">' +
+      '<img src="' + escHtml(face.url) + '" data-src="' + escHtml(face.url) + '" alt="' + escHtml(face.name) + '" loading="' + (i < 9 ? 'eager' : 'lazy') + '" decoding="async" style="width:100%;height:100%;display:block;object-fit:cover" onerror="faceImgError(this)"/>' +
+      '</div>' +
+      '<div style="padding:10px 12px 12px;flex:1">' +
+      '<div style="font-size:13px;font-weight:700;color:#1e1b4b;line-height:1.3">' + escHtml(face.name) + '</div>' +
+      (face.caption ? '<div style="font-size:12px;color:#4b5563;margin-top:4px;line-height:1.5">' + escHtml(face.caption) + '</div>' : '') +
+      (date ? '<div style="font-size:11px;color:#9ca3af;margin-top:4px">' + escHtml(date) + '</div>' : '') +
+      '</div></div>';
+  }).join('');
+}
+
+function renderMural() {
+  if (muralLoading) return muralLoading;
+  const mural = document.getElementById('faces-mural');
+  const stats = document.getElementById('faces-stats');
+
+  // Show the last good mural right away so the tab is never blank.
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(FACES_CACHE_KEY) || 'null'); } catch (e) {}
+  const shownCache = !!(cached && cached.length && !mural.children.length);
+  if (shownCache) paintMural(cached);
+  if (!mural.children.length && stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:13px">Loading mural...</span>';
+
+  muralLoading = fetchFacesList().then(function(list) {
+    const faces = facesFromResources(list);
+    paintMural(faces);
+    try { localStorage.setItem(FACES_CACHE_KEY, JSON.stringify(faces)); } catch (e) {}
+  }).catch(function(e) {
+    console.log('Cloudinary fetch error:', e && e.message, e);
+    if (mural.children.length) return; // keep showing what we have
+    if (stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:12px">Could not load photos. <a href="#" onclick="renderMural();return false" style="color:#5b2d8e;font-weight:700">Try again</a>. If this persists, text your photo to (804) 396-3568.</span>';
+  }).finally(function() { muralLoading = null; });
+  return muralLoading;
 }
 
 
@@ -4292,6 +4356,8 @@ if (window.location.hash && window.location.hash !== '#') {
 } else {
   switchTabByHash('#news');
 }
+// Preload the #FacesofHD mural quietly so it is ready when the tab opens.
+setTimeout(function() { try { renderMural(); } catch (e) {} }, 2500);
 </script>
 
 <!-- CROP PREVIEW MODAL -->
