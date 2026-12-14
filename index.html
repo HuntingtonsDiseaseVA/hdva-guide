@@ -376,15 +376,15 @@ input, select, textarea { font-size: 16px !important; }
 
 <div class="tabbar">
   <div class="tabbar-inner">
-    <button class="tab-btn active" onclick="switchTab('search',this)"> Ask a Question</button>
+    <button class="tab-btn" onclick="switchTab('search',this)"> Ask a Question</button>
     <button class="tab-btn" onclick="switchTab('resources',this)"> Resource Directory</button>
     <button class="tab-btn" onclick="switchTab('veterans',this)"> Veterans</button>
     <button class="tab-btn" onclick="switchTab('ssdi',this)"> SSDI / SSI</button>
     <button class="tab-btn" onclick="switchTab('medicare',this)"> Medicare & Medicaid</button>
     <button class="tab-btn" onclick="switchTab('trials',this)"> Clinical Trials</button>
-    <button class="tab-btn" onclick="switchTab('news',this)"> HD News</button>
+    <button class="tab-btn active" onclick="switchTab('news',this)"> HD News</button>
     <button class="tab-btn" onclick="switchTab('youth',this)"> HD Youth</button>
-    <button class="tab-btn active" onclick="switchTab('faces',this)">#FacesofHD</button>
+    <button class="tab-btn" onclick="switchTab('faces',this)">#FacesofHD</button>
     <button class="tab-btn" onclick="switchTab('advocacy',this)"> Advocacy</button>
     <button class="tab-btn" onclick="switchTab('events',this)"> Events</button>
     <button class="tab-btn" onclick="switchTab('clinics',this)"> HD Clinics &amp; Doctors</button>
@@ -1245,7 +1245,7 @@ input, select, textarea { font-size: 16px !important; }
   </div>
 
   <!-- FACES OF HD -->
-  <div id="pane-faces" class="pane active">
+  <div id="pane-faces" class="pane">
 
     <!-- Hero banner -->
     <div style="background:linear-gradient(135deg,#1e1b4b 0%,#5b2d8e 50%,#be185d 100%);border-radius:12px;padding:28px 24px;margin-top:20px;text-align:center;color:white">
@@ -1313,7 +1313,7 @@ input, select, textarea { font-size: 16px !important; }
   </div>
 
   <!-- HD NEWS -->
-  <div id="pane-news" class="pane">
+  <div id="pane-news" class="pane active">
     <div class="dir-header" style="padding-top:20px">
       <h2>HD News & Research Updates</h2>
       <p>Latest Huntington's disease news pulled live from leading HD sources.</p>
@@ -4290,7 +4290,7 @@ renderNational();
 if (window.location.hash && window.location.hash !== '#') {
   switchTabByHash(window.location.hash);
 } else {
-  try { history.replaceState(null, '', '#search'); } catch(e) {}
+  switchTabByHash('#news');
 }
 </script>
 
