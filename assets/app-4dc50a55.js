@@ -3021,7 +3021,7 @@ function installApp() {
     '<p>It works like an app: its own icon, full screen, and the pages you have opened still work without a signal, like in a hospital or waiting room.</p>' +
     (ios ? '<ol><li>In <b>Safari</b>, tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
          : '<ol><li>Open your browser menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>') +
-    '<p>It is free, and nothing is tracked.</p></div>');
+    '<p>It is free and needs no account.</p></div>');
 }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function() {}); });
