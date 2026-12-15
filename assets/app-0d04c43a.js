@@ -1674,7 +1674,7 @@ async function submitFaces() {
     await renderMural();
     const toast = document.createElement('div');
     toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#5b2d8e,#be185d);color:white;padding:14px 24px;border-radius:50px;font-family:Lato,sans-serif;font-size:14px;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
-    toast.textContent = 'Thank you for sharing your face!';
+    toast.textContent = 'Thank you for sharing your photo!';
     document.body.appendChild(toast);
     setTimeout(function() { toast.remove(); }, 3500);
   } catch(e) {
@@ -2654,7 +2654,7 @@ var TAB_TO_HASH = {
 
 function switchTabByHash(hash) {
   var gEl = /^#g-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
-  var gPane = gEl && gEl.closest('.pane'); if (gPane) { switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
+  var gPane = gEl && gEl.closest('.pane'); if (gPane) { if (gEl.tagName === 'DETAILS') gEl.open = true; switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
   if (!tabId || !document.getElementById('pane-' + tabId)) return false;
   switchTab(tabId, null);
@@ -2687,7 +2687,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
-  ['caregivers', 'Caregiver support', 'Respite, training, getting paid, and HD caregiver groups', 'caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
+  ['caregivers', 'Caregiving & in-home care', 'Help at home, getting paid to care for family, respite and HD caregiver groups', 'in-home home care aide aides personal care home health pace consumer directed employer of record fiscal agent ppl cdcn paid family caregiver spouse paid caregiver caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
   ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
   ['news', 'HD News', 'Research and community news', 'news research latest updates'],
@@ -2955,7 +2955,7 @@ var YOU = {
     ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
     ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
   caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
-    ['#caregivers', 'Caregiver support', 'Respite, training, getting paid, HD caregiver groups'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
+    ['#caregivers', 'Care at home', 'Help at home, and getting paid to care for family'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
     ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
   atrisk: ['&#129516;', 'At risk or curious', 'Take your time. Information first, decisions later.', [
     ['dir:Genetic Counseling & Family Planning', 'Thinking about testing', 'Genetic counselors and what to expect'], ['#planning', 'Insurance before testing', 'Protect life and long-term care coverage first'],

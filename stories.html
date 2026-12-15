@@ -1137,6 +1137,28 @@ body.on-picks .cart-pill{display:none !important}
 .gd-short>b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#FFD45C;margin-bottom:6px}
 .gd-short ul{margin:0 0 0 20px}.gd-short li{color:#fff;margin:0 0 6px}.gd-short b{color:#fff}
 .gd-src{font-size:13.5px;color:#6B5E7B;border-top:1px solid #EEE8F4;padding-top:10px;margin-top:16px!important}
+.ltc-home{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:20px;padding:18px 20px;margin:6px 0 20px}
+.ltc-home>b{font-family:Fraunces,Georgia,serif;font-size:21px;display:block;margin-bottom:4px}
+.ltc-home p{margin:0 0 12px;color:#F1EAF9;font-size:16px}
+.ltc-home-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ltc-home-acts a{background:#FFD45C;color:#2A1B3D;font-weight:700;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:15px}
+.ltc-home-acts a:hover{background:#fff}
+.drv-list li{margin:0 0 8px}
+.cg-dd>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative;padding-right:44px}
+.cg-dd>summary::-webkit-details-marker{display:none}
+.cg-dd>summary h3{margin:0}
+.cg-dd>summary>span{font-size:15.5px;color:#6B5E7B}
+.cg-dd>summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:3px solid #5B2D8E;border-bottom:3px solid #5B2D8E;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.cg-dd[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.cg-dd[open]>summary{margin-bottom:14px}
+.cg-dd>summary:focus-visible{outline:3px solid #5B2D8E;outline-offset:6px;border-radius:8px}
+.cg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cg-steps{margin:0 0 12px 22px;padding:0}.cg-steps li{margin:0 0 10px}
+.cg-tbl{border:1px solid #E7DFF0;border-radius:16px;overflow:hidden;margin:6px 0 10px}
+.cg-tbl>div{display:grid;grid-template-columns:minmax(150px,30%) 1fr;gap:12px;padding:10px 14px;border-top:1px solid #EEE8F4}
+.cg-tbl>div:first-child{border-top:0}.cg-tbl>div:nth-child(odd){background:#FBF9FD}
+.cg-tbl b{color:#2A1B3D}
+@media(max-width:600px){.cg-tbl>div{grid-template-columns:1fr;gap:2px}}
 .cg-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
 .cg-group{display:flex;flex-direction:column;gap:4px;border:1px solid #E7DFF0;border-left:5px solid #1877F2;border-radius:16px;padding:14px 16px;text-decoration:none;color:#2A1B3D!important;background:#FBF9FD}
 .cg-group b{font-size:16px;line-height:1.3}.cg-group span{font-size:14px;color:#6B5E7B;font-weight:400;line-height:1.45}
@@ -1303,7 +1325,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </a>
     <nav class="main-nav" aria-label="Main">
 <div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
-<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiver Support</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
+<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
 <div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
@@ -1343,7 +1365,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiver Support</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -1372,7 +1394,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <div class="face-mosaic" id="home-faces" role="group" aria-label="Faces from the #FacesofHD community mural">
           <div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div>
         </div>
-        <a class="more" href="#faces">See the #FacesofHD mural and add your face</a>
+        <a class="more" href="#faces">Visit the #FacesofHD mural and share your photo</a>
       </div>
     </section>
 
@@ -1862,10 +1884,16 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <p>Most people with HD will eventually need more help than family can safely give at home. Planning before a crisis gives you more choices, better places and less stress. Moving a loved one into care is not giving up; it is often how families keep them safe and keep themselves going.</p>
     </div>
 
+    <div class="ltc-home">
+      <b>Most families care for their person at home.</b>
+      <p>Medicaid, Medicare, the VA and other programs can pay for aides, nurses, equipment and home changes, and Virginia Medicaid can pay a family member to be the caregiver.</p>
+      <div class="ltc-home-acts"><a href="#g-inhome">Care at home: every option</a><a href="#g-paid">Get paid to care for family</a><a href="#g-respite">Respite</a><a href="#caregivers">All caregiving help</a></div>
+    </div>
+
     <div class="sec-title">Care options, from least to most support</div>
     <div class="med-card" style="border-left-color:#9a3412">
       <ul>
-        <li><b>In-home help:</b> personal care aides, home health, and respite so caregivers can rest. Medicaid waivers can pay for aides at home.</li>
+        <li><b>In-home help:</b> personal care aides, home health, and respite so caregivers can rest. Medicaid waivers can pay for aides at home, including a family member. <a href="#g-inhome">See every in-home option</a>.</li>
         <li><b>Adult day programs:</b> supervision, meals and activities during the day while the caregiver works or rests.</li>
         <li><b>Assisted living:</b> for people who need help with daily tasks but not round-the-clock nursing. Ask carefully about HD experience, falls and swallowing.</li>
         <li><b>Nursing facility (skilled nursing):</b> 24-hour nursing care, usually needed in later-stage HD.</li>
@@ -2926,7 +2954,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
     <h3 class="y-h">Level up: things you can actually do</h3>
     <div class="y-quests">
-      <a class="y-quest" href="#faces"><span class="y-qn">01</span><b>Add your face to the mural</b><span>Join #FacesofHD and show the world who HD families are.</span></a>
+      <a class="y-quest" href="#faces"><span class="y-qn">01</span><b>Share your photo on the mural</b><span>Join #FacesofHD and show the world who HD families are.</span></a>
       <a class="y-quest" href="https://www.hdyo.org/" target="_blank" rel="noopener"><span class="y-qn">02</span><b>Play HDYO Land</b><span>A free online game that explains HD for kids.</span></a>
       <a class="y-quest" href="#events"><span class="y-qn">03</span><b>Go blue in May</b><span>May is HD Awareness Month. Wear blue and tell one friend why.</span></a>
       <a class="y-quest" href="https://nya.hdsa.org/" target="_blank" rel="noopener"><span class="y-qn">04</span><b>Join the National Youth Alliance</b><span>Retreats, scholarships and friends who get it. Ages 9 to 35.</span></a>
@@ -3030,11 +3058,23 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <ul><li>New dents or scrapes, near misses, or getting lost on familiar routes</li><li>Drifting between lanes, missing signs or signals, slow reactions</li><li>Passengers feeling nervous, or tickets and warnings</li></ul>
       <h4>A professional driving evaluation</h4>
       <p>Ask your doctor for a referral to a driver rehabilitation program. An occupational therapist tests skills in the office and on the road and can suggest limits (daytime only, close to home) or a plan to stop.</p>
+      <h4>Where to get a driving evaluation in Virginia</h4>
+      <p><b>Driving simulator:</b> Sheltering Arms Institute's Off-Road Driver Readiness Program uses a driving simulator to test reaction time, braking and following rules, plus skill tests. Occupational therapists share results with the doctor and DMV. It has no on-road test and does not count as a certified (CDRS) evaluation. (804) 764-1000, 2000 Wilkes Ridge Dr., Richmond; simulator at the Hanover outpatient center. <a href="https://shelteringarmsinstitute.com/conditions-and-services/driver-readiness/" target="_blank" rel="noopener">Driver readiness</a></p>
+      <p><b>Certified driver rehabilitation specialists (CDRS)</b> do an office test and a behind-the-wheel test. This is what DMV usually asks for:</p>
+      <ul class="drv-list">
+        <li><b>Statewide:</b> Ability Driver Rehab, (804) 498-4881 Richmond and Charlottesville, (757) 654-2880 Hampton Roads, (540) 425-8524 Southwest. Capital Driver Rehabilitation Consultants, (804) 592-7019, Central, Northern and Eastern Virginia.</li>
+        <li><b>Richmond:</b> On The Road Therapy Services, 703-672-3757.</li>
+        <li><b>Hampton Roads:</b> A&amp;M Driver Rehabilitation Services, (757) 256-8066. Sentara Therapy Center, Norfolk, (757) 252-9420, option 1. Hampton VA Medical Center (veterans with a Hampton VA doctor), 757-722-9961 ext. 2924.</li>
+        <li><b>Northern Virginia:</b> Driver Rehabilitation Center of Excellence, Chantilly and Fredericksburg, (703) 345-2990. MedStar National Rehabilitation Network, McLean, 703-288-8260. Inova Driving Rehabilitation Program, 703-664-7190.</li>
+        <li><b>Shenandoah Valley:</b> Valley Health Outpatient Rehab, Winchester, (540) 536-5114. Boundless Mobility, Waynesboro, (434) 207-8313. Wilson Workforce and Rehabilitation Center, Fishersville, (540) 332-7948 (for people with an open state vocational rehab case).</li>
+        <li><b>Roanoke and Southwest:</b> Driver Side Rehab, Vinton, (540) 981-1665. Friendship Outpatient and Wellness, Roanoke, 540-265-2199. Convenience Driving School, Cedar Bluff, (276) 971-4052.</li>
+      </ul>
+      <p>Insurance usually does not cover driving evaluations; expect to pay a few hundred dollars. Full list: <a href="https://www.dmv.virginia.gov/sites/default/files/documents/cdrslist.pdf" target="_blank" rel="noopener">Virginia DMV driver rehabilitation specialists</a>.</p>
       <h4>Virginia DMV medical review</h4>
       <p>DMV's Medical Review Services decides whether a person can drive safely. When someone is referred, DMV sends forms (MED 2 and MED 4) for a medical provider to complete. A trained evaluator reviews them and may ask for more information before deciding. Learn more at dmv.virginia.gov under Medical Review.</p>
       <h4>Staying independent without driving</h4>
       <p>Paratransit, Medicaid rides to appointments, volunteer driver programs and ride services are in the <a href="#resources" onclick="homeFilter(event,'','Transportation')">Resource Directory</a>. A DMV ID card keeps photo ID when the license is gone.</p>
-      <p class="gd-src">Sources: Virginia DMV Medical Review Services; HDSA.</p>
+      <p class="gd-src">Sources: Virginia DMV Medical Review Services and driver rehabilitation specialist list (September 2026); Sheltering Arms Institute; Inova Parkinson's and Movement Disorders Center; HDSA.</p>
     </article>
 
     <article class="guide" id="g-swallow">
@@ -3112,18 +3152,130 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
   <div id="pane-caregivers" class="pane">
     <div class="dir-header">
-      <h2>Caregiver support</h2>
-      <p>Caring for someone with HD is a long road, and you need support too. Here is where to get a break, learn the skills, get paid for the care you give, and talk with people who understand.</p>
+      <h2>Caregiving &amp; In-Home Care</h2>
+      <p>Most people with HD are cared for at home, by family. This page covers every way to get help at home, how a family member can get paid to give care, how to get a break, and where to find other HD caregivers. Tap any section to open it.</p>
     </div>
-    <nav class="gd-cards" aria-label="Caregiver support topics">
+    <nav class="gd-cards cg-cards" aria-label="Caregiving topics">
+      <a href="#g-inhome"><b>Care at home</b><span>Aides, nurses, therapy and equipment, and who pays</span></a>
+      <a href="#g-paid"><b>Get paid to care for family</b><span>Medicaid, spouses, the VA, taxes and leave</span></a>
       <a href="#g-respite"><b>Respite: get a break</b><span>Vouchers, waiver hours, VA respite and day programs</span></a>
-      <a href="#g-training"><b>Training and skills</b><span>HD-specific help and free caregiver classes</span></a>
-      <a href="#g-paid"><b>Getting paid to care</b><span>Medicaid, VA stipends, tax credits and leave</span></a>
+      <a href="#g-training"><b>Training and support</b><span>HD-specific help and free caregiver classes</span></a>
       <a href="#g-groups"><b>HD caregiver groups</b><span>Private Facebook groups for HD caregivers only</span></a>
+      <a href="https://calendly.com/aebartlett/disability-phone-consultation" target="_blank" rel="noopener"><b>Book a free call with Ask Allison</b><span>HDSA's benefits expert: disability, Medicaid, planning</span></a>
     </nav>
 
-    <article class="guide" id="g-respite">
-      <h3>Respite: get a break</h3>
+    <details class="guide cg-dd" id="g-inhome">
+      <summary><h3>Care at home</h3><span>Aides, nurses, therapy and equipment, and who pays</span></summary>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>For most families, Virginia Medicaid's <b>CCC Plus waiver</b> is the main way to pay for help at home. It can pay for aides, respite, adult day, an emergency button, equipment and home changes.</li>
+        <li>You can use an agency, or <b>hire your own aide, including a family member</b> (see Get paid to care for family).</li>
+        <li>Medicare pays for <b>home health</b> (nurse and therapy visits) when the person is homebound, but not for daily aides.</li>
+        <li>Veterans, people 55 and older, and people 60 and older each have extra options below.</li>
+      </ul></div>
+
+      <h4>Step by step: getting Medicaid help at home</h4>
+      <ol class="cg-steps">
+        <li><b>Apply for Medicaid</b> if not already covered: online at <a href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener">CommonHelp</a>, by phone with <a href="https://coverva.dmas.virginia.gov/" target="_blank" rel="noopener">Cover Virginia</a> at 1-833-522-5582, or at your local Department of Social Services. Disability-based Medicaid has income and asset limits; an elder law attorney can help you plan.</li>
+        <li><b>Ask for a long-term care screening.</b> Call your local Department of Social Services (or ask the hospital social worker before discharge). A nurse and social worker visit and check whether the person needs nursing-home level care. Many people with mid to later stage HD qualify, and they can choose to get that care at home.</li>
+        <li><b>Enroll in the CCC Plus waiver</b> and pick a Medicaid health plan. The plan assigns a care coordinator.</li>
+        <li><b>Choose how care is given:</b> an agency sends aides (agency-directed), or you hire and manage your own aide (consumer-directed). Consumer direction is how family members get paid.</li>
+        <li><b>Build the plan of care</b> with the care coordinator: hours of personal care, respite, adult day, equipment and home changes. Ask for what the person truly needs, and ask again when needs change.</li>
+      </ol>
+
+      <h4>What the CCC Plus waiver can pay for</h4>
+      <div class="cg-tbl" role="table" aria-label="CCC Plus waiver services">
+        <div role="row"><b role="cell">Personal care aides</b><span role="cell">Help with bathing, dressing, eating, toileting, moving and supervision. Up to 56 hours a week (more with an exception).</span></div>
+        <div role="row"><b role="cell">Respite</b><span role="cell">Up to 480 hours a year so the main caregiver can rest.</span></div>
+        <div role="row"><b role="cell">Adult day health care</b><span role="cell">A day program with nursing, meals and activities.</span></div>
+        <div role="row"><b role="cell">Emergency response button</b><span role="cell">A personal emergency response system (PERS), with medicine reminders if needed.</span></div>
+        <div role="row"><b role="cell">Assistive technology</b><span role="cell">Up to $5,000 a year for equipment that helps the person stay at home.</span></div>
+        <div role="row"><b role="cell">Home modifications</b><span role="cell">Up to $5,000 a year for ramps, grab bars, bathroom changes and more.</span></div>
+        <div role="row"><b role="cell">Private duty nursing</b><span role="cell">Skilled nursing at home for people with serious medical needs.</span></div>
+        <div role="row"><b role="cell">Transition services</b><span role="cell">Up to $5,000 once to help someone move from a nursing home back to a home.</span></div>
+      </div>
+      <p><a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/ccc-plus-waiver/" target="_blank" rel="noopener">DMAS: CCC Plus waiver</a> &middot; <a href="#medicare">Medicare &amp; Medicaid</a></p>
+
+      <h4>Medicare home health</h4>
+      <p>If the person is homebound and needs part-time skilled care (nursing, physical, occupational or speech therapy), Medicare pays for home health visits, including a part-time aide while skilled care is going on. It does not pay for 24-hour care or for an aide alone. Ask the HD doctor to order home health after a fall, hospital stay or decline. <a href="#resources" onclick="homeFilter(event,'','In Home Assistance & Care')">Find home health agencies</a>.</p>
+
+      <h4>PACE (age 55 and older)</h4>
+      <p>PACE covers all medical care, in-home help, a day center and transportation for people 55 and older who need nursing-home level care and live near a PACE center. Virginia sites include Richmond (InnovAge, 804-977-5900), Newport News (InnovAge, 757-234-8100), Norfolk and Portsmouth (Sentara, 757-252-7800), Charlottesville (InnovAge, 434-529-1300), Salem/Roanoke (InnovAge, 540-904-2817), Lynchburg, Farmville and Gretna (Centra), Alexandria (Cherry Blossom), Winchester, Marion, Big Stone Gap and Cedar Bluff. <a href="https://dmas.virginia.gov/for-members/benefits-and-services/other-programs-and-guidelines/pace/" target="_blank" rel="noopener">DMAS: PACE</a></p>
+
+      <h4>Veterans</h4>
+      <ul>
+        <li><b>Home Based Primary Care:</b> a VA care team that comes to the home.</li>
+        <li><b>Homemaker and Home Health Aide:</b> a VA-paid aide for personal care.</li>
+        <li><b>Veteran Directed Care:</b> a monthly budget to hire your own aides, including family.</li>
+        <li><b>Respite and adult day health care</b>, plus <b>Aid and Attendance</b> money that can pay for help at home.</li>
+      </ul>
+      <p>Ask the VA primary care team or social worker, or call the VA Caregiver Support Line at 1-855-260-3274. See <a href="#veterans">Veterans</a>.</p>
+
+      <h4>Age 60 and older, and children and young adults</h4>
+      <ul>
+        <li><b>Area Agencies on Aging</b> (60 and older, and their caregivers): in-home help, home-delivered meals and the Family Caregiver Support Program. <a href="https://www.dars.virginia.gov/" target="_blank" rel="noopener">Find yours through DARS</a> or <a href="https://www.easyaccess.virginia.gov/" target="_blank" rel="noopener">Virginia Easy Access</a>.</li>
+        <li><b>Juvenile HD:</b> ask your local Community Services Board about Virginia's Developmental Disability waivers (Family and Individual Supports, Community Living). Children on Medicaid can also get in-home nursing and therapy through EPSDT. See <a href="#g-juvenile">Juvenile HD</a>.</li>
+      </ul>
+
+      <h4>Paying privately and other help</h4>
+      <ul>
+        <li><b>Home care agencies</b> charge by the hour. Ask about HD experience, minimum shifts, and whether they train staff on choking and falls.</li>
+        <li><b>Long-term care insurance</b> bought before symptoms often pays for home care; some policies pay family caregivers. Read the policy or call the insurer.</li>
+        <li><b>Home changes:</b> ramps and accessibility repair programs and VA grants are in the <a href="#resources" onclick="homeFilter(event,'','Home Accessibility, Safety & Assistive Technology')">directory</a>.</li>
+        <li><b>Meals:</b> Meals on Wheels and meal delivery are in the <a href="#resources" onclick="homeFilter(event,'','Food & Nutrition')">directory</a>.</li>
+        <li>Browse all <a href="#resources" onclick="homeFilter(event,'','In Home Assistance & Care')">in-home care resources</a>.</li>
+      </ul>
+      <p class="gd-src">Sources: Virginia DMAS CCC Plus waiver fact sheet (2026); DMAS PACE sites; Medicare.gov; U.S. Department of Veterans Affairs. Limits change; confirm with your care coordinator.</p>
+    </details>
+
+    <details class="guide cg-dd" id="g-paid">
+      <summary><h3>Get paid to care for family</h3><span>Medicaid, spouses, the VA, taxes and leave</span></summary>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>With the Medicaid CCC Plus waiver, the person with HD can choose <b>consumer-directed care</b> and hire a family member as their paid aide.</li>
+        <li>Adult children, siblings, other relatives and friends can be paid. <b>Spouses</b> (and parents of minor children) can be paid too, with extra rules.</li>
+        <li>Pay is by the hour, around $18 an hour in recent rates, paid every two weeks.</li>
+        <li>Caregivers of eligible veterans can get a VA stipend or be hired through Veteran Directed Care.</li>
+      </ul></div>
+
+      <h4>Virginia Medicaid: step by step</h4>
+      <ol class="cg-steps">
+        <li><b>Get the person on the CCC Plus waiver</b> (see Care at home above).</li>
+        <li><b>Choose consumer-directed personal care.</b> A services facilitator helps set it up and checks in.</li>
+        <li><b>Name an employer of record.</b> This is the person with HD, or someone acting for them, who officially hires the aide. Ask the services facilitator who can fill this role in your family.</li>
+        <li><b>Enroll with the payroll company (fiscal agent)</b> that your Medicaid plan uses: PPL (1-833-549-5672), Consumer Direct Care Network Virginia (1-888-444-8182) or Aces$ (1-833-955-4545). They handle taxes and paychecks.</li>
+        <li><b>The family caregiver completes hiring paperwork:</b> age 18 or older, a background check, a Social Security number and permission to work in the U.S.</li>
+        <li><b>Track hours</b> with the electronic visit verification (EVV) app. Paychecks come every two weeks. Attendants can usually work up to 40 hours a week plus limited overtime.</li>
+      </ol>
+
+      <h4>Spouses and parents of minor children</h4>
+      <p>Virginia calls spouses and parents of minors "legally responsible individuals." They can be paid for "extraordinary care," beyond what a family member would normally do, when the need is shown (for example, no other aide can be found). The rules:</p>
+      <ul>
+        <li>Help with daily activities like bathing, dressing, eating, toileting and moving.</li>
+        <li>Up to 40 hours a week, with a backup caregiver named in the plan.</li>
+        <li>No respite hours while the spouse or parent is the paid caregiver.</li>
+        <li>Approval through the care coordinator using form DMAS 95B. Questions: CDLRI@dmas.virginia.gov.</li>
+      </ul>
+      <p><a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/legally-responsible-individuals/" target="_blank" rel="noopener">DMAS: legally responsible individuals</a></p>
+
+      <h4>Veterans</h4>
+      <ul>
+        <li><b><a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" rel="noopener">VA Program of Comprehensive Assistance for Family Caregivers</a></b>: a monthly stipend, health coverage and training for the family caregiver of a veteran with a 70 percent or higher service-connected rating who needs in-person help. Apply with form 10-10CG.</li>
+        <li><b>Veteran Directed Care</b>: the veteran gets a budget to hire their own aides, including family members. Ask your VA social worker.</li>
+        <li><b><a href="https://www.va.gov/pension/aid-attendance-housebound/" target="_blank" rel="noopener">Aid and Attendance or Housebound</a></b>: extra monthly VA pension money when a veteran or surviving spouse needs help with daily activities. It can be used to pay for care.</li>
+      </ul>
+
+      <h4>Taxes, work and insurance</h4>
+      <ul>
+        <li><b>Child and Dependent Care Credit:</b> if you pay someone to care for a spouse or dependent who cannot care for themselves so that you can work, part of the cost comes back as a federal tax credit.</li>
+        <li><b>Medical expense deduction:</b> in-home care for someone who needs help with daily activities can count as a medical expense. Ask a tax preparer.</li>
+        <li><b>FMLA:</b> up to 12 weeks a year of unpaid, job-protected leave to care for a spouse, child or parent. See <a href="#g-work">Work, rights and leave</a>.</li>
+        <li><b>Long-term care insurance:</b> some policies pay family caregivers. Check the policy wording.</li>
+      </ul>
+      <p>Questions about which route fits your family? <a href="https://calendly.com/aebartlett/disability-phone-consultation" target="_blank" rel="noopener">Book a free call with HDSA's Ask Allison</a> or talk with your HD clinic social worker.</p>
+      <p class="gd-src">Sources: Virginia DMAS; The Arc of Northern Virginia Consumer Directed Attendant Guide (June 2026); U.S. Department of Veterans Affairs; IRS; U.S. Department of Labor. Rates and rules change; confirm with your services facilitator.</p>
+    </details>
+
+    <details class="guide cg-dd" id="g-respite">
+      <summary><h3>Respite: get a break</h3><span>Vouchers, waiver hours, VA respite and day programs</span></summary>
       <div class="gd-short"><b>The short version</b><ul>
         <li>Respite means someone else gives care for a few hours or days so you can rest.</li>
         <li>Virginia's Lifespan Respite Voucher pays back part of what you spend on respite. Funds are limited, so apply early.</li>
@@ -3133,21 +3285,20 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <h4>Virginia Lifespan Respite Voucher Program</h4>
       <p>Run by Virginia's Department for Aging and Rehabilitative Services (DARS). It reimburses families for respite care, up to a yearly limit per household (recent rounds paid up to $595). You choose the provider, including a friend or relative who does not live with you. The caregiver must live with the person at least part of the time. Funds open in rounds and can run out, so check the page for the current round. <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank" rel="noopener">Apply or check the current round</a> or email vlrvp@dars.virginia.gov.</p>
       <h4>Medicaid waiver respite</h4>
-      <p>If the person with HD has the Virginia Medicaid CCC Plus waiver, the plan can include respite hours each year (up to 480 hours per state fiscal year). Ask the care coordinator to add it. See <a href="#medicare">Medicare &amp; Medicaid</a> to apply for the waiver.</p>
+      <p>With the CCC Plus waiver, the plan can include up to 480 respite hours each year. Ask the care coordinator to add it.</p>
       <h4>VA respite for veterans</h4>
-      <p>Veterans enrolled in VA health care can get respite care at home, in an adult day program or a short stay in a VA facility. Call the VA Caregiver Support Line at 1-855-260-3274 or visit <a href="https://www.caregiver.va.gov/" target="_blank" rel="noopener">caregiver.va.gov</a>. See <a href="#veterans">Veterans</a>.</p>
+      <p>Veterans enrolled in VA health care can get respite care at home, in an adult day program or a short stay in a VA facility. Call the VA Caregiver Support Line at 1-855-260-3274 or visit <a href="https://www.caregiver.va.gov/" target="_blank" rel="noopener">caregiver.va.gov</a>.</p>
       <h4>Adult day centers and finding respite</h4>
       <ul>
         <li><a href="https://archrespite.org/respitelocator/" target="_blank" rel="noopener">ARCH National Respite Locator</a>: search respite providers by ZIP code.</li>
-        <li><a href="https://soar365.org/find-support/adult-day-support/" target="_blank" rel="noopener">SOAR365 adult day support</a> (Richmond area).</li>
-        <li>Your local Area Agency on Aging can point you to respite and day programs near you. <a href="https://www.dars.virginia.gov/" target="_blank" rel="noopener">Find yours through DARS</a>.</li>
-        <li>Browse <a href="#resources" onclick="homeFilter(event,'','Caregiver Support')">caregiver support in the directory</a>.</li>
+        <li><a href="#resources" onclick="homeFilter(event,'','Adult Day Programs')">Adult day programs in the directory</a> and <a href="#resources" onclick="homeFilter(event,'','Caregiver Support')">caregiver support near you</a>.</li>
+        <li>Your local Area Agency on Aging can point you to respite and day programs. <a href="https://www.dars.virginia.gov/" target="_blank" rel="noopener">Find yours through DARS</a>.</li>
       </ul>
       <p class="gd-src">Sources: Virginia DARS; Virginia DMAS; U.S. Department of Veterans Affairs.</p>
-    </article>
+    </details>
 
-    <article class="guide" id="g-training">
-      <h3>Training and skills</h3>
+    <details class="guide cg-dd" id="g-training">
+      <summary><h3>Training and support</h3><span>HD-specific help and free caregiver classes</span></summary>
       <div class="gd-short"><b>The short version</b><ul>
         <li>Your HD clinic is the best place to start. Ask the social worker and therapists to teach you.</li>
         <li>PT and OT can show you safe transfers and fall prevention. Speech therapy can teach safer eating and swallowing.</li>
@@ -3158,6 +3309,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <li><b>Your HD clinic team.</b> Ask for a caregiver visit or a home safety review. Each <a href="#clinics">HD center profile</a> lists its social workers and therapists.</li>
         <li><b><a href="https://hdsa.org/find-help/community-social-support/social-workers/" target="_blank" rel="noopener">HDSA social workers</a></b> help families plan care, find services and handle hard changes.</li>
         <li><b><a href="https://hdsa.org/find-help/community-social-support/" target="_blank" rel="noopener">HDSA support groups</a></b>, in person and online, including groups for caregivers.</li>
+        <li><b><a href="https://calendly.com/aebartlett/disability-phone-consultation" target="_blank" rel="noopener">Ask Allison</a></b>: free 30 or 60 minute phone calls with HDSA's benefits expert about disability, Medicare, Medicaid and planning.</li>
         <li><b><a href="https://www.caregiver.org/resource/huntingtons-disease-caregivers-youre-not-alone-article/" target="_blank" rel="noopener">Family Caregiver Alliance: HD caregivers</a></b>, a plain-language guide to what to expect.</li>
         <li>Our own <a href="#guides">guides for the hard parts</a>: swallowing, behavior crisis plans, driving, guardianship and hospice.</li>
       </ul>
@@ -3174,36 +3326,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <li>Hard day? Call or text <a href="tel:988">988</a> any time.</li>
       </ul>
       <p class="gd-src">Sources: Huntington's Disease Society of America (HDSA); Family Caregiver Alliance; U.S. Department of Veterans Affairs.</p>
-    </article>
+    </details>
 
-    <article class="guide" id="g-paid">
-      <h3>Getting paid to care</h3>
-      <div class="gd-short"><b>The short version</b><ul>
-        <li>With the Virginia Medicaid CCC Plus waiver, the person with HD can hire a family member as their paid attendant.</li>
-        <li>Spouses and parents of minor children can be paid too in some cases, with extra rules.</li>
-        <li>Caregivers of some veterans can get a monthly VA stipend.</li>
-        <li>FMLA protects your job while you take unpaid leave to give care.</li>
-      </ul></div>
-      <h4>Virginia Medicaid: consumer-directed care</h4>
-      <p>Under the CCC Plus waiver, the person with HD (or someone acting for them) can choose consumer-directed personal care and hire their own attendant, including an adult child, sibling or other relative. See <a href="#medicare">Medicare &amp; Medicaid</a> to apply for the waiver.</p>
-      <h4>Spouses and parents (legally responsible individuals)</h4>
-      <p>Virginia can pay a spouse, or a parent of a minor child, for "extraordinary care" beyond what a family member would normally give. Rules include: help with daily activities like bathing, dressing and eating; up to 40 hours a week; and no respite hours while the family member is the paid caregiver. Ask the care coordinator about form DMAS 95B, or email CDLRI@dmas.virginia.gov. <a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/legally-responsible-individuals/" target="_blank" rel="noopener">Read the DMAS rules</a>.</p>
-      <h4>Veterans</h4>
-      <ul>
-        <li><b><a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" rel="noopener">VA Program of Comprehensive Assistance for Family Caregivers</a></b>: a monthly stipend, training and health coverage for caregivers of eligible veterans (generally a 70 percent or higher service-connected rating).</li>
-        <li><b><a href="https://www.va.gov/pension/aid-attendance-housebound/" target="_blank" rel="noopener">Aid and Attendance</a></b>: extra VA pension money when a veteran or surviving spouse needs help with daily activities. It can help pay for in-home care.</li>
-        <li><b>Veteran Directed Care</b>: in some areas, veterans get a budget to hire their own caregivers, including family. Ask your VA social worker.</li>
-      </ul>
-      <h4>Taxes and work</h4>
-      <ul>
-        <li><b>Child and Dependent Care Credit:</b> if you pay for care for a spouse or dependent who cannot care for themselves so that you can work, part of the cost may come back as a federal tax credit. Ask a tax preparer.</li>
-        <li><b>FMLA:</b> up to 12 weeks a year of unpaid, job-protected leave to care for a spouse, child or parent. See <a href="#g-work">Work, rights and leave</a>.</li>
-      </ul>
-      <p class="gd-src">Sources: Virginia DMAS; U.S. Department of Veterans Affairs; IRS; U.S. Department of Labor. Rules change; confirm with each program.</p>
-    </article>
-
-    <article class="guide" id="g-groups">
-      <h3>HD caregiver groups</h3>
+    <details class="guide cg-dd" id="g-groups">
+      <summary><h3>HD caregiver groups</h3><span>Private Facebook groups for HD caregivers only</span></summary>
       <div class="gd-short"><b>The short version</b><ul>
         <li>These are private Facebook groups for people caring for someone with HD. Posts are only seen by members.</li>
         <li>Answer the membership questions when you ask to join, or the admins may not approve you.</li>
@@ -3214,7 +3340,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <a class="cg-group" href="https://www.facebook.com/groups/hdcarerssupportgroup/" target="_blank" rel="noopener"><b>Huntington's Disease Carers Support Group</b><span>Private group for HD carers and family caregivers.</span></a>
       </div>
       <p>For the whole family, not only caregivers: the <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group</a>. Want to talk one-on-one with another caregiver? <a href="#home" onclick="event.preventDefault();openMentor()">Ask for a peer mentor</a>.</p>
-    </article>
+    </details>
   </div>
 
   <div id="pane-watch" class="pane active">
@@ -3254,7 +3380,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div id="faces-mural" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;"></div>
       <div id="faces-empty" style="text-align:center;padding:40px 20px;color:#6B6478;font-size:14px;display:none">
         <div style="font-size:40px;margin-bottom:10px"></div>
-        <p>Be the first to add your face to the mural.</p>
+        <p>Be the first to share your photo on the mural.</p>
         <p style="font-size:12px;margin-top:6px">Every photo helps end the silence around HD.</p>
       </div>
 
@@ -3768,7 +3894,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-09eceb3a.js"></script>
+<script defer src="assets/app-0d04c43a.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
