@@ -2632,7 +2632,7 @@ body.on-picks .cart-pill{display:none !important}
       <p>Latest Huntington's disease news pulled live from leading HD sources.</p>
       <p style="margin-top:8px;font-size:12px;color:#5b2d8e;background:#ede9fe;border:1px solid #c4b5fd;border-radius:6px;padding:8px 12px;line-height:1.6">
          Live feeds from HDBuzz, Huntington's Disease News, and HDSA. Updated each time you visit this tab.
-        Facebook and social content linked below — direct embed is not available due to platform restrictions.
+        Tap any story to read a summary here, with credit to the source.
       </p>
     </div>
 
@@ -2658,8 +2658,7 @@ body.on-picks .cart-pill{display:none !important}
     <div style="margin-top:28px;padding:16px 18px;background:white;border:1.5px solid #ddd6fe;border-radius:10px">
       <div style="font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#5b2d8e;margin-bottom:12px">Additional News Sources</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a href="https://www.facebook.com/HDBuzz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HDBuzz Facebook</a>
-        <a href="https://www.facebook.com/hdsa1/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HDSA Facebook</a>
+        <a href="https://www.facebook.com/HDSofA" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HDSA Facebook</a>
         <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HDVA Facebook Group</a>
         <a href="https://hdsa.org/news/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HDSA News</a>
         <a href="https://huntingtonsdiseasenews.com/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f0f2ff;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e3a8a;font-size:13px;font-weight:600"> HD News Daily</a>
@@ -3028,13 +3027,13 @@ body.on-picks .cart-pill{display:none !important}
     </div>
 
     <div class="med-card" style="border-left-color:#065f46">
-      <div class="med-card-title">HDSA Virginia Facebook Group</div>
+      <div class="med-card-title">HDVA Facebook Group</div>
       <p style="font-size:13px;line-height:1.6">Virginia-wide HD community group where local events, meetups, and announcements are posted. The most up-to-date source for Virginia-specific HD happenings.</p>
-      <div style="font-size:13px;margin-top:8px"> <a href="https://www.facebook.com/share/g/1GKfz6ygdx/?mibextid=wwXIfr" target="_blank" style="color:#065f46;font-weight:600">HDSA Virginia Facebook Group →</a></div>
+      <div style="font-size:13px;margin-top:8px"> <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" style="color:#065f46;font-weight:600">HDVA Facebook Group →</a></div>
     </div>
 
     <div class="dir-footer" style="margin-top:20px">
-      Know of an HD event in Virginia that should be listed here? Post in the HDSA Virginia Facebook group or contact the HDVA Guide team. This page is updated as events are announced.
+      Know of an HD event in Virginia that should be listed here? Post in the HDVA Facebook group or contact the HDVA Guide team. This page is updated as events are announced.
     </div>
   </div>
 
@@ -3095,7 +3094,7 @@ function showMedSection(id, btn) {
   btn.style.background = '#5b2d8e'; btn.style.color = 'white'; btn.style.borderColor = '#5b2d8e'; btn.style.borderWidth = '2px';
 }
 
-const HDVA_FACEBOOK = "https://www.facebook.com/share/g/1GKfz6ygdx/?mibextid=wwXIfr";
+const HDVA_FACEBOOK = "https://www.facebook.com/groups/1277295854467760/";
 
 const PROXY_BASE = 'https://hdva-proxy.huntingtonsdiseaseva.workers.dev';
 
@@ -3697,7 +3696,7 @@ const centers = [
 
 
 const NATIONAL_RESOURCES = [
-  {name:"HDSA Virginia — Facebook Community Group",role:"Virginia-wide HD community group for patients, families, and caregivers.",url:HDVA_FACEBOOK},
+  {name:"HDVA Facebook Group",role:"Virginia-wide HD community group for patients, families, and caregivers.",url:HDVA_FACEBOOK},
   {name:"HDSA – Huntington's Disease Society of America",role:"National HD nonprofit — support groups, social workers, Centers of Excellence locator.",phone:"1-800-345-HDSA",url:"https://hdsa.org"},
   {name:"HD Reach",role:"US nonprofit offering education, genetic testing support, service referrals, and care management.",url:"https://www.hdreach.org"},
 
@@ -3900,7 +3899,7 @@ function renderClinicCard() {
           </div>`).join('')}
       </div>
       <div style="padding:0 20px 14px;font-size:12px;color:#888">
-         <a href="${HDVA_FACEBOOK}" target="_blank" style="color:${c.color}">HDSA Virginia Facebook Group</a>
+         <a href="${HDVA_FACEBOOK}" target="_blank" style="color:${c.color}">HDVA Facebook Group</a>
       </div>
     </div>`;
 }
@@ -4345,6 +4344,7 @@ function filterNews(btn) {
 }
 
 function renderNews() {
+  document.querySelectorAll('[data-source]').forEach(function(b) { var src = b.dataset.source; if (src && src !== 'all') b.style.display = allNewsItems.some(function(i) { return i.source === src; }) ? '' : 'none'; });
   const filtered = activeNewsSource === 'all' ? allNewsItems : allNewsItems.filter(i => i.source === activeNewsSource);
   const nd = document.getElementById('np-date');
   if (nd) nd.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · Tap any story to read it here';
