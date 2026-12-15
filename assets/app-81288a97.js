@@ -2741,6 +2741,7 @@ function gsIndex() {
   try { dirResources().forEach(function(r) { items.push({ k: 'dir', t: r["Resource"], d: [r._locLabel || r["Location"], r["Category"]].filter(Boolean).join(' · '), w: (r["Description"] || '') + ' ' + (r["Tags"] || '') + ' ' + (r["Category"] || '') + ' ' + (r["Location"] || ''), r: r }); }); } catch (e) {}
   try { TRIAL_RESULTS.forEach(function(x) { items.push({ k: 'trial', t: x.drug, d: 'Clinical trial: ' + x.txt.slice(0, 90) + '…', w: x.txt + ' trial research treatment', go: 'trials' }); }); } catch (e) {}
   try { COE.forEach(function(c) { items.push({ k: 'guide', t: c.name, d: 'HD center: ' + c.where + ' · ' + c.book, w: c.team.map(function(t) { return t.n + ' ' + t.r; }).join(' ') + ' ' + c.offers.join(' ') + ' center of excellence clinic', go: 'clinics', coe: c.id }); c.team.concat(c.services || []).forEach(function(t) { items.push({ k: 'guide', t: t.n, d: t.r.split('.')[0] + ', ' + c.short, w: c.name + ' ' + t.r + ' ' + t.g + (t.g === 'pharm' ? ' pharmacy medication prescription refill' : t.g === 'pall' ? ' palliative hospice comfort' : t.g === 'rehab' ? ' therapy pt ot speech swallow' : t.g === 'gc' ? ' genetic counseling testing' : t.g === 'psych' ? ' psychiatry psychology mental health' : ''), go: 'clinics', coe: c.id }); }); }); } catch (e) {}
+  COE.forEach(function(c) { if (c.give && c.id !== 'vcu') items.push({ k: 'sec', t: 'Give to the ' + c.short + ' HD fund', d: c.give.label, w: 'donate donation give giving fund money support research ' + c.short.toLowerCase(), url: c.give.url }); });
   items.push({ k: 'sec', t: 'Give to VCU\'s HD fund', d: 'Huntington\'s Disease Current Fund, MCV Foundation', w: 'donate donation give giving fund money support vcu mcv foundation research', url: VCU_HD_FUND });
   items.forEach(function(it) { it._t = it.t.toLowerCase(); it._w = (it.w || '').toLowerCase() + ' ' + (it.d || '').toLowerCase(); });
   _gsIdx = items; return items;
@@ -3117,7 +3118,7 @@ function textSubmit(e) {
 // Verified against each center's HDSA Center of Excellence page and the center's own site, December 2026.
 var VCU_HD_FUND = 'https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0';
 var COE = [
-  { id: 'vcu', short: 'VCU', where: 'Richmond area', name: 'VCU Health Huntington Disease Program', hdsa: true,
+  { id: 'vcu', short: 'VCU', where: 'Richmond area', name: 'VCU Health Huntington Disease Program', hdsa: true, give: { url: VCU_HD_FUND, label: 'Huntington\'s Disease Current Fund (MCV Foundation)' },
     address: '11958 W. Broad St., Henrico, VA 23233', place: 'Parkinson\'s and Movement Disorders Center, Short Pump Pavilion', book: '(804) 360-4669', web: 'https://www.vcuhealth.org/services/parkinsons-and-movement-disorders-center/conditions-we-treat/huntington\'s-disease/',
     team: [
       { g: 'lead', n: 'Stephanie Bissonnette, DO, MPH', r: 'Program co-director, movement disorders neurologist' },
@@ -3154,7 +3155,7 @@ var COE = [
       { g: 'pharm', n: 'UVA Health Specialty Pharmacy', r: '1725 Discovery Dr., Suite 200, Charlottesville. Mails medicines to your home; no walk-ins.', ph: '(434) 443-2814' },
       { g: 'rehab', n: 'UVA Physical Medicine and Rehabilitation', r: 'Physical, occupational and speech therapy. Ask the HD team for a referral.', ph: '(434) 234-5600' }],
     offers: ['HD specialty neurology and team care', 'Genetic counseling and testing', 'Enroll-HD research site, including caregiver studies', 'Access to UVA Health specialists'],
-    good: ['Start by calling the clinic coordinator. She can explain referrals and insurance.', 'For genetic counseling, psychiatry, nutrition or palliative care, ask the coordinator for a referral within UVA Health.'] },
+    good: ['Start by calling the clinic coordinator. She can explain referrals and insurance.', 'For genetic counseling, psychiatry, nutrition or palliative care, ask the coordinator for a referral within UVA Health.', 'UVA does not have an online HD giving fund. To support UVA\'s HD research (the Pelican Fund), contact Kelly Reinhardt, Director of Development for Neurosciences: <a href="mailto:ksr2h@uvahealth.org">ksr2h@uvahealth.org</a>, (434) 962-6671.'] },
   { id: 'carilion', short: 'Carilion', where: 'Roanoke', name: 'Carilion Clinic Huntington\'s Disease Program', hdsa: false,
     address: '3 Riverside Circle, Roanoke, VA 24016', place: 'Neurology Department', book: '(540) 521-8306', web: 'https://www.carilionclinic.org/huntingtons-disease',
     team: [
@@ -3165,7 +3166,7 @@ var COE = [
       { g: 'pall', n: 'Carilion Clinic Palliative Medicine', r: '4434 Electric Rd., Roanoke. Weekdays 8 to 5.', ph: '(540) 527-4800' }],
     offers: ['Help deciding about testing, and HD gene testing', 'Neurology and psychiatry working together', 'Family support, including for children and teens', 'Help with Social Security disability', 'Referrals to therapy and other specialists', 'Visits in person or by video through MyChart'],
     good: ['Anyone touched by HD can call: at risk, tested, symptomatic, or family.', 'Doctors can refer through Epic.', 'Carilion offers speech and swallowing therapy in Roanoke, Salem, Christiansburg and nearby; ask the HD program for a referral.'] },
-  { id: 'georgetown', short: 'Georgetown', where: 'Washington, DC', name: 'MedStar Georgetown HD Care, Education and Research Center (HD-CERC)', hdsa: true,
+  { id: 'georgetown', short: 'Georgetown', where: 'Washington, DC', name: 'MedStar Georgetown HD Care, Education and Research Center (HD-CERC)', hdsa: true, give: { url: 'https://neurology.georgetown.edu/?p=2821', label: 'Gifts to the HD-CERC (Georgetown University)' },
     address: '3800 Reservoir Road NW, 7 PHC, Washington, DC 20007', place: 'MedStar Georgetown University Hospital', book: '(202) 687-1366', web: 'https://neurology.georgetown.edu/hdcerc/',
     team: [
       { g: 'psych', n: 'Karen E. Anderson, MD', r: 'Director; professor of psychiatry and neurology' },
@@ -3181,7 +3182,7 @@ var COE = [
     services: [],
     offers: ['HD neurology and psychiatry', 'Genetic counseling', 'Physical therapy', 'Social work and care planning', 'Annual HD Education Day for families', 'Clinical trials'],
     good: ['About 2 hours from Richmond and close to Northern Virginia.', 'Watch their Education Day talks in our <a href="#watch">Video stories</a>.'] },
-  { id: 'hopkins', short: 'Johns Hopkins', where: 'Baltimore, MD', name: 'Johns Hopkins HD Center', hdsa: true,
+  { id: 'hopkins', short: 'Johns Hopkins', where: 'Baltimore, MD', name: 'Johns Hopkins HD Center', hdsa: true, give: { url: 'https://secure.jhu.edu/form/Huntingtonsdisease', label: 'Huntington\'s Disease Clinical and Research Fund (Johns Hopkins)' },
     address: '600 N. Wolfe St., Meyer Building, Suite 2-181, Baltimore, MD 21287', place: 'Johns Hopkins Hospital', book: '(410) 955-2398', web: 'https://www.hopkinsmedicine.org/psychiatry/specialty-areas/huntingtons-disease',
     team: [
       { g: 'lead', n: 'Jee Bang, MD, MPH', r: 'Clinical director, neurologist' },
@@ -3254,7 +3255,7 @@ function coeRender(id) {
   var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.name + ', ' + c.address);
   box.innerHTML = '<div class="coe-head"><div class="coe-badges">' + (c.hdsa ? '<span class="gold">HDSA Center of Excellence</span>' : '<span class="gold">Dedicated HD program</span>') + '<span>' + escHtml(c.where) + '</span></div>' +
     '<h3 id="coe-' + c.id + '">' + escHtml(c.name) + '</h3><p>' + escHtml(c.place) + ' &middot; ' + escHtml(c.address) + '</p>' +
-    '<div class="coe-acts"><a class="p" href="' + tel(c.book) + '">Call to book: ' + escHtml(c.book) + '</a><a href="' + maps + '" target="_blank" rel="noopener" data-direct>Directions</a><a href="' + escHtml(c.web) + '" target="_blank" rel="noopener">Website</a>' + (c.id === 'vcu' ? '<a href="' + VCU_HD_FUND + '" target="_blank" rel="noopener" data-direct>&#9825; Give to VCU\'s HD fund</a>' : '') + '</div></div>' +
+    '<div class="coe-acts"><a class="p" href="' + tel(c.book) + '">Call to book: ' + escHtml(c.book) + '</a><a href="' + maps + '" target="_blank" rel="noopener" data-direct>Directions</a><a href="' + escHtml(c.web) + '" target="_blank" rel="noopener">Website</a>' + (c.give ? '<a href="' + escHtml(c.give.url) + '" target="_blank" rel="noopener" data-direct title="' + escHtml(c.give.label) + '">&#9825; Give to the ' + escHtml(c.short) + ' HD fund</a>' : '') + '</div></div>' +
     '<div class="coe-body">' + coeTeamHtml(c) +
     '<div class="coe-grid"><div><h4>What they offer</h4><ul>' + c.offers.map(function(o) { return '<li>' + escHtml(o) + '</li>'; }).join('') + '</ul></div>' +
     '<div><h4>Good to know</h4><ul>' + c.good.map(function(g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div>' +
@@ -3264,6 +3265,17 @@ function coeRender(id) {
   try { localStorage.setItem('hdva_coe', c.id); } catch (e) {}
 }
 (function() { var last = 'vcu'; try { last = localStorage.getItem('hdva_coe') || 'vcu'; } catch (e) {} coeRender(last); })();
+function homeCenters() {
+  var g = document.getElementById('home-centers'); if (!g) return;
+  g.innerHTML = COE.map(function(c) {
+    var va = /Richmond|Charlottesville|Roanoke/.test(c.where);
+    var n = c.team.length + (c.services || []).length;
+    return '<button type="button" class="hc-card' + (va ? ' va' : '') + '" onclick="goCenter(\'' + c.id + '\')"><span class="bdg' + (c.hdsa ? '' : ' d') + '">' + (c.hdsa ? 'HDSA Center of Excellence' : 'Dedicated HD program') + '</span><b>' + escHtml(c.short) + '</b><span class="w">' + escHtml(c.where) + (va ? ', Virginia' : '') + '</span><span class="t">' + n + ' team members and services listed &middot; ' + escHtml(c.book) + '</span><span class="go">Meet the team &rarr;</span></button>';
+  }).join('');
+}
+function goCenter(id) { switchTab('clinics', null); coeRender(id); setTimeout(function() { var t = document.getElementById('coe-tabs'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+homeCenters();
+
 
 // ── VIDEO STORIES (play in place, privacy-enhanced) ──────────────────────
 var VIDEOS = {
