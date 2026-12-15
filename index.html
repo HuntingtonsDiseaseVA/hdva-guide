@@ -757,11 +757,14 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       <div class="album-head">
         <div>
           <h3 id="album-ad26">Virginia HD Awareness &amp; Education Day</h3>
-          <div class="album-meta">May 15, 2026 &middot; Startup Virginia, Richmond &middot; <span id="album-ad26-count"></span> photos</div>
+          <div class="album-meta">May 15, 2026 &middot; Startup Virginia, Richmond &middot; <span id="album-ad26-total"></span> photos</div>
         </div>
-        <div class="album-credit">Photos by Jay Paul</div>
+        <div class="album-credit">Photos by Jay Paul &amp; JTH Photography</div>
       </div>
+      <div class="album-head" style="margin-top:6px"><div class="album-meta"><strong>Photos by Jay Paul</strong> &middot; <span id="album-ad26-count"></span></div></div>
       <div class="album-grid" id="album-ad26-grid" data-album="awareness-day-2026" data-credit="Photo by Jay Paul"></div>
+      <div class="album-head"><div class="album-meta"><strong>Photos by JTH Photography</strong> &middot; <span id="album-ad26jth-count"></span></div></div>
+      <div class="album-grid" id="album-ad26jth-grid" data-album="awareness-day-2026-jth" data-credit="Photo by JTH Photography"></div>
     </section>
   </div>
 
@@ -5301,17 +5304,22 @@ function paintHomeFaces(faces) {
 
 
 // ── PHOTO ALBUMS ─────────────────────────────────────────────────────────
-var ALBUMS = { 'awareness-day-2026': ["DSC09295", "DSC09300", "DSC09305", "DSC09311", "DSC09313", "DSC09316", "DSC09317", "DSC09323", "DSC09331", "DSC09338", "DSC09340", "DSC09343", "DSC09350", "DSC09356", "DSC09359", "DSC09361", "DSC09363", "DSC09366", "DSC09367", "DSC09370", "DSC09375", "DSC09380", "DSC09381", "DSC09388", "DSC09397", "DSC09399", "DSC09407", "DSC09412", "DSC09415", "DSC09421", "DSC09429", "DSC09436", "DSC09441", "DSC09445", "DSC09452", "DSC09456", "DSC09460", "DSC09465", "DSC09473", "DSC09479", "DSC09481", "DSC09484", "DSC09490", "DSC09492", "DSC09494", "DSC09497", "DSC09503"] };
+var DRIVE_ALBUMS = { 'awareness-day-2026-jth': ["181VPhURGS66jqWWIn9mhztch0PsDoRuq", "1oUfOfFFV5N4h64NhxjO038X3XIz_fpaA", "1WT9vUHJ4AUIB5MkyFkls4BOZdrneIMmg", "1Pz7ky7-OQfRB_sxl7l_5S47ARPiC1X90", "1UZQx2H0EEaMuKmQS26pjVFcEQ5PmjMMZ", "15IIHup97Oe2gc1GRO-EO0J5kECpxWURH", "1JIEPP5TLVXscIQ3a2m7IXfcPbQVsb8ml", "1botflspbPfuzRcODOCGsjCTen_iTkt34", "1FX1x_UC2pBM6pyLX87AHoYDqtFfBy3sq", "1D8rHs-c_15izzBdEHY6bYKRDrHIbQjIA", "1wOSZW5mvV0IdLpyWiV6OKftrFj8AgfV-", "1RMC6eUNwM1GjmcblMZRziFJF1PsBHFnJ", "18_graWRGk5yHORy1TLDLCaIkqBSl1G4I", "1Fyqn1nviDFMmjPloF7s5TmOu6608qYOF", "1YbGhEZNJ6G5BDft3XdNtoOe8QllED8zA", "1eShFoVpw8dnG2VfYYz5ALvPQR9TSAIeo", "1MV0Sp110UKMR2vkLzU1R92WH8t76msT5", "1S1IhvuEvQQNTTH3D_kuvq1lFXw2QWhCf", "1yukF36jiYsACRk59qiFsr8wMUJSV-phT", "16Cq2yexSeE0sI2xrp6Th4f9arnsqCUSx", "1qS3bYO60LNP-7Qn3gunvM-NiztZxnHiH", "1fBtTJgWBhFCLs1fHmhrTiRBOCTI94NHD", "1v3SNAOrgYaTok5WFh7VyKmCBRjlmEGDk", "1x4mYOW_LcTUsekSTALaSgyNk7_cZKnH5", "1RhALpa704ZG35vbHzRUGZYBWvXn9s-wp", "1djj6Ol4jNw8ikOBzvTG9ikCZjzh0H9ow", "1JRhSnqRLzNNgqPWwuabOjJV6yBAcLOJO", "1zFT0vwUa3Zs35kl-_ACYTBix2SNgG6SW", "1BBuTMN2ZRB6QzQQVgVgNreP9SpaFBtZg", "1T6YR5PO3x3EeKe9e3J--foNtDJmQu5ue", "1RdqxjmVYvwyy8y998mA-x5Rns2yjEGop", "1vsVrTnRjATNqvck0oqHyBrcasy6ltBGO", "1sY17aoZ-m7rLiwH3Qp8n2i-9h3B4-nEz", "1EgQKCujq6tV71vuptxDE6DeIEL33uwti", "1AHzlYUTafcFt2fixhBrJUSb669oCIlzw", "1XpBxHjakzZlwb4AxybKK4XOJLnBVuL8I", "1xNsuHFvCB_CYW_JSJ6U7OFhOmveWkY2u", "103Il8QWcdPD5ORMPvHlJ11cSgOiJMQdU", "1LVv56_n2VGHjsb4NEcA-eJl1QZeZfthf", "1iosBuH_Mu-USP-_0y8Hf3nHSW8ylYkgF", "1Uaf99wN371Jp2BQDfKliG_H6PhqqhzWq", "1K2pRjMqyJaSthm7BeWoCDDrEOUZTy4XS", "1pi6oc9MPO8XdUXNUmpvYf49tITqVx-gg", "13lByM-R1zVlC4DytDajT_vTXMHqnIFY2", "183vlmARqobfJW3RChT6lqsb5o-JDJWCz", "1Q50A-LcwQm9rOHjbalfh4vx0POz5OMJ9", "1kH5D-pt6Rx0IW39ODjDS0N6LZHOGRhJ2", "1gK-GyW7BDYZSNfjKighfJydXLPaCkWgR", "10LM2Fo98lvR_kIOyk9ZhOif5wJEyhZOP", "1nQLs3yYbQMdIiHO_3eQFwCGjJ2FhRTj_", "17__zWkvRHg61uSOIA2dxftx9Ot5juEfO", "1JkdtsNTlOcb_67ydBk76vhSb8p2lcwWY", "1oGUxYuiY23p6EvseH22Ou86pz4AJC6hr", "1UP-eDUW9gRk7819nIUSTNaSg0I-UKw5V", "1TTSUKuFv2Cc2ijxuwqyCuJVuqCBWXPLI", "1bHEoQnU-r4BiXYJcx5xjTg3PsFawW-Rf", "1nEqOokhpuwtfsHH2q8dVUSmVkeq7Oifp", "1OlmFYbelHuT5zZaxGJmxEZZdGR_gZ1nl", "17klc4tCme5QkT6oo0pGcyEnUtH2VKPSH", "1GcqyzqTrntkqXiVyvAMS4u9lUBgkRIUI", "11_njWzFF_NNFloAOQY7bHiAqUrCRHj4q", "10ziu0ADdqhmBZyfS3vdNapm8PCxxnzv0", "1ezzUrRlpJq-ahJdpEuX0wzqXWQBByYaP", "1f8lcni-U4HEWQ_idPscJkYM1-0uOoS-r", "1Wu4KZJ4B99zyiDDjdxK1ZJPT89g3FlnB", "1rAaPQ26X_cwiYr-Zs68WnIzX4iuiIOwH", "1IIguQKDGx0q6YDSUi4R89lMBT-SkRbJ6", "1UUoduiel8HJzxghh3Mf4fwBmK9kPogKV", "1lFulC9ET1_sdB6YuMcX4K23dMWHflH1U"] };
+var ALBUMS = { 'awareness-day-2026-jth': DRIVE_ALBUMS['awareness-day-2026-jth'], 'awareness-day-2026': ["DSC09295", "DSC09300", "DSC09305", "DSC09311", "DSC09313", "DSC09316", "DSC09317", "DSC09323", "DSC09331", "DSC09338", "DSC09340", "DSC09343", "DSC09350", "DSC09356", "DSC09359", "DSC09361", "DSC09363", "DSC09366", "DSC09367", "DSC09370", "DSC09375", "DSC09380", "DSC09381", "DSC09388", "DSC09397", "DSC09399", "DSC09407", "DSC09412", "DSC09415", "DSC09421", "DSC09429", "DSC09436", "DSC09441", "DSC09445", "DSC09452", "DSC09456", "DSC09460", "DSC09465", "DSC09473", "DSC09479", "DSC09481", "DSC09484", "DSC09490", "DSC09492", "DSC09494", "DSC09497", "DSC09503"] };
 var lbState = { album: null, i: 0, credit: '' };
+function albumThumb(key, n) { return DRIVE_ALBUMS[key] ? 'https://lh3.googleusercontent.com/d/' + n + '=w640' : 'photos/' + key + '/' + n + '-t.jpg'; }
+function albumFull(key, n) { return DRIVE_ALBUMS[key] ? 'https://lh3.googleusercontent.com/d/' + n + '=w1600' : 'photos/' + key + '/' + n + '.jpg'; }
 function renderAlbums() {
+  var tot = document.getElementById('album-ad26-total');
+  if (tot) tot.textContent = ALBUMS['awareness-day-2026'].length + ALBUMS['awareness-day-2026-jth'].length;
   document.querySelectorAll('.album-grid[data-album]').forEach(function(grid) {
     if (grid.children.length) return;
     var key = grid.getAttribute('data-album'), list = ALBUMS[key] || [];
     var count = document.getElementById(grid.id.replace('-grid', '-count'));
-    if (count) count.textContent = list.length;
+    if (count) count.textContent = list.length + ' photos';
     grid.innerHTML = list.map(function(n, i) {
       return '<button type="button" aria-label="Open photo ' + (i + 1) + ' of ' + list.length + '" onclick="openLightbox(\'' + key + '\',' + i + ')">' +
-        '<img src="photos/' + key + '/' + n + '-t.jpg" alt="Awareness Day photo ' + (i + 1) + '" loading="lazy" decoding="async" width="640" height="427"/></button>';
+        '<img src="' + albumThumb(key, n) + '" alt="Awareness Day photo ' + (i + 1) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="427" onerror="this.closest(\'button\').style.display=\'none\'"/></button>';
     }).join('');
   });
 }
@@ -5325,10 +5333,11 @@ function openLightbox(key, i) {
 function showLightbox() {
   var list = ALBUMS[lbState.album], n = list[lbState.i];
   var img = document.getElementById('lb-img');
-  img.src = 'photos/' + lbState.album + '/' + n + '.jpg';
+  img.referrerPolicy = 'no-referrer';
+  img.src = albumFull(lbState.album, n);
   img.alt = 'Awareness Day photo ' + (lbState.i + 1);
   document.getElementById('lb-cap').textContent = (lbState.i + 1) + ' / ' + list.length + (lbState.credit ? '  ·  ' + lbState.credit : '');
-  [-1, 1].forEach(function(d) { var m = list[(lbState.i + d + list.length) % list.length]; var pre = new Image(); pre.src = 'photos/' + lbState.album + '/' + m + '.jpg'; });
+  [-1, 1].forEach(function(d) { var m = list[(lbState.i + d + list.length) % list.length]; var pre = new Image(); pre.referrerPolicy = 'no-referrer'; pre.src = albumFull(lbState.album, m); });
 }
 function stepLightbox(d) { var L = ALBUMS[lbState.album].length; lbState.i = (lbState.i + d + L) % L; showLightbox(); }
 function closeLightbox() { document.getElementById('lightbox').hidden = true; }
