@@ -3492,7 +3492,15 @@ function plWeek(d) {
   return 'Week of ' + m.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
 }
 function plWeekSort(k) { if (k === 'Past due') return -2; if (k === 'This week') return -1; if (k === 'Next week') return 0; if (k === 'No date yet') return 1e13; if (k === 'Done') return 2e13; var m = k.match(/^Week of (.*)$/); return m ? new Date(m[1]).getTime() : 1e12; }
-var plOpenId = '', plAll = {};
+var plOpenId = '', plAll = {}, plGoalOpen = {};
+function plAddStepTo(pid, txt, g) { txt = String(txt || '').trim(); if (!txt) return; var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.push({ id: plId(), t: txt.slice(0, 200), h: '', g: g || '', done: false, due: '', who: '' }); plGoalOpen[pid + '|' + (g || 'Other steps')] = true; plSave(d); plRender(); }
+function plAddGoal(pid) {
+  var i = document.getElementById('pl-goal-' + pid), g = i.value.trim(); if (!g) { i.focus(); return; }
+  var s = window.prompt('First step for "' + g + '"?', ''); if (!s) return;
+  var d = plLoad(), p = plFind(d, pid); if (!p) return;
+  p.s.forEach(function(x) { if (!x.g) x.g = 'Other steps'; });
+  p.s.push({ id: plId(), t: s.slice(0, 200), h: '', g: g.slice(0, 40), done: false, due: '', who: '' }); p.view = 'goals'; plGoalOpen[pid + '|' + g.slice(0, 40)] = true; plSave(d); plRender();
+}
 function plAcc(el) { if (el.open) { plOpenId = el.getAttribute('data-id'); document.querySelectorAll('#pl-projects .pl-proj[open]').forEach(function(o) { if (o !== el) o.open = false; }); } else if (plOpenId === el.getAttribute('data-id')) plOpenId = ''; }
 function plSetFor(f) { try { localStorage.setItem('hdva_plan_for', f); } catch (e) {} plRender(); }
 function plView(pid, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.view = v; plSave(d); plRender(); }
@@ -3508,7 +3516,7 @@ function plRender() {
     var cur = ''; try { cur = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {} if (cur && people.indexOf(cur) < 0) cur = '';
     var chips = people.length > 1 ? '<div class="pl-people" role="group" aria-label="Whose plans to show"><span class="pl-muted">Show:</span>' + [['', 'Everyone']].concat(people.map(function(x) { return [x, x]; })).map(function(c) { var n = c[0] ? d.p.filter(function(p) { return (p.f || 'Me') === c[0]; }).length : d.p.length; return '<button type="button" aria-pressed="' + (cur === c[0]) + '" onclick="plSetFor(\'' + c[0].replace(/'/g, "\\'") + '\')">' + escHtml(c[1]) + ' <small>' + n + '</small></button>'; }).join('') + '</div>' : '';
     el.innerHTML = chips + d.p.filter(function(p) { return !cur || (p.f || 'Me') === cur; }).map(function(p) {
-      var pr = plProgress(p), view = p.view || 'list';
+      var pr = plProgress(p), view = p.view || (p.s.some(function(s) { return s.g; }) ? 'goals' : 'list');
       var stepHtml = function(s) {
         return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
           '<div class="pl-st"><span>' + plLink(s.h, s.t) + '</span>' + (s.due || s.who ? '<small class="pl-sm">' + (s.due ? 'Due ' + escHtml(plNice(s.due)) : '') + (s.due && s.who ? ' &middot; ' : '') + (s.who ? escHtml(s.who) : '') + '</small>' : '') +
@@ -3524,14 +3532,24 @@ function plRender() {
       if (view === 'week') groups.sort(function(a, b) { return plWeekSort(a[0]) - plWeekSort(b[0]); });
       var open = p.s.filter(function(s) { return !s.done; }), done = p.s.filter(function(s) { return s.done; });
       var all = !!plAll[p.id], body;
-      if (view === 'list') {
+      if (view === 'goals') {
+        var gl = [], gi = {}; p.s.forEach(function(s) { var k = s.g || 'Other steps'; if (!(k in gi)) { gi[k] = gl.length; gl.push([k, []]); } gl[gi[k]][1].push(s); });
+        body = '<div class="pl-goals">' + gl.map(function(g, n) {
+          var o = g[1].filter(function(s) { return !s.done; }), dn = g[1].length - o.length, pc = Math.round(dn * 100 / g[1].length), key = p.id + '|' + g[0], ga = !!plAll[key];
+          var isOpen = plGoalOpen[key] !== undefined ? plGoalOpen[key] : (o.length > 0 && gl.slice(0, n).every(function(x) { return x[1].every(function(s) { return s.done; }); }));
+          return '<details class="pl-goal"' + (isOpen ? ' open' : '') + ' ontoggle="plGoalOpen[\'' + escHtml(key).replace(/'/g, '') + '\']=this.open"><summary><span class="pl-gt"><b>' + escHtml(g[0]) + '</b><small>' + (o.length ? dn + ' of ' + g[1].length + ' done' : 'All done') + '</small></span><span class="pl-gbar" aria-hidden="true"><i style="width:' + pc + '%"></i></span></summary>' +
+            (o.length ? '<ul class="pl-steps">' + (ga ? o : o.slice(0, 3)).map(stepHtml).join('') + '</ul>' + (o.length > 3 ? '<button type="button" class="pl-showall" onclick="plAll[\'' + escHtml(key).replace(/'/g, '') + '\']=' + (ga ? 'false' : 'true') + ';plRender()">' + (ga ? 'Show only the next 3' : 'Show all ' + o.length + ' open steps') + '</button>' : '') : '') +
+            (dn ? '<details class="pl-done"><summary>' + dn + ' done</summary><ul class="pl-steps">' + g[1].filter(function(s) { return s.done; }).map(stepHtml).join('') + '</ul></details>' : '') +
+            '<div class="pl-row pl-gadd"><input aria-label="Add a step to ' + escHtml(g[0]) + '" placeholder="Add a step to this goal" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStepTo(\'' + p.id + '\',this.value,\'' + escHtml(g[0] === 'Other steps' ? '' : g[0]).replace(/'/g, '') + '\')}"></div></details>';
+        }).join('') + '</div><div class="pl-row pl-addgoal"><input id="pl-goal-' + p.id + '" aria-label="New goal name" placeholder="Add a new goal, for example: Equipment"><button type="button" class="btn-line" onclick="plAddGoal(\'' + p.id + '\')">Add goal</button></div>';
+      } else if (view === 'list') {
         var shown = all ? open : open.slice(0, 3);
         body = open.length ? '<ul class="pl-steps">' + shown.map(stepHtml).join('') + '</ul>' + (open.length > 3 ? '<button type="button" class="pl-showall" onclick="plAll[\'' + p.id + '\']=' + (all ? 'false' : 'true') + ';plRender()">' + (all ? 'Show only the next 3' : 'Show all ' + open.length + ' open steps') + '</button>' : '') : '<p class="pl-alldone">Every step is done.</p>';
       } else {
         body = groups.map(function(g) { var o = g[1].filter(function(s) { return !s.done; }); if (!o.length) return ''; return '<h4 class="pl-gh">' + escHtml(g[0]) + '<small>' + o.length + ' to do</small></h4><ul class="pl-steps">' + o.map(stepHtml).join('') + '</ul>'; }).join('') || '<p class="pl-alldone">Every step is done.</p>';
       }
-      if (done.length) body += '<details class="pl-done"><summary>' + done.length + ' done</summary><ul class="pl-steps">' + done.map(stepHtml).join('') + '</ul></details>';
-      var views = [['list', 'Next steps'], ['week', 'By week'], ['person', 'By person']].concat(p.s.some(function(s) { return s.g; }) ? [['topic', 'By topic']] : []);
+      if (done.length && view !== 'goals') body += '<details class="pl-done"><summary>' + done.length + ' done</summary><ul class="pl-steps">' + done.map(stepHtml).join('') + '</ul></details>';
+      var views = (p.s.some(function(s) { return s.g; }) ? [['goals', 'By goal']] : []).concat([['list', 'Next steps'], ['week', 'By week'], ['person', 'By person']]);
       var nextUp = open[0];
       return '<details class="pl-proj" data-id="' + p.id + '"' + (plOpenId === p.id ? ' open' : '') + ' ontoggle="plAcc(this)"><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt">' + (p.f ? '<span class="pl-for">' + escHtml(p.f) + '</span>' : '') + '<b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' done' + (nextUp ? ' &middot; Next: ' + escHtml(nextUp.t.length > 60 ? nextUp.t.slice(0, 58) + '...' : nextUp.t) : '') + '</small></span></summary>' +
         (p.chk ? '<p class="pl-chkline"><b>Next check-in:</b> ' + escHtml(p.chk) + '</p>' : '') + body +

@@ -1192,6 +1192,17 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-done{margin:6px 0;font-size:14.5px}.pl-done>summary{cursor:pointer;color:#6B5E7B;font-weight:700}
 .pl-tools{border-top:1px solid #F1ECF6;margin:6px 0 12px;padding-top:8px;font-size:14.5px}.pl-tools>summary{cursor:pointer;color:#5B2D8E;font-weight:700;padding:6px 0}.pl-tools[open]{display:grid;gap:10px}.pl-tools label{display:grid;gap:4px;font-weight:600}.pl-tools input,.pl-tools textarea{font:inherit;font-size:15px;border:1px solid #D9CCE8;border-radius:10px;padding:9px}
 .pl-acts{padding:8px 0 4px}
+.pl-goals{display:grid;gap:8px;margin:4px 0 8px}
+.pl-goal{border:1px solid #EAE2F3;border-radius:14px;padding:0 12px;background:#FCFBFE}
+.pl-goal>summary{list-style:none;cursor:pointer;display:grid;gap:6px;padding:12px 26px 12px 0;position:relative}
+.pl-goal>summary::-webkit-details-marker{display:none}
+.pl-goal>summary::after{content:"";position:absolute;right:4px;top:18px;width:8px;height:8px;border-right:2.5px solid #5B2D8E;border-bottom:2.5px solid #5B2D8E;transform:rotate(45deg)}.pl-goal[open]>summary::after{transform:rotate(-135deg);top:22px}
+.pl-goal>summary:focus-visible{outline:3px solid #5B2D8E;outline-offset:2px;border-radius:8px}
+.pl-gt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pl-gt b{font-size:16px;color:#2A1B3D}.pl-gt small{color:#6B5E7B;font-size:13.5px;white-space:nowrap}
+.pl-gbar{display:block;height:6px;background:#EEE8F4;border-radius:99px;overflow:hidden}.pl-gbar i{display:block;height:100%;background:#22A39A;border-radius:99px}
+.pl-goal .pl-steps{margin-left:6px}
+.pl-gadd{margin:4px 0 12px}.pl-gadd input{font-size:15px!important;padding:9px 11px!important;background:#fff}
+.pl-addgoal{margin:6px 0}.pl-addgoal input{font-size:15px!important}
 .pl-views{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pl-views button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid #E3D7F2;background:#fff;color:#5B2D8E;border-radius:999px;padding:6px 12px;cursor:pointer}.pl-views button[aria-pressed="true"]{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
 .pl-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15.5px;color:#2A1B3D;margin:12px 0 2px;padding:6px 10px;background:#F5F0FB;border-radius:10px}.pl-gh small{font-weight:600;color:#6B5E7B;font-size:13px}
 .pl-private{margin:4px 0 8px;font-size:14.5px}.pl-private>summary{cursor:pointer;color:#5B2D8E;font-weight:700}.pl-private label{display:grid;gap:4px;margin-top:8px;font-weight:600;font-size:14px}.pl-private input,.pl-private textarea{font:inherit;font-size:15px;border:1px solid #D9CCE8;border-radius:10px;padding:9px}.pl-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 0 14px}
@@ -4203,7 +4214,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-ed135365.js"></script>
+<script defer src="assets/app-9f3f707f.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
