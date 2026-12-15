@@ -13,6 +13,9 @@
 <meta name="twitter:description" content="HD care centers, caregiver resources, veteran services, and community support across Virginia."/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
 <meta name="twitter:image" content="https://huntingtonsdiseaseva.github.io/hdva-guide/logo.jpeg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://hdva-proxy.huntingtonsdiseaseva.workers.dev" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -365,7 +368,7 @@ input, select, textarea { font-size: 16px !important; }
 
 <header class="header">
   <div class="header-inner">
-    <img src="https://huntingtonsdiseaseva.github.io/hdva-guide/logo.jpeg" alt="HDVA" class="header-logo"/>
+    <img src="logo-300.jpg" alt="HDVA" class="header-logo" width="100" height="100" fetchpriority="high" decoding="async"/>
     <div class="header-text">
       <h1>Virginia Resource Guide for</h1>
       <h2>Huntington's Disease</h2>
@@ -398,10 +401,6 @@ input, select, textarea { font-size: 16px !important; }
 
     <!-- Header -->
     <div style="display:flex;align-items:center;gap:16px;padding:20px 0 16px">
-      <img src="https://huntingtonsdiseaseva.github.io/hdva-guide/wizard.png"
-           alt="HD Resource Guide"
-           style="height:72px;width:auto;flex-shrink:0;border-radius:10px;object-fit:contain"
-           onerror="this.style.display='none'"/>
       <div>
         <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1e3a6e;margin-bottom:4px">Ask Your Guide</h2>
         <p style="font-size:14px;color:#4b5563;line-height:1.5;margin:0">Ask anything about HD resources, benefits, care, or finding help in Virginia.</p>
@@ -2747,13 +2746,13 @@ async function loadLiveTrials() {
   // Try direct first, fall back to CORS proxy if blocked
   const url = CT_API;
   async function tryFetch(fetchUrl) {
-    const res = await fetch(fetchUrl, { headers: { 'Accept': 'application/json' } });
+    const res = await fetch(fetchUrl, { headers: { 'Accept': 'application/json' }, signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   }
 
   async function tryAllOrigins(apiUrl) {
-    const res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(apiUrl));
+    const res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(apiUrl), { signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error('allorigins HTTP ' + res.status);
     const wrapper = await res.json();
     return JSON.parse(wrapper.contents);
@@ -2768,13 +2767,26 @@ async function loadLiveTrials() {
       () => tryFetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(CT_API)),
     ];
     let lastErr;
-    for (const proxy of proxies) {
+    const TRIALS_CACHE_KEY = 'hdva_trials_cache_v1';
+    let tcache = null;
+    try { tcache = JSON.parse(localStorage.getItem(TRIALS_CACHE_KEY) || 'null'); } catch (e) {}
+    if (tcache && tcache.studies && Date.now() - tcache.saved < 6 * 60 * 60 * 1000) {
+      data = { studies: tcache.studies }; // cached for 6 hours
+    } else {
+      // Try the direct API first; start the proxies too if it is slow, and use the first answer.
+      const withData = function(p) { return p.then(function(d) { if (!d || !d.studies) throw new Error('no studies'); return d; }); };
+      const later = function(ms, fn) { return new Promise(function(r) { setTimeout(r, ms); }).then(fn); };
       try {
-        data = await proxy();
-        if (data && data.studies) break;
-      } catch(e) {
+        data = await firstSuccess([
+          withData(proxies[0]()),
+          withData(later(2500, proxies[1])),
+          withData(later(2500, proxies[2])),
+          withData(later(4000, proxies[3]))
+        ]);
+        try { localStorage.setItem(TRIALS_CACHE_KEY, JSON.stringify({ saved: Date.now(), studies: data.studies })); } catch (e) {}
+      } catch (e) {
         lastErr = e;
-        console.log('Proxy attempt failed:', e.message);
+        if (tcache && tcache.studies) data = { studies: tcache.studies }; // stale is better than nothing
       }
     }
     if (!data || !data.studies) throw lastErr || new Error('All proxies failed');
@@ -2956,57 +2968,82 @@ const NEWS_SOURCES = [
   }
 ];
 
+const NEWS_CACHE_KEY = 'hdva_news_cache_v1';
+const NEWS_CACHE_MAX_AGE = 30 * 60 * 1000; // refresh feeds every 30 minutes
+
+// Resolve with the first fetch that succeeds; reject only if every one fails.
+function firstSuccess(promises) {
+  return new Promise(function(resolve, reject) {
+    let left = promises.length;
+    if (!left) reject(new Error('no sources'));
+    promises.forEach(function(p) {
+      p.then(resolve, function() { if (--left === 0) reject(new Error('all sources failed')); });
+    });
+  });
+}
+
+function fetchFeedText(url, ms) {
+  return fetch(url, { signal: AbortSignal.timeout(ms) }).then(async function(res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const ct = res.headers.get('content-type') || '';
+    const raw = ct.includes('json') ? ((await res.json()).contents || '') : await res.text();
+    if (!raw || raw.indexOf('<item') < 0) throw new Error('no items');
+    return raw;
+  });
+}
+
 async function fetchRSS(source) {
-  // Try multiple proxy strategies
-  let rawContent = null;
-  const proxyUrls = [
-    PROXY_BASE + '/api/rss?url=' + encodeURIComponent(source.rss),
-    'https://api.allorigins.win/get?url=' + encodeURIComponent(source.rss),
-    'https://corsproxy.io/?' + encodeURIComponent(source.rss),
-  ];
-  for (const proxyUrl of proxyUrls) {
-    try {
-      const res = await fetch(proxyUrl, { signal: AbortSignal.timeout(8000) });
-      if (!res.ok) continue;
-      const contentType = res.headers.get('content-type') || '';
-      if (contentType.includes('json')) {
-        const body = await res.json();
-        rawContent = body.contents || null;
-      } else {
-        rawContent = await res.text();
-      }
-      if (rawContent && rawContent.includes('<item>')) break;
-      rawContent = null;
-    } catch(e) { continue; }
-  }
-  try {
-    if (!rawContent) throw new Error('all proxies failed');
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(rawContent, 'text/xml');
-    const items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
-    return items.map(item => {
-      const title = item.querySelector('title')?.textContent?.trim() || '';
-      const link = item.querySelector('link')?.textContent?.trim() || source.fallback;
-      const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
-      const desc = item.querySelector('description')?.textContent?.replace(/<[^>]+>/g,'').trim().substring(0,200) || '';
-      const date = pubDate ? new Date(pubDate) : null;
-      const dateStr = date ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
-      return { title, link, desc, dateStr, source: source.id, sourceLabel: source.label, color: source.color };
-    }).filter(i => i.title);
-  } catch(e) {
-    console.log(`RSS failed for ${source.label}:`, e.message);
-    return [];
-  }
+  // Ask all proxies at once and use whichever answers first.
+  const enc = encodeURIComponent(source.rss);
+  const raw = await firstSuccess([
+    fetchFeedText(PROXY_BASE + '/api/rss?url=' + enc, 8000),
+    new Promise(function(r) { setTimeout(r, 1500); }).then(function() { return fetchFeedText('https://api.allorigins.win/get?url=' + enc, 8000); }),
+    new Promise(function(r) { setTimeout(r, 1500); }).then(function() { return fetchFeedText('https://corsproxy.io/?' + enc, 8000); })
+  ]);
+  const doc = new DOMParser().parseFromString(raw, 'text/xml');
+  const items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
+  return items.map(item => {
+    const title = item.querySelector('title')?.textContent?.trim() || '';
+    const link = item.querySelector('link')?.textContent?.trim() || source.fallback;
+    const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
+    const desc = item.querySelector('description')?.textContent?.replace(/<[^>]+>/g,'').trim().substring(0,200) || '';
+    const date = pubDate ? new Date(pubDate) : null;
+    const ts = date && !isNaN(date) ? date.getTime() : 0;
+    const dateStr = ts ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
+    return { title, link, desc, dateStr, ts, source: source.id, sourceLabel: source.label, color: source.color };
+  }).filter(i => i.title);
+}
+
+function showNewsItems(items) {
+  allNewsItems = items.slice().sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
+  document.getElementById('news-loading').style.display = 'none';
+  renderNews();
 }
 
 async function loadNews() {
-  const results = await Promise.allSettled(NEWS_SOURCES.map(s => fetchRSS(s)));
-  const items = results.flatMap((r,i) => r.status === 'fulfilled' ? r.value : []);
-  allNewsItems = items;
-  document.getElementById('news-loading').style.display = 'none';
-  if (items.length === 0) {
-    document.getElementById('news-loading').style.display = 'block';
-    document.getElementById('news-loading').innerHTML = `
+  // Show saved headlines instantly, then refresh in the background.
+  let cache = null;
+  try { cache = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || 'null'); } catch (e) {}
+  const hasCache = !!(cache && cache.items && cache.items.length);
+  if (hasCache) showNewsItems(cache.items);
+  if (hasCache && Date.now() - cache.saved < NEWS_CACHE_MAX_AGE) return;
+
+  const fresh = [];
+  await Promise.allSettled(NEWS_SOURCES.map(function(s) {
+    return fetchRSS(s).then(function(items) {
+      if (!items.length) return;
+      fresh.push.apply(fresh, items);
+      showNewsItems(fresh); // each feed appears as soon as it arrives
+    }).catch(function(e) { console.log('RSS failed for ' + s.label + ':', e.message); });
+  }));
+
+  if (fresh.length) {
+    try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ saved: Date.now(), items: fresh })); } catch (e) {}
+    return;
+  }
+  if (hasCache) return; // keep showing saved headlines
+  document.getElementById('news-loading').style.display = 'block';
+  document.getElementById('news-loading').innerHTML = `
       <div style="padding:16px 18px;background:white;border:1.5px solid #ddd6fe;border-radius:10px;text-align:left">
         <p style="font-weight:700;color:#1e1b4b;margin-bottom:8px">Live news feeds could not load automatically.</p>
         <p style="font-size:13px;color:#6b7280;margin-bottom:12px">Browser security restrictions may block external RSS feeds. Visit these sources directly:</p>
@@ -3033,9 +3070,6 @@ async function loadNews() {
           </a>
         </div>
       </div>`;
-    return;
-  }
-  renderNews();
 }
 
 function filterNews(btn) {
