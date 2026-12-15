@@ -2665,16 +2665,18 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides'
 };
 
 function switchTabByHash(hash) {
+  var gEl = /^#g-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
+  if (gEl && gEl.closest('#pane-guides')) { switchTab('guides', null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
   if (!tabId || !document.getElementById('pane-' + tabId)) return false;
   switchTab(tabId, null);
@@ -2707,6 +2709,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
   ['news', 'HD News', 'Research and community news', 'news research latest updates'],
   ['youth', 'HD Youth', 'For kids, teens and young adults', 'kids teens children young adult school parent youth'],
@@ -2726,9 +2729,9 @@ function gsIndex() {
   document.querySelectorAll('.pane').forEach(function(p) {
     var pid = p.id.replace('pane-', '');
     if (pid === 'home' || pid === 'resources' || pid === 'search') return;
-    p.querySelectorAll('.med-card-title, .sec-title, .pane h3, .step-item b, .step-item h4').forEach(function(h) {
+    p.querySelectorAll('.med-card-title, .sec-title, .pane h3, .guide h4, .step-item b, .step-item h4').forEach(function(h) {
       var t = (h.textContent || '').trim().replace(/\s+/g, ' '); if (t.length < 4 || t.length > 120) return;
-      var card = h.closest('.med-card, .step-item, section, .callout') || h.parentNode;
+      var card = h.closest('.med-card, .step-item, article, section, .callout') || h.parentNode;
       var d = (card.textContent || '').replace(/\s+/g, ' ').replace(t, '').trim();
       var sec = GS_SECTIONS.filter(function(x) { return x[0] === pid; })[0];
       items.push({ k: 'guide', t: t, d: (sec ? sec[1] + ': ' : '') + d.slice(0, 110), w: d.slice(0, 600), go: pid, el: h });
@@ -3032,7 +3035,7 @@ if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) i
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
   news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
-  photos: ['faces', 'watch', 'events'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');

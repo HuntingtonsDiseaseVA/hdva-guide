@@ -1119,6 +1119,23 @@ body.on-picks .cart-pill{display:none !important}
 .v-share p{margin:0 0 12px;color:#4A3D5C}
 @media(max-width:980px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.v-grid{grid-template-columns:1fr}}
+
+/* Guides */
+.gd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.gd-cards a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:16px;text-decoration:none;color:#2A1B3D;min-height:96px;transition:transform .15s,box-shadow .15s}
+.gd-cards a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(42,27,61,.45)}
+.gd-cards b{font-size:16.5px;line-height:1.3}.gd-cards span{font-size:14px;color:#6B5E7B;line-height:1.4}
+.guide{background:#fff;border:1px solid #E7DFF0;border-radius:24px;padding:24px;margin:18px 0;scroll-margin-top:90px;font-size:16.5px;line-height:1.65}
+.guide h3{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,3.4vw,30px);margin:0 0 14px;color:#2A1B3D}
+.guide h4{font-size:18px;margin:20px 0 6px;color:#2A1B3D}
+.guide p{margin:0 0 10px}.guide ul{margin:0 0 10px 22px;padding:0}.guide li{margin:0 0 6px}
+.guide a{color:#5B2D8E;font-weight:600}
+.gd-short{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 8px}
+.gd-short>b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#FFD45C;margin-bottom:6px}
+.gd-short ul{margin:0 0 0 20px}.gd-short li{color:#fff;margin:0 0 6px}.gd-short b{color:#fff}
+.gd-src{font-size:13.5px;color:#6B5E7B;border-top:1px solid #EEE8F4;padding-top:10px;margin-top:16px!important}
+@media(max-width:980px){.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gd-cards{grid-template-columns:1fr}.guide{padding:18px 16px}}
 /* Footer, accessibility, calendar */
 .site-foot{background:#2A1B3D;color:#E9E3F2;margin-top:40px;padding:28px 16px calc(96px + env(safe-area-inset-bottom))}
 .sf-in{max-width:1100px;margin:0 auto}
@@ -1154,7 +1171,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </a>
     <nav class="main-nav" aria-label="Main">
 <div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
-<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a></div></div>
+<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
 <div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
@@ -1194,7 +1211,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -2776,6 +2793,173 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 
   <!-- FACES OF HD -->
+  <div id="pane-guides" class="pane">
+    <div class="dir-header">
+      <h2>Guides for the hard parts</h2>
+      <p>Plain-language guides for the questions families tell us keep them up at night. Each one starts with the short version, then the details. Not legal or medical advice; use them to have better conversations with your care team.</p>
+    </div>
+    <nav class="gd-cards" aria-label="Guides">
+      <a href="#g-testing"><b>Deciding about gene testing</b><span>Your choice, your timing, and what to do first</span></a>
+      <a href="#g-juvenile"><b>Juvenile HD</b><span>When symptoms start before age 20</span></a>
+      <a href="#g-work"><b>Work, rights and leave</b><span>ADA, FMLA, and what to do before you stop working</span></a>
+      <a href="#g-driving"><b>Driving and HD</b><span>Warning signs, a driving test, and DMV review</span></a>
+      <a href="#g-swallow"><b>Swallowing and eating</b><span>Choking risk, weight and safer meals</span></a>
+      <a href="#g-crisis"><b>A crisis plan for behavior changes</b><span>Before, during and after a hard moment</span></a>
+      <a href="#g-guardian"><b>Guardianship and decisions</b><span>Easier options first, and how court works</span></a>
+      <a href="#g-hospice"><b>Hospice, end of life and grief</b><span>Comfort, planning ahead and support after</span></a>
+    </nav>
+
+    <article class="guide" id="g-testing">
+      <h3>Deciding about gene testing</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Testing is a personal choice. Many people at risk choose not to test, and that is okay.</li>
+        <li>Talk with a genetic counselor first. Most HD testing includes counseling before and after, and results given in person.</li>
+        <li>Buy life, disability and long-term care insurance <b>before</b> you test. Federal law does not protect those.</li>
+        <li>Bring a support person to your results appointment.</li>
+      </ul></div>
+      <h4>What the test tells you</h4>
+      <p>The blood test counts the CAG repeats in the HD gene. In general: 26 or fewer is normal; 27 to 35 means you will not develop HD, but your children could inherit a longer repeat; 36 to 39 means you may or may not develop HD; 40 or more means you will develop HD in a normal lifespan. The test cannot say exactly when symptoms will start.</p>
+      <h4>Protecting yourself first</h4>
+      <p>The Genetic Information Nondiscrimination Act (GINA) stops health insurers and most employers (15 or more employees) from using genetic test results against you. It does <b>not</b> cover life, disability or long-term care insurance. That is why many families buy those policies before testing. See <a href="#planning">Legal &amp; Financial Planning</a>.</p>
+      <h4>How testing usually works</h4>
+      <ul><li>A first visit with a genetic counselor to talk through reasons, timing and support.</li><li>Often a neurological exam and a check-in about mood.</li><li>A blood draw, then results in person, usually weeks later.</li><li>Follow-up support afterward, whatever the result.</li></ul>
+      <p>HD specialty clinics at VCU, UVA and Carilion offer testing with counseling (<a href="#clinics">find a clinic</a>). HD Genetics offers private, at-home testing with a genetic counselor before and after. Children are generally not tested unless they have symptoms, so they can decide for themselves as adults.</p>
+      <h4>Planning a family</h4>
+      <p>Options include testing embryos during IVF (PGT-M) so only embryos without the HD gene are used, prenatal testing, donor eggs or sperm, and adoption. Some options work without you learning your own status. A genetic counselor can explain each one.</p>
+      <p class="gd-src">Sources: HDSA genetic testing guidelines; National Human Genome Research Institute (GINA).</p>
+    </article>
+
+    <article class="guide" id="g-juvenile">
+      <h3>Juvenile HD</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Juvenile HD (JHD) is HD that starts before age 20. It is about 5 to 10 percent of HD cases.</li>
+        <li>It often looks different from adult HD: more stiffness and slowness than chorea, and seizures are more common.</li>
+        <li>Ask the school for an evaluation for an IEP or 504 plan as soon as learning or behavior changes.</li>
+        <li>Children with disabilities may qualify for SSI and Medicaid based on their own needs.</li>
+      </ul></div>
+      <h4>Signs to watch for</h4>
+      <ul><li>Falling grades, trouble paying attention or learning new things</li><li>Stiff, slow or clumsy movements; falls; changes in handwriting or speech</li><li>Behavior changes, irritability, or pulling away from friends</li><li>Seizures, especially in younger children</li></ul>
+      <p>JHD usually involves a larger CAG repeat and is more often inherited from a father. Because symptoms can look like other childhood conditions, tell every doctor and teacher that HD runs in the family.</p>
+      <h4>Getting help</h4>
+      <ul><li><b>Care team:</b> an HD clinic plus a pediatric neurologist. <a href="#clinics">Find an HD clinic</a>.</li>
+      <li><b>School:</b> request an evaluation in writing. An IEP or 504 plan can add therapy, extra time, rest breaks and safety plans.</li>
+      <li><b>Benefits:</b> SSI for children, Medicaid, and Virginia's waiver programs for in-home support. See <a href="#ssdi">SSDI &amp; SSI</a> and <a href="#medicare">Medicare &amp; Medicaid</a>.</li>
+      <li><b>Community:</b> HDSA has a juvenile HD program for families, and HDYO supports kids and teens. See <a href="#youth">HD Youth</a>.</li></ul>
+      <p class="gd-src">Sources: Huntington's Disease Society of America (HDSA), juvenile HD resources.</p>
+    </article>
+
+    <article class="guide" id="g-work">
+      <h3>Work, rights and leave</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>You do not have to tell your employer about HD or a gene test.</li>
+        <li>If you have symptoms, the ADA lets you ask for reasonable changes at work (employers with 15 or more employees).</li>
+        <li>FMLA can give up to 12 weeks of unpaid, job-protected leave a year, for you or to care for family.</li>
+        <li>Before you stop working, check long-term disability insurance at work and talk to an SSDI expert about your onset date.</li>
+      </ul></div>
+      <h4>Asking for accommodations</h4>
+      <p>Examples that help with HD: a quieter workspace, written instructions and checklists, flexible hours, extra breaks, fewer tasks at once, phone or speech-to-text tools, or moving away from driving or machinery. Ask in writing, and say you have a medical condition that affects your work. The free Job Accommodation Network (askjan.org) has ideas for HD.</p>
+      <h4>Family and Medical Leave (FMLA)</h4>
+      <p>FMLA usually applies if your employer has 50 or more employees within 75 miles and you have worked there at least 12 months and 1,250 hours in the last year. Leave can be taken a few hours or days at a time, for appointments or bad days. Caregivers can use FMLA to care for a spouse, child or parent with HD.</p>
+      <h4>Before you stop working</h4>
+      <ul><li>Ask HR about short- and long-term disability insurance. Many policies require you to apply while still employed.</li>
+      <li>Your SSDI onset date matters for back pay and Medicare. Get advice first; HDSA's Ask Allison is free. See <a href="#ssdi">SSDI &amp; SSI</a>.</li>
+      <li>Plan health coverage: COBRA, a spouse's plan, Medicaid or the Marketplace.</li>
+      <li>Virginia's Department for Aging and Rehabilitative Services (DARS) helps people with disabilities keep or change jobs.</li></ul>
+      <p class="gd-src">Sources: U.S. Equal Employment Opportunity Commission (ADA, GINA); U.S. Department of Labor (FMLA); Job Accommodation Network.</p>
+    </article>
+
+    <article class="guide" id="g-driving">
+      <h3>Driving and HD</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>HD slowly affects reaction time, judgment and multitasking, often before the person notices.</li>
+        <li>A driving evaluation by an occupational therapist gives an objective answer and takes the argument out of it.</li>
+        <li>Plan other ways to get around before the keys are given up.</li>
+        <li>If someone is unsafe and will not stop, family and doctors can ask Virginia DMV for a medical review.</li>
+      </ul></div>
+      <h4>Warning signs</h4>
+      <ul><li>New dents or scrapes, near misses, or getting lost on familiar routes</li><li>Drifting between lanes, missing signs or signals, slow reactions</li><li>Passengers feeling nervous, or tickets and warnings</li></ul>
+      <h4>A professional driving evaluation</h4>
+      <p>Ask your doctor for a referral to a driver rehabilitation program. An occupational therapist tests skills in the office and on the road and can suggest limits (daytime only, close to home) or a plan to stop.</p>
+      <h4>Virginia DMV medical review</h4>
+      <p>DMV's Medical Review Services decides whether a person can drive safely. When someone is referred, DMV sends forms (MED 2 and MED 4) for a medical provider to complete. A trained evaluator reviews them and may ask for more information before deciding. Learn more at dmv.virginia.gov under Medical Review.</p>
+      <h4>Staying independent without driving</h4>
+      <p>Paratransit, Medicaid rides to appointments, volunteer driver programs and ride services are in the <a href="#resources" onclick="homeFilter(event,'','Transportation')">Resource Directory</a>. A DMV ID card keeps photo ID when the license is gone.</p>
+      <p class="gd-src">Sources: Virginia DMV Medical Review Services; HDSA.</p>
+    </article>
+
+    <article class="guide" id="g-swallow">
+      <h3>Swallowing and eating</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Swallowing problems are common in HD and raise the risk of choking and pneumonia.</li>
+        <li>Ask for a speech-language pathologist (SLP) swallowing evaluation early, not after a scare.</li>
+        <li>Many people with HD need far more calories than usual. A dietitian can help keep weight up.</li>
+        <li>Everyone who shares meals should learn what to do if someone chokes.</li>
+      </ul></div>
+      <h4>Warning signs</h4>
+      <ul><li>Coughing or choking while eating or drinking</li><li>A wet or gurgly voice after swallowing</li><li>Food left in the cheeks, meals taking much longer, or avoiding foods</li><li>Weight loss or repeated chest infections</li></ul>
+      <h4>Safer meals</h4>
+      <ul><li>Sit fully upright, and stay upright for 30 minutes after eating.</li><li>Small bites and sips, one at a time; no talking with food in the mouth.</li><li>Turn off the TV and keep meals calm and unhurried.</li><li>Be careful with mixed textures (like cereal in milk) and dry, crumbly foods.</li><li>Follow the SLP's advice about thickened liquids or softer foods.</li></ul>
+      <p>Weighted utensils, cups with lids and non-slip mats help with chorea. See <a href="#picks">What has worked for Erin</a>.</p>
+      <h4>Thinking ahead about feeding tubes</h4>
+      <p>A feeding tube is a personal decision. Talk about it early, while the person with HD can share their wishes, and write those wishes into an advance directive. See <a href="#planning">Legal &amp; Financial Planning</a>.</p>
+      <p class="gd-src">Sources: HDSA; American Speech-Language-Hearing Association.</p>
+    </article>
+
+    <article class="guide" id="g-crisis">
+      <h3>A crisis plan for behavior changes</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Irritability, outbursts, impulsive acts and depression are part of HD, a brain disease. They are not a choice.</li>
+        <li>Write a crisis plan on a calm day: triggers, what helps, who to call, medicines and doctors.</li>
+        <li>For a mental health crisis, call or text <b>988</b>. Virginia can send a mobile crisis team.</li>
+        <li>If anyone is in immediate danger, call <b>911</b>. Say it is a mental health crisis and the person has Huntington's disease.</li>
+      </ul></div>
+      <h4>Before a crisis</h4>
+      <ul><li>Notice patterns: hunger, tiredness, pain, noise, changes in routine and being rushed are common triggers.</li><li>Lock up or remove firearms, and keep extra medicines out of reach. People with HD have a higher risk of suicide.</li><li>Keep an HD emergency card in the wallet. <a href="#start" onclick="goCard(event)">Make one here</a>.</li><li>Share the plan with family, and with the HD clinic, which can adjust medicines.</li></ul>
+      <h4>During a hard moment</h4>
+      <ul><li>Stay calm and speak slowly, in short sentences. Do not argue or correct.</li><li>Give space; offer one simple choice; change the scene or activity.</li><li>Keep yourself safe. It is okay to step outside and call for help.</li></ul>
+      <h4>Getting help in Virginia</h4>
+      <p>988 connects to Virginia's crisis system, which can send a mobile crisis team in many areas. Virginia's Marcus Alert program is adding behavioral health responses to 911 calls across the state. When you call 911, ask whether a crisis-trained officer or mental health team can respond, and explain that HD is a brain disease.</p>
+      <h4>After</h4>
+      <p>Call the HD clinic or doctor about what happened. Many outbursts improve with the right treatment. Caregivers need support too: see <a href="#resources" onclick="homeFilter(event,'','Mental Health Support')">mental health support</a>.</p>
+      <p class="gd-src">Sources: Virginia DBHDS (988 and Marcus Alert); HDSA.</p>
+    </article>
+
+    <article class="guide" id="g-guardian">
+      <h3>Guardianship and decisions</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Plan while the person with HD can still sign documents. It is easier, cheaper and keeps them in charge.</li>
+        <li>Most families can avoid guardianship with a durable power of attorney and an advance medical directive.</li>
+        <li>Supported decision-making lets a person keep making choices with help from people they trust.</li>
+        <li>If guardianship is needed, a Virginia circuit court decides, and it can be limited to only what is needed.</li>
+      </ul></div>
+      <h4>Easier options first</h4>
+      <ul><li><b>Durable power of attorney</b> for money and property</li><li><b>Advance medical directive</b> naming a health care agent and stating wishes</li><li><b>Supported decision-making</b> agreement</li><li><b>Representative payee</b> for Social Security, or a <b>VA fiduciary</b> for VA benefits</li></ul>
+      <h4>How guardianship works in Virginia</h4>
+      <ul><li>Anyone may file a petition in the circuit court where the person lives.</li><li>The judge appoints a guardian ad litem, an attorney who investigates and reports to the court. The person can ask for their own lawyer.</li><li>Only a judge can appoint a guardian (personal and health decisions) or a conservator (money). It can be the same person or two people.</li><li>A limited guardianship lists which decisions the guardian makes and which the person keeps.</li></ul>
+      <p>An elder law or disability attorney can help. Free and low-cost legal help is in <a href="#planning">Legal &amp; Financial Planning</a>.</p>
+      <p class="gd-src">Sources: Supreme Court of Virginia, Guardianship and Conservatorship FAQs; Code of Virginia Title 64.2, Chapter 20.</p>
+    </article>
+
+    <article class="guide" id="g-hospice">
+      <h3>Hospice, end of life and grief</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Palliative care (comfort and symptom care) can start at any stage, alongside other treatment.</li>
+        <li>Medicare covers hospice when a doctor certifies a life expectancy of six months or less if the disease runs its usual course. People can stay on hospice longer if they still qualify.</li>
+        <li>Talk about wishes early and put them in writing, including a POLST or POST medical order form near the end.</li>
+        <li>Hospice supports the family too, including grief support after a death.</li>
+      </ul></div>
+      <h4>Signs it may be time to ask about hospice</h4>
+      <ul><li>Frequent infections or hospital stays</li><li>Weight loss even with good nutrition, or serious swallowing problems</li><li>Spending most of the day in bed or a chair, and needing help with all care</li></ul>
+      <h4>What hospice provides</h4>
+      <p>A team of nurses, aides, a doctor, a social worker and a chaplain, usually at home or in a care facility. It covers comfort medicines, equipment like a hospital bed, and short respite stays so caregivers can rest. Choose a hospice that has cared for people with HD or other movement disorders.</p>
+      <h4>Research and brain donation</h4>
+      <p>Some families choose brain donation to help HD research. It must be arranged in advance; ask your HD clinic or HDSA.</p>
+      <h4>Grief</h4>
+      <p>Many HD families grieve for years, as the person they love changes. That is called anticipatory grief, and it is real. Support groups, hospice bereavement programs and counselors can help. See <a href="#resources" onclick="homeFilter(event,'','Mental Health Support')">support near you</a>.</p>
+      <p class="gd-src">Sources: Medicare.gov (hospice care); Virginia Department of Health (POST and POLST forms); HDSA.</p>
+    </article>
+  </div>
+
   <div id="pane-watch" class="pane">
     <div class="dir-header">
       <h2>Video stories</h2>
@@ -3312,7 +3496,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-4dc50a55.js"></script>
+<script defer src="assets/app-19a8e7ca.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

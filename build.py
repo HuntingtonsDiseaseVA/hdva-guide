@@ -25,6 +25,7 @@ SECTIONS = [
     ('news', 'news', "The HD Daily: Huntington's Disease News", "The latest Huntington's disease research and community news, gathered from trusted sources with full credit."),
     ('clinical-trials', 'trials', "Huntington's Disease Clinical Trials", "Current HD clinical trials including AMT-130, votoplam, SKY-0515 and more: where they are, what phase, and results so far."),
     ('faces-of-hd', 'faces', "#FacesofHD: Virginia's Huntington's Disease Community", "Faces and stories from Virginia's Huntington's disease community. Add your photo to the mural."),
+    ('guides', 'guides', "HD Guides: Gene Testing, Driving, Work, Swallowing and More", "Plain-language guides for Virginia HD families: deciding about gene testing, juvenile HD, work rights and FMLA, driving and DMV review, swallowing, a behavior crisis plan, guardianship and hospice."),
     ('stories', 'watch', "Huntington's Disease Video Stories", "Families living with Huntington's disease and HD experts share their stories and advice, in short videos you can watch right here."),
     ('photos', 'photos', "HD Awareness Day Photo Albums", "Photos from Virginia HD Awareness Day and HDVA community events."),
     ('youth', 'youth', "HD Youth Zone: For Kids, Teens and Young Adults", "Support, games and resources for young people growing up with Huntington's disease in the family."),
