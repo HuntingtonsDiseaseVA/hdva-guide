@@ -584,6 +584,82 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lb-next{right:14px;top:50%;transform:translateY(-50%)}.lb-close{right:14px;top:14px}
 .lb-cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#E9E1F2;font-size:13px;font-family:Inter,system-ui,sans-serif}
 @media print{.lightbox{display:none !important}}
+
+/* ── HD YOUTH ZONE ─────────────────────────────────────────────── */
+.youth{font-family:Inter,system-ui,sans-serif}
+.y-hero{position:relative;overflow:hidden;border-radius:24px;margin:22px 0 8px;padding:40px 32px;background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 45%,#db2777 100%);color:#fff}
+.y-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:yfloat 9s ease-in-out infinite}
+.y-b1{width:220px;height:220px;background:#fde047;right:-60px;top:-70px}
+.y-b2{width:140px;height:140px;background:#22d3ee;right:120px;bottom:-60px;animation-delay:-3s}
+.y-b3{width:90px;height:90px;background:#fb923c;left:-30px;bottom:20px;animation-delay:-6s}
+@keyframes yfloat{50%{transform:translateY(-14px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.y-blob{animation:none}}
+.y-hero-in{position:relative;max-width:680px}
+.y-kicker{margin:0 0 10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.y-hero h2{margin:0;font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1.1;color:#fff}
+.y-hero h2 span{color:#fde047}
+.y-sub{margin:14px 0 18px;font-size:18px;line-height:1.55;color:#f5f3ff}
+.y-crisis{display:inline-block;padding:10px 14px;border-radius:12px;background:rgba(15,10,40,.3);font-size:15px}
+.y-h{margin:34px 0 14px;font-family:'Fraunces',Georgia,serif;font-size:26px;color:#2A1747}
+.y-h-sub{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:#6B5E7B;margin-left:6px}
+.y-ages{display:flex;flex-wrap:wrap;gap:10px}
+.y-age{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:10px 18px;border-radius:16px;border:2px solid #E0D4F2;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#2A1747;cursor:pointer;transition:transform .15s,border-color .15s}
+.y-age span{font-size:12px;font-weight:600;color:#6B5E7B}
+.y-age:hover{transform:translateY(-2px);border-color:#a78bfa}
+.y-age.on{background:#2A1747;border-color:#2A1747;color:#fff}.y-age.on span{color:#e9d5ff}
+.y-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.y-flip{all:unset;cursor:pointer;position:relative;display:block;min-height:170px;perspective:900px;border-radius:18px}
+.y-flip:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+.y-front,.y-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;font-size:16px;line-height:1.45;font-weight:600}
+.y-front{background:#fff;border:2px solid #E0D4F2;color:#2A1747}
+.y-back{transform:rotateY(180deg);background:#2A1747;color:#f5f3ff;font-weight:500;font-size:15px}
+.y-back a{color:#fde047;font-weight:700}
+.y-flip.flipped .y-front{transform:rotateY(-180deg)}.y-flip.flipped .y-back{transform:rotateY(0)}
+.y-flip em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7c3aed}
+.y-back em.m{color:#fca5a5}.y-back em.f{color:#86efac}
+.y-flip:nth-child(3n+1) .y-front{border-color:#c4b5fd}.y-flip:nth-child(3n+2) .y-front{border-color:#f9a8d4}.y-flip:nth-child(3n) .y-front{border-color:#67e8f9}
+@media(prefers-reduced-motion:reduce){.y-front,.y-back{transition:none}}
+.y-feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.y-feel-c{padding:18px;border-radius:18px;font-size:15px;line-height:1.5;color:#2A1747}
+.y-feel-c b{display:block;font-size:17px;margin-bottom:4px}
+.c1{background:#ede9fe}.c2{background:#fce7f3}.c3{background:#e0f2fe}.c4{background:#fef9c3}
+.y-quests{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.y-quest{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;background:#fff;border:2px solid #E0D4F2;text-decoration:none;color:#2A1747 !important;transition:transform .15s,box-shadow .15s}
+.y-quest:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(124,58,237,.15);border-color:#a78bfa}
+.y-quest b{font-size:17px}.y-quest span{font-size:14px;color:#4A3D5C;line-height:1.45}
+.y-quest .y-qn{font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:700;color:#db2777;line-height:1}
+.y-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.y-res{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:#fff;border:2px solid #E0D4F2;border-top:6px solid var(--yc)}
+.y-res b{font-size:16px;color:#2A1747;line-height:1.3}
+.y-res p{margin:0;font-size:14px;color:#4A3D5C;line-height:1.55}
+.y-res .y-note{font-size:13px;color:#6B5E7B;font-style:italic}
+.y-tags{display:flex;flex-wrap:wrap;gap:5px}
+.y-tags span{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#f5f3ff;color:#5b21b6}
+.y-res a{margin-top:auto;font-size:14px;font-weight:700;color:#7c3aed;text-decoration:none}
+.y-foot{margin:28px 0 10px;padding:16px 18px;border-radius:16px;background:#ede9fe;color:#4c1d95;font-size:15px;line-height:1.6}
+.y-foot a{color:#5b21b6;font-weight:700}
+@media(max-width:600px){.y-hero{padding:28px 20px;border-radius:18px}.y-hero h2{font-size:30px}.y-sub{font-size:16px}.y-h{font-size:22px}}
+
+/* Photo submission */
+.submit-box{margin:40px 0 20px;padding:26px;border-radius:20px;background:#fff;border:1px solid #E9E1F2;font-family:Inter,system-ui,sans-serif}
+.submit-box h3{margin:0 0 6px;font-family:'Fraunces',Georgia,serif;font-size:24px;color:#2A1747}
+.submit-box > p{margin:0 0 16px;font-size:15px;color:#4A3D5C;line-height:1.55}
+.sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.sb-grid{grid-template-columns:1fr}}
+.sb-grid label{display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:4px}
+.sb-grid input{width:100%;padding:11px 12px;border:1.5px solid #D9CBEA;border-radius:10px;font:inherit;font-size:15px}
+.sb-drop{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 10px;padding:22px;border:2px dashed #C4B5FD;border-radius:14px;background:#FBF8FF;cursor:pointer;text-align:center;font-size:15px;color:#2A1747}
+.sb-drop.over{background:#EDE9FE;border-color:#7C3AED}
+.sb-drop small{color:#6B5E7B}
+.sb-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.sb-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-bottom:10px}
+.sb-previews img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.sb-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#374151;line-height:1.5;margin:6px 0 14px}
+.sb-check input{width:20px;height:20px;margin-top:2px;accent-color:#5B2D8E;flex-shrink:0}
+.sb-btn{padding:13px 26px;border:none;border-radius:999px;background:#5B2D8E;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.sb-btn:disabled{opacity:.6;cursor:wait}
+.sb-status{margin:10px 0 0;font-size:14px;font-weight:600;color:#065f46}
+.sb-status.err{color:#b91c1c}
 </style>
 </head>
 <body>
@@ -766,6 +842,28 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       <div class="album-head"><div class="album-meta"><strong>Photos by JTH Photography</strong> &middot; <span id="album-ad26jth-count"></span></div></div>
       <div class="album-grid" id="album-ad26jth-grid" data-album="awareness-day-2026-jth" data-credit="Photo by JTH Photography"></div>
     </section>
+    <section class="submit-box" aria-labelledby="submit-h">
+      <h3 id="submit-h">Share your photos</h3>
+      <p>Were you at an HD event in Virginia? Send us your photos and we'll add the best ones to the album. Every photo is reviewed before it goes up.</p>
+      <form id="photo-submit" onsubmit="submitAlbumPhotos(event)">
+        <div class="sb-grid">
+          <div><label for="sb-name">Your name</label><input id="sb-name" type="text" required autocomplete="name"/></div>
+          <div><label for="sb-email">Email (so we can ask questions; never shown)</label><input id="sb-email" type="email" required autocomplete="email"/></div>
+          <div><label for="sb-event">Which event?</label><input id="sb-event" type="text" placeholder="e.g. HD Awareness Day, May 2026" required/></div>
+          <div><label for="sb-credit">Photo credit (who took them?)</label><input id="sb-credit" type="text" placeholder="Name to show on the site"/></div>
+        </div>
+        <label class="sb-drop" for="sb-files" id="sb-drop">
+          <span><b>Choose photos</b> or drag them here</span>
+          <small>JPG, PNG or HEIC from your phone &middot; up to 20 at a time</small>
+          <input id="sb-files" type="file" accept="image/*" multiple onchange="previewAlbumPhotos()"/>
+        </label>
+        <div id="sb-previews" class="sb-previews"></div>
+        <label class="sb-check"><input id="sb-consent" type="checkbox" required/> <span>I took these photos or have permission to share them, and the people in them are okay with being on the HDVA website (a parent or guardian said yes for anyone under 18).</span></label>
+        <button type="submit" class="sb-btn" id="sb-btn">Send photos</button>
+        <p class="sb-status" id="sb-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
   </div>
 
   <!-- START HERE -->
@@ -1978,20 +2076,77 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
   </div>
 
   <!-- HD YOUTH -->
-  <div id="pane-youth" class="pane">
-    <div class="dir-header" style="padding-top:20px">
-      <h2 style="color:#2d1b69">HD Youth Resources</h2>
-      <p>Resources for children, teens, and young adults (up to 35) impacted by Huntington's Disease — and for parents navigating HD with kids at home.</p>
-      <p style="margin-top:8px;font-size:13px;color:#4c1d95;background:#ede9fe;border:1.5px solid #c4b5fd;border-radius:8px;padding:10px 14px;line-height:1.7">
-         <strong>You are not alone.</strong> Growing up with HD in the family — or being diagnosed young — is incredibly hard. There is a whole community of young people who understand exactly what you're going through.
-        If you're in crisis, call or text <strong style="color:#1e3a8a">988</strong> anytime.
-      </p>
+  <div id="pane-youth" class="pane youth">
+    <section class="y-hero">
+      <div class="y-blob y-b1"></div><div class="y-blob y-b2"></div><div class="y-blob y-b3"></div>
+      <div class="y-hero-in">
+        <p class="y-kicker">HD Youth Zone</p>
+        <h2>Growing up with HD in your family is a lot. <span>You've got a crew.</span></h2>
+        <p class="y-sub">Thousands of kids, teens and young adults are figuring this out too. Here's where to find them, learn the real facts, and do something awesome.</p>
+        <div class="y-crisis">Having a really hard time? Call or text <strong>988</strong> any time, day or night.</div>
+      </div>
+    </section>
+
+    <h3 class="y-h">Pick your zone</h3>
+    <div class="y-ages" role="group" aria-label="Show resources for">
+      <button type="button" class="y-age on" data-age="all" onclick="setYouthAge(this)">Everything</button>
+      <button type="button" class="y-age" data-age="kids" onclick="setYouthAge(this)"><b>Kids</b><span>5 to 12</span></button>
+      <button type="button" class="y-age" data-age="teens" onclick="setYouthAge(this)"><b>Teens</b><span>13 to 17</span></button>
+      <button type="button" class="y-age" data-age="young" onclick="setYouthAge(this)"><b>Young adults</b><span>18 to 35</span></button>
+      <button type="button" class="y-age" data-age="parents" onclick="setYouthAge(this)"><b>Parents</b><span>&amp; caregivers</span></button>
     </div>
 
-    <div id="youth-list" style="display:flex;flex-direction:column;gap:12px;margin-top:16px"></div>
+    <h3 class="y-h">Myth or fact? <span class="y-h-sub">Tap a card to flip it</span></h3>
+    <div class="y-cards">
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: HD is contagious">
+        <span class="y-front"><em>Myth or fact?</em>You can catch HD from someone, like a cold.</span>
+        <span class="y-back"><em class="m">Myth</em>HD is genetic. You can hug, share snacks and hang out all you want. It is passed down in families through a gene, not caught.</span>
+      </button>
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: 50 percent chance">
+        <span class="y-front"><em>Myth or fact?</em>If a parent has the HD gene, each of their kids has a 50/50 chance of getting it.</span>
+        <span class="y-back"><em class="f">Fact</em>It's like a coin flip for each child, separately. Brothers and sisters each get their own flip.</span>
+      </button>
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: HD skips generations">
+        <span class="y-front"><em>Myth or fact?</em>HD can skip a generation and show up again later.</span>
+        <span class="y-back"><em class="m">Myth</em>If someone doesn't have the HD gene, they can't pass it on to their kids. It doesn't hide and come back.</span>
+      </button>
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: kids can get HD">
+        <span class="y-front"><em>Myth or fact?</em>Only grown-ups can have symptoms of HD.</span>
+        <span class="y-back"><em class="m">Myth</em>It's rare, but some kids and teens do. That's called juvenile HD, and there are doctors and groups just for those families.</span>
+      </button>
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: genetic testing age">
+        <span class="y-front"><em>Myth or fact?</em>Kids usually get tested to find out if they have the gene.</span>
+        <span class="y-back"><em class="m">Myth</em>Testing someone without symptoms is usually only offered at 18 or older, with a genetic counselor. It's your choice, on your timeline.</span>
+      </button>
+      <button type="button" class="y-flip" onclick="this.classList.toggle('flipped')" aria-label="Flip card: research">
+        <span class="y-front"><em>Myth or fact?</em>Scientists around the world are working on HD treatments right now.</span>
+        <span class="y-back"><em class="f">Fact</em>There are clinical trials happening today, and young people help research by joining studies and speaking up. <a href="#trials">See the trials</a></span>
+      </button>
+    </div>
 
-    <div class="dir-footer" style="margin-top:20px;border-color:#c4b5fd;background:#ede9fe;color:#4c1d95">
-       Remember — no young person should face HD alone. Reach out to HDYO at <a href="mailto:support@hdyo.org" style="color:#5b2d8e;font-weight:600">support@hdyo.org</a> or the NYA at <a href="mailto:nyaboard@gmail.com" style="color:#5b2d8e;font-weight:600">nyaboard@gmail.com</a> anytime.
+    <h3 class="y-h">Feelings are allowed. All of them.</h3>
+    <div class="y-feel">
+      <div class="y-feel-c c1"><b>Scared or worried?</b>Totally normal. Talking to someone you trust, or to other HD kids, helps a lot.</div>
+      <div class="y-feel-c c2"><b>Angry it's not fair?</b>It's not fair. You're allowed to be mad. Moving, music and art help get it out.</div>
+      <div class="y-feel-c c3"><b>Don't want to think about it?</b>That's okay too. You get to decide when you're ready to learn more.</div>
+      <div class="y-feel-c c4"><b>Want to help?</b>You can make a real difference. Check out the challenges below.</div>
+    </div>
+
+    <h3 class="y-h">Level up: things you can actually do</h3>
+    <div class="y-quests">
+      <a class="y-quest" href="#faces"><span class="y-qn">01</span><b>Add your face to the mural</b><span>Join #FacesofHD and show the world who HD families are.</span></a>
+      <a class="y-quest" href="https://www.hdyo.org/" target="_blank" rel="noopener"><span class="y-qn">02</span><b>Play HDYO Land</b><span>A free online game that explains HD for kids.</span></a>
+      <a class="y-quest" href="#events"><span class="y-qn">03</span><b>Go blue in May</b><span>May is HD Awareness Month. Wear blue and tell one friend why.</span></a>
+      <a class="y-quest" href="https://nya.hdsa.org/" target="_blank" rel="noopener"><span class="y-qn">04</span><b>Join the National Youth Alliance</b><span>Retreats, scholarships and friends who get it. Ages 9 to 35.</span></a>
+      <a class="y-quest" href="#advocacy"><span class="y-qn">05</span><b>Talk to a lawmaker</b><span>Young voices are powerful. Send a message in two minutes.</span></a>
+      <a class="y-quest" href="#photos"><span class="y-qn">06</span><b>Share a photo</b><span>Send us photos from HD events for the community album.</span></a>
+    </div>
+
+    <h3 class="y-h">Find your people <span class="y-h-sub" id="youth-count"></span></h3>
+    <div id="youth-list" class="y-list"></div>
+
+    <div class="y-foot">
+      No young person should face HD alone. Email HDYO at <a href="mailto:support@hdyo.org">support@hdyo.org</a> or the NYA at <a href="mailto:nyaboard@gmail.com">nyaboard@gmail.com</a> any time.
     </div>
   </div>
 
@@ -4038,28 +4193,32 @@ const YOUTH_RESOURCES = [
   },
 ];
 
+var YOUTH_AGE = 'all';
+var YOUTH_COLORS = ['#7c3aed', '#db2777', '#0891b2', '#ea580c', '#4f46e5', '#16a34a'];
+function youthAges(r) {
+  var t = (r.title + ' ' + (r.tags || []).join(' ') + ' ' + (r.desc || '')).toLowerCase(), g = [];
+  if (/kid|ages 5|ages 0|grades 5|all ages|land|9.35/.test(t)) g.push('kids');
+  if (/teen|13.17|grades|all ages|9.35|ages 0/.test(t)) g.push('teens');
+  if (/18.2|18.3|young adult|9.35|0.35|congress|camp|mentor|support group|research|johd|join-hd/.test(t)) g.push('young');
+  if (/parent|caregiver|talk to|talking|johd|handbook|soar|juvenile/.test(t)) g.push('parents');
+  return g.length ? g : ['kids', 'teens', 'young', 'parents'];
+}
+function setYouthAge(btn) {
+  document.querySelectorAll('.y-age').forEach(function(b) { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+  YOUTH_AGE = btn.getAttribute('data-age');
+  renderYouth();
+  var l = document.getElementById('youth-list'); if (l && l.getBoundingClientRect().top > window.innerHeight) l.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function renderYouth() {
-  document.getElementById('youth-list').innerHTML = YOUTH_RESOURCES.map(r => `
-    <div style="background:white;border:1.5px solid #ddd6fe;border-radius:10px;overflow:hidden;display:flex;
-      box-shadow:0 1px 6px rgba(91,45,142,0.06);transition:all .2s"
-      onmouseover="this.style.boxShadow='0 4px 16px rgba(91,45,142,0.14)';this.style.borderColor='#c4b5fd'"
-      onmouseout="this.style.boxShadow='0 1px 6px rgba(91,45,142,0.06)';this.style.borderColor='#ddd6fe'">
-      <div style="width:5px;background:${r.color};flex-shrink:0"></div>
-      <div style="padding:14px 18px;flex:1">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <span style="font-weight:700;font-size:15px;color:#1e1b4b">${r.title}</span>
-        </div>
-        <p style="font-size:13px;color:#374151;line-height:1.6;margin:0 0 8px">${r.desc}</p>
-        ${r.note ? `<p style="font-size:12px;color:#6b7280;font-style:italic;margin:0 0 8px"> ${r.note}</p>` : ''}
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">
-          ${r.tags.map(t => `<span style="padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;background:${r.color}18;color:${r.color}">${t}</span>`).join('')}
-        </div>
-        <a href="${r.url}" target="_blank" rel="noreferrer"
-          style="font-size:13px;color:#1e3a8a;text-decoration:none;font-weight:600">
-           ${r.url.replace(/^https?:\/\//, '').split('/')[0]} →
-        </a>
-      </div>
-    </div>`).join('');
+  var list = YOUTH_RESOURCES.filter(function(r) { return YOUTH_AGE === 'all' || youthAges(r).indexOf(YOUTH_AGE) >= 0; });
+  var c = document.getElementById('youth-count'); if (c) c.textContent = list.length + ' places to start';
+  document.getElementById('youth-list').innerHTML = list.map(function(r, i) {
+    return '<div class="y-res" style="--yc:' + YOUTH_COLORS[i % YOUTH_COLORS.length] + '">' +
+      '<b>' + r.title + '</b><p>' + r.desc + '</p>' +
+      (r.note ? '<p class="y-note">' + r.note + '</p>' : '') +
+      '<div class="y-tags">' + (r.tags || []).map(function(t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<a href="' + r.url + '" target="_blank" rel="noreferrer">Visit ' + r.url.replace(/^https?:\/\//, '').split('/')[0] + ' &rarr;</a></div>';
+  }).join('');
 }
 
 // ── #FACESOFHD TAB ────────────────────────────────────────────────────────
@@ -4176,7 +4335,10 @@ async function fetchFacesList() {
 }
 
 function facesFromResources(list) {
-  return (list || []).map(function(r) {
+  return (list || []).filter(function(r) {
+    var c = (r.context && r.context.custom) ? r.context.custom : {};
+    return c.type !== 'album' && (r.tags || []).indexOf('album_submission') < 0;
+  }).map(function(r) {
     const ctx = (r.context && r.context.custom) ? r.context.custom : {};
     const safeDecode = function(v) { try { return decodeURIComponent(v); } catch (e) { return v; } };
     return {
@@ -5351,6 +5513,80 @@ document.addEventListener('DOMContentLoaded', function() {
   lb.addEventListener('click', function(e) { if (e.target === lb) closeLightbox(); });
   lb.addEventListener('touchstart', function(e) { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function(e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1); x0 = null; });
+});
+
+
+// ── PHOTO SUBMISSIONS (go to Cloudinary for review; never shown automatically) ──
+var ALBUM_SUBMIT_TAG = 'album_submission';
+function previewAlbumPhotos() {
+  var files = Array.prototype.slice.call(document.getElementById('sb-files').files, 0, 20);
+  document.getElementById('sb-previews').innerHTML = files.map(function(f) {
+    return '<img alt="" src="' + URL.createObjectURL(f) + '"/>';
+  }).join('');
+  document.getElementById('sb-status').textContent = files.length ? files.length + ' photo' + (files.length > 1 ? 's' : '') + ' ready to send' : '';
+  document.getElementById('sb-status').classList.remove('err');
+}
+function shrinkPhoto(file) {
+  // Resize big phone photos to 2400px on the long side before upload.
+  return new Promise(function(resolve) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function() {
+      var scale = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+      if (scale === 1 && file.size < 8e6) { resolve(file); return; }
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function(b) { resolve(b || file); }, 'image/jpeg', 0.88);
+    };
+    img.onerror = function() { resolve(file); };
+    img.src = url;
+  });
+}
+async function submitAlbumPhotos(e) {
+  e.preventDefault();
+  var files = Array.prototype.slice.call(document.getElementById('sb-files').files, 0, 20);
+  var st = document.getElementById('sb-status'), btn = document.getElementById('sb-btn');
+  st.classList.remove('err');
+  if (!files.length) { st.textContent = 'Please choose at least one photo.'; st.classList.add('err'); return; }
+  var clean = function(v) { return encodeURIComponent((v || '').trim().replace(/[|=]/g, ' ')); };
+  var ctx = 'type=album|name=' + clean(document.getElementById('sb-name').value) +
+    '|email=' + clean(document.getElementById('sb-email').value) +
+    '|event=' + clean(document.getElementById('sb-event').value) +
+    '|credit=' + clean(document.getElementById('sb-credit').value) + '|consent=yes';
+  btn.disabled = true;
+  var done = 0, failed = 0;
+  for (var i = 0; i < files.length; i++) {
+    st.textContent = 'Sending photo ' + (i + 1) + ' of ' + files.length + '...';
+    try {
+      var blob = await shrinkPhoto(files[i]);
+      var fd = new FormData();
+      fd.append('file', blob, files[i].name.replace(/\.\w+$/, '') + '.jpg');
+      fd.append('upload_preset', CLOUDINARY_PRESET);
+      fd.append('tags', ALBUM_SUBMIT_TAG);
+      fd.append('context', ctx);
+      var r = await fetch('https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/image/upload', { method: 'POST', body: fd });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      done++;
+    } catch (err) { failed++; console.log('Album upload failed:', err && err.message); }
+  }
+  btn.disabled = false;
+  if (done) {
+    document.getElementById('photo-submit').reset();
+    document.getElementById('sb-previews').innerHTML = '';
+    st.textContent = 'Thank you! ' + done + ' photo' + (done > 1 ? 's' : '') + ' sent. We review every photo before adding it to the album.' + (failed ? ' ' + failed + ' did not upload; please try those again.' : '');
+  } else {
+    st.textContent = 'Sorry, the photos did not upload. Please try again, or text them to (804) 396-3568.';
+    st.classList.add('err');
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var d = document.getElementById('sb-drop'); if (!d) return;
+  ['dragenter', 'dragover'].forEach(function(ev) { d.addEventListener(ev, function(e) { e.preventDefault(); d.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function(ev) { d.addEventListener(ev, function(e) { e.preventDefault(); d.classList.remove('over'); }); });
+  d.addEventListener('drop', function(e) {
+    var inp = document.getElementById('sb-files');
+    try { inp.files = e.dataTransfer.files; previewAlbumPhotos(); } catch (err) {}
+  });
 });
 
 // ── INIT ──────────────────────────────────────────────────────────────────
