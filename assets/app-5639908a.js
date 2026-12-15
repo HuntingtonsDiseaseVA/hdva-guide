@@ -667,7 +667,7 @@ function switchTab(id, btn) {
   if (id === 'picks') { renderPicks(); }
   if (id === 'watch') { renderVideos(); }
   if (id === 'events') { renderEvVideos(); }
-  if (id === 'plan') { plRender(); }
+  if (id === 'plan') { plRender(); plCalRender(); }
   document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
@@ -3645,7 +3645,8 @@ function plSchedule() {
   var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t) + '&dates=' + plIcsDate(start) + '/' + plIcsDate(end) + '&details=' + encodeURIComponent(details);
   var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//HDVA//My HD Plan//EN\r\nBEGIN:VEVENT\r\nUID:' + plId() + '@hdvaguide.org\r\nDTSTAMP:' + plIcsDate(new Date()) + '\r\nDTSTART:' + plIcsDate(start) + '\r\nDTEND:' + plIcsDate(end) + '\r\nSUMMARY:' + t.replace(/[,;\\]/g, ' ') + '\r\nDESCRIPTION:' + details.replace(/\n/g, '\\n').replace(/[,;]/g, ' ') + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
   var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  msg.innerHTML = 'Saved. Add it to your calendar: <a href="' + g + '" target="_blank" rel="noopener">Google Calendar</a> &middot; <a href="' + url + '" download="hd-plan-call.ics">Apple or Outlook</a>';
+  var cc = plCalGet(); if (cc) g += '&src=' + encodeURIComponent(cc.id);
+  msg.innerHTML = 'Saved. Add it to your calendar: <a href="' + g + '" target="_blank" rel="noopener">' + (cc ? escHtml(cc.n) + ' (Google)' : 'Google Calendar') + '</a> &middot; <a href="' + url + '" download="hd-plan-call.ics">Apple or Outlook</a>';
   ['pl-m-title', 'pl-m-date', 'pl-m-time', 'pl-m-who', 'pl-m-q'].forEach(function(x) { document.getElementById(x).value = ''; });
   plRenderMeetings(); plRenderToday();
 }
@@ -3748,6 +3749,37 @@ function tfToPlan(name) {
   plSave(d); switchTab('plan', null); plTab('projects'); plRender();
 }
 
+// ── Shared Google Calendar (the family's own calendar; nothing is stored on our side) ──
+var PL_CAL = 'hdva_plan_cal_v1';
+function plCalGet() { try { return JSON.parse(localStorage.getItem(PL_CAL) || 'null'); } catch (e) { return null; } }
+function plCalId(v) {
+  v = String(v || '').trim(); var m;
+  if ((m = v.match(/[?&]src=([^&]+)/))) v = decodeURIComponent(m[1]);
+  else if ((m = v.match(/[?&]cid=([^&]+)/))) { try { v = atob(decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/')); } catch (e) { v = decodeURIComponent(m[1]); } }
+  return /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(v) ? v : '';
+}
+function plCalSave() {
+  var id = plCalId(document.getElementById('pl-cal-id').value), nm = document.getElementById('pl-cal-name').value.trim(), msg = document.getElementById('pl-cal-msg');
+  if (!id) { msg.textContent = 'That does not look like a calendar ID. In Google Calendar open the calendar\'s Settings, then Integrate calendar, and copy the Calendar ID.'; return; }
+  try { localStorage.setItem(PL_CAL, JSON.stringify({ id: id, n: nm.slice(0, 60) || 'Our care calendar' })); } catch (e) {}
+  plCalRender();
+}
+function plCalForget() { try { localStorage.removeItem(PL_CAL); } catch (e) {} plCalRender(); }
+function plCalRender() {
+  var el = document.getElementById('pl-cal'); if (!el) return; var c = plCalGet();
+  if (!c) {
+    el.innerHTML = '<h3>Share a calendar with your helpers</h3><p>Keep every appointment in one Google Calendar that family and helpers can see and add to.</p>' +
+      '<ol class="pl-how"><li><a href="https://calendar.google.com/calendar/r/settings/createcalendar" target="_blank" rel="noopener">Create a new Google calendar</a>, for example "Chris care calendar". Or use one you already have.</li><li>In that calendar\'s Settings, find <b>Integrate calendar</b> and copy the <b>Calendar ID</b>.</li><li>Paste it here. It is saved only on this device.</li></ol>' +
+      '<label>Calendar ID<input id="pl-cal-id" placeholder="abc123@group.calendar.google.com"></label><label>Name (optional)<input id="pl-cal-name" placeholder="Our care calendar"></label><button type="button" class="btn-plum" onclick="plCalSave()">Connect this calendar</button><p id="pl-cal-msg" class="pl-muted" role="status"></p>';
+    return;
+  }
+  var enc = encodeURIComponent(c.id), b64 = btoa(c.id).replace(/=+$/, '');
+  el.innerHTML = '<h3>' + escHtml(c.n) + '</h3>' +
+    '<div class="pl-row"><a class="btn-plum" href="https://calendar.google.com/calendar/r?cid=' + b64 + '" target="_blank" rel="noopener">Open the calendar</a><a class="btn-line" href="https://calendar.google.com/calendar/u/0/r/settings/calendar/' + b64 + '" target="_blank" rel="noopener">Invite people</a><a class="btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&src=' + enc + '" target="_blank" rel="noopener">Add an appointment</a></div>' +
+    '<p class="pl-muted">To invite someone: open Invite people, go to <b>Share with specific people</b>, add their email and choose "Make changes to events" so they can add appointments too. When you add an appointment, pick this calendar in Google\'s calendar list.</p>' +
+    '<iframe class="pl-cal-frame" title="' + escHtml(c.n) + ', upcoming appointments" src="https://calendar.google.com/calendar/embed?src=' + enc + '&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&ctz=America%2FNew_York" loading="lazy"></iframe>' +
+    '<p class="pl-muted">If the list above is blank, you may need to be signed in to Google in this browser with an account that can see this calendar. <button type="button" class="lnk" onclick="plCalForget()">Disconnect</button></p>';
+}
 // ── Update a project from a text message, email or screenshot ──
 var plUpdImgs = [], plUpdPid = '', plUpdProposal = null;
 function plImgToB64(file) {
