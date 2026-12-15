@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Virginia Resource Guide for Huntington's Disease</title>
+<meta name="description" content="Free statewide guide for Virginia families facing Huntington's disease: HD clinics, caregiver support, disability benefits, veterans services, legal planning, long-term care, clinical trials and news. Includes Spanish resources."/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Virginia Resource Guide for Huntington's Disease"/>
 <meta property="og:description" content="A statewide guide to HD care centers, clinics, caregiver resources, veteran services, clinical trials, and community support across Virginia."/>
@@ -362,6 +363,89 @@ input, select, textarea { font-size: 16px !important; }
   padding-bottom: 6px;
   margin: 20px 0 12px;
 }
+
+/* ── HEADER PRINT BUTTON ─────────────────────────────────────────── */
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0}
+.hdr-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#4c1d95;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.hdr-btn:hover{background:#ede9fe;border-color:#7c3aed}
+.hdr-btn svg{width:16px;height:16px}
+@media(max-width:600px){.hdr-btn .hdr-btn-label{display:none}.hdr-btn{padding:8px 10px}}
+
+button.tab-btn.active[onclick*="'start'"]{background:linear-gradient(135deg,#be185d,#9d174d)}
+button.tab-btn.active[onclick*="planning"]{background:linear-gradient(135deg,#334155,#1e293b)}
+button.tab-btn.active[onclick*="'ltc'"]{background:linear-gradient(135deg,#9a3412,#7c2d12)}
+button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91c1c,#a16207)}
+
+/* ── SHARED BITS FOR NEW SECTIONS ────────────────────────────────── */
+.callout{border-radius:12px;padding:16px 18px;margin:16px 0 18px;line-height:1.65;font-size:14px}
+.callout strong{display:block;font-size:15px;margin-bottom:4px}
+.callout-warn{background:#fff7ed;border:1.5px solid #fdba74;color:#7c2d12}
+.callout-info{background:#eef2ff;border:1.5px solid #c7d2fe;color:#1e1b4b}
+.callout-red{background:#fef2f2;border:1.5px solid #fca5a5;color:#7f1d1d}
+.sec-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin:26px 0 14px}
+.med-card ul,.med-card ol{margin:8px 0 4px 20px;font-size:14px;line-height:1.7}
+.med-card li{margin-bottom:4px}
+.med-card p{font-size:14px;line-height:1.7;margin-bottom:8px}
+.link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.link-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:8px;color:#4c1d95;font-size:13px;font-weight:700;text-decoration:none}
+.link-chip:hover{border-color:#7c3aed;background:#ede9fe}
+.phone{font-weight:800;color:#1e1b4b;white-space:nowrap}
+.mini-note{font-size:12px;color:#6b7280;line-height:1.6;margin-top:10px}
+
+/* Start Here checklist */
+.step-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start;background:white;border:1.5px solid #ddd6fe;border-radius:10px;padding:14px 16px}
+.step-item.done{background:#f0fdf4;border-color:#86efac}
+.step-item.done .step-text strong{text-decoration:line-through;color:#166534}
+.step-check{width:22px;height:22px;margin-top:2px;accent-color:#16a34a;flex-shrink:0;cursor:pointer}
+.step-text{flex:1;font-size:14px;line-height:1.6;color:#374151}
+.step-text strong{display:block;color:#1e1b4b;font-size:15px;margin-bottom:2px}
+.step-go{flex-shrink:0;align-self:center;padding:7px 12px;border-radius:8px;background:#5b2d8e;color:white;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.step-go:hover{background:#4c1d95}
+.phase-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#be185d;margin:22px 0 10px}
+@media(max-width:600px){.step-item{flex-wrap:wrap}.step-go{margin-left:34px}}
+
+/* Emergency card builder */
+.card-builder{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.card-builder{grid-template-columns:1fr}}
+.card-form label{display:block;font-size:13px;font-weight:700;color:#374151;margin:10px 0 4px}
+.card-form input,.card-form select{width:100%;padding:9px 11px;border:1.5px solid #ddd6fe;border-radius:8px;font-family:inherit;font-size:14px;background:white}
+.card-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-form .checks{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:13px;color:#374151}
+.card-form .checks label{display:flex;gap:8px;align-items:center;font-weight:600;margin:0}
+.card-form .checks input{width:auto}
+.card-preview{display:flex;flex-direction:column;gap:12px;align-items:center}
+.hd-card{width:3.375in;height:2.125in;border-radius:10px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;flex-shrink:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd-card-front{background:linear-gradient(135deg,#5b2d8e,#be185d);color:white;padding:10px 12px}
+.hd-card-front .hc-top{font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.hd-card-front .hc-big{font-size:15px;font-weight:800;line-height:1.15;margin:4px 0 5px}
+.hd-card-front .hc-body{font-size:8.2px;line-height:1.35}
+.hd-card-front .hc-body b{font-weight:800}
+.hd-card-front .hc-foot{position:absolute;left:12px;right:12px;bottom:7px;font-size:7px;opacity:.85;display:flex;justify-content:space-between}
+.hd-card-back{background:white;color:#111827;padding:9px 12px;border:1px solid #ddd6fe}
+.hd-card-back .hc-row{display:flex;gap:4px;font-size:8.2px;line-height:1.3;margin-bottom:3px}
+.hd-card-back .hc-k{font-weight:800;color:#5b2d8e;white-space:nowrap}
+.hd-card-back .hc-v{border-bottom:1px solid #e5e7eb;flex:1;min-height:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hd-card-back .hc-flags{margin-top:4px;font-size:7.6px;line-height:1.35;color:#7f1d1d;font-weight:700}
+.card-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card-btn{padding:10px 18px;border-radius:50px;border:none;background:#5b2d8e;color:white;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.card-btn.alt{background:white;color:#5b2d8e;border:1.5px solid #c4b5fd}
+#card-print-area{display:none}
+
+/* ── PRINT ───────────────────────────────────────────────────────── */
+@media print{
+  body{background:white !important;font-size:12pt}
+  .tabbar,.header-actions,.no-print,#crop-modal,button.card-btn,.step-go{display:none !important}
+  .header{border-bottom:2px solid #6b2d6b;padding:8px 0}
+  .main{max-width:none;padding:0}
+  .med-card,.step-item{break-inside:avoid;box-shadow:none !important}
+  a{color:#1e1b4b !important}
+  .pane:not(.active){display:none !important}
+  /* Card-only printing */
+  body.printing-card > *:not(#card-print-area){display:none !important}
+  body.printing-card #card-print-area{display:flex !important;flex-direction:column;gap:0.25in;padding:0.4in}
+  body.printing-card #card-print-area .hd-card{box-shadow:none;border:1px dashed #9ca3af}
+}
 </style>
 </head>
 <body>
@@ -374,6 +458,12 @@ input, select, textarea { font-size: 16px !important; }
       <h2>Huntington's Disease</h2>
       <p>Contact information, services &amp; specialists across Virginia</p>
     </div>
+    <div class="header-actions">
+      <button class="hdr-btn" onclick="window.print()" title="Print or save this tab as a PDF" aria-label="Print or save this tab as a PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+        <span class="hdr-btn-label">Print / Save PDF</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -384,17 +474,402 @@ input, select, textarea { font-size: 16px !important; }
     <button class="tab-btn" onclick="switchTab('veterans',this)"> Veterans</button>
     <button class="tab-btn" onclick="switchTab('ssdi',this)"> SSDI / SSI</button>
     <button class="tab-btn" onclick="switchTab('medicare',this)"> Medicare & Medicaid</button>
+    <button class="tab-btn" onclick="switchTab('planning',this)">Legal &amp; Financial Planning</button>
+    <button class="tab-btn" onclick="switchTab('ltc',this)">Long-Term Care</button>
     <button class="tab-btn" onclick="switchTab('trials',this)"> Clinical Trials</button>
     <button class="tab-btn active" onclick="switchTab('news',this)"> HD News</button>
+    <button class="tab-btn" onclick="switchTab('start',this)">New to HD? Start Here</button>
     <button class="tab-btn" onclick="switchTab('youth',this)"> HD Youth</button>
     <button class="tab-btn" onclick="switchTab('faces',this)">#FacesofHD</button>
     <button class="tab-btn" onclick="switchTab('advocacy',this)"> Advocacy</button>
     <button class="tab-btn" onclick="switchTab('events',this)"> Events</button>
     <button class="tab-btn" onclick="switchTab('clinics',this)"> HD Clinics &amp; Doctors</button>
+    <button class="tab-btn" onclick="switchTab('espanol',this)" lang="es">Español</button>
   </div>
 </div>
 
 <div class="main" role="main">
+
+
+  <!-- START HERE -->
+  <div id="pane-start" class="pane">
+    <div class="dir-header" style="padding-top:20px">
+      <h2>New to HD? Start Here</h2>
+      <p>Whether someone was just diagnosed or you just learned HD runs in your family, this is a short, practical path through the rest of this guide. You do not have to do everything at once. Check items off as you go; your checkmarks are saved on this device only.</p>
+    </div>
+
+    <div class="callout callout-red">
+      <strong>In a crisis</strong>
+      Emergency: call <span class="phone">911</span>. Thoughts of suicide or a mental health crisis: call or text <span class="phone">988</span> (press 2 for Spanish). People with HD and their families face a higher risk of suicide, so please reach out early. You are not alone.
+    </div>
+
+    <div class="phase-label">In the first few weeks</div>
+    <ul class="step-list" data-checklist="start">
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="clinic" aria-label="Done: HD specialty clinic"/>
+        <div class="step-text"><strong>Connect with an HD specialty clinic</strong>Virginia has HD centers at VCU (Richmond), UVA (Charlottesville) and Carilion (Roanoke). Their teams combine neurology, psychiatry, therapy and social work in one place.</div>
+        <a class="step-go" href="#clinics">HD Clinics</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="social" aria-label="Done: social worker"/>
+        <div class="step-text"><strong>Ask for the HD social worker</strong>The clinic or HDSA social worker is your navigator for benefits, insurance, caregiving and planning. Ask for a meeting at the first visit.</div>
+        <a class="step-go" href="https://hdsa.org/about-hdsa/locate-resources/" target="_blank" rel="noopener">HDSA</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="card" aria-label="Done: emergency card"/>
+        <div class="step-text"><strong>Make an HD emergency card</strong>HD symptoms are often mistaken for intoxication by police and ER staff. A wallet card explains it in seconds. Build one below.</div>
+        <a class="step-go" href="#" onclick="document.getElementById('start-card').scrollIntoView({behavior:'smooth'});return false">Make card</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="support" aria-label="Done: support"/>
+        <div class="step-text"><strong>Find your people</strong>Support groups, online communities and caregiver networks make a real difference, for the person with HD and for everyone around them.</div>
+        <a class="step-go" href="#resources">Resources</a></li>
+    </ul>
+
+    <div class="phase-label">In the first few months</div>
+    <ul class="step-list" data-checklist="start">
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="legal" aria-label="Done: legal planning"/>
+        <div class="step-text"><strong>Sign your legal documents while it is easy</strong>An advance medical directive and a durable power of attorney protect everyone and avoid court later. This is one of the most important early steps.</div>
+        <a class="step-go" href="#planning">Legal planning</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="insurance" aria-label="Done: insurance before testing"/>
+        <div class="step-text"><strong>At risk? Insurance before testing</strong>Federal law does not stop life, disability or long-term care insurers from using a positive HD test. Many HD experts advise getting that coverage first, and seeing a genetic counselor before any test.</div>
+        <a class="step-go" href="#planning">Learn why</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="work" aria-label="Done: work and disability"/>
+        <div class="step-text"><strong>Plan for work and income</strong>If work is getting harder, learn about job accommodations and Social Security disability now. HD qualifies under Social Security's listings.</div>
+        <a class="step-go" href="#ssdi">SSDI / SSI</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="coverage" aria-label="Done: health coverage"/>
+        <div class="step-text"><strong>Review health coverage</strong>Understand Medicare, Medicaid and the waiting periods that affect people with HD.</div>
+        <a class="step-go" href="#medicare">Medicare &amp; Medicaid</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="vets" aria-label="Done: veterans"/>
+        <div class="step-text"><strong>Veteran in the family?</strong>VA health care, caregiver support and benefits can be significant. Start early; claims take time.</div>
+        <a class="step-go" href="#veterans">Veterans</a></li>
+    </ul>
+
+    <div class="phase-label">Ongoing</div>
+    <ul class="step-list" data-checklist="start">
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="research" aria-label="Done: research"/>
+        <div class="step-text"><strong>Join research</strong>Enroll-HD and clinical trials move treatments forward, and many are open to people at risk and to family members too.</div>
+        <a class="step-go" href="#trials">Clinical Trials</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="ltc" aria-label="Done: future care"/>
+        <div class="step-text"><strong>Plan for future care</strong>Learn the options (in-home help, adult day, assisted living, nursing care) and how Medicaid pays for them, before there is a crisis.</div>
+        <a class="step-go" href="#ltc">Long-Term Care</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="youth" aria-label="Done: young people"/>
+        <div class="step-text"><strong>Support the young people in your family</strong>Kids and teens in HD families need honest, age-appropriate information and their own support.</div>
+        <a class="step-go" href="#youth">HD Youth</a></li>
+      <li class="step-item"><input type="checkbox" class="step-check" data-key="voice" aria-label="Done: advocacy"/>
+        <div class="step-text"><strong>Use your voice, when you are ready</strong>Families have changed laws in Virginia and in Washington. Even one message helps.</div>
+        <a class="step-go" href="#advocacy">Advocacy</a></li>
+    </ul>
+
+    <div class="sec-title" id="start-card">HD Emergency Wallet Card</div>
+    <p style="font-size:14px;color:#4b5563;line-height:1.7;margin-bottom:14px">Unsteady walking, involuntary movements, slurred speech and slow answers can look like drunkenness. This card tells police, EMTs and ER staff what is going on and who to call. Fill it in, print it, and keep it in a wallet or phone case. Caregivers can carry a copy too.</p>
+
+    <div class="card-builder" id="start-card-builder">
+      <div class="card-form no-print">
+        <label for="start-cb-lang">Card language</label>
+        <select id="start-cb-lang" onchange="updateHDCard('start')">
+          <option value="en" selected>English</option>
+          <option value="es">Español</option>
+          <option value="bi">Bilingual (English + Spanish)</option>
+        </select>
+        <label for="start-cb-name">Name</label>
+        <input id="start-cb-name" type="text" autocomplete="off" oninput="updateHDCard('start')"/>
+        <div class="row2">
+          <div><label for="start-cb-contact">Emergency contact</label>
+          <input id="start-cb-contact" type="text" autocomplete="off" oninput="updateHDCard('start')"/></div>
+          <div><label for="start-cb-contact-ph">Their phone</label>
+          <input id="start-cb-contact-ph" type="tel" autocomplete="off" oninput="updateHDCard('start')"/></div>
+        </div>
+        <div class="row2">
+          <div><label for="start-cb-doc">HD doctor or clinic</label>
+          <input id="start-cb-doc" type="text" autocomplete="off" oninput="updateHDCard('start')"/></div>
+          <div><label for="start-cb-doc-ph">Clinic phone</label>
+          <input id="start-cb-doc-ph" type="tel" autocomplete="off" oninput="updateHDCard('start')"/></div>
+        </div>
+        <label for="start-cb-notes">Medications / allergies (optional)</label>
+        <input id="start-cb-notes" type="text" autocomplete="off" oninput="updateHDCard('start')"/>
+        <div class="checks">
+          <label><input type="checkbox" id="start-cb-swallow" onchange="updateHDCard('start')"/> Trouble swallowing (choking risk)</label>
+          <label><input type="checkbox" id="start-cb-falls" onchange="updateHDCard('start')"/> Falls easily</label>
+          <label><input type="checkbox" id="start-cb-vet" onchange="updateHDCard('start')"/> Veteran</label>
+        </div>
+        <p class="mini-note">Nothing you type here is saved or sent anywhere. It stays on your screen and goes to your printer.</p>
+      </div>
+      <div class="card-preview">
+        <div class="hd-card hd-card-front" id="start-cardFront"></div>
+        <div class="hd-card hd-card-back" id="start-cardBack"></div>
+        <div class="card-btns">
+          <button class="card-btn" onclick="printHDCard('start')">Print card</button>
+        </div>
+        <p class="mini-note" style="text-align:center;max-width:3.6in">Prints at real wallet size. Cut out both sides, fold or glue back to back, and laminate or use clear tape.</p>
+      </div>
+    </div>
+    <p class="mini-note">Other free cards: <a href="https://www.carilionclinic.org/sites/default/files/2021-06/HD%20Patient%20Card_0.pdf" target="_blank" rel="noopener">Carilion HD patient card</a> and <a href="https://www.carilionclinic.org/sites/default/files/2021-06/HD%20Caregiver%20Card_0.pdf" target="_blank" rel="noopener">Carilion HD caregiver card</a>. For police and first-responder education, see the <a href="https://depts.washington.edu/hdcoe/living-with-hd/interacting-with-law-enforcement" target="_blank" rel="noopener">UW HD Center guide to interacting with law enforcement</a>.</p>
+  </div>
+
+  <!-- LEGAL & FINANCIAL PLANNING -->
+  <div id="pane-planning" class="pane">
+    <div class="dir-header" style="padding-top:20px">
+      <h2>Legal &amp; Financial Planning</h2>
+      <p>HD slowly affects judgment, planning and decision-making, often before families notice. Documents signed while the person clearly understands them are the easiest to make, the hardest to challenge, and can keep the family out of court. The best time to plan is now.</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>At risk and thinking about genetic testing? Read this first.</strong>
+      The federal Genetic Information Nondiscrimination Act (GINA) protects you from health insurers and from employers with 15 or more workers. It does <b>not</b> cover <b>life, disability or long-term care insurance</b>, and Virginia's own genetic privacy law (Code of Virginia &sect; 38.2-508.4) also applies only to health insurance. Those insurers can ask about genetic test results. HD experts, including the University of Washington HD Center of Excellence, advise getting life, disability and long-term care coverage <b>before</b> predictive testing. Answer every application question truthfully; a false answer can cancel a policy. Talk with a genetic counselor before and after any test.
+      <div class="link-row">
+        <a class="link-chip" href="https://hdsa.org/living-with-hd/gina" target="_blank" rel="noopener">HDSA: GINA explained</a>
+        <a class="link-chip" href="https://depts.washington.edu/hdcoe/genetics/genetic-counseling-testing/genetic-testing-insurance-issues" target="_blank" rel="noopener">UW: Testing &amp; insurance</a>
+      </div>
+    </div>
+
+    <div class="sec-title">Documents every HD family should consider</div>
+
+    <div class="med-card" style="border-left-color:#334155">
+      <div class="med-card-title" style="font-weight:800;color:#1e293b;margin-bottom:8px">Advance Medical Directive (health care wishes + health care agent)</div>
+      <p>Names the person who will make medical decisions if the person with HD can't, and records wishes about feeding tubes, hospitalization, resuscitation and end-of-life care. These are real decisions in later-stage HD, so it helps to talk them through with the HD clinic.</p>
+      <ul>
+        <li>Free. Virginia requires <b>two adult witnesses</b>; no notary is needed.</li>
+        <li>Give copies to the agent, the HD clinic and the primary doctor.</li>
+        <li>Store it in Virginia's free Advance Health Care Directive Registry so hospitals can find it.</li>
+      </ul>
+      <div class="link-row">
+        <a class="link-chip" href="https://www.pubs.ext.vt.edu/448/448-065/448-065.html" target="_blank" rel="noopener">Virginia form &amp; guide (VT Extension)</a>
+        <a class="link-chip" href="https://www.vdh.virginia.gov/commissioner/administration/advance-health-care-directive-registry/" target="_blank" rel="noopener">VA Directive Registry</a>
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2015/03/HDSA_Family-Guide-Advance-Directives-for-HD.pdf" target="_blank" rel="noopener">HDSA guide to advance directives</a>
+      </div>
+    </div>
+
+    <div class="med-card" style="border-left-color:#334155">
+      <div class="med-card-title" style="font-weight:800;color:#1e293b;margin-bottom:8px">Durable Power of Attorney (money and property)</div>
+      <p>Lets a trusted person pay bills, manage bank accounts, deal with Social Security and handle property if the person with HD can no longer do it. "Durable" means it keeps working after the person loses capacity.</p>
+      <ul>
+        <li>In Virginia a power of attorney must be <b>notarized</b>.</li>
+        <li>An attorney is strongly recommended, especially when there is a home, a business or benefits to protect.</li>
+      </ul>
+    </div>
+
+    <div class="med-card" style="border-left-color:#334155">
+      <div class="med-card-title" style="font-weight:800;color:#1e293b;margin-bottom:8px">Guardianship &amp; conservatorship (if documents were not signed in time)</div>
+      <p>If the person can no longer make decisions and has no power of attorney or directive, a Virginia circuit court can appoint a <b>guardian</b> (personal and medical decisions) and/or a <b>conservator</b> (finances). Courts can make these limited to only what is needed. It costs more, takes longer and is public, which is why early documents matter. When no family member can serve, the community services board can refer the person to the state's Public Guardianship Program.</p>
+      <div class="link-row">
+        <a class="link-chip" href="https://dbhds.virginia.gov/wp-content/uploads/2026/04/Guide-to-Decision-Making-Options-on-Virginia.pdf" target="_blank" rel="noopener">Virginia decision-making options (DBHDS)</a>
+        <a class="link-chip" href="https://www.vacourts.gov/static/courtadmin/aoc/cip/programs/guardcomserv/wings_less_restrictive_options_in_virginia.pdf" target="_blank" rel="noopener">Less restrictive options (VA Courts)</a>
+      </div>
+    </div>
+
+    <div class="med-card" style="border-left-color:#334155">
+      <div class="med-card-title" style="font-weight:800;color:#1e293b;margin-bottom:8px">Will, beneficiaries and special needs planning</div>
+      <p>Update the will and beneficiary designations. If a family member with HD receives SSI or Medicaid, leaving money to them directly can cost them benefits; an elder law or special needs attorney can set up a <b>special needs trust</b> instead.</p>
+      <div class="link-row">
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2021/01/Late-Stage-Disability-and-Legal-preparation-Checklist.pdf" target="_blank" rel="noopener">HDSA disability &amp; legal checklist</a>
+      </div>
+    </div>
+
+    <div class="sec-title">Saving money without losing benefits</div>
+    <div class="med-card" style="border-left-color:#0f766e">
+      <div class="med-card-title" style="font-weight:800;color:#065f46;margin-bottom:8px">ABLE accounts (ABLEnow is Virginia's plan)</div>
+      <p>A tax-advantaged savings account for people with disabilities. Starting in 2026, anyone whose disability began <b>before age 46</b> can open one, which now includes many more people with HD.</p>
+      <ul>
+        <li>For SSI, the first $100,000 in an ABLE account does not count as a resource.</li>
+        <li>Medicaid continues even if a large ABLE balance pauses SSI.</li>
+        <li>Money can pay for housing, transportation, equipment, therapies and other disability expenses.</li>
+        <li>One account per person; the yearly contribution limit is set by the IRS.</li>
+      </ul>
+      <div class="link-row">
+        <a class="link-chip" href="https://www.ablenow.com/" target="_blank" rel="noopener">ABLEnow</a>
+        <a class="link-chip" href="https://www.ssa.gov/ssi/spotlights/spot-able.html" target="_blank" rel="noopener">Social Security: ABLE rules</a>
+        <a class="link-chip" href="https://hdsa.org/disability-tips/7-surprising-facts-about-able-accounts/" target="_blank" rel="noopener">HDSA: ABLE facts</a>
+      </div>
+    </div>
+
+    <div class="sec-title">Free and low-cost legal help in Virginia</div>
+    <div class="med-card" style="border-left-color:#5b2d8e">
+      <ul>
+        <li><b>Legal aid (income-based):</b> <span class="phone">866-534-5243</span> &middot; <a href="https://www.vplc.org/get-legal-help/" target="_blank" rel="noopener">find your legal aid office</a></li>
+        <li><b>Senior Legal Helpline (age 60+):</b> <span class="phone">844-802-5910</span>, free advice and referral from the Virginia Poverty Law Center</li>
+        <li><b>disAbility Law Center of Virginia:</b> <span class="phone">1-800-552-3962</span> &middot; <a href="https://www.dlcv.org/get-help" target="_blank" rel="noopener">dlcv.org</a>, for disability discrimination, abuse and neglect</li>
+        <li><b>Virginia Free Legal Answers:</b> <a href="https://virginia.freelegalanswers.org/" target="_blank" rel="noopener">ask a volunteer lawyer online</a> (income limits apply)</li>
+        <li><b>Virginia Lawyer Referral Service:</b> <span class="phone">800-552-7977</span>, first meeting with an attorney for $35 on many matters</li>
+        <li><b>Your local Area Agency on Aging</b> offers free legal help on benefits and long-term care for people 60+ and their caregivers.</li>
+      </ul>
+    </div>
+
+    <p class="mini-note">This page is general information, not legal or financial advice. Laws change; confirm details with an attorney. Last reviewed December 2026.</p>
+  </div>
+
+  <!-- LONG-TERM CARE -->
+  <div id="pane-ltc" class="pane">
+    <div class="dir-header" style="padding-top:20px">
+      <h2>Long-Term Care</h2>
+      <p>Most people with HD will eventually need more help than family can safely give at home. Planning before a crisis gives you more choices, better places and less stress. Moving a loved one into care is not giving up; it is often how families keep them safe and keep themselves going.</p>
+    </div>
+
+    <div class="sec-title">Care options, from least to most support</div>
+    <div class="med-card" style="border-left-color:#9a3412">
+      <ul>
+        <li><b>In-home help:</b> personal care aides, home health, and respite so caregivers can rest. Medicaid waivers can pay for aides at home.</li>
+        <li><b>Adult day programs:</b> supervision, meals and activities during the day while the caregiver works or rests.</li>
+        <li><b>Assisted living:</b> for people who need help with daily tasks but not round-the-clock nursing. Ask carefully about HD experience, falls and swallowing.</li>
+        <li><b>Nursing facility (skilled nursing):</b> 24-hour nursing care, usually needed in later-stage HD.</li>
+        <li><b>Hospice:</b> comfort-focused care, at home or in a facility, when the time comes.</li>
+      </ul>
+      <div class="link-row">
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2021/12/Publication-In-Home-Care-Options.pdf" target="_blank" rel="noopener">HDSA: in-home care options</a>
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2015/07/LTC_Presentation.pdf" target="_blank" rel="noopener">HDSA: when to think about LTC</a>
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2020/06/HDSA_FamilyGuide_LTC-final.pdf" target="_blank" rel="noopener">HDSA Family Guide to Long-Term Care</a>
+      </div>
+    </div>
+
+    <div class="sec-title">How long-term care gets paid for in Virginia</div>
+    <div class="callout callout-info">
+      <strong>Medicare does not pay for long-term custodial care.</strong>
+      Medicare covers only short stays in skilled nursing after a hospital stay. For ongoing care, most HD families rely on Medicaid, long-term care insurance bought earlier, VA benefits, or savings.
+    </div>
+    <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card-title" style="font-weight:800;color:#065f46;margin-bottom:8px">Virginia Medicaid long-term services and supports</div>
+      <ol>
+        <li><b>Apply for Medicaid</b> if not already covered: online at <a href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener">CommonHelp</a>, through your local Department of Social Services, or through <a href="https://coverva.dmas.virginia.gov/" target="_blank" rel="noopener">Cover Virginia</a>.</li>
+        <li><b>Request a long-term care screening.</b> Virginia law requires a Medicaid LTSS screening before Medicaid pays for a nursing facility, the CCC Plus home and community-based waiver, or PACE. Ask your local Department of Social Services for a community screening; if the person is in the hospital, the hospital does it at discharge.</li>
+        <li><b>Choose a setting.</b> People who qualify can choose between care at home through the CCC Plus waiver (aides, respite, adult day) and nursing facility care.</li>
+      </ol>
+      <p><b>Before moving money or property</b> to qualify, talk to an elder law attorney. Gifts and transfers can delay Medicaid eligibility, and Virginia can seek repayment from an estate after death.</p>
+      <div class="link-row">
+        <a class="link-chip" href="https://dmas.virginia.gov/for-providers/benefits-services-for-providers/long-term-care/programs-and-initiatives/ltss-screening/" target="_blank" rel="noopener">DMAS: LTSS screening</a>
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2021/12/Medicaid-Coverage-for-Nursing-Homes.pdf" target="_blank" rel="noopener">HDSA: Medicaid &amp; nursing homes</a>
+        <a class="link-chip" href="#medicare">Medicare &amp; Medicaid tab</a>
+        <a class="link-chip" href="#veterans">Veterans: VA long-term care</a>
+      </div>
+    </div>
+
+    <div class="sec-title">Choosing a facility</div>
+    <div class="med-card" style="border-left-color:#5b2d8e">
+      <p>Few facilities specialize in HD, but HDSA notes that almost any good skilled nursing facility can care for someone with HD when staff are trained and supported. Ask the HD clinic or HDSA social worker to help you choose, and to train the staff.</p>
+      <p><b>Questions to ask:</b></p>
+      <ul>
+        <li>Have you cared for residents with Huntington's disease? Will staff accept training from our HD clinic?</li>
+        <li>How do you handle choking risk? Is there a speech therapist and a dietitian? (People with HD often need many more calories.)</li>
+        <li>How do you prevent falls and injuries from movements? Do you have padded or specialty seating and low beds?</li>
+        <li>How do you respond to irritability or agitation? Do you avoid using sedating medicines as a first response?</li>
+        <li>Is there a consistent staff assignment, a quiet space, and a predictable routine?</li>
+        <li>Can family visit anytime and join care plan meetings?</li>
+      </ul>
+      <p>Bring a one-page "About Me" with likes, dislikes, routines, music, foods and what calms them. It helps staff see the person, not just the disease.</p>
+      <div class="link-row">
+        <a class="link-chip" href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener">Medicare Care Compare (ratings)</a>
+        <a class="link-chip" href="https://hdsa.org/find-help/healthcare-and-future-planning/long-term-care/long-term-care-for-families/" target="_blank" rel="noopener">HDSA LTC for families</a>
+      </div>
+    </div>
+
+    <div class="sec-title">After the move: protecting your loved one</div>
+    <div class="med-card" style="border-left-color:#b91c1c">
+      <p><b>Virginia Long-Term Care Ombudsman:</b> free, confidential advocates for people in nursing homes, assisted living and home care. They investigate complaints, explain residents' rights and help resolve problems. You can report anonymously.</p>
+      <ul>
+        <li>State office: <span class="phone">800-552-5019</span> (toll-free) or <span class="phone">804-565-1600</span></li>
+        <li><a href="https://dars.virginia.gov/aging/ombudsman/find-your-local-ombudsman/" target="_blank" rel="noopener">Find your local ombudsman</a> (20 offices statewide)</li>
+      </ul>
+      <div class="link-row">
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2021/12/What-Do-I-do-Now-that-My-Loved-One-Has-Moved-to-a-Long-Term-Care-Facility.pdf" target="_blank" rel="noopener">HDSA: after the move</a>
+        <a class="link-chip" href="https://hdsa.org/wp-content/uploads/2021/12/How-to-Complain-to-a-Nursing-Home.pdf" target="_blank" rel="noopener">HDSA: how to raise a concern</a>
+      </div>
+    </div>
+
+    <div class="med-card" style="border-left-color:#0369a1">
+      <div class="med-card-title" style="font-weight:800;color:#0369a1;margin-bottom:8px">Help finding services near you</div>
+      <ul>
+        <li><a href="https://easyaccess.virginia.gov/" target="_blank" rel="noopener">Virginia Easy Access</a>: the state's "No Wrong Door" directory of long-term care services.</li>
+        <li><a href="https://dars.virginia.gov/aging/dementia-capable-virginia/for-individuals-families/when-support-is-needed/" target="_blank" rel="noopener">Your Area Agency on Aging</a>: help with in-home services, caregiver support and benefits.</li>
+      </ul>
+    </div>
+    <p class="mini-note">General information, not legal or financial advice. Medicaid rules change; confirm with your local Department of Social Services. Last reviewed December 2026.</p>
+  </div>
+
+  <!-- ESPAÑOL -->
+  <div id="pane-espanol" class="pane" lang="es">
+    <div class="dir-header" style="padding-top:20px">
+      <h2>Recursos en español</h2>
+      <p>Información para familias en Virginia que viven con la enfermedad de Huntington (EH). La mayor parte de esta guía está en inglés; su navegador puede traducir cualquier página (en Chrome, toque el menú y elija <b>Traducir</b>).</p>
+    </div>
+
+    <div class="callout callout-red">
+      <strong>En una crisis</strong>
+      Emergencias: llame al <span class="phone">911</span>. Si tiene pensamientos suicidas o una crisis de salud mental: llame o envíe un mensaje de texto al <span class="phone">988</span> y marque <b>2</b> para español. Es gratis, confidencial y está disponible las 24 horas.
+    </div>
+
+    <div class="sec-title">Primeros pasos</div>
+    <ol class="med-card" style="border-left-color:#b91c1c;margin-left:0;padding-left:38px">
+      <li><b>Busque una clínica especializada en EH.</b> En Virginia hay centros en VCU (Richmond), UVA (Charlottesville) y Carilion (Roanoke). Pida un intérprete; es su derecho y es gratis. <a href="#clinics">Ver clínicas</a></li>
+      <li><b>Pida hablar con el trabajador social.</b> Le ayuda con beneficios, seguros, cuidados y planificación.</li>
+      <li><b>Haga una tarjeta de emergencia</b> (abajo). La policía y el personal de urgencias a veces confunden los síntomas de la EH con estar borracho.</li>
+      <li><b>Prepare sus documentos legales</b> mientras sea fácil: una directiva médica anticipada y un poder notarial. <a href="#planning">Más información (en inglés)</a></li>
+      <li><b>¿Está en riesgo y piensa hacerse la prueba genética?</b> La ley federal (GINA) protege su seguro médico, pero <b>no</b> su seguro de vida, de discapacidad ni de cuidados a largo plazo. Muchos expertos recomiendan conseguir esos seguros <b>antes</b> de la prueba y hablar con un consejero genético.</li>
+      <li><b>Beneficios por discapacidad:</b> la EH califica para el Seguro Social por Discapacidad (SSDI) y el SSI. El Seguro Social ofrece intérpretes gratis: <span class="phone">1-800-772-1213</span>. <a href="#ssdi">Ver guía (en inglés)</a></li>
+    </ol>
+
+    <div class="sec-title" id="espanol-card">Tarjeta de emergencia para la billetera</div>
+    <p style="font-size:14px;color:#4b5563;line-height:1.7;margin-bottom:14px">Complete la tarjeta, imprímala y llévela en la billetera. Puede elegir inglés, español o ambos idiomas. Para la policía y el personal de urgencias en Virginia, la versión bilingüe suele ser la mejor.</p>
+
+    <div class="card-builder" id="espanol-card-builder">
+      <div class="card-form no-print">
+        <label for="espanol-cb-lang">Idioma de la tarjeta</label>
+        <select id="espanol-cb-lang" onchange="updateHDCard('espanol')">
+          <option value="en">English</option>
+          <option value="es" selected>Español</option>
+          <option value="bi">Bilingüe (inglés y español)</option>
+        </select>
+        <label for="espanol-cb-name">Nombre</label>
+        <input id="espanol-cb-name" type="text" autocomplete="off" oninput="updateHDCard('espanol')"/>
+        <div class="row2">
+          <div><label for="espanol-cb-contact">Contacto de emergencia</label>
+          <input id="espanol-cb-contact" type="text" autocomplete="off" oninput="updateHDCard('espanol')"/></div>
+          <div><label for="espanol-cb-contact-ph">Su teléfono</label>
+          <input id="espanol-cb-contact-ph" type="tel" autocomplete="off" oninput="updateHDCard('espanol')"/></div>
+        </div>
+        <div class="row2">
+          <div><label for="espanol-cb-doc">Médico o clínica de EH</label>
+          <input id="espanol-cb-doc" type="text" autocomplete="off" oninput="updateHDCard('espanol')"/></div>
+          <div><label for="espanol-cb-doc-ph">Teléfono de la clínica</label>
+          <input id="espanol-cb-doc-ph" type="tel" autocomplete="off" oninput="updateHDCard('espanol')"/></div>
+        </div>
+        <label for="espanol-cb-notes">Medicamentos / alergias (opcional)</label>
+        <input id="espanol-cb-notes" type="text" autocomplete="off" oninput="updateHDCard('espanol')"/>
+        <div class="checks">
+          <label><input type="checkbox" id="espanol-cb-swallow" onchange="updateHDCard('espanol')"/> Dificultad para tragar (riesgo de asfixia)</label>
+          <label><input type="checkbox" id="espanol-cb-falls" onchange="updateHDCard('espanol')"/> Se cae con facilidad</label>
+          <label><input type="checkbox" id="espanol-cb-vet" onchange="updateHDCard('espanol')"/> Veterano/a</label>
+        </div>
+        <p class="mini-note">Nada de lo que escribe aquí se guarda ni se envía. Se queda en su pantalla y va a su impresora.</p>
+      </div>
+      <div class="card-preview">
+        <div class="hd-card hd-card-front" id="espanol-cardFront"></div>
+        <div class="hd-card hd-card-back" id="espanol-cardBack"></div>
+        <div class="card-btns">
+          <button class="card-btn" onclick="printHDCard('espanol')">Imprimir tarjeta</button>
+        </div>
+        <p class="mini-note" style="text-align:center;max-width:3.6in">Se imprime en tamaño de billetera. Recorte ambos lados, péguelos espalda con espalda y plastifíquela o cúbrala con cinta transparente.</p>
+      </div>
+    </div>
+
+    <div class="sec-title">Guías gratuitas en español</div>
+    <div class="med-card" style="border-left-color:#a16207">
+      <ul>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-la-enfermedad-de-huntington/" target="_blank" rel="noopener">La Enfermedad de Huntington: guía para familias</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/datos-rapidos-sobre-la-eh/" target="_blank" rel="noopener">Datos rápidos sobre la EH</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-la-prueba-genetica/" target="_blank" rel="noopener">La prueba genética</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-enfermedad-juvenil-de-huntington/" target="_blank" rel="noopener">Enfermedad de Huntington juvenil</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-cuidados-a-largo-plazo-para-la-eh/" target="_blank" rel="noopener">Cuidados a largo plazo para la EH</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-la-nutricion-y-la-enfermedad-de-huntington-una-guia-para-familias/" target="_blank" rel="noopener">La nutrición y la EH</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/serie-de-guias-familiares-terapia-fisica-y-ocupacional/" target="_blank" rel="noopener">Terapia física y ocupacional</a> (HDSA)</li>
+        <li><a href="https://hdsa.org/product/guia-para-medico-sobre-el-manejo-de-la-enfermedad-de-huntington-tercera-edicion/" target="_blank" rel="noopener">Guía para el médico sobre el manejo de la EH</a>: para compartir con su médico (HDSA)</li>
+        <li><a href="https://www.ninds.nih.gov/es/health-information/disorders/enfermedad-de-huntington" target="_blank" rel="noopener">Enfermedad de Huntington</a> (Institutos Nacionales de la Salud, NINDS)</li>
+        <li><a href="https://medlineplus.gov/spanish/ency/article/000770.htm" target="_blank" rel="noopener">Enfermedad de Huntington</a> (MedlinePlus)</li>
+      </ul>
+    </div>
+
+    <div class="sec-title">Ayuda legal y cuidados en Virginia</div>
+    <div class="med-card" style="border-left-color:#334155">
+      <ul>
+        <li><b>Asistencia legal gratuita</b> (según ingresos): <span class="phone">866-534-5243</span></li>
+        <li><b>disAbility Law Center of Virginia</b> (derechos de personas con discapacidad): <span class="phone">1-800-552-3962</span></li>
+        <li><b>Defensor de cuidados a largo plazo</b> (Ombudsman, para problemas en hogares de ancianos o cuidado en casa): <span class="phone">800-552-5019</span></li>
+        <li><b>Medicaid de Virginia:</b> solicite en <a href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener">CommonHelp</a> o en <a href="https://coverva.dmas.virginia.gov/" target="_blank" rel="noopener">Cover Virginia</a></li>
+      </ul>
+      <p class="mini-note">Cuando llame, diga "Spanish, please" o "Necesito un intérprete". Información general; no es asesoría legal ni médica.</p>
+    </div>
+  </div>
 
   <!-- AI SEARCH -->
   <div id="pane-search" class="pane">
@@ -4342,12 +4817,15 @@ function openEmailAction(textareaId, nameInputId, to, subject) {
 var HASH_TO_TAB = {
   '#resources':'resources', '#veterans':'veterans', '#ssdi':'ssdi',
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
-  '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics'
+  '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
+  '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
-  'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics'
+  'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
+  'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol'
 };
 
 function switchTabByHash(hash) {
@@ -4371,8 +4849,101 @@ switchTab = function(id, btn) {
 };
 
 window.addEventListener('hashchange', function() {
-  switchTabByHash(window.location.hash);
+  if (switchTabByHash(window.location.hash)) {
+    var tb = document.querySelector('.tabbar');
+    if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ behavior: 'smooth' });
+  }
 });
+
+
+// ── START HERE CHECKLIST (saved on this device only) ─────────────────────
+(function() {
+  var KEY = 'hdva_start_checklist_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  document.querySelectorAll('[data-checklist="start"] .step-check').forEach(function(cb) {
+    var k = cb.getAttribute('data-key');
+    cb.checked = !!saved[k];
+    cb.closest('.step-item').classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function() {
+      saved[k] = cb.checked;
+      cb.closest('.step-item').classList.toggle('done', cb.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+
+// ── HD EMERGENCY CARD ────────────────────────────────────────────────────
+var HD_CARD_TEXT = {
+  en: {
+    top: 'Medical alert', big: 'I have Huntington\'s disease',
+    body: 'HD is a brain disease. It can cause <b>unsteady walking, jerky movements, slurred speech and slow responses</b>. <b>I am not drunk.</b> Please be patient, speak simply, give me time to answer, and call my contact on the back.',
+    foot: 'hdvaguide.org', name: 'Name', contact: 'Call', doc: 'HD doctor', notes: 'Meds/allergies',
+    swallow: 'Choking risk: trouble swallowing.', falls: 'Falls easily.', vet: 'Veteran.'
+  },
+  es: {
+    top: 'Alerta médica', big: 'Tengo la enfermedad de Huntington',
+    body: 'La EH es una enfermedad del cerebro. Puede causar <b>marcha inestable, movimientos involuntarios, habla arrastrada y respuestas lentas</b>. <b>No estoy borracho/a.</b> Por favor tenga paciencia, hable con sencillez, deme tiempo para responder y llame a mi contacto.',
+    foot: 'hdvaguide.org', name: 'Nombre', contact: 'Llamar a', doc: 'Médico EH', notes: 'Medicinas/alergias',
+    swallow: 'Riesgo de asfixia: dificultad para tragar.', falls: 'Se cae con facilidad.', vet: 'Veterano/a.'
+  }
+};
+HD_CARD_TEXT.bi = {
+  top: 'Medical alert / Alerta médica', big: 'I have Huntington\'s disease<br><span style="font-size:11px;font-weight:700">Tengo la enfermedad de Huntington</span>',
+  body: 'Brain disease: <b>unsteady walking, jerky movements, slurred speech, slow answers. I am not drunk.</b> Please be patient and call my contact. / <b>No estoy borracho/a.</b> Llame a mi contacto.',
+  foot: 'hdvaguide.org', name: 'Name / Nombre', contact: 'Call / Llamar', doc: 'HD doctor', notes: 'Meds',
+  swallow: 'Choking risk / Riesgo de asfixia.', falls: 'Falls easily / Se cae.', vet: 'Veteran / Veterano.'
+};
+
+function hdEsc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+
+function updateHDCard(prefix) {
+  var g = function(id) { var el = document.getElementById(prefix + '-cb-' + id); return el ? el : null; };
+  if (!g('lang')) return;
+  var t = HD_CARD_TEXT[g('lang').value] || HD_CARD_TEXT.en;
+  var val = function(id) { return hdEsc((g(id).value || '').trim()); };
+  document.getElementById(prefix + '-cardFront').innerHTML =
+    '<div class="hc-top">' + t.top + '</div>' +
+    '<div class="hc-big">' + t.big + '</div>' +
+    '<div class="hc-body">' + t.body + '</div>' +
+    '<div class="hc-foot"><span>Huntington\'s Disease Virginia</span><span>' + t.foot + '</span></div>';
+  var contact = [val('contact'), val('contact-ph')].filter(Boolean).join(' &middot; ');
+  var doc = [val('doc'), val('doc-ph')].filter(Boolean).join(' &middot; ');
+  var flags = [];
+  if (g('swallow').checked) flags.push(t.swallow);
+  if (g('falls').checked) flags.push(t.falls);
+  if (g('vet').checked) flags.push(t.vet);
+  document.getElementById(prefix + '-cardBack').innerHTML =
+    '<div class="hc-row"><span class="hc-k">' + t.name + ':</span><span class="hc-v">' + val('name') + '</span></div>' +
+    '<div class="hc-row"><span class="hc-k">' + t.contact + ':</span><span class="hc-v">' + contact + '</span></div>' +
+    '<div class="hc-row"><span class="hc-k">' + t.doc + ':</span><span class="hc-v">' + doc + '</span></div>' +
+    '<div class="hc-row"><span class="hc-k">' + t.notes + ':</span><span class="hc-v">' + val('notes') + '</span></div>' +
+    '<div class="hc-row"><span class="hc-k">911 / 988</span><span class="hc-v" style="border:none">' + (g('lang').value === 'en' ? 'Emergency / Crisis line' : 'Emergencia / Crisis') + '</span></div>' +
+    (flags.length ? '<div class="hc-flags">' + flags.join(' ') + '</div>' : '');
+}
+
+function printHDCard(prefix) {
+  updateHDCard(prefix);
+  var area = document.getElementById('card-print-area');
+  area.innerHTML = '';
+  ['cardFront', 'cardBack'].forEach(function(side) {
+    var c = document.getElementById(prefix + '-' + side).cloneNode(true);
+    c.removeAttribute('id');
+    area.appendChild(c);
+  });
+  document.body.classList.add('printing-card');
+  var done = function() { document.body.classList.remove('printing-card'); area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(function() { if (!window.matchMedia || !window.matchMedia('print').matches) done(); }, 1000);
+}
+
+updateHDCard('start');
+updateHDCard('espanol');
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 populateFilters();
@@ -4509,5 +5080,6 @@ function confirmCrop() {
   }, 'image/jpeg', 0.92);
 }
 </script>
+<div id="card-print-area" aria-hidden="true"></div>
 </body>
 </html>
