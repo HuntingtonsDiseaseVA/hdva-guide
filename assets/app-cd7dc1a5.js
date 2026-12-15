@@ -3432,7 +3432,144 @@ var PL_TPL = [
 ];
 function plId() { return Math.random().toString(36).slice(2, 9); }
 function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
-function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} }
+function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} plCloudQueue(); }
+// ── ACCOUNT SYNC: optional sign-in (Google or email link) keeps the plan in Firebase so it follows the person ──
+var PL_FB = { apiKey: 'AIzaSyDarxhc4XQcFOJfWbOaercFZ1rKkO9YeMI', authDomain: 'hdva-guide.firebaseapp.com', projectId: 'hdva-guide', storageBucket: 'hdva-guide.firebasestorage.app', messagingSenderId: '503510751137', appId: '1:503510751137:web:1579bb0ae4ab2b25ce9de0' };
+var PL_FB_V = '10.14.1', PL_ACCT = 'hdva_plan_acct', PL_EMAIL = 'hdva_plan_email';
+var plFb = { ready: null, user: null, unsub: null, t: null, last: '' };
+function plLS(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+function plLoadScript(src) { return new Promise(function(ok, no) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
+function plFbLoad() {
+  if (plFb.ready) return plFb.ready;
+  var b = 'https://www.gstatic.com/firebasejs/' + PL_FB_V + '/firebase-';
+  plFb.ready = plLoadScript(b + 'app-compat.js').then(function() { return Promise.all([plLoadScript(b + 'auth-compat.js'), plLoadScript(b + 'firestore-compat.js')]); }).then(function() {
+    if (!firebase.apps.length) firebase.initializeApp(PL_FB);
+    firebase.auth().onAuthStateChanged(plAcctChanged);
+    return firebase;
+  });
+  plFb.ready.catch(function() { plFb.ready = null; plAcctMsg('Could not reach the sign-in service. Check your internet and try again.'); });
+  return plFb.ready;
+}
+function plAcctMsg(t) { var m = document.getElementById('pl-acct-msg'); if (m) m.textContent = t; }
+function plAcctToggle(open) {
+  var b = document.getElementById('pl-acct-box'), o = document.getElementById('pl-acct-open'); if (!b) return;
+  b.hidden = open === undefined ? !b.hidden : !open; if (o) o.setAttribute('aria-expanded', String(!b.hidden));
+  if (!b.hidden) { plFbLoad(); var e = document.getElementById('pl-acct-email'); var saved = plLS(PL_EMAIL); if (e && saved && !e.value) e.value = saved; }
+}
+function plAcctGoogle() {
+  plAcctMsg('Opening Google...');
+  plFbLoad().then(function(fb) {
+    var pv = new fb.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' });
+    return fb.auth().signInWithPopup(pv).catch(function(e) {
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return fb.auth().signInWithRedirect(pv);
+      throw e;
+    });
+  }).catch(function(e) { plAcctMsg(e && e.code === 'auth/popup-closed-by-user' ? 'Sign-in was closed. Try again when you are ready.' : 'Sign-in did not work. Try again, or use the email link.'); });
+}
+function plAcctEmail() {
+  var e = (document.getElementById('pl-acct-email').value || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { plAcctMsg('Please type your email address.'); return; }
+  plAcctMsg('Sending...');
+  plFbLoad().then(function(fb) {
+    return fb.auth().sendSignInLinkToEmail(e, { url: location.origin + '/my-plan', handleCodeInApp: true });
+  }).then(function() { plLS(PL_EMAIL, e); plAcctMsg('Check your email for a sign-in link from HDVA Guide and tap it on this device. It may take a minute; check spam too.'); })
+    .catch(function() { plAcctMsg('We could not send the link. Check the address and try again.'); });
+}
+function plAcctFinishLink() {
+  plFbLoad().then(function(fb) {
+    var a = fb.auth(); if (!a.isSignInWithEmailLink(location.href)) return;
+    var e = plLS(PL_EMAIL);
+    if (!e) e = window.prompt('To finish signing in, type the email address you used:') || '';
+    if (!e) return;
+    return a.signInWithEmailLink(e.trim(), location.href).then(function() { try { history.replaceState(null, '', location.pathname + (location.hash || '')); } catch (x) {} });
+  }).catch(function() { plAcctToggle(true); plAcctMsg('That sign-in link expired or was already used. Send a new one.'); });
+}
+function plAcctRender() {
+  var st = document.getElementById('pl-acct-status'), o = document.getElementById('pl-acct-open'), box = document.getElementById('pl-acct-box'); if (!st) return;
+  var u = plFb.user;
+  if (u) {
+    st.innerHTML = '<span class="pl-acct-in"><span>&#10003; Saved to your account (' + escHtml(u.email || u.displayName || 'signed in') + '). Open it on any device.</span><button type="button" class="lnk" onclick="plAcctSignOut()">Sign out</button></span>';
+    if (o) o.hidden = true; if (box) box.hidden = true;
+  } else {
+    st.textContent = 'Saved only on this device.'; if (o) { o.hidden = false; o.setAttribute('aria-expanded', 'false'); }
+  }
+}
+function plAcctPayload(d) {
+  d = d || plLoad();
+  return JSON.stringify({ p: d.p, m: d.m, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
+}
+function plMergePlans(a, b) {
+  // a = cloud, b = this device. Keep every project and step from both; a step done on either side stays done.
+  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice() };
+  (b.p || []).forEach(function(lp) {
+    var cp = out.p.filter(function(x) { return x.id === lp.id; })[0];
+    if (!cp) { out.p.push(lp); return; }
+    (lp.s || []).forEach(function(ls) {
+      var cs = (cp.s || []).filter(function(x) { return x.id === ls.id; })[0];
+      if (!cs) cp.s.push(ls); else if (ls.done && !cs.done) cs.done = true;
+    });
+    if (lp.pn && lp.pn !== cp.pn && (cp.pn || '').indexOf(lp.pn) < 0) cp.pn = (cp.pn ? cp.pn + '\n\n' : '') + lp.pn;
+    if (Array.isArray(lp.log)) { cp.log = cp.log || []; lp.log.forEach(function(l) { if (!cp.log.some(function(x) { return JSON.stringify(x) === JSON.stringify(l); })) cp.log.push(l); }); }
+  });
+  (b.m || []).forEach(function(lm) { if (!out.m.some(function(x) { return x.id === lm.id; })) out.m.push(lm); });
+  return out;
+}
+function plApplyRemote(o) {
+  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [] })); } catch (e) {}
+  if (o.cal) plLS('hdva_plan_cal_v1', o.cal); if (o.role) plLS(PL_ROLE, o.role);
+  if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
+}
+function plAcctChanged(u) {
+  plFb.user = u || null;
+  if (plFb.unsub) { plFb.unsub(); plFb.unsub = null; }
+  plAcctRender();
+  if (!u) return;
+  plLS(PL_ACCT, '1'); plLS(PL_EMAIL, null);
+  var ref = firebase.firestore().collection('users').doc(u.uid), first = true;
+  plFb.unsub = ref.onSnapshot(function(snap) {
+    var data = snap.exists ? snap.data() : null, remote = null;
+    try { remote = data && data.plan ? JSON.parse(data.plan) : null; } catch (e) {}
+    if (first) {
+      first = false;
+      var local = plLoad();
+      if (!remote) { plCloudPush(true); return; }
+      var merged = local.p.length || local.m.length ? plMergePlans(remote, local) : remote;
+      plApplyRemote(Object.assign({}, remote, merged));
+      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m)) plCloudPush(true);
+      else plFb.last = data.plan;
+      return;
+    }
+    if (snap.metadata.hasPendingWrites || !data || data.plan === plFb.last) return;
+    plFb.last = data.plan; if (remote) plApplyRemote(remote);
+  }, function() { plAcctMsg('Could not reach your saved plan. Your changes are still saved on this device.'); });
+}
+function plCloudQueue() {
+  if (!plFb.user) return;
+  clearTimeout(plFb.t); plFb.t = setTimeout(function() { plCloudPush(); }, 1200);
+}
+function plCloudPush() {
+  if (!plFb.user || typeof firebase === 'undefined') return;
+  var body = plAcctPayload(); if (body === plFb.last) return;
+  if (body.length > 880000) { plAcctMsg('Your plan is too large to save to your account. Remove some old call notes.'); return; }
+  plFb.last = body;
+  return firebase.firestore().collection('users').doc(plFb.user.uid).set({ plan: body, updated: firebase.firestore.FieldValue.serverTimestamp(), v: 1 }).catch(function() {});
+}
+function plAcctSignOut(step) {
+  var st = document.getElementById('pl-acct-status');
+  if (!step) {
+    st.innerHTML = '<span class="pl-acct-in"><span>Sign out. Your plan stays safe in your account.</span><button type="button" class="pl-acct-btn" onclick="plAcctSignOut(\'keep\')">Sign out, keep it on this device</button><button type="button" class="pl-acct-btn" onclick="plAcctSignOut(\'wipe\')">Sign out and remove it from this device</button><button type="button" class="lnk" onclick="plAcctRender()">Cancel</button></span>';
+    return;
+  }
+  clearTimeout(plFb.t);
+  Promise.resolve(plCloudPush()).catch(function() {}).then(function() { plLS(PL_ACCT, null); return firebase.auth().signOut(); }).then(function() {
+    if (step === 'wipe') { plLS(PL_KEY, null); plLS('hdva_plan_cal_v1', null); plLS('hdva_plan_for', null); plRender(); try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
+  });
+}
+(function plAcctBoot() {
+  var link = /[?&]oobCode=/.test(location.search) && /[?&]mode=signIn/.test(location.search);
+  if (link) { plAcctFinishLink(); return; }
+  if (plLS(PL_ACCT) === '1') plFbLoad();
+})();
 function plLink(href, text) {
   if (!href) return escHtml(text);
   var ext = /^https?:/.test(href);
@@ -3575,7 +3712,7 @@ function plRenderAdd() {
     return '<button type="button" class="pl-tpl' + (fit ? ' fit' : '') + '" onclick="plAddTemplate(\'' + tp.id + '\')"' + (have[tp.id] ? ' aria-describedby="pl-have"' : '') + '><span aria-hidden="true">' + tp.icon + '</span><b>' + escHtml(tp.t) + '</b><small>' + (have[tp.id] ? 'In your plan' : tp.s.length + ' steps' + (fit ? ' &middot; suggested for you' : '')) + '</small></button>';
   }).join('');
 }
-function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plRenderAdd(); }
+function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plCloudQueue(); plRenderAdd(); }
 // Sharing: the link carries a copy of the project. Helpers mark steps and send their link back.
 function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
@@ -3794,7 +3931,7 @@ function plCalId(v) {
 function plCalSave() {
   var id = plCalId(document.getElementById('pl-cal-id').value), nm = document.getElementById('pl-cal-name').value.trim(), msg = document.getElementById('pl-cal-msg');
   if (!id) { msg.textContent = 'That does not look like a calendar ID. In Google Calendar open the calendar\'s Settings, then Integrate calendar, and copy the Calendar ID.'; return; }
-  try { localStorage.setItem(PL_CAL, JSON.stringify({ id: id, n: nm.slice(0, 60) || 'Our care calendar' })); } catch (e) {}
+  try { localStorage.setItem(PL_CAL, JSON.stringify({ id: id, n: nm.slice(0, 60) || 'Our care calendar' })); } catch (e) {} plCloudQueue();
   plCalRender();
 }
 function plCalForget() { try { localStorage.removeItem(PL_CAL); } catch (e) {} plCalRender(); }

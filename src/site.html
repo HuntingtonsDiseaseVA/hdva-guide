@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Virginia Resource Guide for Huntington's Disease"/>
 <meta name="twitter:description" content="HD care centers, caregiver resources, veteran services, and community support across Virginia."/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://geocoding.geo.census.gov https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://geocoding.geo.census.gov https://gc.zgo.at https://www.gstatic.com https://apis.google.com https://www.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
 <meta name="twitter:image" content="https://huntingtonsdiseaseva.github.io/hdva-guide/logo.jpeg"/>
 <script data-goatcounter="https://hdvaguide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="manifest" href="manifest.webmanifest"/>
@@ -1111,6 +1111,23 @@ body.on-picks .cart-pill{display:none !important}
 .pl-hero{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:24px;padding:24px;margin:8px 0 16px}
 .pl-hero h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,4vw,36px);margin:4px 0 8px;color:#fff}
 .pl-hero p{margin:0;color:#F1EAF9;font-size:16.5px;max-width:720px}
+.pl-acct{margin-top:14px;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.pl-hero p.pl-acct-st{font-size:15px;margin:0 0 8px}
+.pl-acct-btn{background:#fff;color:#2A1B3D;border:0;border-radius:999px;padding:10px 16px;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.pl-acct-btn:hover{background:#F1EAF9}
+.pl-acct-box{background:#fff;color:#2A1B3D;border-radius:16px;padding:16px;margin-top:10px;max-width:520px}
+.pl-hero .pl-acct-box p{color:#3D2E52}
+.pl-g-btn{display:flex;align-items:center;gap:10px;justify-content:center;width:100%;background:#fff;border:1.5px solid #8C7BA3;border-radius:12px;padding:11px 14px;font:600 16px/1.2 inherit;font-family:inherit;color:#1F1F1F;cursor:pointer;min-height:48px}
+.pl-g-btn:hover{background:#F6F2FB}
+.pl-hero .pl-acct-box p.pl-acct-or{text-align:center;font-size:14.5px;margin:12px 0 8px}
+.pl-acct-row{display:flex;gap:8px;flex-wrap:wrap}
+.pl-acct-row input{flex:1 1 200px;min-width:0;min-height:44px;border:1.5px solid #8C7BA3;border-radius:12px;padding:8px 12px;font:16px inherit;font-family:inherit}
+.pl-hero .pl-acct-box p.pl-acct-msg{font-size:15px;margin:8px 0 0;font-weight:600}
+.pl-hero .pl-acct-box p.pl-acct-fine{font-size:13.5px;margin:10px 0 0}
+.pl-hero .pl-acct-box a{color:#5B2A86}
+.pl-acct-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pl-acct-in .lnk{color:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pl-kicker{display:inline-block;background:#FFD45C;color:#2A1B3D;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .pl-ask{background:#fff;border:2px solid #D9C8EE;border-radius:20px;padding:16px;margin:0 0 18px}
 .pl-ask-label{display:block;font-weight:700;font-size:16.5px;color:#2A1B3D;margin-bottom:8px}
@@ -3508,7 +3525,18 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div>
         
         <h2 id="pl-hello">My HD Plan</h2>
-        <p>One step at a time. Saved only on this device.</p>
+        <p>One step at a time.</p>
+      </div>
+      <div class="pl-acct" id="pl-acct" aria-live="polite">
+        <p id="pl-acct-status" class="pl-acct-st">Saved only on this device.</p>
+        <button type="button" class="pl-acct-btn" id="pl-acct-open" aria-expanded="false" aria-controls="pl-acct-box" onclick="plAcctToggle()">Sign in to use your plan on any device</button>
+        <div id="pl-acct-box" class="pl-acct-box" hidden>
+          <button type="button" class="pl-g-btn" onclick="plAcctGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+          <p class="pl-acct-or">or get a sign-in link by email (no password)</p>
+          <div class="pl-acct-row"><label for="pl-acct-email" class="sr-only">Email address</label><input id="pl-acct-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="button" class="btn-plum" onclick="plAcctEmail()">Email me a link</button></div>
+          <p id="pl-acct-msg" class="pl-acct-msg" role="status"></p>
+          <p class="pl-acct-fine">Your plan is kept in HDVA's private Google Firebase account so you can open it on your phone, tablet or computer. Only you can open it when signed in. Plans you share with helpers still go by link. <a href="/privacy.html#plan">Privacy</a></p>
+        </div>
       </div>
     </div>
 
@@ -3583,12 +3611,12 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       </div>
       <div class="pl-box">
         <h3>Keep your plan safe</h3>
-        <p>Your plan is saved only on this device. Save a backup file, or move it to a new phone or computer.</p>
+        <p>Sign in at the top of this page and your plan follows you to any phone or computer. You can also save a backup file.</p>
         <div class="pl-row"><button type="button" class="btn-line" onclick="plExport()">Save a backup file</button><label class="btn-line pk-file">Restore from a backup<input type="file" accept="application/json,.json" onchange="plImport(this)"></label></div>
         <p id="pl-bk-msg" class="pl-muted" role="status"></p>
       </div>
     </section>
-    <p class="mini-note">Your plan stays on this device. The "Help me" box and the to-do list writer send your words to an AI service to write a reply; do not include Social Security, bank or other private numbers. Not medical or legal advice.</p>
+    <p class="mini-note">Your plan stays on this device unless you sign in; then it is also kept in your private HDVA account so it follows you. The "Help me" box and the to-do list writer send your words to an AI service to write a reply; do not include Social Security, bank or other private numbers. Not medical or legal advice.</p>
   </div>
 
   <div id="pane-watch" class="pane">
@@ -7640,7 +7668,144 @@ var PL_TPL = [
 ];
 function plId() { return Math.random().toString(36).slice(2, 9); }
 function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
-function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} }
+function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} plCloudQueue(); }
+// ── ACCOUNT SYNC: optional sign-in (Google or email link) keeps the plan in Firebase so it follows the person ──
+var PL_FB = { apiKey: 'AIzaSyDarxhc4XQcFOJfWbOaercFZ1rKkO9YeMI', authDomain: 'hdva-guide.firebaseapp.com', projectId: 'hdva-guide', storageBucket: 'hdva-guide.firebasestorage.app', messagingSenderId: '503510751137', appId: '1:503510751137:web:1579bb0ae4ab2b25ce9de0' };
+var PL_FB_V = '10.14.1', PL_ACCT = 'hdva_plan_acct', PL_EMAIL = 'hdva_plan_email';
+var plFb = { ready: null, user: null, unsub: null, t: null, last: '' };
+function plLS(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+function plLoadScript(src) { return new Promise(function(ok, no) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
+function plFbLoad() {
+  if (plFb.ready) return plFb.ready;
+  var b = 'https://www.gstatic.com/firebasejs/' + PL_FB_V + '/firebase-';
+  plFb.ready = plLoadScript(b + 'app-compat.js').then(function() { return Promise.all([plLoadScript(b + 'auth-compat.js'), plLoadScript(b + 'firestore-compat.js')]); }).then(function() {
+    if (!firebase.apps.length) firebase.initializeApp(PL_FB);
+    firebase.auth().onAuthStateChanged(plAcctChanged);
+    return firebase;
+  });
+  plFb.ready.catch(function() { plFb.ready = null; plAcctMsg('Could not reach the sign-in service. Check your internet and try again.'); });
+  return plFb.ready;
+}
+function plAcctMsg(t) { var m = document.getElementById('pl-acct-msg'); if (m) m.textContent = t; }
+function plAcctToggle(open) {
+  var b = document.getElementById('pl-acct-box'), o = document.getElementById('pl-acct-open'); if (!b) return;
+  b.hidden = open === undefined ? !b.hidden : !open; if (o) o.setAttribute('aria-expanded', String(!b.hidden));
+  if (!b.hidden) { plFbLoad(); var e = document.getElementById('pl-acct-email'); var saved = plLS(PL_EMAIL); if (e && saved && !e.value) e.value = saved; }
+}
+function plAcctGoogle() {
+  plAcctMsg('Opening Google...');
+  plFbLoad().then(function(fb) {
+    var pv = new fb.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' });
+    return fb.auth().signInWithPopup(pv).catch(function(e) {
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return fb.auth().signInWithRedirect(pv);
+      throw e;
+    });
+  }).catch(function(e) { plAcctMsg(e && e.code === 'auth/popup-closed-by-user' ? 'Sign-in was closed. Try again when you are ready.' : 'Sign-in did not work. Try again, or use the email link.'); });
+}
+function plAcctEmail() {
+  var e = (document.getElementById('pl-acct-email').value || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { plAcctMsg('Please type your email address.'); return; }
+  plAcctMsg('Sending...');
+  plFbLoad().then(function(fb) {
+    return fb.auth().sendSignInLinkToEmail(e, { url: location.origin + '/my-plan', handleCodeInApp: true });
+  }).then(function() { plLS(PL_EMAIL, e); plAcctMsg('Check your email for a sign-in link from HDVA Guide and tap it on this device. It may take a minute; check spam too.'); })
+    .catch(function() { plAcctMsg('We could not send the link. Check the address and try again.'); });
+}
+function plAcctFinishLink() {
+  plFbLoad().then(function(fb) {
+    var a = fb.auth(); if (!a.isSignInWithEmailLink(location.href)) return;
+    var e = plLS(PL_EMAIL);
+    if (!e) e = window.prompt('To finish signing in, type the email address you used:') || '';
+    if (!e) return;
+    return a.signInWithEmailLink(e.trim(), location.href).then(function() { try { history.replaceState(null, '', location.pathname + (location.hash || '')); } catch (x) {} });
+  }).catch(function() { plAcctToggle(true); plAcctMsg('That sign-in link expired or was already used. Send a new one.'); });
+}
+function plAcctRender() {
+  var st = document.getElementById('pl-acct-status'), o = document.getElementById('pl-acct-open'), box = document.getElementById('pl-acct-box'); if (!st) return;
+  var u = plFb.user;
+  if (u) {
+    st.innerHTML = '<span class="pl-acct-in"><span>&#10003; Saved to your account (' + escHtml(u.email || u.displayName || 'signed in') + '). Open it on any device.</span><button type="button" class="lnk" onclick="plAcctSignOut()">Sign out</button></span>';
+    if (o) o.hidden = true; if (box) box.hidden = true;
+  } else {
+    st.textContent = 'Saved only on this device.'; if (o) { o.hidden = false; o.setAttribute('aria-expanded', 'false'); }
+  }
+}
+function plAcctPayload(d) {
+  d = d || plLoad();
+  return JSON.stringify({ p: d.p, m: d.m, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
+}
+function plMergePlans(a, b) {
+  // a = cloud, b = this device. Keep every project and step from both; a step done on either side stays done.
+  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice() };
+  (b.p || []).forEach(function(lp) {
+    var cp = out.p.filter(function(x) { return x.id === lp.id; })[0];
+    if (!cp) { out.p.push(lp); return; }
+    (lp.s || []).forEach(function(ls) {
+      var cs = (cp.s || []).filter(function(x) { return x.id === ls.id; })[0];
+      if (!cs) cp.s.push(ls); else if (ls.done && !cs.done) cs.done = true;
+    });
+    if (lp.pn && lp.pn !== cp.pn && (cp.pn || '').indexOf(lp.pn) < 0) cp.pn = (cp.pn ? cp.pn + '\n\n' : '') + lp.pn;
+    if (Array.isArray(lp.log)) { cp.log = cp.log || []; lp.log.forEach(function(l) { if (!cp.log.some(function(x) { return JSON.stringify(x) === JSON.stringify(l); })) cp.log.push(l); }); }
+  });
+  (b.m || []).forEach(function(lm) { if (!out.m.some(function(x) { return x.id === lm.id; })) out.m.push(lm); });
+  return out;
+}
+function plApplyRemote(o) {
+  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [] })); } catch (e) {}
+  if (o.cal) plLS('hdva_plan_cal_v1', o.cal); if (o.role) plLS(PL_ROLE, o.role);
+  if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
+}
+function plAcctChanged(u) {
+  plFb.user = u || null;
+  if (plFb.unsub) { plFb.unsub(); plFb.unsub = null; }
+  plAcctRender();
+  if (!u) return;
+  plLS(PL_ACCT, '1'); plLS(PL_EMAIL, null);
+  var ref = firebase.firestore().collection('users').doc(u.uid), first = true;
+  plFb.unsub = ref.onSnapshot(function(snap) {
+    var data = snap.exists ? snap.data() : null, remote = null;
+    try { remote = data && data.plan ? JSON.parse(data.plan) : null; } catch (e) {}
+    if (first) {
+      first = false;
+      var local = plLoad();
+      if (!remote) { plCloudPush(true); return; }
+      var merged = local.p.length || local.m.length ? plMergePlans(remote, local) : remote;
+      plApplyRemote(Object.assign({}, remote, merged));
+      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m)) plCloudPush(true);
+      else plFb.last = data.plan;
+      return;
+    }
+    if (snap.metadata.hasPendingWrites || !data || data.plan === plFb.last) return;
+    plFb.last = data.plan; if (remote) plApplyRemote(remote);
+  }, function() { plAcctMsg('Could not reach your saved plan. Your changes are still saved on this device.'); });
+}
+function plCloudQueue() {
+  if (!plFb.user) return;
+  clearTimeout(plFb.t); plFb.t = setTimeout(function() { plCloudPush(); }, 1200);
+}
+function plCloudPush() {
+  if (!plFb.user || typeof firebase === 'undefined') return;
+  var body = plAcctPayload(); if (body === plFb.last) return;
+  if (body.length > 880000) { plAcctMsg('Your plan is too large to save to your account. Remove some old call notes.'); return; }
+  plFb.last = body;
+  return firebase.firestore().collection('users').doc(plFb.user.uid).set({ plan: body, updated: firebase.firestore.FieldValue.serverTimestamp(), v: 1 }).catch(function() {});
+}
+function plAcctSignOut(step) {
+  var st = document.getElementById('pl-acct-status');
+  if (!step) {
+    st.innerHTML = '<span class="pl-acct-in"><span>Sign out. Your plan stays safe in your account.</span><button type="button" class="pl-acct-btn" onclick="plAcctSignOut(\'keep\')">Sign out, keep it on this device</button><button type="button" class="pl-acct-btn" onclick="plAcctSignOut(\'wipe\')">Sign out and remove it from this device</button><button type="button" class="lnk" onclick="plAcctRender()">Cancel</button></span>';
+    return;
+  }
+  clearTimeout(plFb.t);
+  Promise.resolve(plCloudPush()).catch(function() {}).then(function() { plLS(PL_ACCT, null); return firebase.auth().signOut(); }).then(function() {
+    if (step === 'wipe') { plLS(PL_KEY, null); plLS('hdva_plan_cal_v1', null); plLS('hdva_plan_for', null); plRender(); try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
+  });
+}
+(function plAcctBoot() {
+  var link = /[?&]oobCode=/.test(location.search) && /[?&]mode=signIn/.test(location.search);
+  if (link) { plAcctFinishLink(); return; }
+  if (plLS(PL_ACCT) === '1') plFbLoad();
+})();
 function plLink(href, text) {
   if (!href) return escHtml(text);
   var ext = /^https?:/.test(href);
@@ -7783,7 +7948,7 @@ function plRenderAdd() {
     return '<button type="button" class="pl-tpl' + (fit ? ' fit' : '') + '" onclick="plAddTemplate(\'' + tp.id + '\')"' + (have[tp.id] ? ' aria-describedby="pl-have"' : '') + '><span aria-hidden="true">' + tp.icon + '</span><b>' + escHtml(tp.t) + '</b><small>' + (have[tp.id] ? 'In your plan' : tp.s.length + ' steps' + (fit ? ' &middot; suggested for you' : '')) + '</small></button>';
   }).join('');
 }
-function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plRenderAdd(); }
+function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plCloudQueue(); plRenderAdd(); }
 // Sharing: the link carries a copy of the project. Helpers mark steps and send their link back.
 function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
@@ -8002,7 +8167,7 @@ function plCalId(v) {
 function plCalSave() {
   var id = plCalId(document.getElementById('pl-cal-id').value), nm = document.getElementById('pl-cal-name').value.trim(), msg = document.getElementById('pl-cal-msg');
   if (!id) { msg.textContent = 'That does not look like a calendar ID. In Google Calendar open the calendar\'s Settings, then Integrate calendar, and copy the Calendar ID.'; return; }
-  try { localStorage.setItem(PL_CAL, JSON.stringify({ id: id, n: nm.slice(0, 60) || 'Our care calendar' })); } catch (e) {}
+  try { localStorage.setItem(PL_CAL, JSON.stringify({ id: id, n: nm.slice(0, 60) || 'Our care calendar' })); } catch (e) {} plCloudQueue();
   plCalRender();
 }
 function plCalForget() { try { localStorage.removeItem(PL_CAL); } catch (e) {} plCalRender(); }
