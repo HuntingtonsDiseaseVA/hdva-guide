@@ -2179,6 +2179,7 @@ function appendLoadingDots() {
 }
 
 var AI_MODEL = 'claude-sonnet-5-5';
+function aiText(j) { return ((j && j.content) || []).filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join('\n').trim(); }
 async function sendMessage() {
   const input = document.getElementById('ai-input');
   const text = input.value.trim();
@@ -2208,7 +2209,7 @@ async function sendMessage() {
     try { data = JSON.parse(rawText); }
     catch(pe) { throw new Error('Bad response: ' + rawText.substring(0, 200)); }
     if (data.error) throw new Error(JSON.stringify(data.error));
-    const reply = data.content?.[0]?.text || 'Sorry, I could not generate a response. Please try again.';
+    const reply = aiText(data) || 'Sorry, I could not generate a response. Please try again.';
 
     document.getElementById('ai-loading')?.remove();
     appendMessage('assistant', reply);
@@ -3562,7 +3563,7 @@ function plRecToggle() {
 }
 function plAI(system, user, maxTok) {
   return fetch(PROXY_BASE + '/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTok || 900, system: system, messages: [{ role: 'user', content: user }] }) })
-    .then(function(r) { return r.json(); }).then(function(j) { if (j.error) throw new Error('ai'); return (j.content && j.content[0] && j.content[0].text) || ''; });
+    .then(function(r) { return r.json(); }).then(function(j) { if (j.error) throw new Error('ai'); return aiText(j); });
 }
 function plJSON(txt) { var m = String(txt).match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch (e) { return null; } }
 var PL_SYS = 'You help people affected by Huntington\'s disease in Virginia organize their lives. Write at a 6th grade reading level, warm and calm, short sentences, no em dashes. Never give medical or legal advice; suggest asking their HD clinic, social worker or a lawyer. Reply ONLY with JSON: {"reply": "2 to 4 short sentences", "project": "short project name or empty", "steps": ["up to 6 short action steps, each starting with a verb"]}. The website hdvaguide.org has sections you can mention by name: Start Here, HD Clinics, SSDI, Medicare and Medicaid, Veterans, Legal and Financial Planning, Long-Term Care, Caregiving and In-Home Care, Clinical Trials, Guides for the hard parts.';
