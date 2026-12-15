@@ -667,6 +667,7 @@ function switchTab(id, btn) {
   if (id === 'picks') { renderPicks(); }
   if (id === 'watch') { renderVideos(); }
   if (id === 'events') { renderEvVideos(); }
+  if (id === 'plan') { plRender(); }
   document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
@@ -2658,13 +2659,13 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#plan':'plan', '#my-plan':'plan', '#myplan':'plan', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'caregivers':'#caregivers'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'plan':'#plan', 'caregivers':'#caregivers'
 };
 
 function switchTabByHash(hash) {
@@ -2702,6 +2703,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['plan', 'My HD Plan', 'Save your projects, check off steps, record calls and get a to-do list', 'my plan dashboard project to do todo task checklist goal record call notes transcribe meeting schedule reminder helper family collaborate track progress'],
   ['caregivers', 'Caregiving & in-home care', 'Help at home, getting paid to care for family, respite and HD caregiver groups', 'in-home home care aide aides personal care home health pace consumer directed employer of record fiscal agent ppl cdcn paid family caregiver spouse paid caregiver caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
   ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
@@ -3397,6 +3399,261 @@ function renderVideos() {
     }).catch(function() {});
   })).then(function() { erLS(V_META, known); });
 }
+
+// ── MY HD PLAN: projects, steps, calls and notes, helpers (saved on this device) ──
+var PL_KEY = 'hdva_plan_v1', PL_ROLE = 'hdva_plan_role_v1';
+var PL_ROLES = [['living', 'Living with HD'], ['caregiver', 'Caregiver or spouse'], ['family', 'Family member or at risk'], ['clinician', 'Clinician or professional'], ['friend', 'Friend or helper']];
+var PL_TPL = [
+  { id: 'start', icon: '&#127793;', t: 'First weeks after a diagnosis', for: 'living caregiver family', s: [
+    ['Find an HD specialty clinic and book a first visit', '#clinics'], ['Make an emergency card that says you have HD', '#start'], ['Write down questions for the first visit', ''], ['Tell one trusted person what is going on', ''], ['Learn the basics: read Start Here', '#start']] },
+  { id: 'ssdi', icon: '&#128176;', t: 'Apply for Social Security disability (SSDI or SSI)', for: 'living caregiver', s: [
+    ['Read the short version of SSDI and SSI', '#ssdi'], ['Ask the HD doctor for a letter about how HD affects work', ''], ['Gather work history and medical records', ''], ['Apply online at ssa.gov or call 1-800-772-1213', '#ssdi'], ['Book a free call with Ask Allison (HDSA benefits expert)', 'https://calendly.com/aebartlett/disability-phone-consultation'], ['Write down your claim number and follow-up dates', '']] },
+  { id: 'home', icon: '&#127968;', t: 'Get help at home (Medicaid CCC Plus waiver)', for: 'caregiver living family', s: [
+    ['Read Care at home: every option', '#g-inhome'], ['Apply for Medicaid on CommonHelp if not covered', 'https://commonhelp.virginia.gov/'], ['Call local Social Services and ask for a long-term care screening', ''], ['Pick a Medicaid health plan and meet the care coordinator', ''], ['Ask for personal care hours, respite, equipment and home changes', '#g-inhome']] },
+  { id: 'paid', icon: '&#129309;', t: 'Become a paid family caregiver', for: 'caregiver family', s: [
+    ['Read Get paid to care for family', '#g-paid'], ['Get the person on the CCC Plus waiver', '#g-inhome'], ['Choose consumer-directed care with the services facilitator', ''], ['Enroll with the payroll company (PPL, CDCN or Aces$)', '#g-paid'], ['Finish hiring paperwork and background check', ''], ['Set up the time-tracking (EVV) app', '']] },
+  { id: 'respite', icon: '&#9749;', t: 'Plan a break for the caregiver (respite)', for: 'caregiver', s: [
+    ['Read Respite: get a break', '#g-respite'], ['Apply for the Virginia respite voucher', 'https://www.vda.virginia.gov/vlrv.htm'], ['Find an adult day program nearby', '#g-respite'], ['Ask two people who could cover a few hours', '']] },
+  { id: 'trial', icon: '&#128300;', t: 'Look into a clinical trial', for: 'living family clinician', s: [
+    ['Read 2026 research in plain words', '#ev-research'], ['See trials recruiting near Virginia', '#trials'], ['Ask the HD neurologist which trials fit', '#clinics'], ['Contact the trial site coordinator', '#clinics'], ['Plan travel and who will come along', ''], ['Join Enroll-HD to be contacted about studies', 'https://www.enroll-hd.org/']] },
+  { id: 'va', icon: '&#127482;&#127480;', t: 'VA benefits for a veteran with HD', for: 'living caregiver', s: [
+    ['Read the veterans roadmap', '#veterans'], ['Find a VA-accredited representative (VSO)', '#veterans'], ['File or update the disability claim', '#veterans'], ['Ask about the caregiver program (PCAFC) and Aid and Attendance', '#g-paid'], ['Ask for Home Based Primary Care', '#g-inhome']] },
+  { id: 'legal', icon: '&#128221;', t: 'Legal and money planning', for: 'living caregiver family', s: [
+    ['Read Legal and Financial Planning', '#planning'], ['Make a power of attorney and health care directive', '#planning'], ['Look at an ABLE account', '#planning'], ['Meet with an elder law attorney', '#planning']] },
+  { id: 'testing', icon: '&#129516;', t: 'Thinking about gene testing', for: 'family', s: [
+    ['Read Deciding about gene testing', '#g-testing'], ['Look at life, disability and long-term care insurance first', '#g-testing'], ['Book a genetic counselor', '#clinics'], ['Choose a support person for results day', '']] },
+  { id: 'driving', icon: '&#128663;', t: 'Driving safety check', for: 'living caregiver', s: [
+    ['Read Driving and HD', '#g-driving'], ['Book a driving evaluation', '#g-driving'], ['Plan other ways to get around', '#resources']] },
+  { id: 'care-team', icon: '&#129658;', t: 'Support a patient with HD (for clinicians)', for: 'clinician', s: [
+    ['Share the emergency card and this site with the family', '#start'], ['Refer to an HD Center of Excellence', '#clinics'], ['Connect the family with a social worker and caregiver help', '#caregivers'], ['Share trial options', '#trials']] },
+  { id: 'helper', icon: '&#128155;', t: 'Help a friend or family member with HD', for: 'friend family', s: [
+    ['Ask what would help most this month', ''], ['Offer one regular task (rides, meals or a weekly visit)', ''], ['Learn the basics of HD', '#start'], ['Give the caregiver a few hours off', '#g-respite']] }
+];
+function plId() { return Math.random().toString(36).slice(2, 9); }
+function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
+function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} }
+function plLink(href, text) {
+  if (!href) return escHtml(text);
+  var ext = /^https?:/.test(href);
+  return '<a href="' + escHtml(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(text) + '</a>';
+}
+function plTab(k) {
+  ['projects', 'meetings', 'add', 'team'].forEach(function(x) {
+    var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
+    if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
+  });
+  if (k === 'add') plRenderAdd();
+}
+function plAddTemplate(id) {
+  var tp = PL_TPL.filter(function(x) { return x.id === id; })[0]; if (!tp) return;
+  var d = plLoad();
+  if (d.p.some(function(p) { return p.src === id; })) { plTab('projects'); plRender(); return; }
+  d.p.unshift({ id: plId(), src: id, icon: tp.icon, t: tp.t, c: Date.now(), s: tp.s.map(function(s) { return { id: plId(), t: s[0], h: s[1], done: false, due: '', who: '' }; }) });
+  plSave(d); plTab('projects'); plRender();
+  var f = document.querySelector('#pl-projects .pl-proj'); if (f) sparkle(f);
+}
+function plNewProject() {
+  var i = document.getElementById('pl-new-title'), t = i.value.trim(); if (!t) { i.focus(); return; }
+  var d = plLoad(); d.p.unshift({ id: plId(), icon: '&#11088;', t: t.slice(0, 90), c: Date.now(), s: [] }); plSave(d); i.value = ''; plTab('projects'); plRender();
+}
+function plFind(d, pid) { return d.p.filter(function(p) { return p.id === pid; })[0]; }
+function plToggle(pid, sid) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.forEach(function(s) { if (s.id === sid) { s.done = !s.done; s.doneAt = s.done ? Date.now() : 0; } }); plSave(d); plRender(); }
+function plEdit(pid, sid, field, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.forEach(function(s) { if (s.id === sid) s[field] = String(v).slice(0, 120); }); plSave(d); plRenderToday(); }
+function plAddStep(pid) {
+  var i = document.getElementById('pl-add-' + pid), t = i.value.trim(); if (!t) { i.focus(); return; }
+  var d = plLoad(), p = plFind(d, pid); p.s.push({ id: plId(), t: t.slice(0, 140), h: '', done: false, due: '', who: '' }); plSave(d); plRender();
+  var n = document.getElementById('pl-add-' + pid); if (n) n.focus();
+}
+function plDelStep(pid, sid) { var d = plLoad(), p = plFind(d, pid); p.s = p.s.filter(function(s) { return s.id !== sid; }); plSave(d); plRender(); }
+function plDelProject(pid) { var d = plLoad(), p = plFind(d, pid); if (!p || !window.confirm('Remove "' + p.t + '" from your plan?')) return; d.p = d.p.filter(function(x) { return x.id !== pid; }); plSave(d); plRender(); }
+function plProgress(p) { var n = p.s.length, k = p.s.filter(function(s) { return s.done; }).length; return [k, n, n ? Math.round(k * 100 / n) : 0]; }
+function plRenderToday() {
+  var d = plLoad(), el = document.getElementById('pl-today'); if (!el) return;
+  if (!d.p.length) { el.innerHTML = ''; return; }
+  var next = [], today = new Date().toISOString().slice(0, 10);
+  d.p.forEach(function(p) { var s = p.s.filter(function(x) { return !x.done; })[0]; if (s) next.push([p, s]); });
+  next.sort(function(a, b) { return (a[1].due || '9999') < (b[1].due || '9999') ? -1 : 1; });
+  var up = d.m.filter(function(m) { return m.when && m.when.slice(0, 10) >= today; }).sort(function(a, b) { return a.when < b.when ? -1 : 1; })[0];
+  el.innerHTML = '<div class="pl-today"><h3>Your next steps</h3>' + (next.length ? '<ul>' + next.slice(0, 3).map(function(n) {
+    return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n[1].t) + '" onclick="plToggle(\'' + n[0].id + '\',\'' + n[1].id + '\')"></button><span>' + plLink(n[1].h, n[1].t) + '<small>' + n[0].icon + ' ' + escHtml(n[0].t) + (n[1].due ? ' &middot; due ' + escHtml(n[1].due) : '') + (n[1].who ? ' &middot; ' + escHtml(n[1].who) : '') + '</small></span></li>';
+  }).join('') + '</ul>' : '<p>Everything is checked off. Nice work.</p>') +
+    (up ? '<p class="pl-next-call"><b>Coming up:</b> ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</p>' : '') + '</div>';
+}
+function plRender() {
+  var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
+  try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello'); if (h && r) h.textContent = 'Welcome back'; } catch (e) {}
+  plRenderToday();
+  if (!d.p.length) {
+    el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
+  } else {
+    el.innerHTML = d.p.map(function(p) {
+      var pr = plProgress(p);
+      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt"><b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done</small></span></summary>' +
+        '<ul class="pl-steps">' + p.s.map(function(s) {
+          return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
+            '<div class="pl-st"><span>' + plLink(s.h, s.t) + '</span>' + (s.due || s.who ? '<small class="pl-sm">' + (s.due ? 'Due ' + escHtml(s.due) : '') + (s.due && s.who ? ' &middot; ' : '') + (s.who ? escHtml(s.who) : '') + '</small>' : '') + '<button type="button" class="pl-more" aria-expanded="false" onclick="var m=this.nextElementSibling;m.hidden=!m.hidden;this.setAttribute(\'aria-expanded\',String(!m.hidden))">' + (s.due || s.who ? 'Change' : 'Add a date or helper') + '</button><div class="pl-meta" hidden><label>Due<input type="date" value="' + escHtml(s.due) + '" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'due\',this.value)"></label><label>Who<input value="' + escHtml(s.who) + '" placeholder="Me" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'who\',this.value)"></label><button type="button" class="lnk" onclick="plDelStep(\'' + p.id + '\',\'' + s.id + '\')" aria-label="Remove step: ' + escHtml(s.t) + '">Remove</button></div></div></li>';
+        }).join('') + '</ul>' +
+        '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
+        '<div class="pl-acts"><button type="button" class="btn-line" onclick="plShare(\'' + p.id + '\')">Share with a helper</button><button type="button" class="lnk" onclick="plDelProject(\'' + p.id + '\')">Remove project</button></div></details>';
+    }).join('');
+  }
+  plRenderMeetings();
+}
+function plRenderAdd() {
+  var role = ''; try { role = localStorage.getItem(PL_ROLE) || ''; } catch (e) {}
+  document.getElementById('pl-roles').innerHTML = '<span class="pl-muted">I am:</span>' + PL_ROLES.map(function(r) { return '<button type="button" class="pl-role' + (role === r[0] ? ' on' : '') + '" aria-pressed="' + (role === r[0]) + '" onclick="plSetRole(\'' + r[0] + '\')">' + r[1] + '</button>'; }).join('');
+  var d = plLoad(), have = {}; d.p.forEach(function(p) { if (p.src) have[p.src] = 1; });
+  var list = PL_TPL.slice().sort(function(a, b) { return (role && b.for.indexOf(role) > -1 ? 1 : 0) - (role && a.for.indexOf(role) > -1 ? 1 : 0); });
+  document.getElementById('pl-tpls').innerHTML = list.map(function(tp) {
+    var fit = role && tp.for.indexOf(role) > -1;
+    return '<button type="button" class="pl-tpl' + (fit ? ' fit' : '') + '" onclick="plAddTemplate(\'' + tp.id + '\')"' + (have[tp.id] ? ' aria-describedby="pl-have"' : '') + '><span aria-hidden="true">' + tp.icon + '</span><b>' + escHtml(tp.t) + '</b><small>' + (have[tp.id] ? 'In your plan' : tp.s.length + ' steps' + (fit ? ' &middot; suggested for you' : '')) + '</small></button>';
+  }).join('');
+}
+function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plRenderAdd(); }
+// Sharing: the link carries a copy of the project. Helpers mark steps and send their link back.
+function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+function plShare(pid) {
+  var p = plFind(plLoad(), pid); if (!p) return;
+  var link = location.origin + location.pathname + '?plan=' + plEncode({ id: p.id, t: p.t, icon: p.icon, s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, done: s.done, due: s.due, who: s.who }; }) }) + '#plan';
+  var text = 'Can you help with "' + p.t + '"? Here are the steps. Mark what you can do: ' + link;
+  if (navigator.share) { navigator.share({ title: p.t, text: text }).catch(function() {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { alert('Link copied. Paste it into a text or email to your helper.'); }, function() { prompt('Copy this link:', link); });
+  else prompt('Copy this link:', link);
+}
+function plOpenShared() {
+  try {
+    var q = new URLSearchParams(location.search).get('plan'); if (!q) return;
+    var o = plDecode(q); if (!o || !Array.isArray(o.s)) return;
+    history.replaceState(null, '', location.pathname + '#plan');
+    var d = plLoad(), mine = plFind(d, o.id);
+    if (mine) {
+      o.s.forEach(function(s) { mine.s.forEach(function(m) { if (m.id === s.id) { if (s.done) m.done = true; if (s.who && !m.who) m.who = String(s.who).slice(0, 60); if (s.due && !m.due) m.due = String(s.due).slice(0, 10); } }); });
+      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('Updates from your helper were added to "' + mine.t + '".'); }, 300);
+    } else {
+      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), s: o.s.slice(0, 40).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 140), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
+      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('This project was shared with you. Check off what you do, then tap "Share with a helper" to send it back.'); }, 300);
+    }
+  } catch (e) {}
+}
+// Voice: dictation with the browser's own speech recognition.
+var plRecog = null;
+function plSpeechOk() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function plDictate(id, btn) {
+  if (!plSpeechOk()) { alert('Talking works in Chrome, Edge and Safari. You can also use the microphone on your phone keyboard.'); document.getElementById(id).focus(); return; }
+  if (plRecog) { plRecog.stop(); return; }
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R(), el = document.getElementById(id), base = el.value ? el.value + ' ' : '';
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = false;
+  r.onresult = function(e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; el.value = base + t; };
+  r.onend = function() { plRecog = null; btn.classList.remove('on'); btn.setAttribute('aria-label', 'Talk instead of typing'); };
+  plRecog = r; btn.classList.add('on'); btn.setAttribute('aria-label', 'Stop listening'); r.start();
+}
+var plRec = null, plRecFinal = '';
+function plRecToggle() {
+  var btn = document.getElementById('pl-rec-btn'), st = document.getElementById('pl-rec-status'), box = document.getElementById('pl-rec-text');
+  if (plRec) { plRec.keep = false; plRec.stop(); return; }
+  if (!plSpeechOk()) { st.textContent = 'Live transcription works in Chrome, Edge and Safari. You can type or paste notes instead.'; return; }
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R();
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.keep = true; plRecFinal = box.value ? box.value.trim() + ' ' : '';
+  r.onresult = function(e) { var interim = ''; for (var i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) plRecFinal += e.results[i][0].transcript.trim() + ' '; else interim += e.results[i][0].transcript; } box.value = plRecFinal + interim; box.scrollTop = box.scrollHeight; };
+  r.onerror = function(e) { if (e.error === 'not-allowed') { st.textContent = 'Please allow the microphone, then try again.'; r.keep = false; } };
+  r.onend = function() { if (r.keep) { try { r.start(); return; } catch (x) {} } plRec = null; btn.textContent = 'Start recording'; btn.classList.remove('rec'); st.textContent = box.value.trim() ? 'Stopped. Tap "Turn these notes into a to-do list."' : ''; };
+  plRec = r; btn.textContent = 'Stop recording'; btn.classList.add('rec'); st.textContent = 'Listening...'; r.start();
+}
+function plAI(system, user, maxTok) {
+  return fetch(PROXY_BASE + '/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTok || 900, system: system, messages: [{ role: 'user', content: user }] }) })
+    .then(function(r) { return r.json(); }).then(function(j) { if (j.error) throw new Error('ai'); return (j.content && j.content[0] && j.content[0].text) || ''; });
+}
+function plJSON(txt) { var m = String(txt).match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch (e) { return null; } }
+var PL_SYS = 'You help people affected by Huntington\'s disease in Virginia organize their lives. Write at a 6th grade reading level, warm and calm, short sentences, no em dashes. Never give medical or legal advice; suggest asking their HD clinic, social worker or a lawyer. Reply ONLY with JSON: {"reply": "2 to 4 short sentences", "project": "short project name or empty", "steps": ["up to 6 short action steps, each starting with a verb"]}. The website hdvaguide.org has sections you can mention by name: Start Here, HD Clinics, SSDI, Medicare and Medicaid, Veterans, Legal and Financial Planning, Long-Term Care, Caregiving and In-Home Care, Clinical Trials, Guides for the hard parts.';
+var plPending = null;
+function plAsk() {
+  var i = document.getElementById('pl-ask-in'), q = i.value.trim(), out = document.getElementById('pl-ask-out');
+  if (!q) { i.focus(); return; }
+  out.innerHTML = '<p class="pl-muted">Thinking...</p>';
+  plAI(PL_SYS, q.slice(0, 2000)).then(function(t) {
+    var j = plJSON(t) || { reply: t, project: '', steps: [] };
+    plPending = { t: j.project || q.slice(0, 60), s: (j.steps || []).slice(0, 8) };
+    out.innerHTML = '<div class="pl-reply"><p>' + escHtml(j.reply || '') + '</p>' + (plPending.s.length ? '<ol>' + plPending.s.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol><div class="pl-row"><button type="button" class="btn-plum" onclick="plAcceptPending()">Add these steps to my plan</button><button type="button" class="lnk" onclick="document.getElementById(\'pl-ask-out\').innerHTML=\'\'">No thanks</button></div>' : '') + '</div>';
+  }).catch(function() { out.innerHTML = '<p class="pl-muted">Sorry, I could not answer just now. Please try again, or pick a project below.</p>'; });
+}
+function plAcceptPending(meetingId) {
+  if (!plPending || !plPending.s.length) return;
+  var d = plLoad();
+  d.p.unshift({ id: plId(), icon: meetingId ? '&#128222;' : '&#10024;', t: String(plPending.t).slice(0, 90), c: Date.now(), s: plPending.s.map(function(s) { return { id: plId(), t: String(s).slice(0, 140), h: '', done: false, due: '', who: '' }; }) });
+  plSave(d); plPending = null; document.getElementById('pl-ask-out').innerHTML = ''; var ro = document.getElementById('pl-rec-out'); if (ro) ro.innerHTML = '';
+  plTab('projects'); plRender(); var f = document.querySelector('#pl-projects .pl-proj'); if (f) sparkle(f);
+}
+var PL_SYS_NOTES = 'You turn notes or a transcript from a Huntington\'s disease related call or appointment into a summary and a to-do list. Plain words, 6th grade level, no em dashes. Do not add medical advice that was not said. Reply ONLY with JSON: {"summary": "3 to 5 short sentences", "steps": ["each action item, starting with a verb, include who and when if said"], "followup": "next appointment or deadline if mentioned, else empty"}.';
+function plMakeActions() {
+  var txt = document.getElementById('pl-rec-text').value.trim(), out = document.getElementById('pl-rec-out'), title = document.getElementById('pl-rec-title').value.trim() || 'Call notes';
+  if (txt.length < 20) { out.innerHTML = '<p class="pl-muted">Record the call or type a few notes first.</p>'; return; }
+  out.innerHTML = '<p class="pl-muted">Writing your summary and to-do list...</p>';
+  plAI(PL_SYS_NOTES, 'Title: ' + title + '\n\nNotes:\n' + txt.slice(0, 12000), 1200).then(function(t) {
+    var j = plJSON(t) || { summary: t, steps: [] };
+    var d = plLoad(), mid = plId();
+    d.m.unshift({ id: mid, t: title.slice(0, 90), when: new Date().toISOString(), notes: txt.slice(0, 20000), sum: String(j.summary || '').slice(0, 1500), steps: (j.steps || []).slice(0, 12), fu: String(j.followup || '').slice(0, 200) });
+    plSave(d); plRenderMeetings();
+    plPending = { t: title, s: (j.steps || []).slice(0, 12) };
+    out.innerHTML = '<div class="pl-reply"><p><b>Summary:</b> ' + escHtml(j.summary || '') + '</p>' + (j.followup ? '<p><b>Next:</b> ' + escHtml(j.followup) + '</p>' : '') + (plPending.s.length ? '<ol>' + plPending.s.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol><button type="button" class="btn-plum" onclick="plAcceptPending(\'' + mid + '\')">Add these to-dos to my plan</button>' : '') + '<p class="pl-muted">Saved under My calls and notes.</p></div>';
+    document.getElementById('pl-rec-text').value = ''; plRecFinal = '';
+  }).catch(function() {
+    var d = plLoad(); d.m.unshift({ id: plId(), t: title.slice(0, 90), when: new Date().toISOString(), notes: txt.slice(0, 20000), sum: '', steps: [] }); plSave(d); plRenderMeetings();
+    out.innerHTML = '<p class="pl-muted">Your notes are saved, but the to-do list writer is not answering right now. Try again later from My calls and notes.</p>';
+  });
+}
+function plIcsDate(dt) { return dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+function plSchedule() {
+  var t = document.getElementById('pl-m-title').value.trim(), dd = document.getElementById('pl-m-date').value, tt = document.getElementById('pl-m-time').value || '09:00', who = document.getElementById('pl-m-who').value.trim(), qs = document.getElementById('pl-m-q').value.trim(), msg = document.getElementById('pl-m-msg');
+  if (!t || !dd) { msg.textContent = 'Please add what it is and the date.'; return; }
+  var start = new Date(dd + 'T' + tt), end = new Date(start.getTime() + 45 * 60000);
+  var d = plLoad(); d.m.unshift({ id: plId(), t: t.slice(0, 90), when: start.toISOString(), who: who.slice(0, 120), q: qs.slice(0, 1500), notes: '', sum: '', steps: [] }); plSave(d);
+  var details = (who ? 'With: ' + who + '\n' : '') + (qs ? 'Questions:\n' + qs + '\n' : '') + '\nAfter the call, open hdvaguide.org/#plan to record notes and get a to-do list.';
+  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t) + '&dates=' + plIcsDate(start) + '/' + plIcsDate(end) + '&details=' + encodeURIComponent(details);
+  var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//HDVA//My HD Plan//EN\r\nBEGIN:VEVENT\r\nUID:' + plId() + '@hdvaguide.org\r\nDTSTAMP:' + plIcsDate(new Date()) + '\r\nDTSTART:' + plIcsDate(start) + '\r\nDTEND:' + plIcsDate(end) + '\r\nSUMMARY:' + t.replace(/[,;\\]/g, ' ') + '\r\nDESCRIPTION:' + details.replace(/\n/g, '\\n').replace(/[,;]/g, ' ') + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  msg.innerHTML = 'Saved. Add it to your calendar: <a href="' + g + '" target="_blank" rel="noopener">Google Calendar</a> &middot; <a href="' + url + '" download="hd-plan-call.ics">Apple or Outlook</a>';
+  ['pl-m-title', 'pl-m-date', 'pl-m-time', 'pl-m-who', 'pl-m-q'].forEach(function(x) { document.getElementById(x).value = ''; });
+  plRenderMeetings(); plRenderToday();
+}
+function plRenderMeetings() {
+  var d = plLoad(), el = document.getElementById('pl-meetings'); if (!el) return;
+  if (!d.m.length) { el.innerHTML = '<p class="pl-muted">No calls or notes yet.</p>'; return; }
+  el.innerHTML = d.m.map(function(m) {
+    var when = m.when ? new Date(m.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    return '<details class="pl-meet"><summary><b>' + escHtml(m.t) + '</b><small>' + escHtml(when) + (m.who ? ' &middot; ' + escHtml(m.who) : '') + (m.notes ? ' &middot; notes saved' : '') + '</small></summary>' +
+      (m.q ? '<p><b>Questions to ask:</b><br>' + escHtml(m.q).replace(/\n/g, '<br>') + '</p>' : '') + (m.sum ? '<p><b>Summary:</b> ' + escHtml(m.sum) + '</p>' : '') +
+      (m.steps && m.steps.length ? '<p><b>To-dos:</b></p><ol>' + m.steps.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>' : '') +
+      (m.notes ? '<details class="pl-notes"><summary>Full notes</summary><p>' + escHtml(m.notes).replace(/\n/g, '<br>') + '</p></details>' : '') +
+      '<div class="pl-acts"><button type="button" class="btn-line" onclick="plNotesFor(\'' + m.id + '\')">Record or add notes</button><button type="button" class="lnk" onclick="plDelMeet(\'' + m.id + '\')">Remove</button></div></details>';
+  }).join('');
+}
+function plNotesFor(mid) { var m = plLoad().m.filter(function(x) { return x.id === mid; })[0]; if (!m) return; document.getElementById('pl-rec-title').value = m.t; document.getElementById('pl-rec-text').value = m.notes || ''; document.getElementById('pl-rec-title').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function plDelMeet(mid) { if (!window.confirm('Remove this call and its notes?')) return; var d = plLoad(); d.m = d.m.filter(function(x) { return x.id !== mid; }); plSave(d); plRenderMeetings(); plRenderToday(); }
+function plExport() {
+  var blob = new Blob([JSON.stringify(plLoad(), null, 1)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'my-hd-plan-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById('pl-bk-msg').textContent = 'Backup saved to your downloads. Keep it somewhere safe; it may include private notes.';
+}
+function plImport(inp) {
+  var f = inp.files && inp.files[0], msg = document.getElementById('pl-bk-msg'); if (!f) return;
+  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [] }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
+  inp.value = '';
+}
+// "Add to My Plan" on guides: turns a guide's short version into a project.
+function plFromGuide(gid) {
+  var g = document.getElementById(gid); if (!g) return;
+  var h = g.querySelector('h3'), items = [].map.call(g.querySelectorAll('.gd-short li'), function(li) { return li.textContent.trim(); });
+  var d = plLoad(); if (d.p.some(function(p) { return p.src === 'guide:' + gid; })) { switchTab('plan', null); plRender(); return; }
+  d.p.unshift({ id: plId(), src: 'guide:' + gid, icon: '&#128214;', t: h ? h.textContent.trim() : 'Guide', c: Date.now(), s: [{ id: plId(), t: 'Read the guide', h: '#' + gid, done: true, due: '', who: '' }].concat(items.map(function(t) { return { id: plId(), t: t.slice(0, 160), h: '', done: false, due: '', who: '' }; })) });
+  plSave(d); switchTab('plan', null); plTab('projects'); plRender();
+}
+document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').forEach(function(g) {
+  var sh = g.querySelector('.gd-short'); if (!sh) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-save'; b.innerHTML = '&#43; Add to My Plan'; b.setAttribute('aria-label', 'Add this guide to My Plan as a checklist');
+  b.onclick = function() { plFromGuide(g.id); }; sh.insertAdjacentElement('afterend', b);
+});
+plOpenShared();
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],

@@ -1106,6 +1106,78 @@ body.on-picks .cart-pill{display:none !important}
 
 
 /* Video stories */
+/* My HD Plan */
+.main-nav .nav-plan{background:#FFD45C;color:#2A1B3D!important;border-radius:999px;font-weight:800}
+.pl-hero{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:24px;padding:24px;margin:8px 0 16px}
+.pl-hero h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,4vw,36px);margin:4px 0 8px;color:#fff}
+.pl-hero p{margin:0;color:#F1EAF9;font-size:16.5px;max-width:720px}
+.pl-kicker{display:inline-block;background:#FFD45C;color:#2A1B3D;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.pl-ask{background:#fff;border:2px solid #D9C8EE;border-radius:20px;padding:16px;margin:0 0 18px}
+.pl-ask-label{display:block;font-weight:700;font-size:16.5px;color:#2A1B3D;margin-bottom:8px}
+.pl-ask-row{display:flex;gap:10px;align-items:stretch}
+.pl-ask-row textarea{flex:1;min-width:0;font:inherit;font-size:16.5px;border:1px solid #D9CCE8;border-radius:14px;padding:12px;resize:vertical}
+.pl-mic{flex:0 0 56px;border:2px solid #5B2D8E;background:#fff;color:#5B2D8E;border-radius:14px;cursor:pointer;display:grid;place-items:center}
+.pl-mic svg{width:26px;height:26px}.pl-mic.on{background:#B91C1C;border-color:#B91C1C;color:#fff;animation:plpulse 1.2s infinite}
+@keyframes plpulse{50%{box-shadow:0 0 0 8px rgba(185,28,28,.18)}}
+@media (prefers-reduced-motion:reduce){.pl-mic.on{animation:none}}
+.pl-ask-out{margin-top:10px}
+.pl-reply{background:#F5F0FB;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.6}.pl-reply p{margin:0 0 8px}.pl-reply ol{margin:0 0 10px 22px;padding:0}
+.pl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pl-tabs button{font:inherit;font-weight:700;font-size:15.5px;border:1.5px solid #D9C8EE;background:#fff;color:#5B2D8E;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.pl-tabs button[aria-selected="true"]{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
+.pl-panel[hidden]{display:none!important}
+.pl-today{background:#FFF7E8;border:1px solid #F4D9A6;border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.pl-today h3{margin:0 0 8px;font-size:18px;color:#2A1B3D}.pl-today ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pl-today li{display:flex;gap:10px;align-items:flex-start}.pl-today li>span{display:flex;flex-direction:column;font-size:16px}
+.pl-today small{color:#6B5E7B;font-size:13.5px}.pl-next-call{margin:10px 0 0;font-size:15.5px}
+.pl-empty{text-align:center;background:#fff;border:1px dashed #D9C8EE;border-radius:18px;padding:24px}
+.pl-proj{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:0 16px;margin:0 0 12px}
+.pl-proj>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 0}
+.pl-proj>summary::-webkit-details-marker{display:none}
+.pl-proj>summary:focus-visible{outline:3px solid #5B2D8E;outline-offset:2px;border-radius:10px}
+.pl-ico{font-size:26px;flex:0 0 auto}.pl-pt{flex:1;display:flex;flex-direction:column;gap:5px}.pl-pt b{font-size:17px;color:#2A1B3D}.pl-pt small{color:#6B5E7B;font-size:13.5px}
+.pl-bar{display:block;height:8px;background:#EEE8F4;border-radius:99px;overflow:hidden}.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#0F766E,#22A39A);border-radius:99px}
+.pl-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pl-steps li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #F1ECF6}
+.pl-steps li.done .pl-st>span{text-decoration:line-through;color:#6B5E7B}
+.pl-chk{flex:0 0 30px;width:30px;height:30px;border-radius:9px;border:2px solid #5B2D8E;background:#fff;cursor:pointer;margin-top:1px}
+.pl-chk.on{background:#0F766E;border-color:#0F766E;position:relative}.pl-chk.on::after{content:"";position:absolute;left:9px;top:4px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pl-st{flex:1;min-width:0;font-size:16px}.pl-st>span{display:block}.pl-st a{color:#5B2D8E;font-weight:600}
+.pl-meta[hidden]{display:none!important}.pl-sm{display:block;color:#6B5E7B;font-size:13.5px;margin-top:2px}.pl-more{font:inherit;font-size:13.5px;font-weight:600;color:#5B2D8E;background:none;border:none;padding:4px 0;cursor:pointer;text-decoration:underline}
+button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:none;padding:0;cursor:pointer;text-decoration:underline}
+#pane-plan .lnk{font:inherit;font-size:14.5px;font-weight:600;color:#5B2D8E;background:none;border:none;padding:6px 2px;cursor:pointer;text-decoration:underline}
+.pl-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px}
+.pl-meta label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#6B5E7B;font-weight:600}
+.pl-meta input{font:inherit;font-size:14.5px;border:1px solid #D9CCE8;border-radius:8px;padding:5px 8px;max-width:150px}
+.pl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pl-row input{flex:1;min-width:160px;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:11px 12px}
+.pl-addrow{margin:10px 0}.pl-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 0 14px}
+.pl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pl-box{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start;margin-bottom:14px}
+.pl-box h3{margin:0;font-size:19px;color:#2A1B3D}.pl-box p{margin:0;font-size:15.5px;line-height:1.55}
+.pl-box label{display:grid;gap:5px;font-weight:700;font-size:14.5px;color:#2A1B3D}
+.pl-box input,.pl-box textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:11px 12px;width:100%;box-sizing:border-box}
+.pl-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl-warn{background:#FFF7E8;border-radius:10px;padding:8px 10px;font-size:14.5px!important}
+#pl-rec-btn.rec{background:#B91C1C;border-color:#B91C1C}
+.pl-muted{color:#6B5E7B;font-size:14.5px}
+.pl-h{font-size:19px;color:#2A1B3D;margin:8px 0 10px}
+.pl-meet{background:#fff;border:1px solid #E7DFF0;border-radius:16px;padding:0 16px;margin:0 0 10px;font-size:15.5px}
+.pl-meet>summary{cursor:pointer;padding:12px 0;display:flex;flex-direction:column;gap:2px}.pl-meet>summary small{color:#6B5E7B}
+.pl-meet ol{margin:0 0 8px 22px;padding:0}.pl-notes{margin:0 0 8px}
+.pl-lead{font-size:16.5px;margin:0 0 12px}
+.pl-roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.pl-role{font:inherit;font-size:15px;font-weight:600;border:1.5px solid #E3D7F2;background:#F5F0FB;color:#2A1B3D;border-radius:999px;padding:8px 14px;cursor:pointer}.pl-role.on{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
+.pl-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pl-tpl{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:14px;cursor:pointer;color:#2A1B3D}
+.pl-tpl>span{font-size:26px}.pl-tpl b{font-size:16px;line-height:1.3}.pl-tpl small{color:#6B5E7B;font-size:13.5px}
+.pl-tpl.fit{border-color:#0F766E;box-shadow:0 0 0 2px #CBE8D9 inset}.pl-tpl:hover{box-shadow:0 10px 22px -16px rgba(42,27,61,.5)}
+.pl-how{margin:0 0 0 20px;padding:0;font-size:15.5px;line-height:1.6}
+.pl-save{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:15px;background:#FFD45C;color:#2A1B3D;border:none;border-radius:999px;padding:9px 16px;margin:4px 0 10px;cursor:pointer}
+.home-plan{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:22px;padding:20px 22px;margin:18px 0}
+.home-plan b{font-family:'Fraunces',Georgia,serif;font-size:22px;display:block}.home-plan span{color:#F1EAF9;font-size:16px}
+.home-plan a{background:#FFD45C;color:#2A1B3D;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none;white-space:nowrap}
+@media(max-width:820px){.pl-two{grid-template-columns:1fr}.pl-tpls{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pl-tpls{grid-template-columns:1fr}.pl-ask-row{flex-wrap:wrap}.pl-ask-row textarea{flex-basis:100%;order:-1}.pl-ask-row .btn-plum{flex:1}.pl-hero{padding:18px}}
 .ev-jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.ev-jump a{background:#fff;border:1px solid #D9C8EE;color:#5B2D8E;font-weight:700;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:15px}.ev-jump a:hover{background:#5B2D8E;color:#fff}
 .ev-sec{scroll-margin-top:90px;margin-bottom:28px}#ev-cal-h{scroll-margin-top:90px}
 .ev-vh{font-size:17px;color:#2A1B3D;margin:18px 0 10px}
@@ -1341,11 +1413,11 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <span class="brand-name">Virginia HD<br/>Resource Guide</span>
     </a>
     <nav class="main-nav" aria-label="Main">
-<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
+<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#plan" data-tab="plan" role="menuitem">My HD Plan</a><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
 <div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
 <div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
-      <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
+      <a href="#plan" data-tab="plan" class="nav-top nav-link nav-plan">My Plan</a><a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
       <button class="hdr-btn" type="button" onclick="openSearch()" title="Search the guide" aria-label="Search the guide">
@@ -1371,7 +1443,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 <nav class="bottom-bar" aria-label="Quick">
   <a href="#home" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
   <a href="#resources" data-tab="resources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find help</a>
-  <a href="#news" data-tab="news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>News</a>
+  <a href="#plan" data-tab="plan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>My Plan</a>
   <a href="#faces" data-tab="faces"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/></svg>Community</a>
   <button type="button" onclick="openSheet()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
 </nav>
@@ -1382,7 +1454,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#plan" data-tab="plan">My HD Plan</a><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -1414,6 +1486,8 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <a class="more" href="#faces">Visit the #FacesofHD mural and share your photo</a>
       </div>
     </section>
+
+    <div class="home-plan"><div><b>My HD Plan</b><span>Save what matters to you, check off steps, record a doctor's call and get the to-do list written for you.</span></div><a href="#plan">Open my plan</a></div>
 
     <section class="you" id="you" aria-labelledby="you-h">
       <h2 class="h-sec" id="you-h">What brings you here?</h2>
@@ -3365,6 +3439,93 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </details>
   </div>
 
+  <div id="pane-plan" class="pane">
+    <div class="pl-hero">
+      <div>
+        <span class="pl-kicker">My HD Plan</span>
+        <h2 id="pl-hello">Your plan, one step at a time</h2>
+        <p>Save the things that matter to you, check off steps, record a doctor's call and get the to-do list written for you, and invite family to help. Saved on this device only.</p>
+      </div>
+    </div>
+
+    <div class="pl-ask" role="search">
+      <label for="pl-ask-in" class="pl-ask-label">Tell me what you need help with. Talk or type.</label>
+      <div class="pl-ask-row">
+        <button type="button" class="pl-mic" id="pl-mic" onclick="plDictate('pl-ask-in', this)" aria-label="Talk instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <textarea id="pl-ask-in" rows="2" placeholder="For example: My husband was just diagnosed and I don't know where to start"></textarea>
+        <button type="button" class="btn-plum" onclick="plAsk()">Help me</button>
+      </div>
+      <div id="pl-ask-out" class="pl-ask-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="pl-tabs" role="tablist" aria-label="My plan sections">
+      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My projects</button>
+      <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; notes</button>
+      <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">Add a project</button>
+      <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">My helpers</button>
+    </div>
+
+    <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
+      <div id="pl-today"></div>
+      <div id="pl-projects"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-meetings" role="tabpanel" aria-labelledby="pl-t-meetings" hidden>
+      <div class="pl-two">
+        <div class="pl-box">
+          <h3>Record a call or appointment</h3>
+          <p>Press record and talk, or put your phone near the speaker. The words appear as they are spoken. When you stop, we write a short summary and a to-do list for you.</p>
+          <p class="pl-warn">Ask everyone on the call if it is okay to record before you start.</p>
+          <label>What is this call?<input id="pl-rec-title" placeholder="Neurology visit with Dr. Lee"></label>
+          <div class="pl-row"><button type="button" class="btn-plum" id="pl-rec-btn" onclick="plRecToggle()">Start recording</button><span id="pl-rec-status" class="pl-muted" role="status"></span></div>
+          <label>Words from the call (you can also type or paste notes here)<textarea id="pl-rec-text" rows="6" placeholder="The transcript shows up here"></textarea></label>
+          <button type="button" class="btn-line" onclick="plMakeActions()">Turn these notes into a to-do list</button>
+          <div id="pl-rec-out" role="status" aria-live="polite"></div>
+        </div>
+        <div class="pl-box">
+          <h3>Schedule a call or meeting</h3>
+          <label>What<input id="pl-m-title" placeholder="Call with VA benefits representative"></label>
+          <div class="pl-row2"><label>Date<input id="pl-m-date" type="date"></label><label>Time<input id="pl-m-time" type="time"></label></div>
+          <label>Who (optional)<input id="pl-m-who" placeholder="Name and phone number"></label>
+          <label>Questions to ask (optional)<textarea id="pl-m-q" rows="3" placeholder="One question per line"></textarea></label>
+          <button type="button" class="btn-plum" onclick="plSchedule()">Save and add to my calendar</button>
+          <p id="pl-m-msg" class="pl-muted" role="status"></p>
+        </div>
+      </div>
+      <h3 class="pl-h">My calls and notes</h3>
+      <div id="pl-meetings"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
+      <p class="pl-lead">Pick what you are working on. Each one comes with the steps already written out. You can change them any time.</p>
+      <div class="pl-roles" id="pl-roles" role="group" aria-label="I am"></div>
+      <div class="pl-tpls" id="pl-tpls"></div>
+      <div class="pl-box" style="margin-top:16px">
+        <h3>Start your own project</h3>
+        <div class="pl-row"><input id="pl-new-title" aria-label="Project name" placeholder="For example: Get a shower chair installed"><button type="button" class="btn-plum" onclick="plNewProject()">Create</button></div>
+      </div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-team" role="tabpanel" aria-labelledby="pl-t-team" hidden>
+      <div class="pl-box">
+        <h3>Get help from family and friends</h3>
+        <p>People want to help but do not know how. Assign a step to someone by name, then send them a link to the project. They can see the steps, mark what they finished, and send it back to you.</p>
+        <ol class="pl-how"><li>Open a project and tap a step's "Who" box to add a helper's name.</li><li>Tap "Share with a helper" on the project.</li><li>Send the link by text or email. When they send their copy back, tap the link to add their updates.</li></ol>
+      </div>
+      <div class="pl-box">
+        <h3>Peer mentors</h3>
+        <p>Want someone who has been there to help with your goals? <button type="button" class="lnk" onclick="openMentor('find')">Join the peer mentor pilot list</button>.</p>
+      </div>
+      <div class="pl-box">
+        <h3>Keep your plan safe</h3>
+        <p>Your plan is saved only on this device. Save a backup file, or move it to a new phone or computer.</p>
+        <div class="pl-row"><button type="button" class="btn-line" onclick="plExport()">Save a backup file</button><label class="btn-line pk-file">Restore from a backup<input type="file" accept="application/json,.json" onchange="plImport(this)"></label></div>
+        <p id="pl-bk-msg" class="pl-muted" role="status"></p>
+      </div>
+    </section>
+    <p class="mini-note">Your plan stays on this device. The "Help me" box and the to-do list writer send your words to an AI service to write a reply; do not include Social Security, bank or other private numbers. Not medical or legal advice.</p>
+  </div>
+
   <div id="pane-watch" class="pane">
     <div class="dir-header">
       <h2>Video stories</h2>
@@ -4649,6 +4810,7 @@ function switchTab(id, btn) {
   if (id === 'picks') { renderPicks(); }
   if (id === 'watch') { renderVideos(); }
   if (id === 'events') { renderEvVideos(); }
+  if (id === 'plan') { plRender(); }
   document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
@@ -6640,13 +6802,13 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#plan':'plan', '#my-plan':'plan', '#myplan':'plan', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'caregivers':'#caregivers'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'plan':'#plan', 'caregivers':'#caregivers'
 };
 
 function switchTabByHash(hash) {
@@ -6684,6 +6846,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['plan', 'My HD Plan', 'Save your projects, check off steps, record calls and get a to-do list', 'my plan dashboard project to do todo task checklist goal record call notes transcribe meeting schedule reminder helper family collaborate track progress'],
   ['caregivers', 'Caregiving & in-home care', 'Help at home, getting paid to care for family, respite and HD caregiver groups', 'in-home home care aide aides personal care home health pace consumer directed employer of record fiscal agent ppl cdcn paid family caregiver spouse paid caregiver caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
   ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
@@ -7379,6 +7542,261 @@ function renderVideos() {
     }).catch(function() {});
   })).then(function() { erLS(V_META, known); });
 }
+
+// ── MY HD PLAN: projects, steps, calls and notes, helpers (saved on this device) ──
+var PL_KEY = 'hdva_plan_v1', PL_ROLE = 'hdva_plan_role_v1';
+var PL_ROLES = [['living', 'Living with HD'], ['caregiver', 'Caregiver or spouse'], ['family', 'Family member or at risk'], ['clinician', 'Clinician or professional'], ['friend', 'Friend or helper']];
+var PL_TPL = [
+  { id: 'start', icon: '&#127793;', t: 'First weeks after a diagnosis', for: 'living caregiver family', s: [
+    ['Find an HD specialty clinic and book a first visit', '#clinics'], ['Make an emergency card that says you have HD', '#start'], ['Write down questions for the first visit', ''], ['Tell one trusted person what is going on', ''], ['Learn the basics: read Start Here', '#start']] },
+  { id: 'ssdi', icon: '&#128176;', t: 'Apply for Social Security disability (SSDI or SSI)', for: 'living caregiver', s: [
+    ['Read the short version of SSDI and SSI', '#ssdi'], ['Ask the HD doctor for a letter about how HD affects work', ''], ['Gather work history and medical records', ''], ['Apply online at ssa.gov or call 1-800-772-1213', '#ssdi'], ['Book a free call with Ask Allison (HDSA benefits expert)', 'https://calendly.com/aebartlett/disability-phone-consultation'], ['Write down your claim number and follow-up dates', '']] },
+  { id: 'home', icon: '&#127968;', t: 'Get help at home (Medicaid CCC Plus waiver)', for: 'caregiver living family', s: [
+    ['Read Care at home: every option', '#g-inhome'], ['Apply for Medicaid on CommonHelp if not covered', 'https://commonhelp.virginia.gov/'], ['Call local Social Services and ask for a long-term care screening', ''], ['Pick a Medicaid health plan and meet the care coordinator', ''], ['Ask for personal care hours, respite, equipment and home changes', '#g-inhome']] },
+  { id: 'paid', icon: '&#129309;', t: 'Become a paid family caregiver', for: 'caregiver family', s: [
+    ['Read Get paid to care for family', '#g-paid'], ['Get the person on the CCC Plus waiver', '#g-inhome'], ['Choose consumer-directed care with the services facilitator', ''], ['Enroll with the payroll company (PPL, CDCN or Aces$)', '#g-paid'], ['Finish hiring paperwork and background check', ''], ['Set up the time-tracking (EVV) app', '']] },
+  { id: 'respite', icon: '&#9749;', t: 'Plan a break for the caregiver (respite)', for: 'caregiver', s: [
+    ['Read Respite: get a break', '#g-respite'], ['Apply for the Virginia respite voucher', 'https://www.vda.virginia.gov/vlrv.htm'], ['Find an adult day program nearby', '#g-respite'], ['Ask two people who could cover a few hours', '']] },
+  { id: 'trial', icon: '&#128300;', t: 'Look into a clinical trial', for: 'living family clinician', s: [
+    ['Read 2026 research in plain words', '#ev-research'], ['See trials recruiting near Virginia', '#trials'], ['Ask the HD neurologist which trials fit', '#clinics'], ['Contact the trial site coordinator', '#clinics'], ['Plan travel and who will come along', ''], ['Join Enroll-HD to be contacted about studies', 'https://www.enroll-hd.org/']] },
+  { id: 'va', icon: '&#127482;&#127480;', t: 'VA benefits for a veteran with HD', for: 'living caregiver', s: [
+    ['Read the veterans roadmap', '#veterans'], ['Find a VA-accredited representative (VSO)', '#veterans'], ['File or update the disability claim', '#veterans'], ['Ask about the caregiver program (PCAFC) and Aid and Attendance', '#g-paid'], ['Ask for Home Based Primary Care', '#g-inhome']] },
+  { id: 'legal', icon: '&#128221;', t: 'Legal and money planning', for: 'living caregiver family', s: [
+    ['Read Legal and Financial Planning', '#planning'], ['Make a power of attorney and health care directive', '#planning'], ['Look at an ABLE account', '#planning'], ['Meet with an elder law attorney', '#planning']] },
+  { id: 'testing', icon: '&#129516;', t: 'Thinking about gene testing', for: 'family', s: [
+    ['Read Deciding about gene testing', '#g-testing'], ['Look at life, disability and long-term care insurance first', '#g-testing'], ['Book a genetic counselor', '#clinics'], ['Choose a support person for results day', '']] },
+  { id: 'driving', icon: '&#128663;', t: 'Driving safety check', for: 'living caregiver', s: [
+    ['Read Driving and HD', '#g-driving'], ['Book a driving evaluation', '#g-driving'], ['Plan other ways to get around', '#resources']] },
+  { id: 'care-team', icon: '&#129658;', t: 'Support a patient with HD (for clinicians)', for: 'clinician', s: [
+    ['Share the emergency card and this site with the family', '#start'], ['Refer to an HD Center of Excellence', '#clinics'], ['Connect the family with a social worker and caregiver help', '#caregivers'], ['Share trial options', '#trials']] },
+  { id: 'helper', icon: '&#128155;', t: 'Help a friend or family member with HD', for: 'friend family', s: [
+    ['Ask what would help most this month', ''], ['Offer one regular task (rides, meals or a weekly visit)', ''], ['Learn the basics of HD', '#start'], ['Give the caregiver a few hours off', '#g-respite']] }
+];
+function plId() { return Math.random().toString(36).slice(2, 9); }
+function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
+function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} }
+function plLink(href, text) {
+  if (!href) return escHtml(text);
+  var ext = /^https?:/.test(href);
+  return '<a href="' + escHtml(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(text) + '</a>';
+}
+function plTab(k) {
+  ['projects', 'meetings', 'add', 'team'].forEach(function(x) {
+    var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
+    if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
+  });
+  if (k === 'add') plRenderAdd();
+}
+function plAddTemplate(id) {
+  var tp = PL_TPL.filter(function(x) { return x.id === id; })[0]; if (!tp) return;
+  var d = plLoad();
+  if (d.p.some(function(p) { return p.src === id; })) { plTab('projects'); plRender(); return; }
+  d.p.unshift({ id: plId(), src: id, icon: tp.icon, t: tp.t, c: Date.now(), s: tp.s.map(function(s) { return { id: plId(), t: s[0], h: s[1], done: false, due: '', who: '' }; }) });
+  plSave(d); plTab('projects'); plRender();
+  var f = document.querySelector('#pl-projects .pl-proj'); if (f) sparkle(f);
+}
+function plNewProject() {
+  var i = document.getElementById('pl-new-title'), t = i.value.trim(); if (!t) { i.focus(); return; }
+  var d = plLoad(); d.p.unshift({ id: plId(), icon: '&#11088;', t: t.slice(0, 90), c: Date.now(), s: [] }); plSave(d); i.value = ''; plTab('projects'); plRender();
+}
+function plFind(d, pid) { return d.p.filter(function(p) { return p.id === pid; })[0]; }
+function plToggle(pid, sid) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.forEach(function(s) { if (s.id === sid) { s.done = !s.done; s.doneAt = s.done ? Date.now() : 0; } }); plSave(d); plRender(); }
+function plEdit(pid, sid, field, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.forEach(function(s) { if (s.id === sid) s[field] = String(v).slice(0, 120); }); plSave(d); plRenderToday(); }
+function plAddStep(pid) {
+  var i = document.getElementById('pl-add-' + pid), t = i.value.trim(); if (!t) { i.focus(); return; }
+  var d = plLoad(), p = plFind(d, pid); p.s.push({ id: plId(), t: t.slice(0, 140), h: '', done: false, due: '', who: '' }); plSave(d); plRender();
+  var n = document.getElementById('pl-add-' + pid); if (n) n.focus();
+}
+function plDelStep(pid, sid) { var d = plLoad(), p = plFind(d, pid); p.s = p.s.filter(function(s) { return s.id !== sid; }); plSave(d); plRender(); }
+function plDelProject(pid) { var d = plLoad(), p = plFind(d, pid); if (!p || !window.confirm('Remove "' + p.t + '" from your plan?')) return; d.p = d.p.filter(function(x) { return x.id !== pid; }); plSave(d); plRender(); }
+function plProgress(p) { var n = p.s.length, k = p.s.filter(function(s) { return s.done; }).length; return [k, n, n ? Math.round(k * 100 / n) : 0]; }
+function plRenderToday() {
+  var d = plLoad(), el = document.getElementById('pl-today'); if (!el) return;
+  if (!d.p.length) { el.innerHTML = ''; return; }
+  var next = [], today = new Date().toISOString().slice(0, 10);
+  d.p.forEach(function(p) { var s = p.s.filter(function(x) { return !x.done; })[0]; if (s) next.push([p, s]); });
+  next.sort(function(a, b) { return (a[1].due || '9999') < (b[1].due || '9999') ? -1 : 1; });
+  var up = d.m.filter(function(m) { return m.when && m.when.slice(0, 10) >= today; }).sort(function(a, b) { return a.when < b.when ? -1 : 1; })[0];
+  el.innerHTML = '<div class="pl-today"><h3>Your next steps</h3>' + (next.length ? '<ul>' + next.slice(0, 3).map(function(n) {
+    return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n[1].t) + '" onclick="plToggle(\'' + n[0].id + '\',\'' + n[1].id + '\')"></button><span>' + plLink(n[1].h, n[1].t) + '<small>' + n[0].icon + ' ' + escHtml(n[0].t) + (n[1].due ? ' &middot; due ' + escHtml(n[1].due) : '') + (n[1].who ? ' &middot; ' + escHtml(n[1].who) : '') + '</small></span></li>';
+  }).join('') + '</ul>' : '<p>Everything is checked off. Nice work.</p>') +
+    (up ? '<p class="pl-next-call"><b>Coming up:</b> ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</p>' : '') + '</div>';
+}
+function plRender() {
+  var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
+  try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello'); if (h && r) h.textContent = 'Welcome back'; } catch (e) {}
+  plRenderToday();
+  if (!d.p.length) {
+    el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
+  } else {
+    el.innerHTML = d.p.map(function(p) {
+      var pr = plProgress(p);
+      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt"><b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done</small></span></summary>' +
+        '<ul class="pl-steps">' + p.s.map(function(s) {
+          return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
+            '<div class="pl-st"><span>' + plLink(s.h, s.t) + '</span>' + (s.due || s.who ? '<small class="pl-sm">' + (s.due ? 'Due ' + escHtml(s.due) : '') + (s.due && s.who ? ' &middot; ' : '') + (s.who ? escHtml(s.who) : '') + '</small>' : '') + '<button type="button" class="pl-more" aria-expanded="false" onclick="var m=this.nextElementSibling;m.hidden=!m.hidden;this.setAttribute(\'aria-expanded\',String(!m.hidden))">' + (s.due || s.who ? 'Change' : 'Add a date or helper') + '</button><div class="pl-meta" hidden><label>Due<input type="date" value="' + escHtml(s.due) + '" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'due\',this.value)"></label><label>Who<input value="' + escHtml(s.who) + '" placeholder="Me" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'who\',this.value)"></label><button type="button" class="lnk" onclick="plDelStep(\'' + p.id + '\',\'' + s.id + '\')" aria-label="Remove step: ' + escHtml(s.t) + '">Remove</button></div></div></li>';
+        }).join('') + '</ul>' +
+        '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
+        '<div class="pl-acts"><button type="button" class="btn-line" onclick="plShare(\'' + p.id + '\')">Share with a helper</button><button type="button" class="lnk" onclick="plDelProject(\'' + p.id + '\')">Remove project</button></div></details>';
+    }).join('');
+  }
+  plRenderMeetings();
+}
+function plRenderAdd() {
+  var role = ''; try { role = localStorage.getItem(PL_ROLE) || ''; } catch (e) {}
+  document.getElementById('pl-roles').innerHTML = '<span class="pl-muted">I am:</span>' + PL_ROLES.map(function(r) { return '<button type="button" class="pl-role' + (role === r[0] ? ' on' : '') + '" aria-pressed="' + (role === r[0]) + '" onclick="plSetRole(\'' + r[0] + '\')">' + r[1] + '</button>'; }).join('');
+  var d = plLoad(), have = {}; d.p.forEach(function(p) { if (p.src) have[p.src] = 1; });
+  var list = PL_TPL.slice().sort(function(a, b) { return (role && b.for.indexOf(role) > -1 ? 1 : 0) - (role && a.for.indexOf(role) > -1 ? 1 : 0); });
+  document.getElementById('pl-tpls').innerHTML = list.map(function(tp) {
+    var fit = role && tp.for.indexOf(role) > -1;
+    return '<button type="button" class="pl-tpl' + (fit ? ' fit' : '') + '" onclick="plAddTemplate(\'' + tp.id + '\')"' + (have[tp.id] ? ' aria-describedby="pl-have"' : '') + '><span aria-hidden="true">' + tp.icon + '</span><b>' + escHtml(tp.t) + '</b><small>' + (have[tp.id] ? 'In your plan' : tp.s.length + ' steps' + (fit ? ' &middot; suggested for you' : '')) + '</small></button>';
+  }).join('');
+}
+function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plRenderAdd(); }
+// Sharing: the link carries a copy of the project. Helpers mark steps and send their link back.
+function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
+function plShare(pid) {
+  var p = plFind(plLoad(), pid); if (!p) return;
+  var link = location.origin + location.pathname + '?plan=' + plEncode({ id: p.id, t: p.t, icon: p.icon, s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, done: s.done, due: s.due, who: s.who }; }) }) + '#plan';
+  var text = 'Can you help with "' + p.t + '"? Here are the steps. Mark what you can do: ' + link;
+  if (navigator.share) { navigator.share({ title: p.t, text: text }).catch(function() {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { alert('Link copied. Paste it into a text or email to your helper.'); }, function() { prompt('Copy this link:', link); });
+  else prompt('Copy this link:', link);
+}
+function plOpenShared() {
+  try {
+    var q = new URLSearchParams(location.search).get('plan'); if (!q) return;
+    var o = plDecode(q); if (!o || !Array.isArray(o.s)) return;
+    history.replaceState(null, '', location.pathname + '#plan');
+    var d = plLoad(), mine = plFind(d, o.id);
+    if (mine) {
+      o.s.forEach(function(s) { mine.s.forEach(function(m) { if (m.id === s.id) { if (s.done) m.done = true; if (s.who && !m.who) m.who = String(s.who).slice(0, 60); if (s.due && !m.due) m.due = String(s.due).slice(0, 10); } }); });
+      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('Updates from your helper were added to "' + mine.t + '".'); }, 300);
+    } else {
+      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), s: o.s.slice(0, 40).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 140), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
+      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('This project was shared with you. Check off what you do, then tap "Share with a helper" to send it back.'); }, 300);
+    }
+  } catch (e) {}
+}
+// Voice: dictation with the browser's own speech recognition.
+var plRecog = null;
+function plSpeechOk() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function plDictate(id, btn) {
+  if (!plSpeechOk()) { alert('Talking works in Chrome, Edge and Safari. You can also use the microphone on your phone keyboard.'); document.getElementById(id).focus(); return; }
+  if (plRecog) { plRecog.stop(); return; }
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R(), el = document.getElementById(id), base = el.value ? el.value + ' ' : '';
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = false;
+  r.onresult = function(e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; el.value = base + t; };
+  r.onend = function() { plRecog = null; btn.classList.remove('on'); btn.setAttribute('aria-label', 'Talk instead of typing'); };
+  plRecog = r; btn.classList.add('on'); btn.setAttribute('aria-label', 'Stop listening'); r.start();
+}
+var plRec = null, plRecFinal = '';
+function plRecToggle() {
+  var btn = document.getElementById('pl-rec-btn'), st = document.getElementById('pl-rec-status'), box = document.getElementById('pl-rec-text');
+  if (plRec) { plRec.keep = false; plRec.stop(); return; }
+  if (!plSpeechOk()) { st.textContent = 'Live transcription works in Chrome, Edge and Safari. You can type or paste notes instead.'; return; }
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R();
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.keep = true; plRecFinal = box.value ? box.value.trim() + ' ' : '';
+  r.onresult = function(e) { var interim = ''; for (var i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) plRecFinal += e.results[i][0].transcript.trim() + ' '; else interim += e.results[i][0].transcript; } box.value = plRecFinal + interim; box.scrollTop = box.scrollHeight; };
+  r.onerror = function(e) { if (e.error === 'not-allowed') { st.textContent = 'Please allow the microphone, then try again.'; r.keep = false; } };
+  r.onend = function() { if (r.keep) { try { r.start(); return; } catch (x) {} } plRec = null; btn.textContent = 'Start recording'; btn.classList.remove('rec'); st.textContent = box.value.trim() ? 'Stopped. Tap "Turn these notes into a to-do list."' : ''; };
+  plRec = r; btn.textContent = 'Stop recording'; btn.classList.add('rec'); st.textContent = 'Listening...'; r.start();
+}
+function plAI(system, user, maxTok) {
+  return fetch(PROXY_BASE + '/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTok || 900, system: system, messages: [{ role: 'user', content: user }] }) })
+    .then(function(r) { return r.json(); }).then(function(j) { if (j.error) throw new Error('ai'); return (j.content && j.content[0] && j.content[0].text) || ''; });
+}
+function plJSON(txt) { var m = String(txt).match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch (e) { return null; } }
+var PL_SYS = 'You help people affected by Huntington\'s disease in Virginia organize their lives. Write at a 6th grade reading level, warm and calm, short sentences, no em dashes. Never give medical or legal advice; suggest asking their HD clinic, social worker or a lawyer. Reply ONLY with JSON: {"reply": "2 to 4 short sentences", "project": "short project name or empty", "steps": ["up to 6 short action steps, each starting with a verb"]}. The website hdvaguide.org has sections you can mention by name: Start Here, HD Clinics, SSDI, Medicare and Medicaid, Veterans, Legal and Financial Planning, Long-Term Care, Caregiving and In-Home Care, Clinical Trials, Guides for the hard parts.';
+var plPending = null;
+function plAsk() {
+  var i = document.getElementById('pl-ask-in'), q = i.value.trim(), out = document.getElementById('pl-ask-out');
+  if (!q) { i.focus(); return; }
+  out.innerHTML = '<p class="pl-muted">Thinking...</p>';
+  plAI(PL_SYS, q.slice(0, 2000)).then(function(t) {
+    var j = plJSON(t) || { reply: t, project: '', steps: [] };
+    plPending = { t: j.project || q.slice(0, 60), s: (j.steps || []).slice(0, 8) };
+    out.innerHTML = '<div class="pl-reply"><p>' + escHtml(j.reply || '') + '</p>' + (plPending.s.length ? '<ol>' + plPending.s.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol><div class="pl-row"><button type="button" class="btn-plum" onclick="plAcceptPending()">Add these steps to my plan</button><button type="button" class="lnk" onclick="document.getElementById(\'pl-ask-out\').innerHTML=\'\'">No thanks</button></div>' : '') + '</div>';
+  }).catch(function() { out.innerHTML = '<p class="pl-muted">Sorry, I could not answer just now. Please try again, or pick a project below.</p>'; });
+}
+function plAcceptPending(meetingId) {
+  if (!plPending || !plPending.s.length) return;
+  var d = plLoad();
+  d.p.unshift({ id: plId(), icon: meetingId ? '&#128222;' : '&#10024;', t: String(plPending.t).slice(0, 90), c: Date.now(), s: plPending.s.map(function(s) { return { id: plId(), t: String(s).slice(0, 140), h: '', done: false, due: '', who: '' }; }) });
+  plSave(d); plPending = null; document.getElementById('pl-ask-out').innerHTML = ''; var ro = document.getElementById('pl-rec-out'); if (ro) ro.innerHTML = '';
+  plTab('projects'); plRender(); var f = document.querySelector('#pl-projects .pl-proj'); if (f) sparkle(f);
+}
+var PL_SYS_NOTES = 'You turn notes or a transcript from a Huntington\'s disease related call or appointment into a summary and a to-do list. Plain words, 6th grade level, no em dashes. Do not add medical advice that was not said. Reply ONLY with JSON: {"summary": "3 to 5 short sentences", "steps": ["each action item, starting with a verb, include who and when if said"], "followup": "next appointment or deadline if mentioned, else empty"}.';
+function plMakeActions() {
+  var txt = document.getElementById('pl-rec-text').value.trim(), out = document.getElementById('pl-rec-out'), title = document.getElementById('pl-rec-title').value.trim() || 'Call notes';
+  if (txt.length < 20) { out.innerHTML = '<p class="pl-muted">Record the call or type a few notes first.</p>'; return; }
+  out.innerHTML = '<p class="pl-muted">Writing your summary and to-do list...</p>';
+  plAI(PL_SYS_NOTES, 'Title: ' + title + '\n\nNotes:\n' + txt.slice(0, 12000), 1200).then(function(t) {
+    var j = plJSON(t) || { summary: t, steps: [] };
+    var d = plLoad(), mid = plId();
+    d.m.unshift({ id: mid, t: title.slice(0, 90), when: new Date().toISOString(), notes: txt.slice(0, 20000), sum: String(j.summary || '').slice(0, 1500), steps: (j.steps || []).slice(0, 12), fu: String(j.followup || '').slice(0, 200) });
+    plSave(d); plRenderMeetings();
+    plPending = { t: title, s: (j.steps || []).slice(0, 12) };
+    out.innerHTML = '<div class="pl-reply"><p><b>Summary:</b> ' + escHtml(j.summary || '') + '</p>' + (j.followup ? '<p><b>Next:</b> ' + escHtml(j.followup) + '</p>' : '') + (plPending.s.length ? '<ol>' + plPending.s.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol><button type="button" class="btn-plum" onclick="plAcceptPending(\'' + mid + '\')">Add these to-dos to my plan</button>' : '') + '<p class="pl-muted">Saved under My calls and notes.</p></div>';
+    document.getElementById('pl-rec-text').value = ''; plRecFinal = '';
+  }).catch(function() {
+    var d = plLoad(); d.m.unshift({ id: plId(), t: title.slice(0, 90), when: new Date().toISOString(), notes: txt.slice(0, 20000), sum: '', steps: [] }); plSave(d); plRenderMeetings();
+    out.innerHTML = '<p class="pl-muted">Your notes are saved, but the to-do list writer is not answering right now. Try again later from My calls and notes.</p>';
+  });
+}
+function plIcsDate(dt) { return dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+function plSchedule() {
+  var t = document.getElementById('pl-m-title').value.trim(), dd = document.getElementById('pl-m-date').value, tt = document.getElementById('pl-m-time').value || '09:00', who = document.getElementById('pl-m-who').value.trim(), qs = document.getElementById('pl-m-q').value.trim(), msg = document.getElementById('pl-m-msg');
+  if (!t || !dd) { msg.textContent = 'Please add what it is and the date.'; return; }
+  var start = new Date(dd + 'T' + tt), end = new Date(start.getTime() + 45 * 60000);
+  var d = plLoad(); d.m.unshift({ id: plId(), t: t.slice(0, 90), when: start.toISOString(), who: who.slice(0, 120), q: qs.slice(0, 1500), notes: '', sum: '', steps: [] }); plSave(d);
+  var details = (who ? 'With: ' + who + '\n' : '') + (qs ? 'Questions:\n' + qs + '\n' : '') + '\nAfter the call, open hdvaguide.org/#plan to record notes and get a to-do list.';
+  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t) + '&dates=' + plIcsDate(start) + '/' + plIcsDate(end) + '&details=' + encodeURIComponent(details);
+  var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//HDVA//My HD Plan//EN\r\nBEGIN:VEVENT\r\nUID:' + plId() + '@hdvaguide.org\r\nDTSTAMP:' + plIcsDate(new Date()) + '\r\nDTSTART:' + plIcsDate(start) + '\r\nDTEND:' + plIcsDate(end) + '\r\nSUMMARY:' + t.replace(/[,;\\]/g, ' ') + '\r\nDESCRIPTION:' + details.replace(/\n/g, '\\n').replace(/[,;]/g, ' ') + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  msg.innerHTML = 'Saved. Add it to your calendar: <a href="' + g + '" target="_blank" rel="noopener">Google Calendar</a> &middot; <a href="' + url + '" download="hd-plan-call.ics">Apple or Outlook</a>';
+  ['pl-m-title', 'pl-m-date', 'pl-m-time', 'pl-m-who', 'pl-m-q'].forEach(function(x) { document.getElementById(x).value = ''; });
+  plRenderMeetings(); plRenderToday();
+}
+function plRenderMeetings() {
+  var d = plLoad(), el = document.getElementById('pl-meetings'); if (!el) return;
+  if (!d.m.length) { el.innerHTML = '<p class="pl-muted">No calls or notes yet.</p>'; return; }
+  el.innerHTML = d.m.map(function(m) {
+    var when = m.when ? new Date(m.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    return '<details class="pl-meet"><summary><b>' + escHtml(m.t) + '</b><small>' + escHtml(when) + (m.who ? ' &middot; ' + escHtml(m.who) : '') + (m.notes ? ' &middot; notes saved' : '') + '</small></summary>' +
+      (m.q ? '<p><b>Questions to ask:</b><br>' + escHtml(m.q).replace(/\n/g, '<br>') + '</p>' : '') + (m.sum ? '<p><b>Summary:</b> ' + escHtml(m.sum) + '</p>' : '') +
+      (m.steps && m.steps.length ? '<p><b>To-dos:</b></p><ol>' + m.steps.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>' : '') +
+      (m.notes ? '<details class="pl-notes"><summary>Full notes</summary><p>' + escHtml(m.notes).replace(/\n/g, '<br>') + '</p></details>' : '') +
+      '<div class="pl-acts"><button type="button" class="btn-line" onclick="plNotesFor(\'' + m.id + '\')">Record or add notes</button><button type="button" class="lnk" onclick="plDelMeet(\'' + m.id + '\')">Remove</button></div></details>';
+  }).join('');
+}
+function plNotesFor(mid) { var m = plLoad().m.filter(function(x) { return x.id === mid; })[0]; if (!m) return; document.getElementById('pl-rec-title').value = m.t; document.getElementById('pl-rec-text').value = m.notes || ''; document.getElementById('pl-rec-title').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function plDelMeet(mid) { if (!window.confirm('Remove this call and its notes?')) return; var d = plLoad(); d.m = d.m.filter(function(x) { return x.id !== mid; }); plSave(d); plRenderMeetings(); plRenderToday(); }
+function plExport() {
+  var blob = new Blob([JSON.stringify(plLoad(), null, 1)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'my-hd-plan-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById('pl-bk-msg').textContent = 'Backup saved to your downloads. Keep it somewhere safe; it may include private notes.';
+}
+function plImport(inp) {
+  var f = inp.files && inp.files[0], msg = document.getElementById('pl-bk-msg'); if (!f) return;
+  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [] }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
+  inp.value = '';
+}
+// "Add to My Plan" on guides: turns a guide's short version into a project.
+function plFromGuide(gid) {
+  var g = document.getElementById(gid); if (!g) return;
+  var h = g.querySelector('h3'), items = [].map.call(g.querySelectorAll('.gd-short li'), function(li) { return li.textContent.trim(); });
+  var d = plLoad(); if (d.p.some(function(p) { return p.src === 'guide:' + gid; })) { switchTab('plan', null); plRender(); return; }
+  d.p.unshift({ id: plId(), src: 'guide:' + gid, icon: '&#128214;', t: h ? h.textContent.trim() : 'Guide', c: Date.now(), s: [{ id: plId(), t: 'Read the guide', h: '#' + gid, done: true, due: '', who: '' }].concat(items.map(function(t) { return { id: plId(), t: t.slice(0, 160), h: '', done: false, due: '', who: '' }; })) });
+  plSave(d); switchTab('plan', null); plTab('projects'); plRender();
+}
+document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').forEach(function(g) {
+  var sh = g.querySelector('.gd-short'); if (!sh) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-save'; b.innerHTML = '&#43; Add to My Plan'; b.setAttribute('aria-label', 'Add this guide to My Plan as a checklist');
+  b.onclick = function() { plFromGuide(g.id); }; sh.insertAdjacentElement('afterend', b);
+});
+plOpenShared();
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
