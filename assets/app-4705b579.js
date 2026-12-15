@@ -904,7 +904,7 @@ function renderClinicCard() {
             ${p.warning?`<div class="cwarn">${p.warning}</div>`:''}
             <div class="grp-body">
               <span> ${p.address}</span>
-              ${p.altAddress?`<span style="color:#888">${p.altAddress}</span>`:''}
+              ${p.altAddress?`<span style="color:#5F5670">${p.altAddress}</span>`:''}
               ${p.phone?`<span> ${p.phone}</span>`:''}
               ${p.altPhone?`<span> Alt: ${p.altPhone}</span>`:''}
               ${p.email?`<span> <a href="mailto:${p.email}" style="color:${c.color}">${p.email}</a></span>`:''}
@@ -915,7 +915,7 @@ function renderClinicCard() {
             <div class="grp-svc">${p.services.map(s=>`<span style="border-left-color:${c.color}">${s}</span>`).join('')}</div>
           </div>`).join('')}
       </div>
-      <div style="padding:0 20px 14px;font-size:12px;color:#888">
+      <div style="padding:0 20px 14px;font-size:12px;color:#5F5670">
          <a href="${HDVA_FACEBOOK}" target="_blank" style="color:${c.color}">HDVA Facebook Group</a>
       </div>
     </div>`;
@@ -1072,7 +1072,7 @@ async function loadLiveTrials() {
       ' <a href="https://clinicaltrials.gov/search?viewType=Card&cond=Huntington+Disease&aggFilters=status:rec%20nre" ' +
       'target="_blank" style="color:#1a5c3a;font-weight:600">View all active & recruiting HD trials on ClinicalTrials.gov →</a><br><br>' +
       ' <a href="https://hdtrialfinder.org" target="_blank" style="color:#1a5c3a;font-weight:600">Search HD-specific trials on HD TrialFinder →</a><br><br>' +
-      '<span style="color:#888;font-size:12px">Use the Research Tools tab above for more ways to find HD trials near you.</span>' +
+      '<span style="color:#5F5670;font-size:12px">Use the Research Tools tab above for more ways to find HD trials near you.</span>' +
       '</div>';
   }
 }
@@ -1109,9 +1109,9 @@ function trialCard(s) {
           ${phase ? `<span style="margin-left:6px;padding:2px 8px;border-radius:10px;font-size:11px;background:#f0eaf8;color:#6b2d6b;border:1px solid #d0b8d8">${phase}</span>` : ''}
         </div>
       </div>
-      ${sponsorName ? `<p style="font-size:12px;color:#888;margin-top:4px">Sponsor: ${sponsorName}</p>` : ''}
+      ${sponsorName ? `<p style="font-size:12px;color:#5F5670;margin-top:4px">Sponsor: ${sponsorName}</p>` : ''}
       ${summary ? `<p class="res-desc" style="margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${summary}</p>` : ''}
-      ${startDate||completionDate ? `<p style="font-size:12px;color:#777;margin-top:6px">${startDate?'Start: '+startDate:''}${startDate&&completionDate?' · ':''}${completionDate?'Est. Completion: '+completionDate:''}</p>` : ''}
+      ${startDate||completionDate ? `<p style="font-size:12px;color:#5F5670;margin-top:6px">${startDate?'Start: '+startDate:''}${startDate&&completionDate?' · ':''}${completionDate?'Est. Completion: '+completionDate:''}</p>` : ''}
       ${vaLocations.length ? `<p style="font-size:12px;color:#1a5c3a;margin-top:6px;font-weight:600"> Virginia: ${vaLocations.map(l=>`${l.facility||l.locationFacility||(l.city||l.locationCity)||''}`).join(', ')}</p>` : ''}
       ${centralContacts.length ? `<p style="font-size:12px;color:#555;margin-top:4px"> ${centralContacts[0].name||''}${centralContacts[0].phone?' · '+centralContacts[0].phone:''}${centralContacts[0].email?' · '+centralContacts[0].email:''}</p>` : ''}
       <div style="margin-top:8px"><a href="https://clinicaltrials.gov/study/${nctId}" target="_blank" rel="noreferrer" style="font-size:13px;color:#1e3a6e;text-decoration:none"> clinicaltrials.gov/study/${nctId}</a></div>
@@ -1134,7 +1134,7 @@ function filterLiveTrials() {
   });
   document.getElementById('trials-live-count').textContent = `(${filtered.length} trials)`;
   document.getElementById('trials-live-list').innerHTML = filtered.map(trialCard).join('') ||
-    '<p style="padding:16px;color:#888;font-size:13px">No trials match your search.</p>';
+    '<p style="padding:16px;color:#5F5670;font-size:13px">No trials match your search.</p>';
 }
 
 function renderVATrialSites() {
@@ -1164,11 +1164,11 @@ function renderVATrialSites() {
         <span> <a href="mailto:${site.email}" style="color:${site.color}">${site.email}</a></span>
         <span> <a href="${site.website}" target="_blank" style="color:${site.color}">Website</a></span>
       </div>
-      <div style="padding:10px 20px 6px;font-size:12px;color:#777;font-style:italic;background:${site.accent};border-top:1px solid ${site.color}22"> ${site.notes}</div>
+      <div style="padding:10px 20px 6px;font-size:12px;color:#5F5670;font-style:italic;background:${site.accent};border-top:1px solid ${site.color}22"> ${site.notes}</div>
       ${siteTrials.length ? `<div style="padding:12px 20px 16px">
         <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${site.color};margin-bottom:10px">Currently Active Trials at This Site</div>
         <div style="display:flex;flex-direction:column;gap:10px">${siteTrials.map(trialCard).join('')}</div>
-      </div>` : `<div style="padding:12px 20px 16px;font-size:13px;color:#888">Contact the center directly to ask about currently enrolling trials at this location.</div>`}
+      </div>` : `<div style="padding:12px 20px 16px;font-size:13px;color:#5F5670">Contact the center directly to ask about currently enrolling trials at this location.</div>`}
     </div>`;
   }).join('<div style="height:16px"></div>');
 
@@ -1321,27 +1321,27 @@ async function loadNews() {
   document.getElementById('news-loading').innerHTML = `
       <div style="padding:16px 18px;background:white;border:1.5px solid #ddd6fe;border-radius:10px;text-align:left">
         <p style="font-weight:700;color:#1e1b4b;margin-bottom:8px">Live news feeds could not load automatically.</p>
-        <p style="font-size:13px;color:#6b7280;margin-bottom:12px">Browser security restrictions may block external RSS feeds. Visit these sources directly:</p>
+        <p style="font-size:13px;color:#4B5563;margin-bottom:12px">Browser security restrictions may block external RSS feeds. Visit these sources directly:</p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <a href="https://en.hdbuzz.net" target="_blank"
             style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#ede9fe;border:1.5px solid #c4b5fd;border-radius:8px;text-decoration:none;color:#1e1b4b">
             <span style="font-size:20px"></span>
-            <div><div style="font-weight:700;color:#4c1d95">HDBuzz</div><div style="font-size:12px;color:#6b7280">Research news in plain language, by scientists</div></div>
+            <div><div style="font-weight:700;color:#4c1d95">HDBuzz</div><div style="font-size:12px;color:#4B5563">Research news in plain language, by scientists</div></div>
           </a>
           <a href="https://huntingtonsdiseasenews.com" target="_blank"
             style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#e0e7ff;border:1.5px solid #a5b4fc;border-radius:8px;text-decoration:none;color:#1e1b4b">
             <span style="font-size:20px"></span>
-            <div><div style="font-weight:700;color:#1e3a8a">Huntington's Disease News</div><div style="font-size:12px;color:#6b7280">Daily HD news and patient stories</div></div>
+            <div><div style="font-weight:700;color:#1e3a8a">Huntington's Disease News</div><div style="font-size:12px;color:#4B5563">Daily HD news and patient stories</div></div>
           </a>
           <a href="https://hdsa.org/news/" target="_blank"
             style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#d1fae5;border:1.5px solid #6ee7b7;border-radius:8px;text-decoration:none;color:#1e1b4b">
             <span style="font-size:20px"></span>
-            <div><div style="font-weight:700;color:#065f46">HDSA News</div><div style="font-size:12px;color:#6b7280">Official HDSA announcements and advocacy</div></div>
+            <div><div style="font-weight:700;color:#065f46">HDSA News</div><div style="font-size:12px;color:#4B5563">Official HDSA announcements and advocacy</div></div>
           </a>
           <a href="https://news.google.com/search?q=huntingtons+disease" target="_blank"
             style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;text-decoration:none;color:#1e1b4b">
             <span style="font-size:20px"></span>
-            <div><div style="font-weight:700;color:#92400e">Google News</div><div style="font-size:12px;color:#6b7280">Latest HD news from across the web</div></div>
+            <div><div style="font-weight:700;color:#92400e">Google News</div><div style="font-size:12px;color:#4B5563">Latest HD news from across the web</div></div>
           </a>
         </div>
       </div>`;
@@ -1366,7 +1366,7 @@ function renderNews() {
   const nd = document.getElementById('np-date');
   if (nd) nd.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · Tap any story to read it here';
   const box = document.getElementById('news-list');
-  if (!filtered.length) { box.innerHTML = '<p style="color:#9ca3af;padding:16px;font-size:13px">No articles found for this source.</p>'; return; }
+  if (!filtered.length) { box.innerHTML = '<p style="color:#6B6478;padding:16px;font-size:13px">No articles found for this source.</p>'; return; }
   const idx = function(it) { return allNewsItems.indexOf(it); };
   const im = function(it, cls) { return it.img ? '<div class="im" style="background-image:url(\'' + escHtml(it.img).replace(/'/g, '%27') + '\')"></div>' : '<div class="im np-noim" style="background:' + escHtml(it.color) + '">' + escHtml((it.sourceLabel || 'N').charAt(0)) + '</div>'; };
   const src = function(it) { return '<span class="np-src" style="color:' + escHtml(it.color) + '">' + escHtml(it.sourceLabel) + (it.dateStr ? ' <i>· ' + escHtml(it.dateStr) + '</i>' : '') + '</span>'; };
@@ -1788,7 +1788,7 @@ function paintMural(faces) {
       '<div style="padding:10px 12px 12px;flex:1">' +
       '<div style="font-size:13px;font-weight:700;color:#1e1b4b;line-height:1.3">' + escHtml(face.name) + '</div>' +
       (face.caption ? '<div style="font-size:12px;color:#4b5563;margin-top:4px;line-height:1.5">' + escHtml(face.caption) + '</div>' : '') +
-      (date ? '<div style="font-size:11px;color:#9ca3af;margin-top:4px">' + escHtml(date) + '</div>' : '') +
+      (date ? '<div style="font-size:11px;color:#6B6478;margin-top:4px">' + escHtml(date) + '</div>' : '') +
       '</div></div>';
   }).join('');
 }
@@ -1803,7 +1803,7 @@ function renderMural() {
   try { cached = JSON.parse(localStorage.getItem(FACES_CACHE_KEY) || 'null'); } catch (e) {}
   const shownCache = !!(cached && cached.length && !mural.children.length);
   if (shownCache) paintMural(cached);
-  if (!mural.children.length && stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:13px">Loading mural...</span>';
+  if (!mural.children.length && stats) stats.innerHTML = '<span style="color:#6B6478;font-size:13px">Loading mural...</span>';
 
   muralLoading = fetchFacesList().then(function(list) {
     const faces = facesFromResources(list);
@@ -1812,7 +1812,7 @@ function renderMural() {
   }).catch(function(e) {
     console.log('Cloudinary fetch error:', e && e.message, e);
     if (mural.children.length) return; // keep showing what we have
-    if (stats) stats.innerHTML = '<span style="color:#9ca3af;font-size:12px">Could not load photos. <a href="#" onclick="renderMural();return false" style="color:#5b2d8e;font-weight:700">Try again</a>. If this persists, text your photo to (804) 396-3568.</span>';
+    if (stats) stats.innerHTML = '<span style="color:#6B6478;font-size:12px">Could not load photos. <a href="#" onclick="renderMural();return false" style="color:#5b2d8e;font-weight:700">Try again</a>. If this persists, text your photo to (804) 396-3568.</span>';
   }).finally(function() { muralLoading = null; });
   return muralLoading;
 }
@@ -2870,6 +2870,90 @@ document.addEventListener('click', function(e) {
   lpOpen(a.href, (a.textContent || '').replace(/[→↗›»]/g, '').trim(), lpContext(a));
 }, false);
 
+
+// ── THE SHORT VERSION + COLLAPSIBLE GUIDE CARDS ───────────────────────────
+var SHORT = {
+  ssdi: { k: 'SSDI and SSI', h: 'The short version', p: 'Seven steps. Check them off as you go; this device remembers.', steps: [
+    ['Apply as soon as HD makes work hard. Online at <b>ssa.gov</b>, by phone at <b>1-800-772-1213</b>, or at a Social Security office.', 'How to Apply'],
+    ['At the very start, ask for a <b>Compassionate Allowance</b>. HD is on the list (code DI 23022.923). Put it in the Remarks section.', 'Compassionate Allowance'],
+    ['Use the <b>earliest onset date</b> your records support: when HD first affected your work, not your diagnosis date. It sets back pay and the Medicare clock.', 'Onset Date'],
+    ['Gather a <b>neurologist letter</b>, 15 years of work history, medical records and a medication list.', 'Complete Document Checklist'],
+    ['If income and savings are low, apply for <b>SSI</b> at the same time.', 'SSDI vs SSI'],
+    ['Plan for the <b>29-month wait</b> for Medicare: Medicaid, a Marketplace plan, COBRA or a spouse\'s plan.', 'Medicaid Bridge'],
+    ['Get <b>free expert help</b> from Ask Allison, HDSA\'s disability attorney. If denied, appeal within 60 days.', 'Ask Allison']
+  ] },
+  medicare: { k: 'Medicare and Medicaid', h: 'The short version', p: 'Five steps to get covered and stay covered.', steps: [
+    ['SSDI approval starts the <b>Medicare clock</b>: coverage begins 29 months after your disability onset date.', 'How HD Patients Qualify'],
+    ['While you wait, check <b>Virginia Medicaid (Cardinal Care)</b> at commonhelp.virginia.gov. Many HD families qualify.', 'Cardinal Care'],
+    ['As care needs grow, ask about the <b>CCC Plus waiver</b> for help at home instead of a nursing home.', 'CCC Plus'],
+    ['If you have both Medicare and Medicaid, look at a <b>Dual Special Needs Plan (D-SNP)</b>.', 'Dual Special Needs'],
+    ['Get <b>free, unbiased counseling</b> from Virginia\'s VICAP program at 1-800-552-3402.', 'Free Help in Virginia']
+  ] },
+  veterans: { k: 'Veterans with HD', h: 'The short version', p: 'Seven steps, in order. Check them off as you go.', steps: [
+    ['<b>Enroll in VA health care</b>, even if you have other insurance.', 'Step 1'],
+    ['<b>Meet your VA social worker</b> and primary care team. Keep notes of every conversation.', 'Step 2'],
+    ['Ask for <b>HD-specific neurological care</b>, such as the Richmond VA PADRECC.', 'Step 3'],
+    ['<b>File for a VA disability rating now.</b> Do not wait for symptoms to get worse.', 'Step 4'],
+    ['As HD progresses, <b>appeal for 100% Permanent and Total</b>.', 'Step 5'],
+    ['<b>Apply for SSDI too.</b> VA and Social Security benefits can be paid together.', 'Step 6'],
+    ['Turn on <b>home and caregiver programs</b>, including the caregiver stipend (PCAFC).', 'Step 7']
+  ] }
+};
+function svKey(pid) { return 'hdva_sv_' + pid; }
+function svRender(pid) {
+  var cfg = SHORT[pid], pane = document.getElementById('pane-' + pid); if (!cfg || !pane) return;
+  var done = {}; try { done = JSON.parse(localStorage.getItem(svKey(pid)) || '{}') || {}; } catch (e) {}
+  var box = document.getElementById('sv-' + pid);
+  if (!box) { box = document.createElement('section'); box.className = 'sv'; box.id = 'sv-' + pid; box.setAttribute('aria-label', 'The short version'); var hd = pane.querySelector('.dir-header'); (hd ? hd.parentNode.insertBefore(box, hd.nextSibling) : pane.insertBefore(box, pane.firstChild)); }
+  var n = cfg.steps.filter(function(x, i) { return done[i]; }).length;
+  box.innerHTML = '<p class="sv-k">' + cfg.k + '</p><h3>' + cfg.h + '</h3><p>' + cfg.p + '</p>' +
+    '<div class="sv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + cfg.steps.length + '" aria-valuenow="' + n + '" aria-label="Steps done"><i style="width:' + Math.round(100 * n / cfg.steps.length) + '%"></i></div><ol>' +
+    cfg.steps.map(function(st, i) { return '<li class="' + (done[i] ? 'done' : '') + '"><input type="checkbox" id="sv-' + pid + '-' + i + '" ' + (done[i] ? 'checked' : '') + ' onchange="svToggle(\'' + pid + '\',' + i + ',this)" aria-label="Done: step ' + (i + 1) + '"><div><label class="sv-t" for="sv-' + pid + '-' + i + '">' + st[0] + '</label><br><button type="button" class="sv-more" onclick="svJump(\'' + pid + '\',' + i + ')">Read more</button></div></li>'; }).join('') +
+    '</ol><div class="sv-foot"><span>' + n + ' of ' + cfg.steps.length + ' done</span>' + (n ? '<button type="button" onclick="svReset(\'' + pid + '\')">Start over</button>' : '') + '</div>';
+}
+function svToggle(pid, i, cb) { var d = {}; try { d = JSON.parse(localStorage.getItem(svKey(pid)) || '{}') || {}; } catch (e) {} d[i] = cb.checked; try { localStorage.setItem(svKey(pid), JSON.stringify(d)); } catch (e) {} svRender(pid); if (cb.checked) { var li = document.querySelectorAll('#sv-' + pid + ' li')[i]; if (li) sparkle(li); } var nb = document.getElementById('sv-' + pid + '-' + i); if (nb) nb.focus(); }
+function svReset(pid) { try { localStorage.removeItem(svKey(pid)); } catch (e) {} svRender(pid); }
+function svJump(pid, i) {
+  var want = SHORT[pid].steps[i][1].toLowerCase(), pane = document.getElementById('pane-' + pid), hit = null;
+  pane.querySelectorAll('.med-card-title').forEach(function(t) { if (!hit && t.textContent.toLowerCase().indexOf(want) >= 0) hit = t; });
+  if (!hit) return;
+  var sec = hit.closest('.ssdi-section, .med-section, .vet-nav-section');
+  if (sec && getComputedStyle(sec).display === 'none') {
+    var id = sec.id, fn = id.indexOf('ssdi-section-') === 0 ? 'showSSDISection' : id.indexOf('med-section-') === 0 ? 'showMedSection' : 'showVetSection';
+    var key = id.replace(/^(ssdi-section-|med-section-|vet-section-)/, '');
+    try { window[fn](key, document.querySelector('[onclick*="' + fn + "('" + key + "'" + '"]')); } catch (e) {}
+  }
+  var card = hit.closest('.med-card'); if (card) mcOpen(card, true);
+  (card || hit).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (card) { card.classList.remove('gs-hit'); void card.offsetWidth; card.classList.add('gs-hit'); }
+}
+function mcOpen(card, on) { card.classList.toggle('open', on); var t = card.querySelector('.mc-t'); if (t) t.setAttribute('aria-expanded', String(on)); }
+function mcSetup(pid) {
+  var pane = document.getElementById('pane-' + pid); if (!pane) return;
+  pane.querySelectorAll('.med-card').forEach(function(card, idx) {
+    if (card.classList.contains('mc')) return;
+    var t = card.querySelector(':scope > .med-card-title'); if (!t) return;
+    var body = document.createElement('div'); body.className = 'mc-body'; body.id = 'mcb-' + pid + '-' + idx;
+    var kids = []; for (var c = t.nextSibling; c; c = c.nextSibling) kids.push(c);
+    kids.forEach(function(k) { body.appendChild(k); });
+    var peekText = (body.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+    var peek = document.createElement('p'); peek.className = 'mc-peek'; peek.textContent = peekText;
+    card.appendChild(peek); card.appendChild(body); card.classList.add('mc');
+    t.classList.add('mc-t'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', body.id);
+    var tog = function() { mcOpen(card, !card.classList.contains('open')); };
+    t.addEventListener('click', tog); t.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    peek.addEventListener('click', tog);
+  });
+  pane.querySelectorAll('.ssdi-section, .med-section, .vet-nav-section').forEach(function(sec) {
+    if (!sec.querySelector('.med-card.mc') || sec.querySelector('.mc-all')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mc-all'; b.textContent = 'Open all';
+    b.onclick = function() { var cards = sec.querySelectorAll('.med-card.mc'), anyClosed = [].some.call(cards, function(c) { return !c.classList.contains('open'); }); cards.forEach(function(c) { mcOpen(c, anyClosed); }); b.textContent = anyClosed ? 'Close all' : 'Open all'; };
+    sec.insertBefore(b, sec.firstChild);
+  });
+}
+['ssdi', 'medicare', 'veterans'].forEach(function(pid) { svRender(pid); mcSetup(pid); });
+window.addEventListener('beforeprint', function() { document.querySelectorAll('.med-card.mc').forEach(function(c) { c.classList.add('open'); }); });
+
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
@@ -2989,6 +3073,21 @@ function reportProblem(what) {
   var sub = 'Problem on hdvaguide.org' + (what ? ': ' + what : '');
   var body = (what ? 'Listing: ' + what + '\n' : '') + 'Page: ' + location.href + '\n\nWhat is wrong? (broken link, wrong phone number, closed, moved...)\n\n';
   location.href = 'mailto:huntingtonsdiseaseva@gmail.com?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+}
+function openAccessibility() {
+  openReader('Accessibility', '#5B2D8E', '<h2 id="rd-title">Accessibility</h2><div class="rd-body">' +
+    '<p>Huntington\'s disease affects movement, vision, speech and thinking. We build this guide so that everyone in an HD family can use it, including people living with HD.</p>' +
+    '<p><b>Our goal</b> is to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>' +
+    '<p><b>Built in:</b></p><ul>' +
+    '<li><b>Bigger text and buttons</b> (the Aa button at the top). Your choice is remembered on your device.</li>' +
+    '<li><b>Listen</b> reads the page you are on out loud.</li>' +
+    '<li>Large tap targets for shaky hands, and phone numbers you can tap to call.</li>' +
+    '<li>Works with a keyboard and with screen readers like VoiceOver, TalkBack and NVDA.</li>' +
+    '<li>Respects your device setting to reduce motion.</li>' +
+    '<li>Plain language, with a Spanish guide and a full-site Spanish translation.</li></ul>' +
+    '<p><b>How we check:</b> every section is tested with the axe accessibility checker at phone, tablet and computer sizes. Last full check: December 2026, with no issues found.</p>' +
+    '<p><b>Known limits:</b> outside websites we link to have their own accessibility. The full-site Spanish version is an automatic Google translation.</p>' +
+    '<p><b>Something hard to use?</b> Please tell us at <a href="mailto:huntingtonsdiseaseva@gmail.com?subject=Accessibility%20on%20hdvaguide.org">huntingtonsdiseaseva@gmail.com</a>. We will fix it or get you the information another way.</p></div>');
 }
 function openPrivacy() {
   openReader('Privacy', '#5B2D8E', '<h2 id="rd-title">Privacy</h2><div class="rd-body">' +
