@@ -3005,6 +3005,33 @@ function youPick(k) {
 }
 youRender();
 
+
+// ── REAL COMMUNITY PHOTOS at the top of each section ─────────────────────
+var PB = {
+  start: ['awareness-day-2026-jth/JTH-56', 'Two friends hugging at Virginia HD Awareness Day', 'jth', '50% 35%'],
+  clinics: ['awareness-day-2026/DSC09380', 'Smiling guests at Virginia HD Awareness Day', 'jp', '50% 30%'],
+  resources: ['awareness-day-2026-jth/JTH-61', 'Resource table with HD information', 'jth', '50% 50%'],
+  ssdi: ['awareness-day-2026/DSC09311', 'A hug between friends at Virginia HD Awareness Day', 'jp', '50% 30%'],
+  medicare: ['awareness-day-2026-jth/JTH-24', 'Families gathered at Virginia HD Awareness Day', 'jth', '50% 40%'],
+  veterans: ['awareness-day-2026-jth/JTH-57', 'Community members with the Virginia HD proclamation', 'jth', '50% 35%'],
+  planning: ['awareness-day-2026-jth/JTH-63', 'A family together at Virginia HD Awareness Day', 'jth', '50% 30%'],
+  ltc: ['awareness-day-2026/DSC09350', 'An embrace at Virginia HD Awareness Day', 'jp', '50% 30%'],
+  trials: ['awareness-day-2026-jth/JTH-44', 'A talk on the HD research pipeline', 'jth', '50% 40%'],
+  news: ['awareness-day-2026-jth/JTH-47', 'A speaker sharing her story', 'jth', '50% 35%'],
+  youth: ['awareness-day-2026/DSC09381', 'Young adults at Virginia HD Awareness Day', 'jp', '50% 30%'],
+  events: ['awareness-day-2026-jth/JTH-33', 'A full room at Virginia HD Awareness Day', 'jth', '50% 45%'],
+  advocacy: ['awareness-day-2026-jth/JTH-25', 'Receiving Virginia\'s HD Awareness Day proclamation', 'jth', '50% 30%'],
+  picks: ['awareness-day-2026-jth/JTH-09', 'Screen-printing HD awareness bags together', 'jth', '50% 50%'],
+  espanol: ['awareness-day-2026/DSC09441', 'Comunidad en el Día de Concientización sobre la EH en Virginia', 'jp', '50% 30%']
+};
+Object.keys(PB).forEach(function(pid) {
+  var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.pb')) return;
+  var x = PB[pid], f = document.createElement('figure'); f.className = 'pb';
+  f.innerHTML = '<img src="photos/' + x[0] + '.jpg" alt="' + escHtml(x[1]) + '" loading="lazy" decoding="async" style="object-position:' + x[3] + '"><figcaption><span>Virginia HD Awareness Day 2026</span><b>' + (x[2] === 'jth' ? 'Photo: JTH Photography' : 'Photo: Jay Paul') + '</b></figcaption>';
+  var anchor = pane.querySelector('.dir-header, .pk-hero, .y-hero, .np-mast, h2');
+  if (anchor && anchor.parentNode === pane) pane.insertBefore(f, anchor); else pane.insertBefore(f, pane.firstChild);
+});
+
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
