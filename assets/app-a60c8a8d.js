@@ -549,7 +549,7 @@ const centers = [
     isGroup: true,
     tag: "Virginia Beach, Chesapeake, Williamsburg & the Peninsula",
     color: "#2a5c8a", accent: "#e6f0f8",
-    badges: ["2 HD Providers", "Virginia Beach", "Chesapeake"],
+    badges: ["Virginia Beach", "Chesapeake", "Williamsburg", "Newport News"],
     providers: [
       {
         name: "Dr. Karen Thomas, DO",
@@ -575,6 +575,19 @@ const centers = [
         notes: "",
         warning: "Note: At least one directory lists this practice as not currently accepting new patients. Call to confirm availability before planning a visit.",
       },
+      {
+        name: "Dr. Jonathan Ty Butler, MD",
+        practice: "Riverside Neurology Specialists — Williamsburg & Newport News",
+        address: "120 Kings Way, Williamsburg, VA 23185",
+        altAddress: "Also: 12200 Warwick Blvd, Newport News, VA 23601",
+        phone: "(757) 221-0110",
+        altPhone: "(757) 534-5100",
+        website: "https://www.riversideonline.com/find-a-doctor/find-a-doctor-results/jonathan-butler",
+        badges: ["Movement Disorders Fellowship (Vanderbilt)", "Board-Certified Neurologist", "Riverside Health"],
+        services: ["Movement disorders care, including chorea and dystonia", "Botulinum toxin injections", "Deep brain stimulation evaluation and management", "Sees patients in Williamsburg and Newport News"],
+        notes: "Movement disorders specialist on the Peninsula. Ask the office about experience with Huntington's disease when you call.",
+        warning: null,
+      },
     ],
   },
   {
@@ -597,7 +610,7 @@ const centers = [
         website: "https://ipmdc.org",
         badges: ["4 Northern VA Locations", "Remote Neuromodulation Available"],
         services: ["HD specialty care", "Deep brain stimulation (DBS)", "Remote neuromodulation / telehealth", "PT, OT & speech therapy", "Caregiver support programs", "Community exercise & education programs"],
-        notes: "Medical Director: Dr. Ramsey (Drew) Falconer, MD, FAAN | Program Manager: Sonia Gow (703) 375-9987",
+        notes: "Medical Director: Dr. Ramsey (Drew) Falconer, MD, FAAN | Movement disorders neurologists: Dr. Sean Rogers, Dr. Abigail Lawler, Dr. Mick Reedy, Dr. David Whitney | Neuropsychologist: Dr. Emma-Catherine Scott | Nurse practitioners: Zahra Mohseni, Therese Findjieu, Rebecca Patel | Program & Community Care Manager: Sonia Gow (703) 375-9987, sonia.gow@inova.org | Team verified December 2026",
         warning: null,
       },
       {
@@ -3133,7 +3146,8 @@ var COE = [
       { g: 'lead', n: 'W. Alex Dalrymple, MD', r: 'Director, neurologist' },
       { g: 'lead', n: 'M. Agustina Rossetti, PhD', r: 'Co-director' },
       { g: 'sw', n: 'Dana Morrissey, MSW, MPH', r: 'Clinic coordinator', ph: '(434) 297-5711', em: 'DLM3W@uvahealth.org' },
-      { g: 'sw', n: 'Laura Zbehlik, MSW', r: 'Social worker', ph: '(434) 924-2706', em: 'UNM4BZ@uvahealth.org' }],
+      { g: 'sw', n: 'Laura Zbehlik, MSW', r: 'Social worker', ph: '(434) 924-2706', em: 'UNM4BZ@uvahealth.org' },
+      { g: 'gc', n: 'Chelsea Chambers, GC', r: 'Neurogenetics genetic counselor (UVA Neurogenetics, HD testing and counseling)', ph: '(434) 443-4511' }],
     services: [
       { g: 'pharm', n: 'UVA Health Specialty Pharmacy', r: '1725 Discovery Dr., Suite 200, Charlottesville. Mails medicines to your home; no walk-ins.', ph: '(434) 443-2814' },
       { g: 'rehab', n: 'UVA Physical Medicine and Rehabilitation', r: 'Physical, occupational and speech therapy. Ask the HD team for a referral.', ph: '(434) 234-5600' }],
@@ -4262,7 +4276,8 @@ function pkPhotoUrl(src) {
 }
 function pkPhotoFile(inp) { var f = inp.files && inp.files[0]; if (!f) return; shrinkPhoto(f).then(pkPhotoUrl); inp.value = ''; }
 // Facebook photo: turns on when FB_APP_ID is set (a Meta developer app for hdvaguide.org).
-var FB_APP_ID = '';
+// Meta app "HDVA Guide" (ID 1163770406464857). Set FB_LIVE = true once the app is published (needs Meta business verification).
+var FB_LIVE = false, FB_APP_ID = FB_LIVE ? '1163770406464857' : '';
 function fbFace(url) {
   facesQueue = [url];
   var c = document.getElementById('faces-preview-container');
