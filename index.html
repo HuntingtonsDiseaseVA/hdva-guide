@@ -845,6 +845,65 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .rt-p .acts .ghost{background:#fff;color:#5B2D8E}
 .rt-note{font-size:13.5px;color:#6B5E7B;line-height:1.5;margin:8px 0 0}
 @media(max-width:700px){.rt-grid{grid-template-columns:1fr}.rt{padding:20px 14px}.rt h3{font-size:24px}}
+
+/* In-site reader */
+.rd{position:fixed;inset:0;z-index:300;display:none}
+.rd.open{display:block}
+.rd-bg{position:absolute;inset:0;background:rgba(20,12,32,.55)}
+.rd-panel{position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);background:#FBF8F4;overflow-y:auto;box-shadow:-10px 0 40px rgba(0,0,0,.2);padding:22px 26px 60px;box-sizing:border-box}
+.rd-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-22px;background:#FBF8F4;padding:10px 0;margin:-10px 0 8px;z-index:1}
+.rd-top button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D9CFE6;background:#fff;font:inherit;font-weight:700;color:#2A1B3D;cursor:pointer}
+.rd-kicker{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.rd h2{font-family:'Fraunces',Georgia,serif;font-size:32px;line-height:1.15;margin:6px 0 10px;color:#2A1B3D}
+.rd .rd-meta{color:#6B5E7B;font-size:14px;margin:0 0 16px}
+.rd img.rd-hero{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin:0 0 16px;background:#eee}
+.rd .rd-body{font-size:18px;line-height:1.7;color:#2A1B3D}
+.rd .rd-body p{margin:0 0 14px}
+.rd .rd-credit{margin:18px 0;padding:14px 16px;background:#fff;border:1px solid #E4DAF2;border-radius:14px;font-size:14px;color:#4A3D5C;line-height:1.55}
+.rd .rd-cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.rd dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:15px;margin:0 0 16px}
+.rd dt{font-weight:700;color:#2A1B3D}
+.rd dd{margin:0;color:#4A3D5C}
+.rd h3{font-family:'Fraunces',Georgia,serif;font-size:21px;margin:22px 0 8px;color:#2A1B3D}
+.rd ul.rd-sites{margin:0;padding-left:18px;font-size:15px;line-height:1.7;color:#4A3D5C}
+.rd .rd-result{background:#ECFDF3;border:1px solid #B7E4C7;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.6;color:#14532D}
+.rd .rd-result.none{background:#F6F1FB;border-color:#E4DAF2;color:#4A3D5C}
+@media(max-width:700px){.rd-panel{padding:18px 16px 60px}.rd h2{font-size:26px}.rd .rd-body{font-size:17px}}
+
+/* Newspaper */
+.np-mast{text-align:center;border-top:3px double #2A1B3D;border-bottom:3px double #2A1B3D;padding:10px 0;margin:0 0 18px}
+.np-mast b{font-family:'Fraunces',Georgia,serif;font-size:34px;color:#2A1B3D;display:block;line-height:1.1}
+.np-mast span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B5E7B}
+.np-lead{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:#fff;border:1px solid #E4DAF2;border-radius:18px;overflow:hidden;cursor:pointer;margin:0 0 18px;text-align:left;font:inherit;padding:0;width:100%}
+.np-lead .im{min-height:240px;background:#EDE4FB center/cover no-repeat}
+.np-lead .tx{padding:20px 20px 20px 0}
+.np-lead h3{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.15;margin:6px 0 10px;color:#2A1B3D}
+.np-lead p{margin:0;color:#4A3D5C;font-size:16px;line-height:1.55}
+.np-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.np-card{background:#fff;border:1px solid #E4DAF2;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;padding:0;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.np-card:hover,.np-lead:hover{box-shadow:0 10px 24px rgba(42,27,61,.08)}
+.np-card:hover{transform:translateY(-2px)}
+.np-card .im{height:140px;background:#EDE4FB center/cover no-repeat}
+.np-card .tx{padding:14px 16px 16px}
+.np-card h4{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;margin:6px 0 6px;color:#2A1B3D}
+.np-card p{margin:0;font-size:14.5px;line-height:1.5;color:#4A3D5C}
+.np-src{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.np-src i{font-style:normal;color:#8A7F98;font-weight:600;text-transform:none;letter-spacing:0}
+.np-noim{display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:42px;color:#fff}
+@media(max-width:760px){.np-lead{grid-template-columns:1fr}.np-lead .tx{padding:0 16px 18px}.np-lead h3{font-size:24px}.np-mast b{font-size:28px}}
+
+/* Home trial cards */
+.tr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 0}
+.tr-card{background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font:inherit;border:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:#2A1B3D}
+.tr-card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tr-card .tags span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F1EAFB;color:#5B2D8E}
+.tr-card .tags span.va{background:#E6F4F1;color:#0F766E}
+.tr-card .tags span.rec{background:#ECFDF3;color:#166534}
+.tr-card b{font-size:16px;line-height:1.3}
+.tr-card .loc{font-size:13.5px;color:#4A3D5C}
+.tr-card .res{font-size:13.5px;color:#14532D;background:#ECFDF3;border-radius:8px;padding:6px 8px}
+.tr-card .more{font-size:13.5px;font-weight:700;color:#5B2D8E;margin-top:auto}
+.tr-asof{font-size:13px;color:#DCD0EC;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -1016,8 +1075,9 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
     <div class="rs-live">
       <div class="rs-live-num"><b id="home-trials-n">&nbsp;</b><span>HD trials recruiting or opening soon</span></div>
       <div class="rs-live-num"><b id="home-trials-va">&nbsp;</b><span>with a site in Virginia</span></div>
-      <div class="rs-live-list" id="home-trials-list"><span class="hn-skel" style="display:block;height:48px"></span></div>
-      <a class="rs-live-cta" href="#trials">Find a trial near you</a>
+      <a class="rs-live-cta" href="#trials">See every trial</a>
+      <div class="tr-cards" id="home-trials-list" style="grid-column:1/-1"><span class="hn-skel" style="display:block;height:120px"></span></div>
+      <p class="tr-asof" id="home-trials-asof" style="grid-column:1/-1"></p>
     </div>
 
     <h2 class="h-sec">Find help near you</h2>
@@ -2564,7 +2624,8 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
     </div>
 
     <div id="news-loading" style="padding:24px;text-align:center;color:#7c3aed;font-size:14px">⏳ Loading latest HD news…</div>
-    <div id="news-list" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="np-mast"><b>The HD Daily</b><span id="np-date">News for Virginia's Huntington's disease community</span></div>
+    <div id="news-list"></div>
 
     <!-- Social & additional sources -->
     <div style="margin-top:28px;padding:16px 18px;background:white;border:1.5px solid #ddd6fe;border-radius:10px">
@@ -3966,7 +4027,7 @@ function trialCard(s) {
   const sponsorName = sponsor.leadSponsor?.name || '';
   const centralContacts = contacts.centralContacts || [];
   const locations = contacts.locations || [];
-  const vaLocations = locations.filter(l => (l.locationState||'') === 'Virginia' || (l.locationCountry||'') === 'United States' && ['Richmond','Charlottesville','Norfolk','Roanoke','Fairfax','Alexandria'].includes(l.locationCity||''));
+  const vaLocations = locations.filter(l => (l.state||l.locationState||'') === 'Virginia' || (l.country||l.locationCountry||'') === 'United States' && ['Richmond','Charlottesville','Norfolk','Roanoke','Fairfax','Alexandria'].includes(l.city||l.locationCity||''));
   const statusColor = overallStatus === 'RECRUITING' ? '#1a5c3a' : '#8B4513';
   const statusBg = overallStatus === 'RECRUITING' ? '#e8f5ec' : '#f5ede6';
   const statusLabel = overallStatus === 'RECRUITING' ? '● Recruiting' : '◐ Not Yet Recruiting';
@@ -3983,7 +4044,7 @@ function trialCard(s) {
       ${sponsorName ? `<p style="font-size:12px;color:#888;margin-top:4px">Sponsor: ${sponsorName}</p>` : ''}
       ${summary ? `<p class="res-desc" style="margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${summary}</p>` : ''}
       ${startDate||completionDate ? `<p style="font-size:12px;color:#777;margin-top:6px">${startDate?'Start: '+startDate:''}${startDate&&completionDate?' · ':''}${completionDate?'Est. Completion: '+completionDate:''}</p>` : ''}
-      ${vaLocations.length ? `<p style="font-size:12px;color:#1a5c3a;margin-top:6px;font-weight:600"> Virginia: ${vaLocations.map(l=>`${l.locationFacility||l.locationCity||''}`).join(', ')}</p>` : ''}
+      ${vaLocations.length ? `<p style="font-size:12px;color:#1a5c3a;margin-top:6px;font-weight:600"> Virginia: ${vaLocations.map(l=>`${l.facility||l.locationFacility||(l.city||l.locationCity)||''}`).join(', ')}</p>` : ''}
       ${centralContacts.length ? `<p style="font-size:12px;color:#555;margin-top:4px"> ${centralContacts[0].name||''}${centralContacts[0].phone?' · '+centralContacts[0].phone:''}${centralContacts[0].email?' · '+centralContacts[0].email:''}</p>` : ''}
       <div style="margin-top:8px"><a href="https://clinicaltrials.gov/study/${nctId}" target="_blank" rel="noreferrer" style="font-size:13px;color:#1e3a6e;text-decoration:none"> clinicaltrials.gov/study/${nctId}</a></div>
     </div>
@@ -4012,15 +4073,15 @@ function renderVATrialSites() {
   // Show VA-located trials from live data
   const vaTrials = allLiveTrials.filter(s => {
     const locs = (s.protocolSection?.contactsLocationsModule?.locations||[]);
-    return locs.some(l => l.locationState === 'Virginia');
+    return locs.some(l => (l.state||l.locationState) === 'Virginia');
   });
 
   const sitesHtml = vaTrialSites.map(site => {
     const siteTrials = allLiveTrials.filter(s => {
       const locs = (s.protocolSection?.contactsLocationsModule?.locations||[]);
-      return locs.some(l => l.locationState === 'Virginia' &&
-        (l.locationFacility||'').toLowerCase().includes(site.name.split(' ')[0].toLowerCase()) ||
-        (l.locationCity||'') === (site.address.includes('Charlottesville') ? 'Charlottesville' : 'Richmond')
+      return locs.some(l => (l.state||l.locationState) === 'Virginia' &&
+        (l.facility||l.locationFacility||'').toLowerCase().includes(site.name.split(' ')[0].toLowerCase()) ||
+        (l.city||l.locationCity||'') === (site.address.includes('Charlottesville') ? 'Charlottesville' : 'Richmond')
       );
     });
     return `<div class="ccard" style="border-color:${site.color};margin-top:0">
@@ -4109,7 +4170,7 @@ const NEWS_SOURCES = [
   }
 ];
 
-const NEWS_CACHE_KEY = 'hdva_news_cache_v1';
+const NEWS_CACHE_KEY = 'hdva_news_cache_v2';
 const NEWS_CACHE_MAX_AGE = 30 * 60 * 1000; // refresh feeds every 30 minutes
 
 // Resolve with the first fetch that succeeds; reject only if every one fails.
@@ -4142,16 +4203,20 @@ async function fetchRSS(source) {
     new Promise(function(r) { setTimeout(r, 1500); }).then(function() { return fetchFeedText('https://corsproxy.io/?' + enc, 8000); })
   ]);
   const doc = new DOMParser().parseFromString(raw, 'text/xml');
-  const items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
+  const items = Array.from(doc.querySelectorAll('item')).slice(0, 10);
   return items.map(item => {
     const title = item.querySelector('title')?.textContent?.trim() || '';
     const link = item.querySelector('link')?.textContent?.trim() || source.fallback;
     const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
-    const desc = item.querySelector('description')?.textContent?.replace(/<[^>]+>/g,'').trim().substring(0,200) || '';
+    const rawDesc = item.querySelector('description')?.textContent || '';
+    const rawContent = (item.getElementsByTagName('content:encoded')[0] || {}).textContent || '';
+    const sum = newsText(rawDesc || rawContent).substring(0, 900);
+    const desc = sum.substring(0, 200);
+    const img = newsImage(item, rawDesc + ' ' + rawContent);
     const date = pubDate ? new Date(pubDate) : null;
     const ts = date && !isNaN(date) ? date.getTime() : 0;
     const dateStr = ts ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
-    return { title, link, desc, dateStr, ts, source: source.id, sourceLabel: source.label, color: source.color };
+    return { title: newsText(title), link, desc, sum, img, dateStr, ts, source: source.id, sourceLabel: source.label, color: source.color, home: source.fallback };
   }).filter(i => i.title);
 }
 
@@ -4228,26 +4293,62 @@ function filterNews(btn) {
 }
 
 function renderNews() {
-  const filtered = activeNewsSource === 'all'
-    ? allNewsItems
-    : allNewsItems.filter(i => i.source === activeNewsSource);
-  document.getElementById('news-list').innerHTML = filtered.map(item => `
-    <a href="${item.link}" target="_blank" rel="noreferrer" style="text-decoration:none;display:block">
-      <div style="background:white;border:1.5px solid #ddd6fe;border-radius:10px;overflow:hidden;display:flex;transition:box-shadow .2s;cursor:pointer"
-        onmouseover="this.style.boxShadow='0 4px 16px rgba(91,45,142,0.15)';this.style.borderColor='#c4b5fd'"
-        onmouseout="this.style.boxShadow='none';this.style.borderColor='#ddd6fe'">
-        <div style="width:5px;background:${item.color};flex-shrink:0"></div>
-        <div style="padding:14px 18px;flex:1">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-            <span style="padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;background:${item.color}18;color:${item.color}">${item.sourceLabel}</span>
-            ${item.dateStr ? `<span style="font-size:12px;color:#9ca3af">${item.dateStr}</span>` : ''}
-          </div>
-          <p style="font-weight:700;font-size:15px;color:#1e1b4b;line-height:1.4;margin:0 0 6px">${item.title}</p>
-          ${item.desc ? `<p style="font-size:13px;color:#6b7280;line-height:1.5;margin:0">${item.desc}…</p>` : ''}
-          <p style="font-size:12px;color:#7c3aed;margin-top:8px;font-weight:600">Read more →</p>
-        </div>
-      </div>
-    </a>`).join('') || '<p style="color:#9ca3af;padding:16px;font-size:13px">No articles found for this source.</p>';
+  const filtered = activeNewsSource === 'all' ? allNewsItems : allNewsItems.filter(i => i.source === activeNewsSource);
+  const nd = document.getElementById('np-date');
+  if (nd) nd.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · Tap any story to read it here';
+  const box = document.getElementById('news-list');
+  if (!filtered.length) { box.innerHTML = '<p style="color:#9ca3af;padding:16px;font-size:13px">No articles found for this source.</p>'; return; }
+  const idx = function(it) { return allNewsItems.indexOf(it); };
+  const im = function(it, cls) { return it.img ? '<div class="im" style="background-image:url(\'' + escHtml(it.img).replace(/'/g, '%27') + '\')"></div>' : '<div class="im np-noim" style="background:' + escHtml(it.color) + '">' + escHtml((it.sourceLabel || 'N').charAt(0)) + '</div>'; };
+  const src = function(it) { return '<span class="np-src" style="color:' + escHtml(it.color) + '">' + escHtml(it.sourceLabel) + (it.dateStr ? ' <i>· ' + escHtml(it.dateStr) + '</i>' : '') + '</span>'; };
+  const lead = filtered[0];
+  box.innerHTML = '<button type="button" class="np-lead" onclick="openNews(' + idx(lead) + ')">' + im(lead) + '<div class="tx">' + src(lead) + '<h3>' + escHtml(lead.title) + '</h3><p>' + escHtml((lead.sum || lead.desc || '').substring(0, 280)) + ((lead.sum || '').length > 280 ? '…' : '') + '</p></div></button>' +
+    '<div class="np-grid">' + filtered.slice(1).map(function(it) {
+      return '<button type="button" class="np-card" onclick="openNews(' + idx(it) + ')">' + im(it) + '<div class="tx">' + src(it) + '<h4>' + escHtml(it.title) + '</h4>' + (it.desc ? '<p>' + escHtml(it.desc) + (it.desc.length >= 200 ? '…' : '') + '</p>' : '') + '</div></button>';
+    }).join('') + '</div>';
+}
+function newsText(html) {
+  var d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '');
+  return (d.textContent || '').replace(/\s+/g, ' ').replace(/The post .* appeared first on .*$/i, '').trim();
+}
+function newsImage(item, html) {
+  var u = '';
+  var mc = item.getElementsByTagName('media:content')[0] || item.getElementsByTagName('media:thumbnail')[0];
+  if (mc) u = mc.getAttribute('url') || '';
+  if (!u) { var en = item.querySelector('enclosure'); if (en && /image/.test(en.getAttribute('type') || 'image')) u = en.getAttribute('url') || ''; }
+  if (!u) { var m = String(html).match(/<img[^>]+src=["']([^"']+)["']/i); if (m) u = m[1]; }
+  return /^https:\/\//.test(u) ? u : '';
+}
+
+// ── IN-SITE READER ───────────────────────────────────────────────────────
+var readerReturn = null;
+function openReader(kicker, color, html) {
+  var r = document.getElementById('reader');
+  readerReturn = document.activeElement;
+  document.getElementById('rd-kick').textContent = kicker; document.getElementById('rd-kick').style.color = color || '#5B2D8E';
+  document.getElementById('rd-content').innerHTML = html;
+  r.hidden = false; r.classList.add('open'); document.body.style.overflow = 'hidden';
+  var pnl = document.getElementById('rd-panel'); pnl.scrollTop = 0; pnl.focus();
+  try { history.pushState({ reader: 1 }, ''); } catch (e) {}
+}
+function closeReader(fromPop) {
+  var r = document.getElementById('reader'); if (!r || r.hidden) return;
+  r.hidden = true; r.classList.remove('open'); document.body.style.overflow = '';
+  if (readerReturn && readerReturn.focus) try { readerReturn.focus(); } catch (e) {}
+  if (!fromPop) try { if (history.state && history.state.reader) history.back(); } catch (e) {}
+}
+window.addEventListener('popstate', function() { closeReader(true); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeReader(); });
+function openNews(i) {
+  var it = allNewsItems[i]; if (!it) return;
+  var paras = String(it.sum || it.desc || '').split(/(?<=[.!?])\s+(?=[A-Z])/).reduce(function(acc, sn) { var last = acc[acc.length - 1]; if (last && last.length < 260) acc[acc.length - 1] = last + ' ' + sn; else acc.push(sn); return acc; }, []);
+  var host = ''; try { host = new URL(it.link).hostname.replace(/^www\./, ''); } catch (e) {}
+  openReader(it.sourceLabel, it.color,
+    '<h2 id="rd-title">' + escHtml(it.title) + '</h2><p class="rd-meta">' + escHtml(it.sourceLabel) + (it.dateStr ? ' · ' + escHtml(it.dateStr) : '') + '</p>' +
+    (it.img ? '<img class="rd-hero" src="' + escHtml(it.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+    '<div class="rd-body">' + (paras.length ? paras.map(function(x) { return '<p>' + escHtml(x) + '</p>'; }).join('') : '<p>This source shares headlines only. Read the full story on their site.</p>') + '</div>' +
+    '<div class="rd-credit">This summary comes from <b>' + escHtml(it.sourceLabel) + '</b>' + (host ? ' (' + escHtml(host) + ')' : '') + ', shared through their public news feed. All credit belongs to the original publisher. The full article is on their website.</div>' +
+    '<div class="rd-cta"><a class="btn-plum" href="' + escHtml(it.link) + '" target="_blank" rel="noopener">Read the full story at ' + escHtml(it.sourceLabel) + '</a><button type="button" class="btn-line" onclick="closeReader()">Back to the news</button></div>');
 }
 
 // ── HD YOUTH TAB ─────────────────────────────────────────────────────────
@@ -5675,7 +5776,7 @@ function paintHomeNews() {
   var box = document.getElementById('home-news');
   if (!box || !allNewsItems || !allNewsItems.length) return;
   box.innerHTML = allNewsItems.slice(0, 3).map(function(it) {
-    return '<a class="hn-item" href="' + hdEsc(it.link) + '" target="_blank" rel="noopener">' +
+    return '<a class="hn-item" href="#news" onclick="event.preventDefault();openNews(' + allNewsItems.indexOf(it) + ')">' +
       '<span class="hn-src" style="color:' + hdEsc(it.color) + '">' + hdEsc(it.sourceLabel) + (it.dateStr ? ' &middot; ' + hdEsc(it.dateStr) : '') + '</span>' +
       '<span class="hn-title">' + hdEsc(it.title) + '</span></a>';
   }).join('');
@@ -5861,17 +5962,71 @@ function printProclamation() {
 document.addEventListener('DOMContentLoaded', buildProclamation);
 
 
+// Results reported so far, matched to trials by drug name. Reviewed December 2026.
+var TRIAL_RESULTS = [
+  { re: /AMT-?130/i, drug: 'AMT-130', txt: 'Three-year data showed about 75% slower disease progression at the high dose compared with a matched outside group. The FDA accepted uniQure’s application with priority review; a decision is expected by May 1, 2027.' },
+  { re: /votoplam|PTC518/i, drug: 'Votoplam', txt: 'In the 24-month Phase 2 PIVOT-HD study, the 10 mg dose slowed progression by about 52% (28% at 5 mg) compared with a natural history group, and safety looked good. The Phase 3 INVEST-HD trial compares 10 mg with placebo in about 770 people.' },
+  { re: /SKY-?0515/i, drug: 'SKY-0515', txt: 'At 9 mg, SKY-0515 lowered mutant huntingtin protein by more than 60% through 15 months. Clinical scores held steady while a natural history group declined (small group of 15 people). No treatment-related serious side effects were reported.' },
+  { re: /pridopidine/i, drug: 'Pridopidine', txt: 'The earlier PROOF-HD study missed its main goal, and European regulators did not approve it. A new confirmatory Phase 3 study, PRECISE-HD, has started in Europe.' },
+  { re: /brezosiran|ALN-?HTT/i, drug: 'Brezosiran', txt: 'Early testing lowered huntingtin in spinal fluid by up to about 64%. Alnylam plans a Phase 3 study in 2027.' }
+];
+function trialResult(s) {
+  var ps = s.protocolSection || {}, blob = JSON.stringify((ps.armsInterventionsModule || {}).interventions || []) + ' ' + ((ps.identificationModule || {}).briefTitle || '') + ' ' + ((ps.identificationModule || {}).officialTitle || '');
+  for (var i = 0; i < TRIAL_RESULTS.length; i++) if (TRIAL_RESULTS[i].re.test(blob)) return TRIAL_RESULTS[i];
+  return null;
+}
+function trialPhase(s) {
+  var ph = (((s.protocolSection || {}).designModule || {}).phases || []).filter(function(x) { return x !== 'NA'; });
+  return ph.length ? 'Phase ' + ph.map(function(x) { return x.replace('EARLY_PHASE1', 'Early 1').replace('PHASE', ''); }).join('/') : 'Observational';
+}
+function trialLocs(s) { return (((s.protocolSection || {}).contactsLocationsModule || {}).locations) || []; }
+function trialWhere(s) {
+  var L = trialLocs(s), va = L.filter(function(l) { return l.state === 'Virginia' || l.locationState === 'Virginia'; });
+  if (!L.length) return 'Sites not listed yet';
+  var fmt = function(l) { return [l.city || l.locationCity, (l.state || l.locationState || l.country || l.locationCountry)].filter(Boolean).join(', '); };
+  if (va.length) return 'Virginia: ' + va.map(fmt).filter(function(x, i, a) { return a.indexOf(x) === i; }).join('; ') + (L.length > va.length ? ' + ' + (L.length - va.length) + ' more sites' : '');
+  var us = L.filter(function(l) { return (l.country || l.locationCountry) === 'United States'; });
+  var near = us.filter(function(l) { return /^(Maryland|District of Columbia|North Carolina|West Virginia|Pennsylvania|Tennessee|Kentucky)$/.test(l.state || ''); });
+  if (near.length) return 'Nearby: ' + fmt(near[0]) + (L.length > 1 ? ' + ' + (L.length - 1) + ' more sites' : '');
+  if (us.length) return fmt(us[0]) + (L.length > 1 ? ' + ' + (L.length - 1) + ' more sites' : '');
+  return fmt(L[0]) + (L.length > 1 ? ' + ' + (L.length - 1) + ' more sites' : '');
+}
 function renderHomeTrials() {
   var n = document.getElementById('home-trials-n'); if (!n || !allLiveTrials) return;
-  var va = allLiveTrials.filter(function(s) { return ((s.protocolSection || {}).contactsLocationsModule || {}).locations && s.protocolSection.contactsLocationsModule.locations.some(function(l) { return l.locationState === 'Virginia'; }); });
+  var isVA = function(s) { return trialLocs(s).some(function(l) { return l.state === 'Virginia' || l.locationState === 'Virginia'; }); };
+  var va = allLiveTrials.filter(isVA);
   n.textContent = allLiveTrials.length;
   document.getElementById('home-trials-va').textContent = va.length;
-  var pick = va.concat(allLiveTrials.filter(function(s) { return va.indexOf(s) < 0; })).slice(0, 3);
+  var score = function(s) { return (isVA(s) ? 100 : 0) + (trialResult(s) ? 50 : 0) + (/3/.test(trialPhase(s)) ? 20 : /2/.test(trialPhase(s)) ? 10 : 0) + (((s.protocolSection || {}).designModule || {}).studyType === 'INTERVENTIONAL' ? 5 : 0); };
+  var pick = allLiveTrials.slice().sort(function(a, b) { return score(b) - score(a); }).slice(0, 4);
   document.getElementById('home-trials-list').innerHTML = pick.map(function(s) {
-    var id = (s.protocolSection || {}).identificationModule || {};
-    var t = (id.briefTitle || '').replace(/</g, '&lt;');
-    return '<a href="https://clinicaltrials.gov/study/' + encodeURIComponent(id.nctId || '') + '" target="_blank" rel="noopener" title="' + t.replace(/"/g, '&quot;') + '">' + (va.indexOf(s) >= 0 ? '[Virginia] ' : '') + t + '</a>';
+    var ps = s.protocolSection || {}, id = ps.identificationModule || {}, st = (ps.statusModule || {}).overallStatus || '', r = trialResult(s);
+    return '<button type="button" class="tr-card" onclick="openTrial(\'' + escHtml(id.nctId || '') + '\')"><div class="tags"><span>' + escHtml(trialPhase(s)) + '</span><span class="rec">' + (st === 'RECRUITING' ? 'Recruiting' : 'Opening soon') + '</span>' + (isVA(s) ? '<span class="va">Virginia site</span>' : '') + '</div>' +
+      '<b>' + escHtml(r ? r.drug + ': ' : '') + escHtml(id.briefTitle || '') + '</b><span class="loc">' + escHtml(trialWhere(s)) + '</span>' +
+      (r ? '<span class="res">Results so far: ' + escHtml(r.txt.split('. ')[0]) + '.</span>' : '') + '<span class="more">Details, sites and eligibility</span></button>';
   }).join('') || '<span style="font-size:14px;color:#DCD0EC">See all trials on the Clinical Trials page.</span>';
+  var asof = document.getElementById('home-trials-asof');
+  if (asof) asof.textContent = 'Live from ClinicalTrials.gov, updated ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. Results summaries reviewed December 2026.';
+}
+function openTrial(nct) {
+  var s = allLiveTrials.filter(function(x) { return ((x.protocolSection || {}).identificationModule || {}).nctId === nct; })[0]; if (!s) return;
+  var ps = s.protocolSection || {}, id = ps.identificationModule || {}, st = ps.statusModule || {}, el = ps.eligibilityModule || {}, sp = (ps.sponsorCollaboratorsModule || {}).leadSponsor || {}, dm = ps.descriptionModule || {};
+  var iv = ((ps.armsInterventionsModule || {}).interventions || []).map(function(x) { return x.name; }).filter(function(x, i, a) { return x && a.indexOf(x) === i; }).join(', ');
+  var L = trialLocs(s).slice().sort(function(a, b) { return (b.state === 'Virginia') - (a.state === 'Virginia') || ((a.country === 'United States') ? -1 : 1) - ((b.country === 'United States') ? -1 : 1); });
+  var r = trialResult(s), contact = ((ps.contactsLocationsModule || {}).centralContacts || [])[0];
+  var sum = String(dm.briefSummary || '').split(/\n+/).filter(Boolean);
+  openReader('Clinical trial · ' + (id.nctId || ''), '#0F766E',
+    '<h2 id="rd-title">' + escHtml(id.briefTitle || '') + '</h2><p class="rd-meta">' + escHtml(sp.name || '') + '</p>' +
+    '<dl><dt>Phase</dt><dd>' + escHtml(trialPhase(s)) + '</dd><dt>Status</dt><dd>' + escHtml((st.overallStatus || '').replace(/_/g, ' ').toLowerCase().replace(/^./, function(c) { return c.toUpperCase(); })) + '</dd>' +
+    (iv ? '<dt>Treatment</dt><dd>' + escHtml(iv) + '</dd>' : '') +
+    '<dt>Who can join</dt><dd>' + escHtml([el.minimumAge && 'Ages ' + el.minimumAge + (el.maximumAge ? ' to ' + el.maximumAge : ' and up'), el.sex && el.sex !== 'ALL' ? el.sex.toLowerCase() + ' only' : '', el.healthyVolunteers ? 'healthy volunteers accepted' : ''].filter(Boolean).join(', ') || 'See full criteria') + '</dd>' +
+    (st.startDateStruct ? '<dt>Started</dt><dd>' + escHtml(st.startDateStruct.date) + '</dd>' : '') + '</dl>' +
+    '<h3>Results so far</h3>' + (r ? '<div class="rd-result">' + escHtml(r.txt) + '</div>' : '<div class="rd-result none">No results have been reported for this study yet.</div>') +
+    (sum.length ? '<h3>About this study</h3><div class="rd-body" style="font-size:16px">' + sum.slice(0, 4).map(function(x) { return '<p>' + escHtml(x) + '</p>'; }).join('') + '</div>' : '') +
+    '<h3>Where it’s happening</h3>' + (L.length ? '<ul class="rd-sites">' + L.slice(0, 25).map(function(l) { return '<li>' + escHtml([l.facility, l.city, l.state || l.country].filter(Boolean).join(', ')) + (l.status === 'RECRUITING' ? ' <b style="color:#166534">recruiting</b>' : '') + '</li>'; }).join('') + (L.length > 25 ? '<li>and ' + (L.length - 25) + ' more</li>' : '') + '</ul>' : '<p>Sites are not listed yet.</p>') +
+    (contact ? '<h3>Contact</h3><p style="font-size:15px">' + escHtml(contact.name || '') + (contact.phone ? ' · ' + escHtml(contact.phone) : '') + (contact.email ? ' · <a href="mailto:' + escHtml(contact.email) + '">' + escHtml(contact.email) + '</a>' : '') + '</p>' : '') +
+    '<div class="rd-credit">Study details come live from ClinicalTrials.gov, the U.S. government’s trial registry. Talk with your HD doctor before joining any trial.</div>' +
+    '<div class="rd-cta"><a class="btn-line" href="https://clinicaltrials.gov/study/' + encodeURIComponent(id.nctId || '') + '" target="_blank" rel="noopener">Full listing on ClinicalTrials.gov</a><a class="btn-plum" href="#trials" onclick="closeReader()">All HD trials</a></div>');
 }
 
 
@@ -6215,6 +6370,14 @@ if (!newsLoaded) { newsLoaded = true; loadNews(); }
 // Preload the #FacesofHD mural quietly so it is ready when the tab opens.
 setTimeout(function() { try { renderMural(); } catch (e) {} }, 300);
 </script>
+
+<div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
+  <div class="rd-bg" onclick="closeReader()"></div>
+  <article class="rd-panel" id="rd-panel" tabindex="-1">
+    <div class="rd-top"><span id="rd-kick" class="rd-kicker"></span><button type="button" onclick="closeReader()">Close</button></div>
+    <div id="rd-content"></div>
+  </article>
+</div>
 
 <!-- CROP PREVIEW MODAL -->
 <div id="crop-modal">
