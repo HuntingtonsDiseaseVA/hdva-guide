@@ -666,6 +666,7 @@ function switchTab(id, btn) {
   if (id === 'photos') { renderAlbums(); }
   if (id === 'picks') { renderPicks(); }
   if (id === 'watch') { renderVideos(); }
+  if (id === 'events') { renderEvVideos(); }
   document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
@@ -2666,7 +2667,7 @@ var TAB_TO_HASH = {
 };
 
 function switchTabByHash(hash) {
-  var gEl = /^#g-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
+  var gEl = /^#(g|ev)-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
   var gPane = gEl && gEl.closest('.pane'); if (gPane) { if (gEl.tagName === 'DETAILS') gEl.open = true; switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
   if (!tabId || !document.getElementById('pane-' + tabId)) return false;
@@ -2708,7 +2709,7 @@ var GS_SECTIONS = [
   ['faces', '#FacesofHD', 'Community mural; add your photo', 'faces mural photo community stories'],
   ['watch', 'Video stories', 'Families and experts, in their own words', 'video videos watch stories story youtube talk'],
   ['photos', 'Photo Albums', 'Moments from community events', 'photos album pictures awareness day'],
-  ['events', 'Events', 'Education days, walks, conferences', 'events walk conference calendar awareness day convention'],
+  ['events', 'Events, talks and research news', 'Plain-language 2026 research news, recorded talks, webinars and events', 'events walk conference calendar awareness day convention webinar talk video recording research news amt-130 votoplam sky-0515 brezosiran pridopidine tominersen fda msh3'],
   ['advocacy', 'Advocacy', 'Write your lawmakers in minutes', 'advocacy lawmaker legislator congress senator delegate letter proclamation parity act'],
   ['mentor', 'Peer mentor pilot', 'Sign up to have a mentor or be one; launching once enough people join', 'mentor peer talk someone been there support buddy'],
   ['picks', 'Picks that help', 'What has worked for Erin', 'products equipment picks erin list shopping amazon spoon'],
@@ -3369,6 +3370,18 @@ function vPlay(id) {
   f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
   btn.replaceWith(f);
   try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/video/' + id, title: t, event: true }); } catch (e) {}
+}
+var EV_VIDEOS = {
+  'ev-v-new': [['XdQRyorPkXU', 'New to HD', 'HDSA Convention 2026'], ['OXsLDsk-Bb8', 'The ABCs of CAGs: understanding your gene test', 'HDSA Convention 2026'], ['m5fpCZEflbo', 'Roadmap for HD care', 'HDSA Convention 2026']],
+  'ev-v-care': [['XW-K4fqUPGs', 'Caring for the caregiver', 'HDSA Convention 2026'], ['auDMpe-FGJk', 'Crisis preparation', 'HDSA Convention 2026'], ['mkL_XrYAPdY', 'Estate planning and special needs trusts', 'HDSA Convention 2026'],
+    ['0mfwG-Vc12A', 'End-of-life planning conversations', 'HDSA Convention 2026'], ['2rVeWdLWn6w', 'Brain health and cognitive wellness', 'HDSA Convention 2026']],
+  'ev-v-res': [['OmvcoQ6pOvk', 'HD2026 research symposium recap, with HDBuzz', 'Hereditary Disease Foundation'], ['StXXf0oWkVw', 'Clinical trials showcase, part 1', 'HDSA Convention 2026'], ['6WuuOHgK1JA', 'Clinical trials showcase, part 2', 'HDSA Convention 2026'],
+    ['YtEf1azSRIE', 'The science of lowering the HD protein (Jeff Carroll)', 'Hereditary Disease Foundation'], ['llimSe4ebo4', 'What your blood tells us: HD biomarkers', 'Hereditary Disease Foundation'], ['5nt83ir-aBw', 'The role of brain donation in HD research', 'Hereditary Disease Foundation']]
+};
+var evVDone = false;
+function renderEvVideos() {
+  if (evVDone) return; evVDone = true;
+  Object.keys(EV_VIDEOS).forEach(function(k) { var el = document.getElementById(k); if (el) el.innerHTML = EV_VIDEOS[k].map(vCard).join(''); });
 }
 var vDone = false;
 function renderVideos() {

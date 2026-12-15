@@ -1113,6 +1113,21 @@ body.on-picks .cart-pill{display:none !important}
 
 
 /* Video stories */
+.ev-jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.ev-jump a{background:#fff;border:1px solid #D9C8EE;color:#5B2D8E;font-weight:700;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:15px}.ev-jump a:hover{background:#5B2D8E;color:#fff}
+.ev-sec{scroll-margin-top:90px;margin-bottom:28px}#ev-cal-h{scroll-margin-top:90px}
+.ev-vh{font-size:17px;color:#2A1B3D;margin:18px 0 10px}
+.rs-teaser{display:block;background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0 16px;text-decoration:none}.rs-teaser b{display:block;font-size:18px;color:#FFD45C;margin-bottom:4px}.rs-teaser span{color:#F1EAF9;font-size:15.5px}
+.rs-list{display:grid;gap:10px;margin:14px 0}
+.rs{background:#fff;border:1px solid #E7DFF0;border-radius:16px;padding:0 16px}
+.rs>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 28px 14px 0;position:relative;font-size:16.5px;color:#2A1B3D}
+.rs>summary::-webkit-details-marker{display:none}
+.rs>summary::after{content:"";position:absolute;right:4px;top:50%;width:10px;height:10px;border-right:3px solid #5B2D8E;border-bottom:3px solid #5B2D8E;transform:translateY(-70%) rotate(45deg)}
+.rs[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.rs>summary:focus-visible{outline:3px solid #5B2D8E;outline-offset:2px;border-radius:8px}
+.rs p{margin:0 0 10px;font-size:16px;line-height:1.6}
+.rs-mean{background:#F5F0FB;border-radius:10px;padding:10px 12px}
+.rs-tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#F1ECE4;color:#5A4A2E}.rs-tag.go{background:#EAF6F0;color:#0B5F59}.rs-tag.stop{background:#FDECEC;color:#9B1C1C}
+.ev-online{margin:0 0 0 20px;padding:0;font-size:16px;line-height:1.6}.ev-online li{margin:0 0 10px}.ev-online a{color:#5B2D8E;font-weight:600}
 .v-h{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#2A1B3D;margin:28px 0 2px}
 .v-sub{margin:0 0 14px;color:#6B5E7B;font-size:15.5px}
 .v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1143,7 +1158,7 @@ body.on-picks .cart-pill{display:none !important}
 .guide a{color:#5B2D8E;font-weight:600}
 .gd-short{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 8px}
 .gd-short>b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#FFD45C;margin-bottom:6px}
-.gd-short ul{margin:0 0 0 20px}.gd-short li{color:#fff;margin:0 0 6px}.gd-short b{color:#fff}
+.gd-short a{color:#FFD45C}.gd-short ul{margin:0 0 0 20px}.gd-short li{color:#fff;margin:0 0 6px}.gd-short b{color:#fff}
 .gd-src{font-size:13.5px;color:#6B5E7B;border-top:1px solid #EEE8F4;padding-top:10px;margin-top:16px!important}
 .ltc-home{background:linear-gradient(160deg,#2A1B3D,#4A2775);color:#fff;border-radius:20px;padding:18px 20px;margin:6px 0 20px}
 .ltc-home>b{font-family:Fraunces,Georgia,serif;font-size:21px;display:block;margin-bottom:4px}
@@ -1338,7 +1353,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 <div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
 <div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
-<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
+<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
@@ -1376,7 +1391,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -2868,8 +2883,8 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="dir-header" style="padding-top:20px">
       <h2>Clinical Trials & HD Research</h2>
       <p>Find HD trials, Virginia trial sites, and research tools all in one place.</p>
-      <p style="margin-top:8px;font-size:12px;color:#1a5c3a;background:#f0f8f0;border:1px solid #b8dcc8;border-radius:4px;padding:8px 12px;line-height:1.6;"> HD research is advancing rapidly with multiple promising treatments in trials right now. Always consult your HD neurologist at VCU or UVA before enrolling in any trial.</p>
     </div>
+    <a class="rs-teaser" href="#ev-research"><b>New to the research? Start with 2026 in plain words</b><span>The FDA decision on AMT-130, the pills in large trials, and what is next, in eight short cards. Talk with your HD neurologist before joining any trial.</span></a>
 
     <a class="give-vcu" href="https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0" target="_blank" rel="noopener" data-direct><b>&#9825; Support HD care and research in Virginia</b><span>Give to VCU's new Huntington's Disease Current Fund (MCV Foundation). This link opens the form with the HD fund already chosen.</span></a>
     <!-- Section pills -->
@@ -3763,9 +3778,72 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   <div id="pane-events" class="pane active">
     <div class="dir-header" style="padding-top:20px">
       <h2> HD Events & Conferences</h2>
-      <p>Upcoming events for patients, families, caregivers, and healthcare providers in Virginia and beyond. Education days, awareness walks, conferences, and community gatherings.</p>
+      <p>Plain-language research news, recorded talks you can watch anytime, and upcoming events in Virginia and beyond.</p>
     </div>
 
+    <nav class="ev-jump" aria-label="On this page">
+      <a href="#ev-cal-h">Calendar</a><a href="#ev-watch">Watch talks anytime</a><a href="#ev-online">Online events</a><a href="#ev-research">2026 research in plain words</a>
+    </nav>
+
+    <section class="ev-sec" id="ev-research" aria-labelledby="ev-research-h">
+      <h3 class="v-h" id="ev-research-h">2026 research in plain words</h3>
+      <p class="v-sub">What scientists shared at this year's big HD conferences, without the jargon. Updated December 2026.</p>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>No treatment that slows HD is approved yet. The FDA plans to decide on the first one, AMT-130, by May 2027.</li>
+        <li>Two daily pills that lower the HD protein, votoplam and SKY-0515, are in large trials now. The SKY-0515 trial has added U.S. sites.</li>
+        <li>A newer idea is to stop the HD gene's repeat from growing longer in brain cells. The first human studies may start in 2027.</li>
+        <li>Want to take part in research? Ask your HD clinic, or see <a href="#trials">Clinical Trials</a>.</li>
+      </ul></div>
+      <div class="rs-list">
+        <details class="rs"><summary><b>AMT-130 gene therapy (uniQure)</b><span class="rs-tag go">FDA decision expected May 2027</span></summary>
+          <p>A one-time brain surgery that delivers instructions to lower the HD protein. The FDA has set a target date of May 2027 to decide on approval. At the European HD meeting in November, three-year results from 17 people on the high dose showed some movement measures trending better than in outside comparison groups, but the differences were not statistically clear and there was no placebo group.</p>
+          <p class="rs-mean"><b>What it means for families:</b> it could become the first approved HD treatment that targets the cause, but it is not approved yet and involves brain surgery.</p></details>
+        <details class="rs"><summary><b>Votoplam (Novartis, formerly PTC518)</b><span class="rs-tag go">Phase 3 trial underway</span></summary>
+          <p>A daily pill that lowers the HD protein by about 20 percent at the doses studied. After two years in the PIVOT-HD study, Novartis has moved to a larger Phase 3 trial called INVEST-HD. Researchers are watching a dose-related change in brain scans.</p>
+          <p class="rs-mean"><b>What it means for families:</b> a pill would be much easier than surgery or spinal injections. The Phase 3 trial will show whether it slows symptoms.</p></details>
+        <details class="rs"><summary><b>SKY-0515 (Skyhawk)</b><span class="rs-tag go">Phase 2/3 trial, now in the U.S.</span></summary>
+          <p>Another daily pill that lowers the HD protein and also lowers PMS1, a protein linked to the HD repeat growing longer. About 15 months of early data looked encouraging compared with people not in the study. The larger FALCON-HD trial, which compares the pill with a placebo, has expanded into the United States.</p>
+          <p class="rs-mean"><b>What it means for families:</b> a promising pill with a U.S. trial you may be able to join. Ask your HD clinic.</p></details>
+        <details class="rs"><summary><b>Brezosiran (Alnylam)</b><span class="rs-tag">Phase 3 planned for 2027</span></summary>
+          <p>A medicine given by spinal injection that lowered the HD protein in spinal fluid by up to about 64 percent, with encouraging safety so far. It may only need to be given about twice a year. A Phase 3 trial is planned for 2027.</p>
+          <p class="rs-mean"><b>What it means for families:</b> strong lowering with infrequent doses. Whether it slows symptoms is not known yet.</p></details>
+        <details class="rs"><summary><b>Pridopidine (Prilenia)</b><span class="rs-tag go">Phase 3 trial started</span></summary>
+          <p>A pill meant to help brain cells stay healthy. New analyses of the earlier PROOF-HD study looked at people not taking certain dopamine-blocking medicines. The new Phase 3 trial, PRECISE-HD, has dosed its first participant.</p>
+          <p class="rs-mean"><b>What it means for families:</b> another option being tested in a new trial. Earlier subgroup results need to be confirmed.</p></details>
+        <details class="rs"><summary><b>Tominersen (Roche)</b><span class="rs-tag stop">Development stopped</span></summary>
+          <p>Lowered the HD protein in spinal fluid by about 30 percent in the GENERATION HD2 trial, but did not improve the main measures of daily function and symptoms. Roche will not continue developing it. What researchers learned is helping design better trials.</p>
+          <p class="rs-mean"><b>What it means for families:</b> disappointing, but every trial teaches researchers what dose, timing and stage matter most.</p></details>
+        <details class="rs"><summary><b>The next wave: stopping the repeat from growing</b><span class="rs-tag">Lab studies, human studies hoped for 2027</span></summary>
+          <p>The HD gene's repeat (the CAG count) keeps growing longer in some brain cells over a lifetime, and that growth seems to drive the disease. Two companies are targeting a protein called MSH3 that helps it grow: LoQus23 with a daily pill (LQT-23) and Latus Bio with a one-time gene therapy (LTS-201). Both worked in HD mice, and both hope to begin human studies next year.</p>
+          <p class="rs-mean"><b>What it means for families:</b> a new approach that could one day help people before symptoms start. It is still early.</p></details>
+        <details class="rs"><summary><b>Young adults with the HD gene: a reassuring study</b><span class="rs-tag">Research finding</span></summary>
+          <p>The HD Young Adult Study followed young people with and without the HD gene for six and a half years. Gene carriers showed no overall changes in thinking or mental health, though brain scans and blood tests showed very early, subtle changes.</p>
+          <p class="rs-mean"><b>What it means for families:</b> early adulthood is a window when treatments to prevent symptoms might work best, and researchers can now measure early changes.</p></details>
+      </div>
+      <p class="gd-src">Sources: HDBuzz coverage of the EHDN 2026 Congress (November 2026), HDBuzz November 2026 research roundup, CHDI HD Therapeutics Conference 2026 and the HD2026 Milton Wexler Symposium. <a href="https://en.hdbuzz.net/topic/conferences/" target="_blank" rel="noopener">Read HDBuzz's full conference coverage</a>.</p>
+    </section>
+
+    <section class="ev-sec" id="ev-watch" aria-labelledby="ev-watch-h">
+      <h3 class="v-h" id="ev-watch-h">Watch talks anytime</h3>
+      <p class="v-sub">The most useful recorded talks from the 2026 HDSA Convention and Hereditary Disease Foundation webinars. Pick one topic at a time; they play right here.</p>
+      <h4 class="ev-vh">If you are new to HD</h4><div class="v-grid" id="ev-v-new"></div>
+      <h4 class="ev-vh">For caregivers and planning</h4><div class="v-grid" id="ev-v-care"></div>
+      <h4 class="ev-vh">Research updates</h4><div class="v-grid" id="ev-v-res"></div>
+    </section>
+
+    <section class="ev-sec" id="ev-online" aria-labelledby="ev-online-h">
+      <h3 class="v-h" id="ev-online-h">Online events and webinars</h3>
+      <p class="v-sub">Few webinars are scheduled over the holidays. These groups post free online events for families through the year. Check back, or <button type="button" class="lnk" onclick="openTexts()">get text reminders</button>.</p>
+      <ul class="ev-online">
+        <li><b>VCU HD Center of Excellence webinars:</b> free spring webinar series for families (2026 topics included estate planning). Email <a href="mailto:pdcenter@vcu.edu">pdcenter@vcu.edu</a> to get the invitations.</li>
+        <li><b><a href="https://hdfoundation.org/webinars-events/" target="_blank" rel="noopener">Hereditary Disease Foundation Research Spotlight</a>:</b> scientists explain their work in plain language. Recordings are above.</li>
+        <li><b><a href="https://hdsa.org/find-help/community-social-support/" target="_blank" rel="noopener">HDSA virtual support groups</a>:</b> meet online with other families, including caregiver-only groups.</li>
+        <li><b><a href="https://www.youtube.com/channel/UCbjowsMQBkoj8TJbjsxPdaw/videos" target="_blank" rel="noopener">HDSA on YouTube</a>:</b> convention sessions, research forums and family films.</li>
+        <li><b>HDSA Annual Convention 2027:</b> the 42nd convention. Dates and city not announced yet. <a href="https://hdsa.org/convention" target="_blank" rel="noopener">hdsa.org/convention</a></li>
+      </ul>
+    </section>
+
+    <h3 class="v-h" id="ev-cal-h">Calendar</h3>
     <!-- 2027 CALENDAR -->
     <div class="ev-cal">
       <div data-cal="2027-01-13|2027-01-13|Virginia General Assembly session opens|Richmond, VA" class="ev-item va"><div class="ev-date"><b>13</b><span>Jan</span></div><div><em>Virginia</em><b>General Assembly session opens</b><p>The best window to meet your state delegates and senators about HD. <a href="#advocacy">Advocacy tools</a></p></div></div>
@@ -3911,7 +3989,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-9914e92b.js"></script>
+<script defer src="assets/app-6566cb9f.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
