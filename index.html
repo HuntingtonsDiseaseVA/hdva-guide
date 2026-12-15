@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Virginia Resource Guide for Huntington's Disease"/>
 <meta name="twitter:description" content="HD care centers, caregiver resources, veteran services, and community support across Virginia."/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://geocoding.geo.census.gov; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
 <meta name="twitter:image" content="https://huntingtonsdiseaseva.github.io/hdva-guide/logo.jpeg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -813,6 +813,38 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .pk-shared-banner .btn-line{background:transparent;color:#fff;border-color:#fff}
 .pk-note{font-size:13.5px;color:#6B5E7B;line-height:1.5;margin:10px 0 0}
 @media(max-width:860px){.pk-builder{grid-template-columns:1fr}.pk-hero h2{font-size:30px}.pk-hero{padding:26px 20px}}
+
+/* Write your lawmakers tool */
+.rt{background:linear-gradient(135deg,#F1EAFB,#E8EEF8);border-radius:22px;padding:26px 24px;margin:0 0 26px}
+.rt h3{font-family:'Fraunces',Georgia,serif;font-size:28px;margin:0 0 6px;color:#2A1B3D}
+.rt>p{margin:0 0 16px;color:#4A3D5C;font-size:16px;line-height:1.55}
+.rt-step{background:#fff;border-radius:16px;padding:18px;margin:0 0 12px;border:1px solid #E4DAF2}
+.rt-step h4{margin:0 0 12px;font-size:17px;color:#2A1B3D;display:flex;align-items:center;gap:10px}
+.rt-step h4 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#5B2D8E;color:#fff;font-size:14px}
+.rt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt-grid label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:#2A1B3D}
+.rt-grid .full{grid-column:1/-1}
+.rt input,.rt select,.rt textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #D9CFE6;border-radius:10px;background:#fff;color:#2A1B3D;min-height:44px;width:100%;box-sizing:border-box}
+.rt textarea{min-height:260px;line-height:1.55;resize:vertical}
+.rt-issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rt-issue{text-align:left;background:#fff;border:2px solid #E4DAF2;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:#2A1B3D;min-height:44px}
+.rt-issue b{display:block;font-size:15px}
+.rt-issue small{display:block;color:#6B5E7B;font-size:13px;margin-top:3px}
+.rt-issue .lvl{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:#E8EEF8;color:#1D4E89}
+.rt-issue .lvl.st{background:#E6F4F1;color:#0F766E}
+.rt-issue.on{border-color:#5B2D8E;background:#F6F1FB;box-shadow:0 0 0 3px rgba(91,45,142,.15)}
+.rt-msg{margin:10px 0 0;font-weight:600;color:#4A3D5C;min-height:1.2em}
+.rt-msg.err{color:#B42318}
+.rt-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:0 0 12px}
+.rt-p{background:#FBF8F4;border:1px solid #E4DAF2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rt-p .who{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6B5E7B}
+.rt-p b{font-size:17px;color:#2A1B3D}
+.rt-p .ph{font-size:14px;color:#4A3D5C}
+.rt-p .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.rt-p .acts a,.rt-p .acts button{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:1.5px solid #5B2D8E;background:#5B2D8E;color:#fff}
+.rt-p .acts .ghost{background:#fff;color:#5B2D8E}
+.rt-note{font-size:13.5px;color:#6B5E7B;line-height:1.5;margin:8px 0 0}
+@media(max-width:700px){.rt-grid{grid-template-columns:1fr}.rt{padding:20px 14px}.rt h3{font-size:24px}}
 </style>
 </head>
 <body>
@@ -2618,7 +2650,40 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 
     <!-- INLINE ACTION TOOLS -->
     <div class="adv-sec">Take action now</div>
-    <p class="adv-lead">Add your name and connection to HD, then copy the message or open it in your email. Personalizing even one sentence makes a difference.</p>
+    <p class="adv-lead">One personal message from a constituent carries more weight than you'd think. Start here.</p>
+    <section class="rt" id="write-reps" aria-labelledby="rt-h">
+      <h3 id="rt-h">Write your lawmakers in 2 minutes</h3>
+      <p>Type your address and we'll find your members of Congress and your Virginia delegate and senator. Pick an issue, and we'll write the letter. Your address stays on your device and is only used to look up your districts.</p>
+
+      <div class="rt-step">
+        <h4><span>1</span>About you</h4>
+        <div class="rt-grid">
+          <label>Your name<input id="rt-name" autocomplete="name" oninput="rtWrite()"></label>
+          <label>I am<select id="rt-role" onchange="rtWrite()"><option>living with Huntington's disease</option><option>caring for someone with Huntington's disease</option><option>at risk for Huntington's disease</option><option>a family member of someone with Huntington's disease</option><option>a clinician who cares for people with Huntington's disease</option><option>a supporter of Virginia's HD families</option></select></label>
+          <label class="full">Street address<input id="rt-street" autocomplete="address-line1" placeholder="123 Main St"></label>
+          <label>City<input id="rt-city" autocomplete="address-level2" oninput="rtWrite()"></label>
+          <label>ZIP code<input id="rt-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10"></label>
+          <label class="full">Your story in a sentence or two (optional, but it matters most)<textarea id="rt-story" style="min-height:80px" oninput="rtWrite()" placeholder="My husband was diagnosed at 42. He can no longer work, and we are waiting months for Medicare."></textarea></label>
+        </div>
+        <div style="margin-top:12px"><button type="button" class="btn-plum" onclick="rtFind()">Find my lawmakers</button></div>
+        <p id="rt-find-msg" class="rt-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="rt-step">
+        <h4><span>2</span>Pick an issue</h4>
+        <div class="rt-issues" id="rt-issues" role="radiogroup" aria-label="Issue"></div>
+      </div>
+
+      <div class="rt-step" id="rt-step3">
+        <h4><span>3</span>Send it</h4>
+        <div class="rt-people" id="rt-people"><p class="rt-note" style="margin:0">Find your lawmakers in step 1 to see who to send it to.</p></div>
+        <label for="rt-letter" style="font-size:14px;font-weight:600;color:#2A1B3D">Your letter (edit anything)</label>
+        <textarea id="rt-letter" oninput="rtEdited=true"></textarea>
+        <p class="rt-note">Virginia legislators read email, so those buttons open your email app with the letter ready. Members of Congress only take messages through their website forms: we copy the letter for you, then open the form so you can paste it.</p>
+        <p id="rt-send-msg" class="rt-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
 
     <div class="med-card" style="border-left-color:#0f766e">
       <div class="med-card-title" style="color:#0f766e">HD Day of Action: every April</div>
@@ -2629,108 +2694,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
     <div class="med-card" style="border-left-color:#b45309">
       <div class="med-card-title" style="color:#b45309">Expand access to experimental treatments</div>
       <p style="font-size:14px;line-height:1.6">The ACT for ALS law funds early access to promising treatments and research for people with ALS. HDSA has drafted language to add other diseases, including Huntington's. Congress has to pass it. Ask your representative and senators to support expanding it to HD, and to press the FDA for clear, consistent rules for rare-disease treatments.</p>
-      <div class="link-row"><a class="link-chip" href="https://hdsa.org/takeaction" target="_blank" rel="noopener">Contact Congress through HDSA</a></div>
-    </div>
-
-    <!-- HD PARITY ACT ACTION -->
-    <div id="action-parity" class="med-card" style="border-left-color:#7c3aed">
-      <div class="med-card-title" style="color:#7c3aed">Pass the HD Parity Act (End the 29-Month Medicare Wait)</div>
-      <p style="font-size:13px;line-height:1.6;margin-bottom:12px">HD patients approved for SSDI must wait 29 months before Medicare begins — while they are actively losing function. The HD Parity Act would eliminate this wait. Ask your representatives to co-sponsor it.</p>
-
-      <div style="margin-bottom:12px">
-        <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:4px">Your name & connection to HD:</label>
-        <input id="parity-name" type="text" placeholder="e.g. John Smith, person living with HD"
-          style="width:100%;padding:10px 12px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box">
-      </div>
-
-      <div style="position:relative">
-        <textarea id="parity-msg" rows="9"
-          style="width:100%;padding:12px 14px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:13px;font-family:inherit;line-height:1.7;box-sizing:border-box;resize:vertical">Dear [Senator/Representative Name],
-
-I am writing as [YOUR NAME & CONNECTION TO HD] to ask you to co-sponsor and pass the Huntington's Disease Parity Act.
-
-Huntington's Disease is a fatal genetic neurological disorder — often described as having ALS, Alzheimer's, and Parkinson's simultaneously, with onset typically between ages 30 and 50.
-
-When a person with HD is approved for Social Security Disability, they must wait 29 months before Medicare coverage begins. This means people who are actively losing the ability to walk, speak, and care for themselves are going without the medical coverage they need most.
-
-The HD Parity Act would eliminate this cruel waiting period for HD patients specifically. Please co-sponsor this legislation and bring it to a vote.
-
-Thank you for your advocacy on behalf of Virginia's HD families.
-
-[YOUR NAME]
-[YOUR CITY, VIRGINIA]</textarea>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="copyAction('parity-msg','parity-copy')"
-          style="background:#7c3aed;color:white;border:none;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Copy Message
-        </button>
-        <button onclick="openEmailAction('parity-msg','parity-name','vasenators@kaine.senate.gov,vasenators@warner.senate.gov','Please Co-Sponsor the HD Parity Act — Huntington's Disease')"
-          style="background:white;color:#7c3aed;border:2px solid #7c3aed;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Open in Email
-        </button>
-        <span id="parity-copy" style="font-size:13px;color:#065f46;font-weight:600;align-self:center;display:none"> Copied!</span>
-      </div>
-
-      <div style="margin-top:14px;background:#f5f3ff;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9">
-        <strong>Send to Virginia's US Senators:</strong><br>
-         <strong>Sen. Tim Kaine:</strong> (202) 224-4024 |
-        <a href="https://www.kaine.senate.gov/contact" target="_blank" style="color:#7c3aed;font-weight:600">kaine.senate.gov/contact →</a><br>
-         <strong>Sen. Mark Warner:</strong> (202) 224-2023 |
-        <a href="https://www.warner.senate.gov/contact" target="_blank" style="color:#7c3aed;font-weight:600">warner.senate.gov/contact →</a><br>
-         <strong>Find your House Representative:</strong>
-        <a href="https://www.congress.gov/members/find-your-member" target="_blank" style="color:#7c3aed;font-weight:600">congress.gov/members/find-your-member →</a>
-      </div>
-    </div>
-
-    <!-- VIRGINIA STATE ACTION -->
-    <div id="action-va" class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title" style="color:#1e3a8a">Contact your Virginia state legislators</div>
-      <p style="font-size:13px;line-height:1.6;margin-bottom:12px">Tell your Virginia delegate and senator your HD story. Ask them to support HD-specific legislation, expanded Medicaid access, and disability services funding. The 2026 HD Proclamations are a foundation — build on them.</p>
-
-      <div style="margin-bottom:12px">
-        <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:4px">Your name & connection to HD:</label>
-        <input id="va-name" type="text" placeholder="e.g. Maria Jones, HD caregiver in Richmond"
-          style="width:100%;padding:10px 12px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box">
-      </div>
-
-      <div style="position:relative">
-        <textarea id="va-msg" rows="9"
-          style="width:100%;padding:12px 14px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:13px;font-family:inherit;line-height:1.7;box-sizing:border-box;resize:vertical">Dear [Delegate/Senator Name],
-
-I am writing as [YOUR NAME & CONNECTION TO HD], a constituent in your district, to ask for your support on issues critical to Virginia's Huntington's Disease community.
-
-Huntington's Disease is a fatal genetic neurological disorder affecting thousands of Virginia families. In May 2026, both the Commonwealth of Virginia and the City of Richmond issued the first-ever HD Proclamations — a landmark step I deeply appreciate.
-
-I am asking you to build on this foundation by:
-• Supporting expanded Medicaid waiver access (CCC Plus) for HD patients
-• Advocating for HD-specific funding in the state budget
-• Supporting state-level protections for genetic testing and insurance
-
-HD patients in Virginia need your voice in Richmond. Thank you for your time.
-
-[YOUR NAME]
-[YOUR CITY, VIRGINIA]</textarea>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="copyAction('va-msg','va-copy')"
-          style="background:#1e3a8a;color:white;border:none;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Copy Message
-        </button>
-        <button onclick="openEmailAction('va-msg','va-name','','Huntington's Disease Support — Message from a Constituent')"
-          style="background:white;color:#1e3a8a;border:2px solid #1e3a8a;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Open in Email
-        </button>
-        <span id="va-copy" style="font-size:13px;color:#065f46;font-weight:600;align-self:center;display:none"> Copied!</span>
-      </div>
-
-      <div style="margin-top:14px;background:#dbeafe;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9">
-         <strong>Find your Virginia Delegate & Senator + their email:</strong><br>
-        <a href="https://whosmy.virginiageneralassembly.gov" target="_blank" style="color:#1e3a8a;font-weight:600">whosmy.virginiageneralassembly.gov →</a><br>
-        <span style="color:#4b5563;font-size:12px"> "Open in Email" opens your email app with the message pre-filled. Add your legislator's email address from the link above before sending.</span>
-      </div>
+      <div class="link-row"><a class="link-chip" href="#write-reps" onclick="rtPick(event,'act')">Write your lawmakers about this</a><a class="link-chip" href="https://hdsa.org/takeaction" target="_blank" rel="noopener">Contact Congress through HDSA</a></div>
     </div>
 
     <!-- VIRGINIA ADVOCACY -->
@@ -6093,6 +6057,140 @@ function pkJump(e, id) { if (e) e.preventDefault(); var el = document.getElement
 document.addEventListener('DOMContentLoaded', function() {
   if (new URLSearchParams(location.search).get('list') && !location.hash) { try { switchTabByHash('#picks'); } catch (e) {} }
 });
+
+
+// ── WRITE YOUR LAWMAKERS ─────────────────────────────────────────────────
+// Virginia General Assembly members by district (from Open States, December 2026).
+var VA_LEG = {"upper":{"10":[{"n":"Luther Cifers","p":"R","e":"senatorcifers@senate.virginia.gov","ph":"804-698-7510"}],"4":[{"n":"David Suetterlein","p":"R","e":"senatorsuetterlein@senate.virginia.gov","ph":"804-698-7504"}],"25":[{"n":"Richard Stuart","p":"R","e":"senatorstuart@senate.virginia.gov","ph":"804-698-7525"}],"5":[{"n":"Travis Hackworth","p":"R","e":"senatorhackworth@senate.virginia.gov","ph":"804-698-7505"}],"29":[{"n":"Jeremy McPike","p":"D","e":"senatormcpike@senate.virginia.gov","ph":"804-698-7529"}],"23":[{"n":"Mamie Locke","p":"D","e":"senatorlocke@senate.virginia.gov","ph":"804-698-7523"}],"15":[{"n":"Mike Jones","p":"D","e":"senatorjones@senate.virginia.gov","ph":"804-698-7515"}],"26":[{"n":"Ryan McDougle","p":"R","e":"senatormcdougle@senate.virginia.gov","ph":"804-698-7526"}],"12":[{"n":"Glen Sturtevant","p":"R","e":"senatorsturtevant@senate.virginia.gov","ph":"804-698-7512"}],"17":[{"n":"Emily Jordan","p":"R","e":"senatorjordan@senate.virginia.gov","ph":"804-698-7517"}],"33":[{"n":"Jennifer Carroll Foy","p":"D","e":"senatorcarrollfoy@senate.virginia.gov","ph":"804-698-7533"}],"36":[{"n":"Stella Pekarsky","p":"D","e":"senatorpekarsky@senate.virginia.gov","ph":"804-698-7536"}],"11":[{"n":"Creigh Deeds","p":"D","e":"senatordeeds@senate.virginia.gov","ph":"804-698-7511"}],"18":[{"n":"Louise Lucas","p":"D","e":"senatorlucas@senate.virginia.gov","ph":"804-698-7518"}],"16":[{"n":"Schuyler VanValkenburg","p":"D","e":"senatorvanvalkenburg@senate.virginia.gov","ph":"804-223-0669"}],"37":[{"n":"Saddam Salim","p":"D","e":"senatorsalim@senate.virginia.gov","ph":"804-698-7537"}],"39":[{"n":"Elizabeth Bennett-Parker","p":"D","e":"senatorbennett-parker@senate.virginia.gov","ph":"804-698-7539"}],"30":[{"n":"Danica Roem","p":"D","e":"senatorroem@senate.virginia.gov","ph":"804-698-7530"}],"21":[{"n":"Angelia Graves","p":"D","e":"senatorwilliamsgraves@senate.virginia.gov","ph":"804-698-7521"}],"31":[{"n":"Russet Perry","p":"D","e":"senatorperry@senate.virginia.gov","ph":"804-698-7531"}],"32":[{"n":"Kannan Srinivasan","p":"D","e":"senatorsrinivasan@senate.virginia.gov","ph":"804-698-7532"}],"28":[{"n":"Bryce Reeves","p":"R","e":"senatorreeves@senate.virginia.gov","ph":"804-698-7528"}],"38":[{"n":"Jennifer Boysko","p":"D","e":"senatorboysko@senate.virginia.gov","ph":"804-698-7538"}],"2":[{"n":"Mark Obenshain","p":"R","e":"senatorobenshain@senate.virginia.gov","ph":"804-698-7502"}],"6":[{"n":"Todd Pillion","p":"R","e":"senatorpillion@senate.virginia.gov","ph":"804-698-7506"}],"3":[{"n":"Chris Head","p":"R","e":"senatorhead@senate.virginia.gov","ph":"804-698-7503"}],"7":[{"n":"Bill Stanley","p":"R","e":"senatorstanley@senate.virginia.gov","ph":"804-698-7507"}],"13":[{"n":"Lashrecse Aird","p":"D","e":"senatoraird@senate.virginia.gov","ph":"804-698-7513"}],"40":[{"n":"Barbara Favola","p":"D","e":"senatorfavola@senate.virginia.gov","ph":"804-698-7540"}],"35":[{"n":"Dave Marsden","p":"D","e":"senatormarsden@senate.virginia.gov","ph":"804-698-7535"}],"27":[{"n":"Tara Durant","p":"R","e":"senatordurant@senate.virginia.gov","ph":"804-698-7527"}],"1":[{"n":"Timmy French","p":"R","e":"senatorfrench@senate.virginia.gov","ph":"804-698-7501"}],"19":[{"n":"Christie Craig","p":"R","e":"senatorcraig@senate.virginia.gov","ph":"804-698-7519"}],"34":[{"n":"Scott Surovell","p":"D","e":"senatorsurovell@senate.virginia.gov","ph":"804-698-7534"}],"9":[{"n":"Tammy Mulchi","p":"R","e":"senatormulchi@senate.virginia.gov","ph":"804-698-7509"}],"20":[{"n":"Bill DeSteph","p":"R","e":"senatordesteph@senate.virginia.gov","ph":"804-698-7520"}],"8":[{"n":"Mark Peake","p":"R","e":"senatorpeake@senate.virginia.gov","ph":"804-698-7508"}],"14":[{"n":"Lamont Bagby","p":"D","e":"lbagby@senate.virginia.gov","ph":"804-698-7514"}],"22":[{"n":"Aaron Rouse","p":"D","e":"district07@senate.virginia.gov","ph":"804-698-7522"}],"24":[{"n":"Danny Diggs","p":"R","e":"senatordiggs@senate.virginia.gov","ph":"804-698-7524"}]},"lower":{"43":[{"n":"Will Morefield","p":"R","e":"deljmorefield@house.virginia.gov","ph":"804-698-1043"}],"22":[{"n":"Liz Guzm\u00e1n","p":"D","e":"deleguzman@house.virginia.gov","ph":"804-698-1022"}],"50":[{"n":"Tommy Wright","p":"R","e":"deltwright@house.virginia.gov","ph":"804-698-1050"}],"83":[{"n":"Otto Wachsmann","p":"R","e":"delowachsmann@house.virginia.gov","ph":"804-698-1083"}],"14":[{"n":"Vivian Watts","p":"D","e":"delvwatts@house.virginia.gov","ph":"804-698-1014"}],"49":[{"n":"Madison Whittle","p":"R","e":"delmwhittle@house.virginia.gov","ph":"804-698-1049"}],"27":[{"n":"Atoosa Reaser","p":"D","e":"delareaser@house.virginia.gov","ph":"804-698-1027"}],"2":[{"n":"Adele McClure","p":"D","e":"delamcclure@house.virginia.gov","ph":"804-698-1002"}],"82":[{"n":"Kim Adams","p":"D","e":"delkpopeadams@house.virginia.gov","ph":"804-698-1082"}],"45":[{"n":"Terry Kilgore","p":"R","e":"deltkilgore@house.virginia.gov","ph":"804-698-1045"}],"86":[{"n":"Virgil Thornton","p":"D","e":"delvthornton@house.virginia.gov","ph":"804-698-1086"}],"17":[{"n":"Garrett McGuire","p":"D","e":"delgmcguire@house.virginia.gov","ph":"804-698-1017"}],"6":[{"n":"Rip Sullivan","p":"D","e":"delrsullivan@house.virginia.gov","ph":"804-698-1006"}],"52":[{"n":"Wendell Walker","p":"R","e":"delwwalker@house.virginia.gov","ph":"804-698-1052"}],"88":[{"n":"Don Scott","p":"D","e":"deldscott@house.virginia.gov","ph":"804-698-1088"}],"30":[{"n":"John McAuliff","p":"D","e":"deljmcauliff@house.virginia.gov","ph":"804-698-1030"}],"60":[{"n":"Scott Wyatt","p":"R","e":"delswyatt@house.virginia.gov","ph":"804-698-1060"}],"62":[{"n":"Karen Hamilton","p":"R","e":"delkhamilton@house.virginia.gov","ph":"804-698-1062"}],"54":[{"n":"Katrina Callsen","p":"D","e":"delkcallsen@house.virginia.gov","ph":"804-698-1054"}],"35":[{"n":"Chris Runion","p":"R","e":"delcrunion@house.virginia.gov","ph":"804-698-1035"}],"92":[{"n":"Bonita Anthony","p":"D","e":"delbanthony@house.virginia.gov","ph":"804-698-1092"}],"38":[{"n":"Sam Rasoul","p":"D","e":"delsrasoul@house.virginia.gov","ph":"804-698-1038"}],"73":[{"n":"Leslie Mehta","p":"D","e":"dellmehta@house.virginia.gov","ph":"804-698-1073"}],"94":[{"n":"Phil Hernandez","p":"D","e":"delphernandez@house.virginia.gov","ph":"804-698-1094"}],"23":[{"n":"Margaret Franklin","p":"D","e":"delmfranklin@house.virginia.gov","ph":"804-698-1023"}],"87":[{"n":"Jeion Ward","p":"D","e":"deljward@house.virginia.gov","ph":"804-698-1087"}],"46":[{"n":"Mitchell Cornett","p":"R","e":"delmcornett@house.virginia.gov","ph":"804-698-1046"}],"72":[{"n":"Lee Ware","p":"R","e":"dellware@house.virginia.gov","ph":"804-698-1072"}],"76":[{"n":"Debra Gardner","p":"D","e":"deldgardner@house.virginia.gov","ph":"804-698-1076"}],"24":[{"n":"Luke Torian","p":"D","e":"delltorian@house.virginia.gov","ph":"804-698-1024"}],"42":[{"n":"Jason Ballard","p":"R","e":"deljballard@house.virginia.gov","ph":"804-698-1042"}],"95":[{"n":"Alex Askew","p":"D","e":"delaaskew@house.virginia.gov","ph":"804-698-1095"}],"68":[{"n":"Keith Hodges","p":"R","e":"delkhodges@house.virginia.gov","ph":"804-698-1068"}],"89":[{"n":"Kacey Carnegie","p":"D","e":"delkcarnegie@house.virginia.gov","ph":"804-698-1089"}],"80":[{"n":"Destiny LeVere Bolling","p":"D","e":"deldleverebolling@house.virginia.gov","ph":"804-698-1080"}],"29":[{"n":"Marty Martinez","p":"D","e":"delmmartinez@house.virginia.gov","ph":"804-698-1029"}],"84":[{"n":"Nadarius Clark","p":"D","e":"delnclark@house.virginia.gov","ph":"804-698-1084"}],"47":[{"n":"Wren Williams","p":"R","e":"delwwilliams@house.virginia.gov","ph":"804-698-1047"}],"67":[{"n":"Hillary Pugh Kent","p":"R","e":"delhkent@house.virginia.gov","ph":"804-698-1067"}],"3":[{"n":"Alfonso Lopez","p":"D","e":"delalopez@house.virginia.gov","ph":"804-698-1003"}],"5":[{"n":"Kirk McPike","p":"D","e":"delkmcpike@house.virginia.gov","ph":"804-698-1005"}],"51":[{"n":"Eric Zehr","p":"R","e":"delezehr@house.virginia.gov","ph":"804-698-1051"}],"28":[{"n":"David Reid","p":"D","e":"deldreid@house.virginia.gov","ph":"804-698-1028"}],"85":[{"n":"Cia Price","p":"D","e":"delmprice@house.virginia.gov","ph":"804-698-1085"}],"55":[{"n":"Amy Laufer","p":"D","e":"delalaufer@house.virginia.gov","ph":"804-698-1055"}],"31":[{"n":"Delores Oates","p":"R","e":"deldoates@house.virginia.gov","ph":"804-698-1031"}],"34":[{"n":"Tony Wilt","p":"R","e":"deltwilt@house.virginia.gov","ph":"804-698-1034"}],"96":[{"n":"Kelly Fowler","p":"D","e":"delkconvirs-fowler@house.virginia.gov","ph":"804-698-1096"}],"33":[{"n":"Justin Pence","p":"R","e":"deljpence@house.virginia.gov","ph":"804-698-1033"}],"1":[{"n":"Patrick Hope","p":"D","e":"delphope@house.virginia.gov","ph":"804-698-1001"}],"12":[{"n":"Holly Seibold","p":"D","e":"delhseibold@house.virginia.gov","ph":"804-698-1012"}],"91":[{"n":"Cliff Hayes","p":"D","e":"delchayes@house.virginia.gov","ph":"804-698-1091"}],"15":[{"n":"Laura Jane Cohen","p":"D","e":"delljcohen@house.virginia.gov","ph":"804-698-1015"}],"90":[{"n":"Jay Leftwich","p":"R","e":"deljleftwich@house.virginia.gov","ph":"804-698-1090"}],"53":[{"n":"Tim Griffin","p":"R","e":"deltgriffin@house.virginia.gov","ph":"804-698-1053"}],"25":[{"n":"Briana Sewell","p":"D","e":"delbsewell@house.virginia.gov","ph":"804-698-1025"}],"78":[{"n":"Betsy Carr","p":"D","e":"delbcarr@house.virginia.gov","ph":"804-698-1078"}],"8":[{"n":"Irene Shin","p":"D","e":"delishin@house.virginia.gov","ph":"804-698-1008"}],"81":[{"n":"Delores McQuinn","p":"D","e":"deldmcquinn@house.virginia.gov","ph":"804-698-1081"}],"13":[{"n":"Marcus Simon","p":"D","e":"delmsimon@house.virginia.gov","ph":"804-698-1013"}],"97":[{"n":"Michael Feggans","p":"D","e":"delmfeggans@house.virginia.gov","ph":"804-698-1097"}],"19":[{"n":"J.R. Henson","p":"D","e":"delrhenson@house.virginia.gov","ph":"804-698-1019"}],"93":[{"n":"Jackie Glass","p":"D","e":"deljglass@house.virginia.gov","ph":"804-698-1093"}],"58":[{"n":"Rod Willett","p":"D","e":"delrwillett@house.virginia.gov","ph":"804-698-1058"}],"56":[{"n":"Tom Garrett","p":"R","e":"deltgarrett@house.virginia.gov","ph":"804-698-1056"}],"63":[{"n":"Phil Scott","p":"R","e":"delpscott@house.virginia.gov","ph":"804-698-1063"}],"61":[{"n":"Mike Webert","p":"R","e":"delmwebert@house.virginia.gov","ph":"804-698-1061"}],"98":[{"n":"Andrew Rice","p":"R","e":"delarice@house.virginia.gov","ph":"804-698-1098"}],"70":[{"n":"Shelly Simonds","p":"D","e":"delssimonds@house.virginia.gov","ph":"804-698-1070"}],"26":[{"n":"J.J. Singh","p":"D","e":"deljsingh@house.virginia.gov","ph":"804-698-1026"}],"66":[{"n":"Nicole Cole","p":"D","e":"delncole@house.virginia.gov","ph":"804-698-1066"}],"18":[{"n":"Kathy Tran","p":"D","e":"delktran@house.virginia.gov","ph":"804-698-1018"}],"79":[{"n":"Rae Cousins","p":"D","e":"delrcousins@house.virginia.gov","ph":"804-698-1079"}],"9":[{"n":"Karrie Delaney","p":"D","e":"delkdelaney@house.virginia.gov","ph":"804-698-1009"}],"21":[{"n":"Josh Thomas","p":"D","e":"deljthomas@house.virginia.gov","ph":"804-698-1021"}],"7":[{"n":"Karen Keys-Gamarra","p":"D","e":"delkkeys-gamarra@house.virginia.gov","ph":"804-698-1007"}],"64":[{"n":"Stacey Carroll","p":"D","e":"delscarroll@house.virginia.gov","ph":"804-698-1064"}],"4":[{"n":"Charniele Herring","p":"D","e":"delcherring@house.virginia.gov","ph":"804-698-1004"}],"59":[{"n":"Buddy Fowler","p":"R","e":"delbfowler@house.virginia.gov","ph":"804-698-1059"}],"39":[{"n":"Will Davis","p":"R","e":"delwdavis@house.virginia.gov","ph":"804-698-1039"}],"48":[{"n":"Eric Phillips","p":"R","e":"delephillips@house.virginia.gov","ph":"804-698-1048"}],"11":[{"n":"Gretchen Bulova","p":"D","e":"delgbulova@house.virginia.gov","ph":"804-698-1011"}],"69":[{"n":"Mark Downey","p":"D","e":"delmdowney@house.virginia.gov","ph":"804-698-1069"}],"75":[{"n":"Lindsey Dougherty","p":"D","e":"delldougherty@house.virginia.gov","ph":"804-698-1075"}],"71":[{"n":"Jessica Anderson","p":"D","e":"deljanderson@house.virginia.gov","ph":"804-698-1071"}],"74":[{"n":"Mike Cherry","p":"R","e":"delmcherry@house.virginia.gov","ph":"804-698-1074"}],"44":[{"n":"Israel O'Quinn","p":"R","e":"delioquinn@house.virginia.gov","ph":"804-698-1044"}],"57":[{"n":"May Nivar","p":"D","e":"delmnivar@house.virginia.gov","ph":"804-698-1057"}],"16":[{"n":"Paul Krizek","p":"D","e":"delpkrizek@house.virginia.gov","ph":"804-698-1016"}],"65":[{"n":"Josh Cole","p":"D","e":"deljcole@house.virginia.gov","ph":"804-698-1065"}],"10":[{"n":"Dan Helmer","p":"D","e":"deldhelmer@house.virginia.gov","ph":"804-698-1010"}],"36":[{"n":"Ellen McLaughlin","p":"R","e":"delemclaughlin@house.virginia.gov","ph":"804-698-1036"}],"100":[{"n":"Rob Bloxom","p":"R","e":"delrbloxom@house.virginia.gov","ph":"804-698-1000"}],"37":[{"n":"Terry Austin","p":"R","e":"deltaustin@house.virginia.gov","ph":"804-698-1037"}],"77":[{"n":"Charlie Schmidt","p":"D","e":"delcschmidt@house.virginia.gov","ph":"804-698-1077"}],"99":[{"n":"Anne Ferrell Tata","p":"R","e":"delaftata@house.virginia.gov","ph":"804-698-1099"}],"41":[{"n":"Lily Franklin","p":"D","e":"dellfranklin@house.virginia.gov","ph":"804-698-1041"}],"32":[{"n":"Bill Wiley","p":"R","e":"delbwiley@house.virginia.gov","ph":"804-698-1032"}],"40":[{"n":"Joe McNamara","p":"R","e":"deljmcnamara@house.virginia.gov","ph":"804-698-1040"}]}};
+var VA_SENATORS = [
+  { n: 'Tim Kaine', last: 'Kaine', ph: '(202) 224-4024', form: 'https://www.kaine.senate.gov/contact' },
+  { n: 'Mark R. Warner', last: 'Warner', ph: '(202) 224-2023', form: 'https://www.warner.senate.gov/public/index.cfm?p=Contact' }
+];
+var RT_ISSUES = [
+  { id: 'parity', lvl: 'fed', t: 'Pass the HD Parity Act', d: 'End the 29-month wait for Medicare',
+    subj: "Please support the Huntington's Disease Parity Act",
+    ask: "I am asking you to support and cosponsor the Huntington's Disease Parity Act. When someone with HD is approved for Social Security Disability, they wait five months for their first check and then two more years for Medicare. People with HD lose the ability to work, walk and speak during that wait, often without health coverage. Congress has already waived this wait for people with ALS. HD families deserve the same." },
+  { id: 'act', lvl: 'fed', t: 'Expand access to experimental treatments', d: 'Add HD to the ACT for ALS model',
+    subj: "Please expand early access to experimental treatments for Huntington's disease",
+    ask: "I am asking you to support expanding the ACT for ALS model to other fatal neurodegenerative diseases, including Huntington's disease. That law funds expanded access to promising experimental treatments and the research behind them. For HD families, who have no treatment that slows the disease, early access can mean time that matters." },
+  { id: 'research', lvl: 'fed', t: 'Protect HD research funding', d: 'NIH funding and FDA review',
+    subj: "Please protect research funding for Huntington's disease",
+    ask: "I am asking you to protect funding for the National Institutes of Health and to support a fair, timely FDA review of promising HD treatments. There has never been more happening in HD research, with gene therapies and new medicines in late-stage trials. Steady research funding is what turns that progress into treatment." },
+  { id: 'va-care', lvl: 'st', t: 'Help Virginia families get care', d: 'Medicaid waivers, respite and specialty care',
+    subj: "Please support Virginia families living with Huntington's disease",
+    ask: "I am asking you to support Virginia families living with Huntington's disease by shortening waitlists for home and community-based Medicaid waiver services, funding respite care for family caregivers, and expanding access to HD specialty care in every region of Virginia. Many families drive hours to reach the state's few HD clinics." },
+  { id: 'va-day', lvl: 'st', t: 'Recognize HD Awareness Day', d: 'Make May 15 an annual Virginia observance',
+    subj: "Please help make Huntington's Disease Awareness Day an annual observance",
+    ask: "In 2026, Virginia recognized May 15 as Huntington's Disease Awareness Day for the first time. I am asking you to help make it an annual observance, by resolution or by sponsoring a commending resolution each year, so that HD families across Virginia are seen and so more people learn about this disease." }
+];
+var rtIssue = 'parity', rtReps = null, rtEdited = false;
+function rtVal(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+function rtRenderIssues() {
+  var box = document.getElementById('rt-issues'); if (!box) return;
+  box.innerHTML = RT_ISSUES.map(function(i) {
+    return '<button type="button" role="radio" aria-checked="' + (i.id === rtIssue) + '" class="rt-issue' + (i.id === rtIssue ? ' on' : '') + '" onclick="rtSetIssue(\'' + i.id + '\')"><span class="lvl' + (i.lvl === 'st' ? ' st' : '') + '">' + (i.lvl === 'st' ? 'Virginia' : 'Congress') + '</span><b>' + escHtml(i.t) + '</b><small>' + escHtml(i.d) + '</small></button>';
+  }).join('');
+}
+function rtCur() { for (var i = 0; i < RT_ISSUES.length; i++) if (RT_ISSUES[i].id === rtIssue) return RT_ISSUES[i]; return RT_ISSUES[0]; }
+function rtSetIssue(id) { rtIssue = id; rtEdited = false; rtRenderIssues(); rtWrite(); rtRenderPeople(); }
+function rtPick(e, id) { if (e) e.preventDefault(); rtSetIssue(id); var el = document.getElementById('write-reps'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+function rtLetter(greeting) {
+  var is = rtCur(), name = rtVal('rt-name') || '[Your name]', city = rtVal('rt-city') || '[Your city]', story = rtVal('rt-story');
+  var role = document.getElementById('rt-role') ? document.getElementById('rt-role').value : '';
+  return (greeting || 'Dear [Lawmaker],') + '\n\n' +
+    'My name is ' + name + ', and I am a constituent in ' + city + ', Virginia. I am ' + role + '.\n\n' +
+    (story ? story + '\n\n' : '') +
+    "Huntington's disease is a fatal, inherited brain disease. Each child of a parent with HD has a 50 percent chance of inheriting it. It slowly takes away movement, thinking and mood, usually in the prime of life, and there is no treatment yet that slows it.\n\n" +
+    is.ask + '\n\n' +
+    "Thank you for standing with Virginia's HD families. I would welcome a reply letting me know where you stand.\n\n" +
+    'Sincerely,\n' + name + '\n' + city + ', Virginia' + (rtVal('rt-zip') ? ' ' + rtVal('rt-zip') : '') + '\n';
+}
+function rtWrite() { if (rtEdited) return; var t = document.getElementById('rt-letter'); if (t) t.value = rtLetter(rtGreeting(null)); }
+function rtGreeting(p) {
+  if (!p) { var is = rtCur(); return is.lvl === 'st' ? 'Dear Delegate and Senator,' : 'Dear Senator or Representative,'; }
+  return 'Dear ' + p.title + ' ' + p.last + ',';
+}
+function rtLast(n) { var parts = String(n).replace(/,? (Jr|Sr|II|III|IV)\.?$/, '').trim().split(/\s+/); return parts[parts.length - 1]; }
+function rtFind() {
+  var street = rtVal('rt-street'), city = rtVal('rt-city'), zip = rtVal('rt-zip'), msg = document.getElementById('rt-find-msg');
+  msg.className = 'rt-msg';
+  if (!street || !(city || zip)) { msg.className = 'rt-msg err'; msg.textContent = 'Please add your street address and city or ZIP code.'; return; }
+  msg.textContent = 'Looking up your districts...';
+  var addr = street + ', ' + city + ', VA ' + zip;
+  var cb = 'rtGeo' + Date.now(), done = false, sc = document.createElement('script');
+  var fail = function(t) { if (done) return; done = true; msg.className = 'rt-msg err'; msg.innerHTML = escHtml(t) + ' You can also look up your legislators at <a href="https://whosmy.virginiageneralassembly.gov" target="_blank" rel="noopener">Who\'s My Legislator</a>.'; cleanup(); };
+  var cleanup = function() { try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); };
+  window[cb] = function(j) {
+    if (done) return; done = true; cleanup();
+    var m = j && j.result && j.result.addressMatches && j.result.addressMatches[0];
+    if (!m) { done = false; return fail('We could not find that address. Check the spelling and try again.'); }
+    var g = m.geographies || {}, pick = function(re) { for (var k in g) if (re.test(k) && g[k] && g[k][0]) return g[k][0]; return null; };
+    var st = pick(/^States$/), cd = pick(/Congressional Districts/), up = pick(/Legislative Districts - Upper/), lo = pick(/Legislative Districts - Lower/);
+    if (st && st.STUSAB && st.STUSAB !== 'VA') { done = false; return fail('That address is outside Virginia.'); }
+    var ud = up ? String(parseInt(up.BASENAME || up.SLDU, 10)) : '', ld = lo ? String(parseInt(lo.BASENAME || lo.SLDL, 10)) : '';
+    rtReps = {
+      house: cd ? String(parseInt(cd.BASENAME, 10)) : '',
+      zip: (m.addressComponents && m.addressComponents.zip) || zip,
+      sen: (VA_LEG.upper[ud] || []).map(function(x) { return { n: x.n, e: x.e, ph: x.ph, p: x.p, title: 'Senator', last: rtLast(x.n), who: 'Virginia Senate, District ' + ud }; }),
+      del: (VA_LEG.lower[ld] || []).map(function(x) { return { n: x.n, e: x.e, ph: x.ph, p: x.p, title: 'Delegate', last: rtLast(x.n), who: 'Virginia House of Delegates, District ' + ld }; }),
+      ud: ud, ld: ld
+    };
+    msg.textContent = 'Found you: Congressional District ' + (rtReps.house || '?') + ', State Senate District ' + (ud || '?') + ', House District ' + (ld || '?') + '.';
+    rtRenderPeople(); sparkle(document.querySelector('#write-reps .btn-plum'));
+    var s3 = document.getElementById('rt-step3'); if (s3) s3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  sc.src = 'https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=' + encodeURIComponent(addr) + '&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=jsonp&callback=' + cb;
+  sc.onerror = function() { fail('The address lookup is not responding right now.'); };
+  setTimeout(function() { fail('The address lookup is taking too long.'); }, 15000);
+  document.body.appendChild(sc);
+}
+function rtRenderPeople() {
+  var box = document.getElementById('rt-people'); if (!box || !rtReps) return;
+  var is = rtCur(), cards = [];
+  if (is.lvl === 'fed') {
+    VA_SENATORS.forEach(function(x, i) {
+      cards.push('<div class="rt-p"><span class="who">U.S. Senate</span><b>Sen. ' + escHtml(x.n) + '</b><span class="ph">' + escHtml(x.ph) + '</span><div class="acts"><button type="button" onclick="rtFed(' + i + ')">Copy letter and open form</button><a class="ghost" href="tel:' + x.ph.replace(/\D/g, '') + '">Call</a></div></div>');
+    });
+    var hz = rtReps.zip ? 'https://ziplook.house.gov/htbin/findrep_house?ZIP=' + encodeURIComponent(rtReps.zip) : 'https://www.house.gov/representatives/find-your-representative';
+    cards.push('<div class="rt-p"><span class="who">U.S. House, District ' + escHtml(rtReps.house || '?') + '</span><b>Your Representative</b><span class="ph">House switchboard (202) 224-3121</span><div class="acts"><button type="button" onclick="rtHouse(\'' + escHtml(hz) + '\')">Copy letter and find their form</button></div></div>');
+  } else {
+    rtReps.del.concat(rtReps.sen).forEach(function(x, i) {
+      cards.push('<div class="rt-p"><span class="who">' + escHtml(x.who) + '</span><b>' + escHtml(x.title === 'Senator' ? 'Sen. ' : 'Del. ') + escHtml(x.n) + (x.p ? ' (' + escHtml(x.p) + ')' : '') + '</b><span class="ph">' + escHtml(x.ph || '') + '</span><div class="acts">' +
+        (x.e ? '<button type="button" onclick="rtEmail(' + i + ')">Send email</button>' : '') + (x.ph ? '<a class="ghost" href="tel:' + x.ph.replace(/\D/g, '') + '">Call</a>' : '') + '</div></div>');
+    });
+    if (!cards.length) cards.push('<p class="rt-note" style="margin:0">We could not match your state legislators. Find them at <a href="https://whosmy.virginiageneralassembly.gov" target="_blank" rel="noopener">Who\'s My Legislator</a>.</p>');
+  }
+  box.innerHTML = cards.join('');
+}
+function rtNeedName() { if (!rtVal('rt-name')) { var m = document.getElementById('rt-send-msg'); m.className = 'rt-msg err'; m.textContent = 'Add your name in step 1 first, so they know you are a real constituent.'; document.getElementById('rt-name').focus(); return true; } return false; }
+function rtBody(p) {
+  var t = document.getElementById('rt-letter').value;
+  return p ? t.replace(/^Dear [^\n]*,/, rtGreeting(p)) : t;
+}
+function rtCopy(text, then) {
+  var ok = function() { then(true); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, function() { then(false); }); else then(false);
+}
+function rtFed(i) {
+  if (rtNeedName()) return;
+  var x = VA_SENATORS[i], p = { title: 'Senator', last: x.last }, m = document.getElementById('rt-send-msg');
+  var w = window.open(x.form, '_blank', 'noopener');
+  rtCopy(rtBody(p), function(ok) { m.className = 'rt-msg'; m.textContent = ok ? 'Letter copied. Paste it into Senator ' + x.last + "'s form." : 'Select the letter above and copy it, then paste it into the form.'; sparkle(document.getElementById('rt-letter')); });
+}
+function rtHouse(url) {
+  if (rtNeedName()) return;
+  var m = document.getElementById('rt-send-msg');
+  window.open(url, '_blank', 'noopener');
+  rtCopy(rtBody({ title: 'Representative', last: '' }).replace('Dear Representative ,', 'Dear Representative,'), function(ok) { m.className = 'rt-msg'; m.textContent = ok ? "Letter copied. Pick your Representative on the House page, open their contact form, and paste it in." : 'Select the letter above and copy it, then paste it into the form.'; });
+}
+function rtEmail(i) {
+  if (rtNeedName()) return;
+  var x = rtReps.del.concat(rtReps.sen)[i], is = rtCur();
+  location.href = 'mailto:' + x.e + '?subject=' + encodeURIComponent(is.subj) + '&body=' + encodeURIComponent(rtBody(x));
+  var m = document.getElementById('rt-send-msg'); m.className = 'rt-msg'; m.textContent = 'Your email app should open with the letter ready. Read it over and press send.';
+  sparkle(document.getElementById('rt-letter'));
+}
+document.addEventListener('DOMContentLoaded', function() { rtRenderIssues(); rtWrite(); });
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 populateFilters();
