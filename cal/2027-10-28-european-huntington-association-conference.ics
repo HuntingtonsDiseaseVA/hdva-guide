@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HDVA//Guide//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-10-28-european-huntington-association-conference@hdvaguide.org
+DTSTAMP:20271028T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271101
+SUMMARY:European Huntington Association Conference
+LOCATION:Warsaw, Poland
+DESCRIPTION:From hdvaguide.org. Confirm details with the organizer.
+URL:https://hdvaguide.org/events
+END:VEVENT
+END:VCALENDAR

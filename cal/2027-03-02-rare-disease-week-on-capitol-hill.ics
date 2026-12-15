@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HDVA//Guide//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-03-02-rare-disease-week-on-capitol-hill@hdvaguide.org
+DTSTAMP:20270302T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270305
+SUMMARY:RARE Disease Week on Capitol Hill
+LOCATION:Washington, DC
+DESCRIPTION:From hdvaguide.org. Confirm details with the organizer.
+URL:https://hdvaguide.org/events
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HDVA//Guide//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-13-virginia-general-assembly-session-opens@hdvaguide.org
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Virginia General Assembly session opens
+LOCATION:Richmond, VA
+DESCRIPTION:From hdvaguide.org. Confirm details with the organizer.
+URL:https://hdvaguide.org/events
+END:VEVENT
+END:VCALENDAR
