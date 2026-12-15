@@ -3480,6 +3480,19 @@ function plRenderToday() {
   }).join('') + '</ul>' : '<p>Everything is checked off. Nice work.</p>') +
     (up ? '<p class="pl-next-call"><b>Coming up:</b> ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</p>' : '') + '</div>';
 }
+function plNice(d) { try { return new Date(d + 'T12:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d; } }
+function plMon(d) { var x = new Date(d + 'T12:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function plWeek(d) {
+  if (!d) return 'No date yet';
+  var m = plMon(d), now = plMon(new Date().toISOString().slice(0, 10)), diff = Math.round((m - now) / 604800000);
+  if (diff < 0) return 'Past due';
+  if (diff === 0) return 'This week';
+  if (diff === 1) return 'Next week';
+  return 'Week of ' + m.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function plWeekSort(k) { if (k === 'Past due') return -2; if (k === 'This week') return -1; if (k === 'Next week') return 0; if (k === 'No date yet') return 1e13; if (k === 'Done') return 2e13; var m = k.match(/^Week of (.*)$/); return m ? new Date(m[1]).getTime() : 1e12; }
+function plView(pid, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.view = v; plSave(d); plRender(); }
+function plProj(pid, f, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p[f] = String(v).slice(0, f === 'pn' ? 4000 : 120); plSave(d); plRenderToday(); }
 function plRender() {
   var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
   try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello'); if (h && r) h.textContent = 'Welcome back'; } catch (e) {}
@@ -3488,13 +3501,26 @@ function plRender() {
     el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
   } else {
     el.innerHTML = d.p.map(function(p) {
-      var pr = plProgress(p);
-      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt"><b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done</small></span></summary>' +
-        '<ul class="pl-steps">' + p.s.map(function(s) {
-          return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
-            '<div class="pl-st"><span>' + plLink(s.h, s.t) + '</span>' + (s.due || s.who ? '<small class="pl-sm">' + (s.due ? 'Due ' + escHtml(s.due) : '') + (s.due && s.who ? ' &middot; ' : '') + (s.who ? escHtml(s.who) : '') + '</small>' : '') + '<button type="button" class="pl-more" aria-expanded="false" onclick="var m=this.nextElementSibling;m.hidden=!m.hidden;this.setAttribute(\'aria-expanded\',String(!m.hidden))">' + (s.due || s.who ? 'Change' : 'Add a date or helper') + '</button><div class="pl-meta" hidden><label>Due<input type="date" value="' + escHtml(s.due) + '" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'due\',this.value)"></label><label>Who<input value="' + escHtml(s.who) + '" placeholder="Me" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'who\',this.value)"></label><button type="button" class="lnk" onclick="plDelStep(\'' + p.id + '\',\'' + s.id + '\')" aria-label="Remove step: ' + escHtml(s.t) + '">Remove</button></div></div></li>';
-        }).join('') + '</ul>' +
+      var pr = plProgress(p), view = p.view || (p.s.some(function(s) { return s.g; }) ? 'topic' : 'list');
+      var stepHtml = function(s) {
+        return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
+          '<div class="pl-st"><span>' + plLink(s.h, s.t) + '</span>' + (s.due || s.who ? '<small class="pl-sm">' + (s.due ? 'Due ' + escHtml(plNice(s.due)) : '') + (s.due && s.who ? ' &middot; ' : '') + (s.who ? escHtml(s.who) : '') + '</small>' : '') +
+          '<button type="button" class="pl-more" aria-expanded="false" onclick="var m=this.nextElementSibling;m.hidden=!m.hidden;this.setAttribute(\'aria-expanded\',String(!m.hidden))">' + (s.due || s.who ? 'Change' : 'Add a date or helper') + '</button><div class="pl-meta" hidden><label>Due<input type="date" value="' + escHtml(s.due) + '" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'due\',this.value);plRender()"></label><label>Who<input value="' + escHtml(s.who) + '" placeholder="Me" onchange="plEdit(\'' + p.id + '\',\'' + s.id + '\',\'who\',this.value);plRender()"></label><button type="button" class="lnk" onclick="plDelStep(\'' + p.id + '\',\'' + s.id + '\')" aria-label="Remove step: ' + escHtml(s.t) + '">Remove</button></div></div></li>';
+      };
+      var groups = [], idx = {}, keyOf = function(s) {
+        if (view === 'person') return s.who || 'Not assigned yet';
+        if (view === 'week') return s.done ? 'Done' : plWeek(s.due);
+        if (view === 'topic') return s.g || 'Other';
+        return '';
+      };
+      p.s.forEach(function(s) { var k = keyOf(s); if (!(k in idx)) { idx[k] = groups.length; groups.push([k, []]); } groups[idx[k]][1].push(s); });
+      if (view === 'week') groups.sort(function(a, b) { return plWeekSort(a[0]) - plWeekSort(b[0]); });
+      var body = groups.map(function(g) { var left = g[1].filter(function(s) { return !s.done; }).length; return (g[0] ? '<h4 class="pl-gh">' + escHtml(g[0]) + '<small>' + (left ? left + ' to do' : 'all done') + '</small></h4>' : '') + '<ul class="pl-steps">' + g[1].map(stepHtml).join('') + '</ul>'; }).join('');
+      var views = [['list', 'List'], ['week', 'By week'], ['person', 'By person']].concat(p.s.some(function(s) { return s.g; }) ? [['topic', 'By topic']] : []);
+      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt"><b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done' + (p.chk ? ' &middot; next check-in ' + escHtml(p.chk) : '') + '</small></span></summary>' +
+        '<div class="pl-views" role="group" aria-label="Show steps">' + views.map(function(v) { return '<button type="button" aria-pressed="' + (view === v[0]) + '" onclick="plView(\'' + p.id + '\',\'' + v[0] + '\')">' + v[1] + '</button>'; }).join('') + '</div>' + body +
         '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
+        '<details class="pl-private"><summary>Next check-in and private notes</summary><label>Next check-in<input value="' + escHtml(p.chk || '') + '" placeholder="Tuesday, Dec 15 at 1 pm" onchange="plProj(\'' + p.id + '\',\'chk\',this.value)"></label><label>Private notes (only on this device, never shared)<textarea rows="3" onchange="plProj(\'' + p.id + '\',\'pn\',this.value)">' + escHtml(p.pn || '') + '</textarea></label></details>' +
         '<div class="pl-acts"><button type="button" class="btn-line" onclick="plShare(\'' + p.id + '\')">Share with a helper</button><button type="button" class="lnk" onclick="plDelProject(\'' + p.id + '\')">Remove project</button></div></details>';
     }).join('');
   }
@@ -3516,7 +3542,7 @@ function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)
 function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
 function plShare(pid) {
   var p = plFind(plLoad(), pid); if (!p) return;
-  var link = location.origin + location.pathname + '?plan=' + plEncode({ id: p.id, t: p.t, icon: p.icon, s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, done: s.done, due: s.due, who: s.who }; }) }) + '#plan';
+  var link = location.origin + '/my-plan#share=' + plEncode({ id: p.id, t: p.t, icon: p.icon, chk: p.chk || '', s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, g: s.g || '', done: s.done, due: s.due, who: s.who }; }) });
   var text = 'Can you help with "' + p.t + '"? Here are the steps. Mark what you can do: ' + link;
   if (navigator.share) { navigator.share({ title: p.t, text: text }).catch(function() {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { alert('Link copied. Paste it into a text or email to your helper.'); }, function() { prompt('Copy this link:', link); });
@@ -3524,16 +3550,16 @@ function plShare(pid) {
 }
 function plOpenShared() {
   try {
-    var q = new URLSearchParams(location.search).get('plan'); if (!q) return;
+    var q = /^#share=/.test(location.hash) ? location.hash.slice(7) : new URLSearchParams(location.search).get('plan'); if (!q) return;
     var o = plDecode(q); if (!o || !Array.isArray(o.s)) return;
-    history.replaceState(null, '', location.pathname + '#plan');
+    try { history.replaceState(null, '', location.pathname.replace(/[^/]*$/, '') + (location.protocol === 'file:' ? 'my-plan.html' : 'my-plan')); } catch (x) {}
     var d = plLoad(), mine = plFind(d, o.id);
     if (mine) {
-      o.s.forEach(function(s) { mine.s.forEach(function(m) { if (m.id === s.id) { if (s.done) m.done = true; if (s.who && !m.who) m.who = String(s.who).slice(0, 60); if (s.due && !m.due) m.due = String(s.due).slice(0, 10); } }); });
+      o.s.forEach(function(s) { if (s.t && !mine.s.some(function(m) { return m.id === s.id; })) mine.s.push({ id: String(s.id).slice(0, 12), t: String(s.t).slice(0, 200), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', g: String(s.g || '').slice(0, 40), done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }); }); o.s.forEach(function(s) { mine.s.forEach(function(m) { if (m.id === s.id) { if (s.done) m.done = true; if (s.who && !m.who) m.who = String(s.who).slice(0, 60); if (s.due && !m.due) m.due = String(s.due).slice(0, 10); } }); });
       plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('Updates from your helper were added to "' + mine.t + '".'); }, 300);
     } else {
-      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), s: o.s.slice(0, 40).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 140), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
-      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('This project was shared with you. Check off what you do, then tap "Share with a helper" to send it back.'); }, 300);
+      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), chk: String(o.chk || '').slice(0, 120), s: o.s.slice(0, 60).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 200), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', g: String(s.g || '').slice(0, 40), done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
+      plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('"' + String(o.t || 'This project').slice(0, 90) + '" was added to your plan. Check off what you do, then tap "Share with a helper" to send your updates.'); }, 300);
     }
   } catch (e) {}
 }
