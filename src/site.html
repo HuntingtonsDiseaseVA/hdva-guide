@@ -1058,6 +1058,29 @@ body.on-picks .cart-pill{display:none !important}
 .med-card.mc.open .mc-body{display:block}
 .mc-all{background:none;border:1.5px solid #D9CFE6;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;color:#5B2D8E;cursor:pointer;margin:0 0 12px}
 @media print{.med-card.mc .mc-body{display:block!important}.mc-peek,.mc-all,.sv input{display:none}.sv{background:#fff;color:#000;border:1px solid #ccc}.sv *{color:#000!important}}
+
+/* What brings you here */
+.you{margin:8px 0 40px}
+.you-sub{margin:-8px 0 14px;font-size:16.5px;color:#4A3D5C}
+.you-chips{display:flex;flex-wrap:wrap;gap:10px}
+.you-chips button{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:999px;border:1.5px solid #D9CFE6;background:#fff;color:#2A1B3D;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+.you-chips button:hover{transform:translateY(-1px);border-color:#5B2D8E}
+.you-chips button[aria-pressed="true"]{background:#2A1B3D;color:#fff;border-color:#2A1B3D}
+.you-chips .em{font-size:19px;line-height:1}
+.you-path{margin-top:16px}
+.you-card{background:#fff;border:1px solid #E7DFF0;border-radius:24px;padding:22px;box-shadow:0 18px 40px -30px rgba(42,27,61,.5)}
+.you-card h3{font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,3vw,28px);margin:0 0 4px;color:#2A1B3D}
+.you-card>p{margin:0 0 16px;color:#4A3D5C;font-size:16.5px}
+.you-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:ys}
+.you-steps li{counter-increment:ys}
+.you-steps a,.you-steps button{display:flex;flex-direction:column;gap:6px;height:100%;text-align:left;background:#FBF8F4;border:1px solid #EFE7DA;border-radius:18px;padding:16px;text-decoration:none;color:#2A1B3D;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s;box-sizing:border-box;width:100%}
+.you-steps a:hover,.you-steps button:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(42,27,61,.45)}
+.you-steps a::before,.you-steps button::before{content:counter(ys);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#5B2D8E;color:#fff;font-weight:800;font-size:15px}
+.you-steps b{font-size:17px;line-height:1.3}.you-steps span{font-size:14.5px;color:#6B5E7B;line-height:1.45}
+.you-foot{margin:14px 0 0;font-size:14.5px;color:#6B5E7B}
+.you-foot button{background:none;border:0;color:#5B2D8E;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
+@media(max-width:980px){.you-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.you-steps{grid-template-columns:1fr;gap:8px}.you-steps a,.you-steps button{display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:2px;padding:12px 14px}.you-steps a::before,.you-steps button::before{grid-row:1 / span 2}.you-card{padding:18px 14px}.you-chips button{flex:1 1 calc(50% - 10px);justify-content:center;padding:0 10px;font-size:15px}}
 /* Footer, accessibility, calendar */
 .site-foot{background:#2A1B3D;color:#E9E3F2;margin-top:40px;padding:28px 16px calc(96px + env(safe-area-inset-bottom))}
 .sf-in{max-width:1100px;margin:0 auto}
@@ -1165,34 +1188,12 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       </div>
     </section>
 
-    <h2 class="h-sec">Where are you right now?</h2>
-    <div class="doors">
-      <div class="door">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#5B2D8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
-        <h3>Just diagnosed</h3>
-        <p>A calm, step-by-step path for the first weeks and months.</p>
-        <a href="#start">Start here</a>
-        <a href="#clinics">Find an HD clinic</a>
-        <a href="#start" onclick="goCard(event)">Make an emergency card</a>
-      </div>
-      <div class="door">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-        <h3>Caring for someone</h3>
-        <p>Benefits, respite, long-term care and support for you, too.</p>
-        <a href="#resources" onclick="homeFilter(event,'','Caregiver Support')">Caregiver support</a>
-        <a href="#ssdi">SSDI, Medicaid &amp; veterans</a>
-        <a href="#ltc">Long-term care options</a>
-      </div>
-      <div class="door">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 4 10 5 10 9s-10 5-10 9M17 3c0 4-10 5-10 9s10 5 10 9M8 7h8M8 17h8"/></svg>
-        <h3>At risk or curious</h3>
-        <p>Genetic testing, insurance first, and joining research.</p>
-        <a href="#resources" onclick="homeFilter(event,'','Genetic Counseling &amp; Family Planning')">Thinking about testing</a>
-        <a href="#planning">Insurance before testing</a>
-        <a href="#trials">Clinical trials</a>
-      </div>
-    </div>
-
+    <section class="you" id="you" aria-labelledby="you-h">
+      <h2 class="h-sec" id="you-h">What brings you here?</h2>
+      <p class="you-sub">Pick one and we'll show you the best place to start. You can change it any time.</p>
+      <div class="you-chips" role="group" aria-label="Choose what brings you here" id="you-chips"></div>
+      <div class="you-path" id="you-path" aria-live="polite"></div>
+    </section>
 
     <h2 class="h-sec">Free and low-cost help worth knowing</h2>
     <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Three services HD families in Virginia tell us made a real difference.</p>
@@ -6205,6 +6206,57 @@ function mcSetup(pid) {
 }
 ['ssdi', 'medicare', 'veterans'].forEach(function(pid) { svRender(pid); mcSetup(pid); });
 window.addEventListener('beforeprint', function() { document.querySelectorAll('.med-card.mc').forEach(function(c) { c.classList.add('open'); }); });
+
+
+// ── WHAT BRINGS YOU HERE: a personal starting path ───────────────────────
+var YOU = {
+  diagnosed: ['&#127793;', 'Just diagnosed', 'You do not have to do it all at once. Start with these four.', [
+    ['#start', 'Start Here checklist', 'A calm, step-by-step plan for the first weeks'], ['#clinics', 'Find an HD clinic', 'VCU, UVA and Carilion specialty centers'],
+    ['card', 'Make an emergency card', 'So ER staff know about HD'], ['#ssdi', 'Disability benefits', 'The short version of SSDI and SSI']]],
+  living: ['&#128156;', 'Living with HD', 'Care, research and everyday tools that make life easier.', [
+    ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
+    ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
+  caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
+    ['dir:Caregiver Support', 'Caregiver support near you', 'Respite, support groups and day programs'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
+    ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
+  atrisk: ['&#129516;', 'At risk or curious', 'Take your time. Information first, decisions later.', [
+    ['dir:Genetic Counseling & Family Planning', 'Thinking about testing', 'Genetic counselors and what to expect'], ['#planning', 'Insurance before testing', 'Protect life and long-term care coverage first'],
+    ['#trials', 'Research you can join', 'Some studies welcome people at risk'], ['#faces', 'You are not alone', 'Meet Virginia\'s HD community']]],
+  veteran: ['&#127482;&#127480;', 'A veteran', 'VA benefits for HD are real but take persistence. Here is the order.', [
+    ['#veterans', 'The veterans roadmap', 'Seven steps, from enrollment to caregiver stipend'], ['#ssdi', 'Apply for SSDI too', 'VA and Social Security can pay together'],
+    ['#planning', 'Legal planning', 'Directives and power of attorney'], ['dir:__vet', 'Veteran resources', 'Every veteran service in the directory']]],
+  teen: ['&#11088;', 'A kid, teen or young adult', 'Real talk, real people your age, and help when you need it.', [
+    ['#youth', 'HD Youth Zone', 'Games, myths and facts, and support'], ['#faces', '#FacesofHD', 'People like you, in Virginia'],
+    ['#events', 'Events', 'Youth programs and community days'], ['tel:988', 'Hard day? Call or text 988', 'Free, any time, day or night']]],
+  pro: ['&#129658;', 'A professional', 'Referral-ready resources for your patients and clients.', [
+    ['#clinics', 'HD specialty centers', 'Referrals and contacts'], ['#resources', 'Resource directory', '330+ Virginia services, searchable'],
+    ['#trials', 'Clinical trials', 'Recruiting studies and sites'], ['card', 'Emergency card', 'Print one for patients']]]
+};
+var YOU_KEY = 'hdva_you_v1';
+function youRender() {
+  var chips = document.getElementById('you-chips'), box = document.getElementById('you-path'); if (!chips) return;
+  var cur = ''; try { cur = localStorage.getItem(YOU_KEY) || ''; } catch (e) {}
+  chips.innerHTML = Object.keys(YOU).map(function(k) { return '<button type="button" aria-pressed="' + (cur === k) + '" onclick="youPick(\'' + k + '\')"><span class="em" aria-hidden="true">' + YOU[k][0] + '</span>' + YOU[k][1] + '</button>'; }).join('');
+  if (!cur || !YOU[cur]) { box.innerHTML = ''; return; }
+  var y = YOU[cur];
+  box.innerHTML = '<div class="you-card"><h3>Your path: ' + y[1].toLowerCase().replace(/^a /, '') + '</h3><p>' + y[2] + '</p><ol class="you-steps">' +
+    y[3].map(function(st) {
+      var go = st[0], inner = '<b>' + st[1] + '</b><span>' + st[2] + '</span>';
+      if (go.indexOf('#') === 0) return '<li><a href="' + go + '">' + inner + '</a></li>';
+      if (go.indexOf('tel:') === 0) return '<li><a href="' + go + '">' + inner + '</a></li>';
+      if (go === 'card') return '<li><a href="#start" onclick="goCard(event)">' + inner + '</a></li>';
+      if (go === 'easy') return '<li><button type="button" onclick="toggleEasy(true);youEasyMsg(this)">' + inner + '</button></li>';
+      var cat = go.slice(4).replace(/'/g, "\\'");
+      return '<li><a href="#resources" onclick="homeFilter(event,\'\',\'' + cat + '\')">' + inner + '</a></li>';
+    }).join('') + '</ol><p class="you-foot">Saved on this device. <button type="button" onclick="youPick(\'\')">Clear my choice</button></p></div>';
+}
+function youEasyMsg(b) { var sp = b.querySelector('span'); if (sp) sp.textContent = 'Turned on. Tap Listen at the top to hear any page.'; }
+function youPick(k) {
+  try { if (k) localStorage.setItem(YOU_KEY, k); else localStorage.removeItem(YOU_KEY); } catch (e) {}
+  youRender();
+  if (k) { var c = document.querySelector('#you-path .you-card'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sparkle(c); } try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/you/' + k, title: 'Chose: ' + k, event: true }); } catch (e) {} }
+}
+youRender();
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],

@@ -2954,6 +2954,57 @@ function mcSetup(pid) {
 ['ssdi', 'medicare', 'veterans'].forEach(function(pid) { svRender(pid); mcSetup(pid); });
 window.addEventListener('beforeprint', function() { document.querySelectorAll('.med-card.mc').forEach(function(c) { c.classList.add('open'); }); });
 
+
+// ── WHAT BRINGS YOU HERE: a personal starting path ───────────────────────
+var YOU = {
+  diagnosed: ['&#127793;', 'Just diagnosed', 'You do not have to do it all at once. Start with these four.', [
+    ['#start', 'Start Here checklist', 'A calm, step-by-step plan for the first weeks'], ['#clinics', 'Find an HD clinic', 'VCU, UVA and Carilion specialty centers'],
+    ['card', 'Make an emergency card', 'So ER staff know about HD'], ['#ssdi', 'Disability benefits', 'The short version of SSDI and SSI']]],
+  living: ['&#128156;', 'Living with HD', 'Care, research and everyday tools that make life easier.', [
+    ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
+    ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
+  caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
+    ['dir:Caregiver Support', 'Caregiver support near you', 'Respite, support groups and day programs'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
+    ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
+  atrisk: ['&#129516;', 'At risk or curious', 'Take your time. Information first, decisions later.', [
+    ['dir:Genetic Counseling & Family Planning', 'Thinking about testing', 'Genetic counselors and what to expect'], ['#planning', 'Insurance before testing', 'Protect life and long-term care coverage first'],
+    ['#trials', 'Research you can join', 'Some studies welcome people at risk'], ['#faces', 'You are not alone', 'Meet Virginia\'s HD community']]],
+  veteran: ['&#127482;&#127480;', 'A veteran', 'VA benefits for HD are real but take persistence. Here is the order.', [
+    ['#veterans', 'The veterans roadmap', 'Seven steps, from enrollment to caregiver stipend'], ['#ssdi', 'Apply for SSDI too', 'VA and Social Security can pay together'],
+    ['#planning', 'Legal planning', 'Directives and power of attorney'], ['dir:__vet', 'Veteran resources', 'Every veteran service in the directory']]],
+  teen: ['&#11088;', 'A kid, teen or young adult', 'Real talk, real people your age, and help when you need it.', [
+    ['#youth', 'HD Youth Zone', 'Games, myths and facts, and support'], ['#faces', '#FacesofHD', 'People like you, in Virginia'],
+    ['#events', 'Events', 'Youth programs and community days'], ['tel:988', 'Hard day? Call or text 988', 'Free, any time, day or night']]],
+  pro: ['&#129658;', 'A professional', 'Referral-ready resources for your patients and clients.', [
+    ['#clinics', 'HD specialty centers', 'Referrals and contacts'], ['#resources', 'Resource directory', '330+ Virginia services, searchable'],
+    ['#trials', 'Clinical trials', 'Recruiting studies and sites'], ['card', 'Emergency card', 'Print one for patients']]]
+};
+var YOU_KEY = 'hdva_you_v1';
+function youRender() {
+  var chips = document.getElementById('you-chips'), box = document.getElementById('you-path'); if (!chips) return;
+  var cur = ''; try { cur = localStorage.getItem(YOU_KEY) || ''; } catch (e) {}
+  chips.innerHTML = Object.keys(YOU).map(function(k) { return '<button type="button" aria-pressed="' + (cur === k) + '" onclick="youPick(\'' + k + '\')"><span class="em" aria-hidden="true">' + YOU[k][0] + '</span>' + YOU[k][1] + '</button>'; }).join('');
+  if (!cur || !YOU[cur]) { box.innerHTML = ''; return; }
+  var y = YOU[cur];
+  box.innerHTML = '<div class="you-card"><h3>Your path: ' + y[1].toLowerCase().replace(/^a /, '') + '</h3><p>' + y[2] + '</p><ol class="you-steps">' +
+    y[3].map(function(st) {
+      var go = st[0], inner = '<b>' + st[1] + '</b><span>' + st[2] + '</span>';
+      if (go.indexOf('#') === 0) return '<li><a href="' + go + '">' + inner + '</a></li>';
+      if (go.indexOf('tel:') === 0) return '<li><a href="' + go + '">' + inner + '</a></li>';
+      if (go === 'card') return '<li><a href="#start" onclick="goCard(event)">' + inner + '</a></li>';
+      if (go === 'easy') return '<li><button type="button" onclick="toggleEasy(true);youEasyMsg(this)">' + inner + '</button></li>';
+      var cat = go.slice(4).replace(/'/g, "\\'");
+      return '<li><a href="#resources" onclick="homeFilter(event,\'\',\'' + cat + '\')">' + inner + '</a></li>';
+    }).join('') + '</ol><p class="you-foot">Saved on this device. <button type="button" onclick="youPick(\'\')">Clear my choice</button></p></div>';
+}
+function youEasyMsg(b) { var sp = b.querySelector('span'); if (sp) sp.textContent = 'Turned on. Tap Listen at the top to hear any page.'; }
+function youPick(k) {
+  try { if (k) localStorage.setItem(YOU_KEY, k); else localStorage.removeItem(YOU_KEY); } catch (e) {}
+  youRender();
+  if (k) { var c = document.querySelector('#you-path .you-card'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); sparkle(c); } try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/you/' + k, title: 'Chose: ' + k, event: true }); } catch (e) {} }
+}
+youRender();
+
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
