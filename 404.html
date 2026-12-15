@@ -1138,7 +1138,7 @@ body.on-picks .cart-pill{display:none !important}
 .pl-today{background:#FFF7E8;border:1px solid #F4D9A6;border-radius:18px;padding:14px 16px;margin:0 0 14px}
 .pl-today h3{margin:0 0 8px;font-size:18px;color:#2A1B3D}.pl-today ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pl-today li{display:flex;gap:10px;align-items:flex-start}.pl-today li>span{display:flex;flex-direction:column;font-size:16px}
-.pl-today small{color:#6B5E7B;font-size:13.5px}.pl-next-call{margin:10px 0 0;font-size:15.5px}
+.pl-today small{color:#6B5E7B;font-size:13.5px}.pl-today a{color:#5B2D8E;font-weight:600}.pl-next-call{margin:10px 0 0;font-size:15.5px}
 .pl-empty{text-align:center;background:#fff;border:1px dashed #D9C8EE;border-radius:18px;padding:24px}
 .pl-proj{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:0 16px;margin:0 0 12px}
 .pl-proj>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 0}
@@ -1184,6 +1184,16 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-thumbs{display:flex;flex-wrap:wrap;gap:8px}.pl-thumbs span{position:relative}.pl-thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #E7DFF0}.pl-thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;background:#2A1B3D;color:#fff;cursor:pointer}
 .pl-prop{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;padding:6px 0}.pl-prop input{width:22px;height:22px;flex:0 0 22px;accent-color:#0F766E}.pl-prop small{color:#6B5E7B}
 .pl-log{margin:4px 0;font-size:14.5px}.pl-log>summary{cursor:pointer;color:#5B2D8E;font-weight:700}.pl-log ul{margin:6px 0 0 18px;padding:0}.pl-log small{color:#6B5E7B;font-weight:700}
+.pl-hero{padding:18px 22px}.pl-hero h2{font-size:clamp(24px,3.4vw,30px)}
+.pl-ask-row textarea{min-height:48px}
+.pl-proj:not([open]){transition:box-shadow .15s}.pl-proj:not([open]):hover{box-shadow:0 10px 22px -18px rgba(42,27,61,.6)}
+.pl-proj>summary{position:relative;padding-right:30px}.pl-proj>summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:3px solid #5B2D8E;border-bottom:3px solid #5B2D8E;transform:translateY(-70%) rotate(45deg)}.pl-proj[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.pl-chkline{margin:0 0 8px;font-size:15px;background:#FFF7E8;border-radius:10px;padding:8px 12px}
+.pl-showall{font:inherit;font-size:14.5px;font-weight:700;color:#5B2D8E;background:#F5F0FB;border:none;border-radius:10px;padding:9px 12px;margin:6px 0 4px;cursor:pointer;width:100%}
+.pl-alldone{margin:4px 0 8px;color:#0B5F59;font-weight:700}
+.pl-done{margin:6px 0;font-size:14.5px}.pl-done>summary{cursor:pointer;color:#6B5E7B;font-weight:700}
+.pl-tools{border-top:1px solid #F1ECF6;margin:6px 0 12px;padding-top:8px;font-size:14.5px}.pl-tools>summary{cursor:pointer;color:#5B2D8E;font-weight:700;padding:6px 0}.pl-tools[open]{display:grid;gap:10px}.pl-tools label{display:grid;gap:4px;font-weight:600}.pl-tools input,.pl-tools textarea{font:inherit;font-size:15px;border:1px solid #D9CCE8;border-radius:10px;padding:9px}
+.pl-acts{padding:8px 0 4px}
 .pl-views{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pl-views button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid #E3D7F2;background:#fff;color:#5B2D8E;border-radius:999px;padding:6px 12px;cursor:pointer}.pl-views button[aria-pressed="true"]{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
 .pl-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15.5px;color:#2A1B3D;margin:12px 0 2px;padding:6px 10px;background:#F5F0FB;border-radius:10px}.pl-gh small{font-weight:600;color:#6B5E7B;font-size:13px}
 .pl-private{margin:4px 0 8px;font-size:14.5px}.pl-private>summary{cursor:pointer;color:#5B2D8E;font-weight:700}.pl-private label{display:grid;gap:4px;margin-top:8px;font-weight:600;font-size:14px}.pl-private input,.pl-private textarea{font:inherit;font-size:15px;border:1px solid #D9CCE8;border-radius:10px;padding:9px}.pl-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 0 14px}
@@ -3495,27 +3505,27 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   <div id="pane-plan" class="pane">
     <div class="pl-hero">
       <div>
-        <span class="pl-kicker">My HD Plan</span>
-        <h2 id="pl-hello">Your plan, one step at a time</h2>
-        <p>Save the things that matter to you, check off steps, record a doctor's call and get the to-do list written for you, and invite family to help. Saved on this device only.</p>
+        
+        <h2 id="pl-hello">My HD Plan</h2>
+        <p>One step at a time. Saved only on this device.</p>
       </div>
     </div>
 
     <div class="pl-ask" role="search">
-      <label for="pl-ask-in" class="pl-ask-label">Tell me what you need help with. Talk or type.</label>
+      <label for="pl-ask-in" class="pl-ask-label">Need help with something? Talk or type.</label>
       <div class="pl-ask-row">
         <button type="button" class="pl-mic" id="pl-mic" onclick="plDictate('pl-ask-in', this)" aria-label="Talk instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <textarea id="pl-ask-in" rows="2" placeholder="For example: My husband was just diagnosed and I don't know where to start"></textarea>
+        <textarea id="pl-ask-in" rows="1" placeholder="For example: I need help paying for care at home"></textarea>
         <button type="button" class="btn-plum" onclick="plAsk()">Help me</button>
       </div>
       <div id="pl-ask-out" class="pl-ask-out" role="status" aria-live="polite"></div>
     </div>
 
     <div class="pl-tabs" role="tablist" aria-label="My plan sections">
-      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My projects</button>
-      <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; notes</button>
-      <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">Add a project</button>
-      <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">My helpers</button>
+      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My plan</button>
+      <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
+      <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
+      <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
     </div>
 
     <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
@@ -4195,7 +4205,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-11a48bb8.js"></script>
+<script defer src="assets/app-ed135365.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
