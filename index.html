@@ -660,6 +660,80 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .sb-btn:disabled{opacity:.6;cursor:wait}
 .sb-status{margin:10px 0 0;font-size:14px;font-weight:600;color:#065f46}
 .sb-status.err{color:#b91c1c}
+
+/* Advocacy */
+.adv-win{position:relative;overflow:hidden;margin:18px 0 26px;padding:28px;border-radius:22px;background:linear-gradient(135deg,#065f46,#0f766e 55%,#0e7490);color:#ecfdf5;font-family:Inter,system-ui,sans-serif}
+.adv-win::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(253,224,71,.25)}
+.adv-win-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#fde047;color:#3f2d00;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.adv-win h3{margin:10px 0 8px;font-family:'Fraunces',Georgia,serif;font-size:30px;line-height:1.15;color:#fff}
+.adv-win p{margin:0 0 14px;font-size:16px;line-height:1.6;max-width:760px}
+.adv-timeline{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;max-width:760px}
+.adv-timeline li{display:flex;gap:12px;align-items:baseline;font-size:15px;line-height:1.45;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1)}
+.adv-timeline li span{flex:0 0 96px;font-weight:800;color:#a7f3d0}
+.adv-timeline li.next{background:rgba(253,224,71,.18)}.adv-timeline li.next span{color:#fde047}
+.adv-win-note{font-size:14px !important;color:#d1fae5}.adv-win-note a{color:#fde047;font-weight:700}
+.adv-sec{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;color:#2A1747;margin:30px 0 8px}
+.adv-lead{font-size:15px;color:#4A3D5C;line-height:1.6;margin:0 0 14px;max-width:800px}
+.adv-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.adv-step{position:relative;padding:16px 14px 14px;border-radius:16px;background:#fff;border:1.5px solid #E0D4F2;font-size:14px;line-height:1.45;color:#4A3D5C}
+.adv-step b{display:block;color:#2A1747;font-size:15px;margin:4px 0 4px}
+.adv-step span{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:#5B2D8E;color:#fff;font-weight:800}
+.procl{padding:22px;border-radius:20px;background:#FBF8FF;border:1.5px solid #DDD0F0;margin-bottom:16px}
+.procl h4{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;color:#2A1747}
+.procl-sub{margin:4px 0 14px;font-size:14px;color:#6B5E7B}
+.procl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:640px){.procl-grid{grid-template-columns:1fr}}
+.procl-grid label{display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:4px}
+.procl-grid input{width:100%;padding:11px 12px;border:1.5px solid #D9CBEA;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.procl-text{white-space:pre-wrap;word-wrap:break-word;margin:0 0 12px;padding:20px;border-radius:12px;background:#fff;border:1px solid #E9E1F2;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#1F1633;max-height:420px;overflow:auto}
+.procl-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.procl-alt{padding:12px 22px;border-radius:999px;border:1.5px solid #C4B5FD;background:#fff;color:#5B2D8E;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.procl-copied{font-size:14px;font-weight:700;color:#065f46}
+.adv-ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 10px}
+.adv-ideas div{padding:14px;border-radius:14px;background:#EEF2FF;font-size:14px;line-height:1.45;color:#312e81}
+.adv-ideas b{display:block;font-size:15px;margin-bottom:2px}
+@media(max-width:600px){.adv-win{padding:20px}.adv-win h3{font-size:24px}.adv-timeline li{flex-direction:column;gap:2px}.adv-timeline li span{flex:none}}
+
+/* Home research */
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:14px}
+.rs-card{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink) !important;transition:transform .15s,box-shadow .15s}
+.rs-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(42,23,71,.1)}
+.rs-card b{font-family:'Fraunces',Georgia,serif;font-size:22px;color:var(--plum-dk)}
+.rs-card small{font-size:13px;color:#6B5E7B}
+.rs-card p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.rs-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.rs-tag.t1{background:#fef3c7;color:#92400e}.rs-tag.t2{background:#dcfce7;color:#166534}.rs-tag.t3{background:#e0e7ff;color:#3730a3}
+.rs-live{display:grid;grid-template-columns:auto auto 1fr auto;gap:18px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--plum-dk);color:#fff;margin-bottom:44px}
+.rs-live-num b{display:block;font-family:'Fraunces',Georgia,serif;font-size:36px;line-height:1;color:#fde047}
+.rs-live-num span{font-size:13px;color:#DCD0EC}
+.rs-live-list{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rs-live-list a{color:#fff !important;font-size:14px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-live-list a:hover{text-decoration:underline}
+.rs-live-cta{padding:12px 18px;border-radius:999px;background:#fff;color:var(--plum-dk) !important;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:860px){.rs-live{grid-template-columns:1fr 1fr}.rs-live-list,.rs-live-cta{grid-column:1/-1}.rs-live-cta{justify-self:start}}
+
+/* Events calendar */
+.ev-cal{display:grid;gap:10px;margin:18px 0 8px}
+.ev-item{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid #E0D4F2;font-family:Inter,system-ui,sans-serif}
+.ev-item.va{border-color:#c4b5fd;background:#FBF8FF}
+.ev-item.star{border-color:#f9a8d4;background:#fff5fb}
+.ev-date{flex:0 0 72px;text-align:center;padding:8px 4px;border-radius:12px;background:#2A1747;color:#fff}
+.ev-date b{display:block;font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.1}
+.ev-date span{font-size:12px;color:#e9d5ff;text-transform:uppercase;letter-spacing:.06em}
+.ev-item em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c3aed}
+.ev-item > div > b{display:block;font-size:17px;color:#2A1747;margin:2px 0}
+.ev-item p{margin:0;font-size:14px;line-height:1.5;color:#4A3D5C}
+.ev-item a{color:#5B2D8E;font-weight:700}
+@media(max-width:480px){.ev-item{gap:12px;padding:12px}.ev-date{flex-basis:60px}}
+
+/* Start Here progress + celebration */
+.st-progress{margin:6px 0 4px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #F3D3E6}
+.st-bar{height:12px;border-radius:999px;background:#fce7f3;overflow:hidden}
+.st-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#be185d,#7c3aed);transition:width .5s}
+#st-msg{margin:8px 0 0;font-size:15px;font-weight:600;color:#831843}
+.burst{position:fixed;pointer-events:none;z-index:400;width:10px;height:10px;border-radius:2px;animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}.st-bar span{transition:none}}
 </style>
 </head>
 <body>
@@ -784,6 +858,22 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       </div>
     </div>
 
+
+    <h2 class="h-sec">Research right now</h2>
+    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">There has never been more happening in HD research. Here is where the leading treatments stand. <span style="color:#6B5E7B">Updated December 2026.</span></p>
+    <div class="rs-grid">
+      <a class="rs-card" href="#advocacy"><span class="rs-tag t1">FDA decision by May 1, 2027</span><b>AMT-130</b><small>uniQure &middot; one-time gene therapy</small><p>Application accepted with priority review after HD families pushed back on an FDA reversal.</p></a>
+      <a class="rs-card" href="#trials"><span class="rs-tag t2">Phase 3</span><b>Votoplam</b><small>Novartis &middot; daily pill</small><p>Lowers huntingtin protein. Now in the INVEST-HD trial.</p></a>
+      <a class="rs-card" href="#trials"><span class="rs-tag t2">Phase 2/3</span><b>SKY-0515</b><small>Skyhawk &middot; daily pill</small><p>Early data compared well with natural history. FALCON-HD is enrolling, including US sites.</p></a>
+      <a class="rs-card" href="#trials"><span class="rs-tag t3">Phase 3 planned 2027</span><b>Brezosiran</b><small>Alnylam &middot; spinal injection</small><p>Lowered huntingtin in spinal fluid by up to about 64% in early testing.</p></a>
+    </div>
+    <div class="rs-live">
+      <div class="rs-live-num"><b id="home-trials-n">&nbsp;</b><span>HD trials recruiting or opening soon</span></div>
+      <div class="rs-live-num"><b id="home-trials-va">&nbsp;</b><span>with a site in Virginia</span></div>
+      <div class="rs-live-list" id="home-trials-list"><span class="hn-skel" style="display:block;height:48px"></span></div>
+      <a class="rs-live-cta" href="#trials">Find a trial near you</a>
+    </div>
+
     <h2 class="h-sec">Find help near you</h2>
     <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Clinics, support groups and services by region.</p>
     <div class="regions">
@@ -849,7 +939,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
         <div class="sb-grid">
           <div><label for="sb-name">Your name</label><input id="sb-name" type="text" required autocomplete="name"/></div>
           <div><label for="sb-email">Email (so we can ask questions; never shown)</label><input id="sb-email" type="email" required autocomplete="email"/></div>
-          <div><label for="sb-event">Which event?</label><input id="sb-event" type="text" placeholder="e.g. HD Awareness Day, May 2026" required/></div>
+          <div><label for="sb-event">Which event?</label><input id="sb-event" type="text" placeholder="e.g. HD Awareness Day 2026" required/></div>
           <div><label for="sb-credit">Photo credit (who took them?)</label><input id="sb-credit" type="text" placeholder="Name to show on the site"/></div>
         </div>
         <label class="sb-drop" for="sb-files" id="sb-drop">
@@ -877,6 +967,8 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       <strong>In a crisis</strong>
       Emergency: call <span class="phone">911</span>. Thoughts of suicide or a mental health crisis: call or text <span class="phone">988</span> (press 2 for Spanish). People with HD and their families face a higher risk of suicide, so please reach out early. You are not alone.
     </div>
+
+    <div class="st-progress" aria-live="polite"><div class="st-bar"><span id="st-fill"></span></div><p id="st-msg">Every step counts. Check them off as you go.</p></div>
 
     <div class="phase-label">In the first few weeks</div>
     <ul class="step-list" data-checklist="start">
@@ -1308,7 +1400,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       <span class="filter-count" id="res-count"></span>
     </div>
     <div class="res-list" id="res-list"></div>
-    <div class="dir-footer">Last updated May 2026. Contact HDVA to suggest additions or corrections.</div>
+    <div class="dir-footer">Last reviewed December 2026. Contact HDVA to suggest additions or corrections.</div>
   </div>
 
   <!-- MEDICARE & MEDICAID -->
@@ -1370,7 +1462,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
         <div class="med-card-title">Virginia Medicaid — Cardinal Care</div>
         <div style="background:#ede9fe;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8">
           <strong>Apply:</strong> <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#4c1d95;font-weight:600">CommonHelp.virginia.gov</a> or <strong>1-833-522-5582</strong><br>
-          <strong>Income limit:</strong> Up to $2,901/month (2025) for disabled individuals<br>
+          <strong>Income limits (2026, one person):</strong> about $1,064/month for most adults with disabilities (ABD Medicaid); up to $2,982/month for long-term care and waiver services. Adults 19 to 64 can also qualify under expansion (below).<br>
           <strong>Processing:</strong> 45–90 days | <strong>DMAS:</strong> (804) 786-7933
         </div>
       </div>
@@ -1600,7 +1692,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;font-size:13px">
           <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;line-height:1.7">
             <strong style="color:#065f46"> Option 1 — Medicaid (Best Option for Most HD Families)</strong><br>
-            Virginia has expanded Medicaid under the ACA. If your income is at or below 138% of the Federal Poverty Level (~$20,783/year individual in 2025), you likely qualify for Medicaid immediately. SSI recipients qualify automatically. Apply through <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#065f46;font-weight:600">commonhelp.virginia.gov</a> — apply as soon as SSDI is approved. If you receive SSI alongside SSDI, Medicaid starts immediately through SSI.
+            Virginia has expanded Medicaid under the ACA. If your income is at or below 138% of the Federal Poverty Level (about $22,025/year, or $1,836/month, for one person in 2026), you likely qualify for Medicaid immediately. SSI recipients qualify automatically. Apply through <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#065f46;font-weight:600">commonhelp.virginia.gov</a> — apply as soon as SSDI is approved. If you receive SSI alongside SSDI, Medicaid starts immediately through SSI.
           </div>
           <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.7">
             <strong style="color:#1e3a8a">Option 2 — ACA Marketplace Plan</strong><br>
@@ -1677,7 +1769,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
         <div class="med-card-title">ABLE Accounts — Save Money Without Losing Benefits</div>
         <p style="font-size:13px;line-height:1.6">An ABLE account lets people with disabilities save money without it counting toward the SSI $2,000 asset limit or affecting Medicaid eligibility.</p>
         <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.9">
-           Up to $18,000/year contributed (2025) &nbsp;&nbsp;  Up to $100,000 excluded from SSI limits<br>
+           Up to $20,000/year contributed (2026) &nbsp;&nbsp;  Up to $100,000 excluded from SSI limits<br>
            Tax-free growth &nbsp;&nbsp;  Caregiver can contribute<br>
            Used for medical, housing, transportation, assistive technology, personal care<br>
           Note: Disability must have onset before age 46
@@ -2270,87 +2362,83 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
   <!-- ADVOCACY -->
   <div id="pane-advocacy" class="pane">
     <div class="dir-header" style="padding-top:20px">
-      <h2> Advocacy</h2>
+      <h2>Advocacy</h2>
       <p>Your voice matters. People living with HD, caregivers, and at-risk family members are among the most powerful advocates for change — in Richmond, in Washington, and everywhere in between. Every contact with a legislator, every petition signature, every story shared moves the needle.</p>
     </div>
 
-    <!-- URGENT ACTION ALERT -->
-    <div style="background:linear-gradient(135deg,#0f766e,#065f46);border-radius:12px;padding:18px 20px;margin-bottom:20px;color:white">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:6px">Important: Active Action Alert — May 2026</div>
-      <div style="font-size:17px;font-weight:800;line-height:1.3;margin-bottom:8px">Ask Congress: Let AMT-130 Move Forward</div>
-      <div style="font-size:13px;opacity:.9;line-height:1.7;margin-bottom:14px">
-        AMT-130 is the first gene therapy developed specifically for HD, showing 75% slowing of disease progression at high dose. In late 2025 the FDA reversed prior guidance. Over 48,000 signatures were delivered to FDA headquarters on January 22, 2026. The fight continues — your message to Congress takes 60 seconds.
+    <!-- ADVOCACY WIN -->
+    <section class="adv-win" aria-labelledby="win-h">
+      <div class="adv-win-badge">Advocacy win</div>
+      <h3 id="win-h">Your voices moved the FDA on AMT-130</h3>
+      <p>In late 2025 the FDA reversed course and said uniQure's HD gene therapy, AMT-130, would need a whole new trial. HD families answered: tens of thousands of petition signatures, calls and emails to Congress, and meetings in Washington. The FDA changed course again. It accepted uniQure's application with <b>priority review</b> in November 2026.</p>
+      <ol class="adv-timeline">
+        <li><span>Nov 2025</span>FDA reverses earlier guidance and asks for more data</li>
+        <li><span>Jan 2026</span>48,000+ signatures delivered to FDA headquarters</li>
+        <li><span>Sep 2026</span>uniQure submits its application to the FDA</li>
+        <li><span>Nov 2026</span>FDA accepts it with priority review; an expert advisory meeting is planned</li>
+        <li class="next"><span>By May 1, 2027</span>FDA's target date for an approval decision</li>
+      </ol>
+      <p class="adv-win-note">AMT-130 is not approved yet. Keep watching: a public FDA advisory meeting usually invites patient comments, and HD families will be needed again. <a href="#news">Follow HD News</a></p>
+    </section>
+
+    <!-- HOST AN AWARENESS DAY -->
+    <div class="adv-sec" id="host-day">Host an HD Awareness Day in your town</div>
+    <p class="adv-lead">In 2026, HD families got Virginia's governor and the City of Richmond to proclaim May 15 Huntington's Disease Awareness Day, for the first time ever. Your city or county can be next. A proclamation costs nothing, takes a few weeks, and gives you a reason to gather your community.</p>
+    <div class="adv-steps">
+      <div class="adv-step"><span>1</span><b>Pick a date</b>May is HD Awareness Month. May 15 lines up with Virginia's statewide day.</div>
+      <div class="adv-step"><span>2</span><b>Request the proclamation</b>Most mayors and county boards take requests by online form or email. Ask 6 to 8 weeks ahead.</div>
+      <div class="adv-step"><span>3</span><b>Send a draft</b>Use the generator below. Offices often prefer a ready-made draft they can edit.</div>
+      <div class="adv-step"><span>4</span><b>Plan the gathering</b>A reading at a council meeting, a coffee meetup, or lighting a landmark blue.</div>
+      <div class="adv-step"><span>5</span><b>Share it</b>Post photos, tell local news, and send us pictures for the photo album.</div>
+    </div>
+
+    <div class="procl" aria-labelledby="procl-h">
+      <h4 id="procl-h">Proclamation generator</h4>
+      <p class="procl-sub">Fill in your town and we'll write the draft. Nothing you type is saved or sent.</p>
+      <div class="procl-grid">
+        <div><label for="pr-place">City or county</label><input id="pr-place" type="text" placeholder="e.g. City of Norfolk" oninput="buildProclamation()"/></div>
+        <div><label for="pr-official">Who signs it</label><input id="pr-official" type="text" placeholder="e.g. Mayor Jane Smith" oninput="buildProclamation()"/></div>
+        <div><label for="pr-date">Awareness Day</label><input id="pr-date" type="text" value="May 15, 2027" oninput="buildProclamation()"/></div>
+        <div><label for="pr-story">One line about your community (optional)</label><input id="pr-story" type="text" placeholder="e.g. Local families have cared for loved ones with HD for generations" oninput="buildProclamation()"/></div>
       </div>
-      <button onclick="document.getElementById('action-amt130').scrollIntoView({behavior:'smooth'})"
-        style="background:white;color:#0f766e;font-weight:700;font-size:14px;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;margin-right:8px">
-         Send a Message Now ↓
-      </button>
-      <a href="https://en.hdbuzz.net/huntingtons-disease-community-advocacy-helps-land-critical-fda-meeting-for-amt-130/" target="_blank"
-        style="display:inline-block;background:rgba(255,255,255,.15);color:white;font-weight:600;font-size:13px;padding:10px 20px;border-radius:50px;text-decoration:none;border:1.5px solid rgba(255,255,255,.4)">
-         Full Story — HDBuzz →
-      </a>
+      <pre id="procl-text" class="procl-text" tabindex="0"></pre>
+      <div class="procl-btns">
+        <button type="button" class="sb-btn" onclick="copyProclamation()">Copy the draft</button>
+        <button type="button" class="procl-alt" onclick="printProclamation()">Print it</button>
+        <span id="procl-copied" class="procl-copied" role="status" aria-live="polite"></span>
+      </div>
+      <div class="link-row">
+        <a class="link-chip" href="https://www.governor.virginia.gov/constituent-services/request-a-proclamation/" target="_blank" rel="noopener">Request a Virginia governor's proclamation</a>
+        <a class="link-chip" href="https://www.governor.virginia.gov/newsroom/proclamations/proclamation-list/huntingtons-disease-awareness-day.html" target="_blank" rel="noopener">Read Virginia's 2026 proclamation</a>
+      </div>
+    </div>
+
+    <div class="adv-ideas">
+      <div><b>Light it blue</b>Ask a bridge, city hall or stadium to light up blue for the day.</div>
+      <div><b>Read it aloud</b>Ask for the proclamation to be read at a council meeting, and bring HD families.</div>
+      <div><b>Amaryllis table</b>The amaryllis is HD's symbol of hope. Hand out flowers or the coloring sheet.</div>
+      <div><b>Story circle</b>A coffee shop meetup where families, caregivers and clinicians share and connect.</div>
     </div>
 
     <!-- INLINE ACTION TOOLS -->
-    <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px"> Take Action — Send a Message Right Now</div>
+    <div class="adv-sec">Take action now</div>
+    <p class="adv-lead">Add your name and connection to HD, then copy the message or open it in your email. Personalizing even one sentence makes a difference.</p>
 
-    <p style="font-size:14px;color:#4b5563;line-height:1.6;margin-bottom:16px">Choose an action below. Fill in your name and personal connection to HD, then copy and send. Pre-written scripts are provided — personalizing even one sentence makes a significant difference.</p>
+    <div class="med-card" style="border-left-color:#0f766e">
+      <div class="med-card-title" style="color:#0f766e">HD Day of Action: every April</div>
+      <p style="font-size:14px;line-height:1.6">Each April, HDSA asks the whole HD community to call and email Congress on the same day. In 2026 it was April 13. Watch for the 2027 date, then call, email, write a letter to the editor, and post on social media using HDSA's ready-made scripts.</p>
+      <div class="link-row"><a class="link-chip" href="https://hdsa.org/HDdayofaction/" target="_blank" rel="noopener">HD Day of Action toolkit</a><a class="link-chip" href="https://hdsa.org/takeaction" target="_blank" rel="noopener">HDSA Take Action</a></div>
+    </div>
 
-    <!-- AMT-130 ACTION -->
-    <div id="action-amt130" class="med-card" style="border-left-color:#5b2d8e">
-      <div class="med-card-title" style="color:#065f46"> Action 1 — Ask Congress to Support AMT-130 FDA Review</div>
-      <p style="font-size:13px;line-height:1.6;margin-bottom:12px">Send this message to your Virginia senators and representatives. Personalize the [brackets] then use the contact links below.</p>
-
-      <div style="margin-bottom:12px">
-        <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:4px">Your name & connection to HD:</label>
-        <input id="amt130-name" type="text" placeholder="e.g. Jane Smith, caregiver for my husband with HD"
-          style="width:100%;padding:10px 12px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box">
-      </div>
-
-      <div style="position:relative">
-        <textarea id="amt130-msg" rows="9"
-          style="width:100%;padding:12px 14px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:13px;font-family:inherit;line-height:1.7;box-sizing:border-box;resize:vertical">Dear [Senator/Representative Name],
-
-I am writing as [YOUR NAME & CONNECTION TO HD] to urge you to support a science-driven FDA review pathway for AMT-130, uniQure's investigational gene therapy for Huntington's Disease.
-
-AMT-130 is the first gene therapy developed specifically for HD. A Phase I/II trial showed 75% slowing of disease progression at high dose. There is currently no approved disease-modifying treatment for HD.
-
-In November 2025, the FDA reversed prior guidance on the approval pathway, throwing the future of this therapy into uncertainty. The HD community responded with over 48,000 petition signatures and delivered them directly to FDA headquarters.
-
-I am asking you to urge the FDA to allow AMT-130 to move forward to a science-driven review — one that considers the urgent unmet need of HD patients who have no other options.
-
-Thank you for your time and consideration.
-
-[YOUR NAME]
-[YOUR CITY, VIRGINIA]</textarea>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="copyAction('amt130-msg','amt130-copy')"
-          style="background:#0f766e;color:white;border:none;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Copy Message
-        </button>
-        <button onclick="openEmailAction('amt130-msg','amt130-name','vasenators@kaine.senate.gov,vasenators@warner.senate.gov','Ask Congress: Support AMT-130 FDA Review for Huntington's Disease')"
-          style="background:white;color:#0f766e;border:2px solid #0f766e;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer">
-           Open in Email
-        </button>
-        <span id="amt130-copy" style="font-size:13px;color:#065f46;font-weight:600;align-self:center;display:none"> Copied!</span>
-      </div>
-
-      <div style="margin-top:14px;background:#fff5f5;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9">
-        <strong>Send to Virginia's US Senators:</strong><br>
-         <strong>Sen. Tim Kaine:</strong> (202) 224-4024 |
-        <a href="https://www.kaine.senate.gov/contact" target="_blank" style="color:#1e3a8a;font-weight:600">kaine.senate.gov/contact →</a><br>
-         <strong>Sen. Mark Warner:</strong> (202) 224-2023 |
-        <a href="https://www.warner.senate.gov/contact" target="_blank" style="color:#1e3a8a;font-weight:600">warner.senate.gov/contact →</a><br>
-         <strong>Find your House Representative:</strong>
-        <a href="https://www.congress.gov/members/find-your-member" target="_blank" style="color:#1e3a8a;font-weight:600">congress.gov/members/find-your-member →</a>
-      </div>
+    <div class="med-card" style="border-left-color:#b45309">
+      <div class="med-card-title" style="color:#b45309">Expand access to experimental treatments</div>
+      <p style="font-size:14px;line-height:1.6">The ACT for ALS law funds early access to promising treatments and research for people with ALS. HDSA has drafted language to add other diseases, including Huntington's. Congress has to pass it. Ask your representative and senators to support expanding it to HD, and to press the FDA for clear, consistent rules for rare-disease treatments.</p>
+      <div class="link-row"><a class="link-chip" href="https://hdsa.org/takeaction" target="_blank" rel="noopener">Contact Congress through HDSA</a></div>
     </div>
 
     <!-- HD PARITY ACT ACTION -->
     <div id="action-parity" class="med-card" style="border-left-color:#7c3aed">
-      <div class="med-card-title" style="color:#7c3aed">⏱ Action 2 — Pass the HD Parity Act (End the 29-Month Medicare Wait)</div>
+      <div class="med-card-title" style="color:#7c3aed">Pass the HD Parity Act (End the 29-Month Medicare Wait)</div>
       <p style="font-size:13px;line-height:1.6;margin-bottom:12px">HD patients approved for SSDI must wait 29 months before Medicare begins — while they are actively losing function. The HD Parity Act would eliminate this wait. Ask your representatives to co-sponsor it.</p>
 
       <div style="margin-bottom:12px">
@@ -2402,7 +2490,7 @@ Thank you for your advocacy on behalf of Virginia's HD families.
 
     <!-- VIRGINIA STATE ACTION -->
     <div id="action-va" class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title" style="color:#1e3a8a"> Action 3 — Contact Your Virginia State Legislators</div>
+      <div class="med-card-title" style="color:#1e3a8a">Contact your Virginia state legislators</div>
       <p style="font-size:13px;line-height:1.6;margin-bottom:12px">Tell your Virginia delegate and senator your HD story. Ask them to support HD-specific legislation, expanded Medicaid access, and disability services funding. The 2026 HD Proclamations are a foundation — build on them.</p>
 
       <div style="margin-bottom:12px">
@@ -2456,7 +2544,7 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
       <div class="med-card-title">Virginia HD Proclamations — A Historic First</div>
       <p style="font-size:13px;line-height:1.6">In May 2026, the Commonwealth of Virginia and the City of Richmond both issued their first-ever Huntington's Disease Proclamations — a landmark recognition of HD's impact on Virginia families. This is the result of direct community advocacy and the foundation for continued state-level action.</p>
       <div style="background:#ede9fe;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.7">
-         <strong>Next step for Virginia:</strong> Use the proclamations as a foundation to push for HD-specific budget line items, state insurance protections for genetic testing, and expanded Medicaid waiver access for HD patients.
+         <strong>Your turn:</strong> <a href="#host-day" onclick="document.getElementById('host-day').scrollIntoView({behavior:'smooth'});return false" style="color:#5b2d8e;font-weight:700">Get your city or county to proclaim an HD Awareness Day</a>.<br><strong>Next step for Virginia:</strong> Use the proclamations as a foundation to push for HD-specific budget line items, state insurance protections for genetic testing, and expanded Medicaid waiver access for HD patients.
       </div>
     </div>
 
@@ -2515,15 +2603,16 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
     <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:20px"> Key Policy Issues Affecting HD Families</div>
 
     <div class="med-card" style="border-left-color:#065f46">
-      <div class="med-card-title"> AMT-130 — FDA Approval Pathway (Active 2026)</div>
-      <p style="font-size:13px;line-height:1.6">AMT-130 (uniQure) is the first HD-specific gene therapy, showing 75% slowing of disease progression at high dose. In November 2025, the FDA reversed prior guidance, requiring additional data. The HD community mobilized — 48,000+ petition signatures, Congressional outreach, and a direct hand-delivery of petitions to FDA headquarters in January 2026. A Type A FDA meeting has been scheduled. Community advocacy directly influenced this outcome.</p>
+      <div class="med-card-title">AMT-130: FDA decision expected by May 1, 2027</div>
+      <p style="font-size:13px;line-height:1.6">AMT-130 (uniQure) is the first gene therapy made for HD. After the FDA reversed its guidance in November 2025, HD families pushed back hard. The FDA accepted uniQure's application with priority review in November 2026 and plans an expert advisory meeting. Its target date for a decision is May 1, 2027. AMT-130 is not yet approved.</p>
       <div style="background:#d1fae5;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.7">
-        <strong>Why it matters:</strong> HD patients have no disease-modifying treatment. AMT-130 could be the first. Every month of delay is months of life lost for people living with HD right now.
+        <strong>What you can do next:</strong> When the FDA announces its advisory meeting, it usually opens a public comment period. Short personal stories from HD families matter.
       </div>
       <div style="font-size:13px;margin-top:10px">
-         <a href="https://hdsa.org/takeaction" target="_blank" style="color:#065f46;font-weight:600">Take action — HDSA.org/takeaction →</a><br>
-         <a href="https://hdsa.org/wp-content/uploads/2025/11/AMT-130-Frequently-Asked-Questions-2025-11-05-2.pdf" target="_blank" style="color:#065f46;font-weight:600">AMT-130 FAQ — HDSA →</a>
+         <a href="https://www.uniqure.com/programs-pipeline/huntingtons-disease" target="_blank" rel="noopener" style="color:#065f46;font-weight:600">uniQure: AMT-130 program</a><br>
+         <a href="https://hdsa.org/takeaction" target="_blank" rel="noopener" style="color:#065f46;font-weight:600">HDSA Take Action</a>
       </div>
+    </div>
     </div>
 
     <div class="med-card" style="border-left-color:#065f46">
@@ -2551,7 +2640,7 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
       <div style="font-size:13px;line-height:1.9">
         Legislators and their staff respond to personal stories more than any statistic. When contacting your representatives:<br><br>
          <strong>Introduce yourself</strong> — name, city, and your connection to HD (patient, caregiver, at-risk)<br>
-         <strong>State the specific ask</strong> — be clear: "I'm asking you to co-sponsor the HD Parity Act" or "Please urge the FDA to allow AMT-130 to move forward"<br>
+         <strong>State the specific ask</strong> — be clear: "I'm asking you to co-sponsor the HD Parity Act" or "Please urge the FDA to give HD treatments a fair, timely review"<br>
          <strong>Make it personal</strong> — one specific sentence about how HD has affected your life is more powerful than any policy document<br>
          <strong>Follow up</strong> — a phone call after an email dramatically increases response rates<br>
          <strong>Thank them</strong> — when a legislator takes action, a thank-you note matters
@@ -2599,7 +2688,7 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
     </div>
 
     <div class="dir-footer" style="margin-top:20px">
-      Advocacy works. The 2026 Virginia HD Proclamations, the FDA Type A meeting for AMT-130, and every improvement in HD care and coverage over the past decade has been driven by patients and families who refused to be silent. Your voice is needed.  HDSA: 1-800-345-HDSA |  hdsa.org/takeaction
+      Advocacy works. The 2026 Virginia HD Proclamations, the FDA reversing course on AMT-130, and every improvement in HD care and coverage over the past decade has been driven by patients and families who refused to be silent. Your voice is needed.  HDSA: 1-800-345-HDSA |  hdsa.org/takeaction
     </div>
   </div>
 
@@ -2610,38 +2699,20 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
       <p>Upcoming events for patients, families, caregivers, and healthcare providers in Virginia and beyond. Education days, awareness walks, conferences, and community gatherings.</p>
     </div>
 
-    <!-- FEATURED: HDVA 2026 -->
-    <div style="background:linear-gradient(135deg,#5b2d8e,#7c3aed);border-radius:12px;padding:20px 22px;margin-bottom:20px;color:white">
-      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
-        <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:10px 16px;text-align:center;min-width:70px;flex-shrink:0">
-          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85">MAY</div>
-          <div style="font-size:36px;font-weight:900;line-height:1">15</div>
-          <div style="font-size:11px;font-weight:700;opacity:.85">FRIDAY</div>
-        </div>
-        <div style="flex:1;min-width:200px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:4px"> Featured Virginia Event</div>
-          <div style="font-size:18px;font-weight:800;line-height:1.3;margin-bottom:6px">Virginia Huntington's Disease Awareness & Education Day</div>
-          <div style="font-size:13px;opacity:.9;line-height:1.8;margin-bottom:4px">
-            <strong>Friday, May 15, 2026 · 3:30 PM – 6:00 PM</strong><br>
-            Startup Virginia Rooftop · 1717 E Cary St, Richmond, VA 23223
-          </div>
-          <div style="font-size:13px;opacity:.85;line-height:1.7;margin-bottom:12px">
-            Join us to celebrate the first Huntington's Disease Proclamations by the Commonwealth of Virginia & City of Richmond. Presentation, community resource fair, and light refreshments. Space is limited — RSVP to secure your spot.<br>
-            <em style="font-size:12px;opacity:.8">In partnership with VCU Parkinson's & Movement Disorders Center, UVA Parkinson's Disease and Movement Disorders Center, and Huntington's Disease Society of America.</em>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
-            <a href="https://www.greenvelope.com/event/hdva2026" target="_blank"
-              style="display:inline-block;background:white;color:#5b2d8e;font-weight:700;font-size:13px;padding:9px 20px;border-radius:50px;text-decoration:none">
-               RSVP — In Person →
-            </a>
-            <a href="https://www.facebook.com/events/1777940793243391" target="_blank"
-              style="display:inline-block;background:rgba(255,255,255,.15);color:white;font-weight:700;font-size:13px;padding:9px 20px;border-radius:50px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5)">
-               Join Virtual Livestream →
-            </a>
-          </div>
-        </div>
-      </div>
+    <!-- 2027 CALENDAR -->
+    <div class="ev-cal">
+      <div class="ev-item va"><div class="ev-date"><b>13</b><span>Jan</span></div><div><em>Virginia</em><b>General Assembly session opens</b><p>The best window to meet your state delegates and senators about HD. <a href="#advocacy">Advocacy tools</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>28</b><span>Feb</span></div><div><em>Worldwide</em><b>Rare Disease Day</b><p>Free toolkits from NORD to share HD's story. <a href="https://rarediseases.org/" target="_blank" rel="noopener">rarediseases.org</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>2&ndash;4</b><span>Mar</span></div><div><em>Washington, DC</em><b>RARE Disease Week on Capitol Hill</b><p>Families meet their members of Congress. Registration opens January 6. <a href="https://www.rareadvocates.org/rare-disease-week/" target="_blank" rel="noopener">Details</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>Apr</b><span>2027</span></div><div><em>Nationwide</em><b>HD Day of Action</b><p>Call and email Congress together with HD families everywhere. Date announced by HDSA. <a href="https://hdsa.org/HDdayofaction/" target="_blank" rel="noopener">HDSA</a></p></div></div>
+      <div class="ev-item star"><div class="ev-date"><b>May</b><span>All month</span></div><div><em>Everywhere</em><b>HD Awareness Month</b><p>Wear blue, light landmarks, and host an HD Awareness Day in your town. <a href="#host-day" onclick="switchTab('advocacy',null);setTimeout(function(){document.getElementById('host-day').scrollIntoView({behavior:'smooth'})},80);return false">Get the proclamation kit</a></p></div></div>
+      <div class="ev-item va star"><div class="ev-date"><b>15</b><span>May</span></div><div><em>Virginia</em><b>Virginia HD Awareness Day</b><p>Proclaimed statewide for the first time in 2026. Watch here for 2027 plans. <a href="#photos">See 2026 photos</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>Summer</b><span>TBA</span></div><div><em>United States</em><b>HDSA Annual Convention</b><p>The biggest US gathering of HD families. 2027 dates and city not announced yet. <a href="https://hdsa.org/convention" target="_blank" rel="noopener">HDSA</a></p></div></div>
+      <div class="ev-item va"><div class="ev-date"><b>Sep</b><span>Typical</span></div><div><em>Virginia Beach</em><b>Team Hope Walk at Mount Trashmore</b><p>HDSA's walk for HD families in Hampton Roads. 2027 date not posted yet. <a href="https://hdsa.org/events/" target="_blank" rel="noopener">HDSA events</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>28&ndash;31</b><span>Oct</span></div><div><em>Warsaw, Poland</em><b>European Huntington Association Conference</b><p>Open to families and people at risk; sessions in English. <a href="https://eurohuntington.org/2026/07/14/eha-conference-2027/" target="_blank" rel="noopener">Details</a></p></div></div>
+      <div class="ev-item"><div class="ev-date"><b>14&ndash;18</b><span>Nov</span></div><div><em>Nashville, TN</em><b>HSG Clinical Research Congress</b><p>The top US HD research meeting. Its Saturday Family Day is free and open to families. <a href="https://huntingtonstudygroup.org/annual-meeting/" target="_blank" rel="noopener">Details</a></p></div></div>
     </div>
+    <p class="mini-note">Dates checked December 2026. Always confirm with the organizer before you travel. Know of an HD event in Virginia? Tell HDVA and we'll add it.</p>
 
     <!-- UPCOMING VIRGINIA EVENTS -->
     <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:8px"> Virginia & Regional Events</div>
@@ -2657,10 +2728,10 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
     </div>
 
     <div class="med-card" style="border-left-color:#5b2d8e">
-      <div class="med-card-title">HDSA Team Hope Walk — Virginia (Annual, Spring)</div>
-      <p style="font-size:13px;line-height:1.6">Annual fundraising walk supporting HD research and services. Virginia walks held in spring — check HDSA for exact dates and locations each year. Open to all, no registration fee required to participate.</p>
+      <div class="med-card-title">HDSA Team Hope Walk — Virginia Beach (Annual, usually September)</div>
+      <p style="font-size:13px;line-height:1.6">HDSA's fundraising walk for HD families, held at Mount Trashmore Park in Virginia Beach. Check HDSA's events page for the next date. Walks in nearby states (North Carolina, Maryland) are also listed there.</p>
       <div style="font-size:13px;margin-top:8px">
-         <a href="https://give.hdsa.org" target="_blank" style="color:#5b2d8e;font-weight:600">give.hdsa.org → Team Hope Walk →</a>
+         <a href="https://hdsa.org/events/" target="_blank" style="color:#5b2d8e;font-weight:600">hdsa.org/events → Team Hope Walks →</a>
       </div>
     </div>
 
@@ -2677,10 +2748,10 @@ HD patients in Virginia need your voice in Richmond. Thank you for your time.
     </div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HD Therapeutics Conference — HDSA (Annual, February)</div>
-      <p style="font-size:13px;line-height:1.6">Annual scientific conference focused on HD drug development and research pipeline. Attended by researchers, clinicians, and industry. Patient and family sessions included. Livestream often available.</p>
+      <div class="med-card-title">HD Therapeutics Conference — CHDI Foundation (Annual, late winter)</div>
+      <p style="font-size:13px;line-height:1.6">The yearly meeting where companies and scientists share HD drug development news. It is for researchers and industry, but HDBuzz publishes plain-language coverage for families. 2026 was held February 23 to 26 in Palm Springs.</p>
       <div style="font-size:13px;margin-top:8px">
-         <a href="https://hdsa.org/research/hd-therapeutics-conference/" target="_blank" style="color:#1e3a8a;font-weight:600">hdsa.org → HD Therapeutics Conference →</a>
+         <a href="https://chdifoundation.org/2026-conference/" target="_blank" style="color:#1e3a8a;font-weight:600">CHDI conference →</a> &nbsp; <a href="https://en.hdbuzz.net/" target="_blank" style="color:#1e3a8a;font-weight:600">HDBuzz coverage →</a>
       </div>
     </div>
 
@@ -3700,6 +3771,7 @@ async function loadLiveTrials() {
     }
     if (!data || !data.studies) throw lastErr || new Error('All proxies failed');
     allLiveTrials = data.studies || [];
+    try { renderHomeTrials(); } catch (e) {}
     document.getElementById('trials-live-loading').style.display = 'none';
     filterLiveTrials();
     renderVATrialSites();
@@ -5171,7 +5243,7 @@ var SUPPORTING_ALL_REGIONS = [
         name: 'Medicare Telehealth Note — Important for New Patients',
         type: 'Coverage Note',
         badges: [],
-        desc: 'As of October 2025, Medicare requires new patients to have at least one in-person visit before ongoing telehealth mental health services. Established patients (services before Sept 30, 2025) need one in-person visit every 12 months. Always verify current rules with your provider.',
+        desc: 'Congress has repeatedly delayed Medicare\'s in-person visit requirement for mental health telehealth. Under current law it is delayed for new patients until January 1, 2028. These rules change often, so confirm with your provider before your visit.',
         url: 'https://www.psychiatry.org/psychiatrists/practice/telepsychiatry',
         urlLabel: 'psychiatry.org → Medicare Telehealth Updates'
       },
@@ -5303,6 +5375,7 @@ window.addEventListener('hashchange', function() {
     cb.closest('.step-item').classList.toggle('done', cb.checked);
     cb.addEventListener('change', function() {
       saved[k] = cb.checked;
+      updateStartProgress(cb.checked ? cb : null);
       cb.closest('.step-item').classList.toggle('done', cb.checked);
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
     });
@@ -5573,6 +5646,7 @@ async function submitAlbumPhotos(e) {
   if (done) {
     document.getElementById('photo-submit').reset();
     document.getElementById('sb-previews').innerHTML = '';
+    sparkle(btn);
     st.textContent = 'Thank you! ' + done + ' photo' + (done > 1 ? 's' : '') + ' sent. We review every photo before adding it to the album.' + (failed ? ' ' + failed + ' did not upload; please try those again.' : '');
   } else {
     st.textContent = 'Sorry, the photos did not upload. Please try again, or text them to (804) 396-3568.';
@@ -5588,6 +5662,80 @@ document.addEventListener('DOMContentLoaded', function() {
     try { inp.files = e.dataTransfer.files; previewAlbumPhotos(); } catch (err) {}
   });
 });
+
+
+// ── PROCLAMATION GENERATOR ───────────────────────────────────────────────
+function buildProclamation() {
+  var v = function(id, d) { var x = (document.getElementById(id) || {}).value; return (x && x.trim()) || d; };
+  var place = v('pr-place', '[City or County]'), who = v('pr-official', '[Mayor or Chair name]'), date = v('pr-date', 'May 15, 2027');
+  var story = v('pr-story', '');
+  var yr = (date.match(/\d{4}/) || ['2027'])[0];
+  var t = 'PROCLAMATION\n' + place + '\nHuntington\'s Disease Awareness Day\n\n' +
+    'WHEREAS, Huntington\'s disease (HD) is a rare, inherited brain disorder that slowly affects movement, thinking and emotions, and is often described as having the symptoms of ALS, Parkinson\'s and Alzheimer\'s at the same time; and\n\n' +
+    'WHEREAS, about 41,000 Americans have symptoms of HD and more than 200,000 are at risk of inheriting it, and every child of a parent with HD has a 50 percent chance of inheriting the gene; and\n\n' +
+    'WHEREAS, symptoms usually begin between ages 30 and 50, though HD can also affect children and teens, and families often care for loved ones across several generations; and\n\n' +
+    (story ? 'WHEREAS, ' + story.replace(/[.;]+$/, '') + '; and\n\n' : '') +
+    'WHEREAS, there is not yet a cure, but researchers, clinicians and families are working together on promising treatments, and awareness helps families find care, support and research opportunities; and\n\n' +
+    'WHEREAS, the Commonwealth of Virginia recognizes May as Huntington\'s Disease Awareness Month, and the amaryllis is the international symbol of hope for HD;\n\n' +
+    'NOW, THEREFORE, I, ' + who + ', do hereby proclaim ' + date + ' as\n\nHUNTINGTON\'S DISEASE AWARENESS DAY\n\nin ' + place + ', and I call this observance to the attention of all our residents.\n\n' +
+    'Signed this ____ day of ____________, ' + yr + '.\n\n______________________________\n' + who;
+  var el = document.getElementById('procl-text'); if (el) el.textContent = t;
+  return t;
+}
+function copyProclamation() {
+  var t = buildProclamation(), msg = document.getElementById('procl-copied');
+  var done = function() { sparkle(document.querySelector('.procl-btns .sb-btn')); msg.textContent = 'Copied! Paste it into your email to the mayor\'s office.'; setTimeout(function() { msg.textContent = ''; }, 4000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function() { msg.textContent = 'Select the text above and copy it.'; });
+  else msg.textContent = 'Select the text above and copy it.';
+}
+function printProclamation() {
+  var t = buildProclamation(), w = window.open('', '_blank');
+  if (!w) return;
+  var esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  w.document.write('<!doctype html><title>HD Awareness Day Proclamation</title><body style="font-family:Georgia,serif;font-size:14pt;line-height:1.6;max-width:7in;margin:0.8in auto;white-space:pre-wrap">' + esc + '</body>');
+  w.document.close(); w.focus(); w.print();
+}
+document.addEventListener('DOMContentLoaded', buildProclamation);
+
+
+function renderHomeTrials() {
+  var n = document.getElementById('home-trials-n'); if (!n || !allLiveTrials) return;
+  var va = allLiveTrials.filter(function(s) { return ((s.protocolSection || {}).contactsLocationsModule || {}).locations && s.protocolSection.contactsLocationsModule.locations.some(function(l) { return l.locationState === 'Virginia'; }); });
+  n.textContent = allLiveTrials.length;
+  document.getElementById('home-trials-va').textContent = va.length;
+  var pick = va.concat(allLiveTrials.filter(function(s) { return va.indexOf(s) < 0; })).slice(0, 3);
+  document.getElementById('home-trials-list').innerHTML = pick.map(function(s) {
+    var id = (s.protocolSection || {}).identificationModule || {};
+    var t = (id.briefTitle || '').replace(/</g, '&lt;');
+    return '<a href="https://clinicaltrials.gov/study/' + encodeURIComponent(id.nctId || '') + '" target="_blank" rel="noopener" title="' + t.replace(/"/g, '&quot;') + '">' + (va.indexOf(s) >= 0 ? '[Virginia] ' : '') + t + '</a>';
+  }).join('') || '<span style="font-size:14px;color:#DCD0EC">See all trials on the Clinical Trials page.</span>';
+}
+
+
+// ── LITTLE JOYS ─────────────────────────────────────────────────────────
+function sparkle(el) {
+  if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var r = el.getBoundingClientRect(), cols = ['#be185d', '#7c3aed', '#fde047', '#22d3ee', '#16a34a'];
+  for (var i = 0; i < 18; i++) {
+    var d = document.createElement('span'); d.className = 'burst';
+    d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
+    d.style.background = cols[i % cols.length];
+    var a = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 70;
+    d.style.setProperty('--dx', Math.cos(a) * dist + 'px'); d.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+    document.body.appendChild(d); setTimeout(function(n) { n.remove(); }.bind(null, d), 1200);
+  }
+}
+function updateStartProgress(justChecked) {
+  var all = document.querySelectorAll('[data-checklist="start"] .step-check'); if (!all.length) return;
+  var done = Array.prototype.filter.call(all, function(c) { return c.checked; }).length, pct = Math.round(done / all.length * 100);
+  var fill = document.getElementById('st-fill'), msg = document.getElementById('st-msg');
+  if (fill) fill.style.width = pct + '%';
+  var lines = ['Every step counts. Check them off as you go.', 'You started. That is the hardest part.', 'Look at you go. One step at a time.', 'Halfway there. Be proud of yourself.', 'So close. You are doing something brave.', 'Every step done. You have built a real support plan. We are cheering for you.'];
+  var idx = done === 0 ? 0 : done === all.length ? 5 : pct < 34 ? 1 : pct < 50 ? 2 : pct < 80 ? 3 : 4;
+  if (msg) msg.textContent = done + ' of ' + all.length + ' done. ' + lines[idx];
+  if (justChecked) sparkle(justChecked);
+}
+document.addEventListener('DOMContentLoaded', function() { updateStartProgress(null); });
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 populateFilters();
@@ -5605,6 +5753,8 @@ if (window.location.hash && window.location.hash !== '#') {
 } else {
   switchTabByHash('#home');
 }
+// Home shows trials too, so load them right away.
+setTimeout(function() { try { if (!trialsLoaded) { trialsLoaded = true; loadLiveTrials(); } } catch (e) {} }, 400);
 // Home shows headlines, so load the news right away.
 if (!newsLoaded) { newsLoaded = true; loadNews(); }
 // Preload the #FacesofHD mural quietly so it is ready when the tab opens.
