@@ -2718,6 +2718,7 @@ var GS_SECTIONS = [
   ['photos', 'Photo Albums', 'Moments from community events', 'photos album pictures awareness day'],
   ['events', 'Events', 'Education days, walks, conferences', 'events walk conference calendar awareness day convention'],
   ['advocacy', 'Advocacy', 'Write your lawmakers in minutes', 'advocacy lawmaker legislator congress senator delegate letter proclamation parity act'],
+  ['mentor', 'Talk with a peer mentor', 'Get matched with a Virginia HD family member', 'mentor peer talk someone been there support buddy'],
   ['picks', 'Picks that help', 'What has worked for Erin', 'products equipment picks erin list shopping amazon spoon'],
   ['espanol', 'Español', 'Recursos en español', 'spanish espanol español latino']
 ];
@@ -2788,6 +2789,7 @@ function gsGo(n) {
   ['home-results', 'gs-modal-results'].forEach(function(id) { var b = document.getElementById(id); if (b) b.hidden = true; });
   var hq = document.getElementById('home-q'); if (hq) hq.value = '';
   if (it.k === 'dir') { var i = shownResources.push(it.r) - 1; openResource(i); return; }
+  if (it.go === 'mentor') { openMentor('find'); return; }
   try { closeReader(); } catch (e) {}
   switchTab(it.go, null);
   setTimeout(function() {
@@ -3030,6 +3032,81 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function() {}); });
 }
 if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) ib.hidden = true; }
+
+
+// ── EXPERT REVIEW BADGES ──────────────────────────────────────────────────
+// When an expert reviews a page, add them here, for example:
+// ssdi: { by: 'Jane Smith, Esq.', role: 'disability attorney', date: 'January 2027' }
+var REVIEWS = { ssdi: null, medicare: null, veterans: null, planning: null, ltc: null, start: null, guides: null, clinics: null, trials: null };
+var REVIEW_UPDATED = 'December 2026';
+var REVIEW_NEED = { ssdi: 'disability attorney or benefits expert', medicare: 'Medicare or Medicaid counselor', veterans: 'VA-accredited representative', planning: 'elder law attorney', ltc: 'HD social worker', start: 'HD clinician', guides: 'HD clinician or social worker', clinics: 'HD clinician', trials: 'HD researcher' };
+Object.keys(REVIEWS).forEach(function(pid) {
+  var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.rv')) return;
+  var r = REVIEWS[pid], ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  var d = document.createElement('div'); d.className = 'rv';
+  d.innerHTML = r ? '<span class="rv-b">' + ck + 'Reviewed by ' + escHtml(r.by) + ', ' + escHtml(r.role) + '</span><span>' + escHtml(r.date) + '</span>'
+    : '<span class="rv-b pending">Updated ' + REVIEW_UPDATED + '</span><span>Expert review in progress. Are you a ' + REVIEW_NEED[pid] + '? <a href="mailto:huntingtonsdiseaseva@gmail.com?subject=' + encodeURIComponent('I can review the ' + pid + ' page on hdvaguide.org') + '">Help review this page</a></span>';
+  var hd = pane.querySelector('.dir-header, .pk-hero');
+  if (hd) hd.parentNode.insertBefore(d, hd.nextSibling); else pane.insertBefore(d, pane.firstChild);
+});
+
+
+// ── PEER MENTORS + TEXT REMINDERS (HDVA Google Forms) ────────────────────
+var MENTOR_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLScdjf9lkRSC63UzLOcYieYA4eT7KusHZufK73sH0u5gnGsUvA/formResponse',
+  req: 'entry.664803832', name: 'entry.671710832', email: 'entry.1217165212', phone: 'entry.256595087', role: 'entry.1189786823', region: 'entry.1975417092', about: 'entry.1937973203' };
+var TEXT_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSeRYWrAl636fiDXdI6M2Q2xfQjAyIHdBMIanGPRfEZPgfH1CQ/formResponse',
+  name: 'entry.188951721', phone: 'entry.409377381', zip: 'entry.1848063730', topics: 'entry.129920087', consent: 'entry.89735594' };
+var FX_REGIONS = ['Central Virginia', 'Northern Virginia', 'Hampton Roads', 'Southwest Virginia', 'Shenandoah Valley', 'Charlottesville area', 'Southside', 'Outside Virginia'];
+function fxPost(url, fields) { var b = new URLSearchParams(); Object.keys(fields).forEach(function(k) { b.append(k, fields[k] || ''); }); return fetch(url, { method: 'POST', mode: 'no-cors', body: b }); }
+function fxPhone(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : ''; }
+function openMentor(mode) {
+  openReader('Peer mentors', '#5B2D8E', '<h2 id="rd-title">' + (mode === 'be' ? 'Be a peer mentor' : 'Find a peer mentor') + '</h2><div class="rd-body">' +
+    '<p>' + (mode === 'be' ? 'Thank you. Mentors are HD family members who listen and share what they have learned, by phone, text or coffee. HDVA will reach out to talk with you first.' : 'HDVA will personally match you with a Virginia HD family member who has been where you are. Mentors are volunteers, not doctors or lawyers.') + '</p>' +
+    '<form class="fx" id="mx" onsubmit="mentorSubmit(event)">' +
+    '<div class="seg" role="radiogroup" aria-label="I want to"><label><input type="radio" name="mx-req" value="Find a mentor" ' + (mode !== 'be' ? 'checked' : '') + '>Find a mentor</label><label><input type="radio" name="mx-req" value="Be a mentor" ' + (mode === 'be' ? 'checked' : '') + '>Be a mentor</label></div>' +
+    '<label>First name<input id="mx-name" autocomplete="given-name" required></label>' +
+    '<label>Email<input id="mx-email" type="email" autocomplete="email"></label>' +
+    '<label>Phone (optional)<input id="mx-phone" type="tel" autocomplete="tel" inputmode="tel"></label>' +
+    '<label>I am<select id="mx-role"><option>Living with HD</option><option>A caregiver or spouse</option><option>At risk</option><option>A parent of a child with HD</option><option>A young adult in an HD family</option><option>A veteran or military family</option><option>Grieving a loved one with HD</option></select></label>' +
+    '<label>Where in Virginia<select id="mx-region">' + FX_REGIONS.map(function(r) { return '<option>' + r + '</option>'; }).join('') + '</select></label>' +
+    '<label>Anything that would help us match you (optional)<textarea id="mx-about" rows="3" maxlength="600" placeholder="For example: newly diagnosed spouse, two teens at home"></textarea></label>' +
+    '<button class="btn-plum" type="submit">Send to HDVA</button><p class="fx-msg" id="mx-msg" role="status"></p>' +
+    '<p class="su-privacy">Only HDVA sees this. We use it only to make a match. <a href="#" onclick="openPrivacy();return false">Privacy</a></p></form></div>');
+}
+function mentorSubmit(e) {
+  e.preventDefault();
+  var g = function(id) { return (document.getElementById(id).value || '').trim(); }, msg = document.getElementById('mx-msg');
+  var email = g('mx-email'), phone = fxPhone(g('mx-phone'));
+  if (!email && !phone) { msg.style.color = '#B91C1C'; msg.textContent = 'Please add an email or a phone number so we can reach you.'; return; }
+  var req = (document.querySelector('input[name="mx-req"]:checked') || {}).value || 'Find a mentor';
+  var f = {}; f[MENTOR_FORM.req] = req; f[MENTOR_FORM.name] = g('mx-name'); f[MENTOR_FORM.email] = email; f[MENTOR_FORM.phone] = phone || g('mx-phone');
+  f[MENTOR_FORM.role] = g('mx-role'); f[MENTOR_FORM.region] = g('mx-region'); f[MENTOR_FORM.about] = g('mx-about');
+  fxPost(MENTOR_FORM.url, f).then(function() {
+    document.getElementById('mx').outerHTML = '<div class="fx-done"><b>Thank you, ' + escHtml(g('mx-name') || 'friend') + '.</b><br>HDVA will be in touch soon, usually within a week. If you need to talk to someone today, call or text 988, any time.</div>';
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/mentor/' + (req === 'Be a mentor' ? 'be' : 'find'), event: true }); } catch (x) {}
+  }).catch(function() { msg.style.color = '#B91C1C'; msg.textContent = 'Could not send. Check your connection and try again.'; });
+}
+function openTexts() {
+  openReader('Text reminders', '#5B2D8E', '<h2 id="rd-title">Get text reminders</h2><div class="rd-body"><p>A few texts a month at most, from HDVA. Reply STOP any time to stop.</p>' +
+    '<form class="fx" id="tx" onsubmit="textSubmit(event)">' +
+    '<label>First name<input id="tx-name" autocomplete="given-name" required></label>' +
+    '<label>Mobile phone<input id="tx-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(804) 555-0123"></label>' +
+    '<label>ZIP code<input id="tx-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>' +
+    '<div class="seg" role="group" aria-label="Text me about"><label><input type="checkbox" value="Events" checked>Events near me</label><label><input type="checkbox" value="Advocacy" checked>Advocacy days</label><label><input type="checkbox" value="Research">Research news</label></div>' +
+    '<label class="chk"><input type="checkbox" id="tx-ok" required><span>Yes, HDVA may text me at this number. Message and data rates may apply. Reply STOP to stop.</span></label>' +
+    '<button class="btn-plum" type="submit">Sign me up</button><p class="fx-msg" id="tx-msg" role="status"></p></form></div>');
+}
+function textSubmit(e) {
+  e.preventDefault();
+  var msg = document.getElementById('tx-msg'), ph = fxPhone(document.getElementById('tx-phone').value);
+  if (!ph) { msg.style.color = '#B91C1C'; msg.textContent = 'Please enter a 10-digit mobile number.'; return; }
+  var topics = [].map.call(document.querySelectorAll('#tx .seg input:checked'), function(x) { return x.value; }).join(', ');
+  var f = {}; f[TEXT_FORM.name] = document.getElementById('tx-name').value.trim(); f[TEXT_FORM.phone] = ph; f[TEXT_FORM.zip] = document.getElementById('tx-zip').value.trim();
+  f[TEXT_FORM.topics] = topics; f[TEXT_FORM.consent] = 'Agreed ' + new Date().toISOString().slice(0, 10);
+  fxPost(TEXT_FORM.url, f).then(function() {
+    document.getElementById('tx').outerHTML = '<div class="fx-done"><b>You are signed up.</b><br>HDVA will text ' + escHtml(ph) + ' about ' + escHtml(topics || 'events') + '. Reply STOP any time.</div>';
+  }).catch(function() { msg.style.color = '#B91C1C'; msg.textContent = 'Could not send. Check your connection and try again.'; });
+}
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],

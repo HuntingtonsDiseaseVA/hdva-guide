@@ -1134,6 +1134,26 @@ body.on-picks .cart-pill{display:none !important}
 .gd-src{font-size:13.5px;color:#6B5E7B;border-top:1px solid #EEE8F4;padding-top:10px;margin-top:16px!important}
 @media(max-width:980px){.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gd-cards{grid-template-columns:1fr}.guide{padding:18px 16px}}
+
+/* Review badges */
+.rv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 4px;font-size:14px;color:#4A3D5C}
+.rv-b{display:inline-flex;align-items:center;gap:6px;background:#EAF6F0;color:#0B5F59;border:1px solid #CBE8D9;border-radius:999px;padding:5px 12px;font-weight:700}
+.rv-b.pending{background:#F5F0FB;color:#5B2D8E;border-color:#E3D7F2}
+.rv-b svg{width:16px;height:16px}
+.rv a{color:#5B2D8E;font-weight:600}
+
+/* Mentor + text forms */
+.cx-mentor{background:linear-gradient(160deg,#EAF6F0,#F5F0FB)}
+.cx-mentor .btn-plum,.cx-mentor .btn-line{margin:4px 6px 0 0}
+.fx{display:grid;gap:12px;margin-top:6px}
+.fx label{display:grid;gap:5px;font-weight:700;font-size:15px;color:#2A1B3D}
+.fx input,.fx select,.fx textarea{font:inherit;font-weight:400;font-size:16.5px;padding:12px 14px;border:1.5px solid #D9CBEA;border-radius:12px;background:#fff;color:#2A1B3D;width:100%;box-sizing:border-box}
+.fx input:focus,.fx select:focus,.fx textarea:focus{outline:none;border-color:#5B2D8E}
+.fx .seg{display:flex;gap:8px;flex-wrap:wrap}.fx .seg label{display:flex;align-items:center;gap:8px;font-weight:600;background:#F5F0FB;border:1.5px solid #E3D7F2;border-radius:999px;padding:8px 14px;cursor:pointer}
+.fx .seg input{width:22px;height:22px;accent-color:#5B2D8E}
+.fx .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;line-height:1.5}.fx .chk input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:#5B2D8E}
+.fx-msg{font-weight:700;color:#166534;min-height:1em;margin:0}
+.fx-done{background:#EAF6F0;border:1px solid #CBE8D9;border-radius:16px;padding:16px;font-size:16.5px}
 /* Footer, accessibility, calendar */
 .site-foot{background:#2A1B3D;color:#E9E3F2;margin-top:40px;padding:28px 16px calc(96px + env(safe-area-inset-bottom))}
 .sf-in{max-width:1100px;margin:0 auto}
@@ -1392,6 +1412,16 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           <h3>Share what works for you</h3>
           <p>Make a list of the products and tips that help your family, then share it with one link. Start with Erin's picks.</p>
           <a class="btn-line" href="#picks">See Picks that help</a>
+        </div>
+        <div class="cx-card cx-mentor">
+          <h3>Talk with someone who's been there</h3>
+          <p>HDVA's peer mentors are Virginia HD family members who volunteer to listen and share what they've learned. Ask for a mentor, or offer to be one.</p>
+          <button class="btn-plum" type="button" onclick="openMentor('find')">Find a mentor</button> <button class="btn-line" type="button" onclick="openMentor('be')">Be a mentor</button>
+        </div>
+        <div class="cx-card cx-text">
+          <h3>Get text reminders</h3>
+          <p>A few texts a month at most: events near you, advocacy days and important research news.</p>
+          <button class="btn-line" type="button" onclick="openTexts()">Text me reminders</button>
         </div>
       </div>
     </div>
@@ -3494,7 +3524,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-19a8e7ca.js"></script>
+<script defer src="assets/app-01251717.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
