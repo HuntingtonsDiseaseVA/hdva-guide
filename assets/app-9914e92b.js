@@ -3350,8 +3350,10 @@ homeCenters();
 
 // ── VIDEO STORIES (play in place, privacy-enhanced) ──────────────────────
 var VIDEOS = {
-  stories: [['rzhe8Jmr52Q', "Hannah's story", 'HDA UK'], ['CgQF-f0RWww', "Holly's story", 'HDA UK'], ['6WHd7Wu01sg', "David's story", 'HDA UK'],
-    ['HwoyFjTzgK4', "Caring for a loved one with Huntington's disease", 'HDA UK'], ['A43rHO1jFAw', "Jenny's story", 'HDA UK'], ['TARMDBULdzI', "Charlie's story", 'HDA UK']],
+  stories: [['Kr6F4pTyfcU', 'Carol and Richard: A Love Story', 'HDSA Films'], ['zXfDJ2aW4hw', "Her Mother's Daughter", 'HDSA Films'], ['-rcEi3JYdxQ', 'The Hodgsons', 'HDSA Films'],
+    ['_1dDOLtREIw', 'The Osborns', 'HDSA Films'], ['aKSZ5tYtFO4', 'The Vaughns', 'HDSA Films'], ['ZQwODuvAQZ0', 'The Story of E.J. and Katy', 'HDSA Films'],
+    ['3ChplL2fB3A', 'The Dohertys: Finding the Funny', 'HDSA Films'], ['PRj3e8a3GXY', 'Allie and Joe', 'HDSA Films'], ['fFSVb3Calyg', 'My Father, My Hero', 'HDSA Films'],
+    ['3q0DcTAElqk', 'Will Forte and his brother-in-law Doug get honest about HD', 'Teva (HonestlyHD)']],
   learn: [['wB_NqcOKQpU', "Huntington's Disease Research Update", 'MedStar Georgetown HD-CERC'], ['3vQ0JZXR-ck', '', 'MedStar Georgetown HD-CERC'], ['grZpb6Letsk', '', 'MedStar Georgetown HD-CERC'],
     ['9R0LsNgpLDc', '', 'MedStar Georgetown HD-CERC'], ['l9yeeNQjjis', '', 'MedStar Georgetown HD-CERC'], ['_5964VFlgVk', '', 'MedStar Georgetown HD-CERC']]
 };
