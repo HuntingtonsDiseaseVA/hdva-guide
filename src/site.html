@@ -1082,13 +1082,7 @@ body.on-picks .cart-pill{display:none !important}
 @media(max-width:980px){.you-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.you-steps{grid-template-columns:1fr;gap:8px}.you-steps a,.you-steps button{display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:2px;padding:12px 14px}.you-steps a::before,.you-steps button::before{grid-row:1 / span 2}.you-card{padding:18px 14px}.you-chips button{flex:1 1 calc(50% - 10px);justify-content:center;padding:0 10px;font-size:15px}}
 
-/* Community photo banners */
-.pb{position:relative;margin:16px 0 4px;border-radius:24px;overflow:hidden;height:clamp(150px,24vw,260px);background:#EDE6F7}
-.pb img{width:100%;height:100%;object-fit:cover;display:block}
-.pb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,61,0) 55%,rgba(42,27,61,.55))}
-.pb figcaption{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;color:#fff;font-size:12.5px;white-space:nowrap;display:flex;justify-content:space-between;gap:10px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.pb figcaption b{font-weight:700}
-@media print{.pb{display:none}}
+
 
 /* Video stories */
 .v-h{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#2A1B3D;margin:28px 0 2px}
@@ -6306,68 +6300,6 @@ function youPick(k) {
 }
 youRender();
 
-
-// ── REAL COMMUNITY PHOTOS at the top of each section ─────────────────────
-var PB = {
-  start: ['awareness-day-2026-jth/JTH-56', 'Two friends hugging at Virginia HD Awareness Day', 'jth', '50% 35%'],
-  clinics: ['awareness-day-2026/DSC09380', 'Smiling guests at Virginia HD Awareness Day', 'jp', '50% 30%'],
-  resources: ['awareness-day-2026-jth/JTH-61', 'Resource table with HD information', 'jth', '50% 50%'],
-  ssdi: ['awareness-day-2026/DSC09311', 'A hug between friends at Virginia HD Awareness Day', 'jp', '50% 30%'],
-  medicare: ['awareness-day-2026-jth/JTH-24', 'Families gathered at Virginia HD Awareness Day', 'jth', '50% 40%'],
-  veterans: ['awareness-day-2026-jth/JTH-57', 'Community members with the Virginia HD proclamation', 'jth', '50% 35%'],
-  planning: ['awareness-day-2026-jth/JTH-63', 'A family together at Virginia HD Awareness Day', 'jth', '50% 30%'],
-  ltc: ['awareness-day-2026/DSC09350', 'An embrace at Virginia HD Awareness Day', 'jp', '50% 30%'],
-  trials: ['awareness-day-2026-jth/JTH-44', 'A talk on the HD research pipeline', 'jth', '50% 40%'],
-  watch: ['awareness-day-2026-jth/JTH-21', 'Presenting the Virginia HD Awareness Day proclamation', 'jth', '50% 40%'],
-  news: ['awareness-day-2026-jth/JTH-47', 'A speaker sharing her story', 'jth', '50% 35%'],
-  youth: ['awareness-day-2026/DSC09381', 'Young adults at Virginia HD Awareness Day', 'jp', '50% 30%'],
-  events: ['awareness-day-2026-jth/JTH-33', 'A full room at Virginia HD Awareness Day', 'jth', '50% 45%'],
-  advocacy: ['awareness-day-2026-jth/JTH-25', 'Receiving Virginia\'s HD Awareness Day proclamation', 'jth', '50% 30%'],
-  picks: ['awareness-day-2026-jth/JTH-09', 'Screen-printing HD awareness bags together', 'jth', '50% 50%'],
-  espanol: ['awareness-day-2026/DSC09441', 'Comunidad en el Día de Concientización sobre la EH en Virginia', 'jp', '50% 30%']
-};
-Object.keys(PB).forEach(function(pid) {
-  var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.pb')) return;
-  var x = PB[pid], f = document.createElement('figure'); f.className = 'pb';
-  f.innerHTML = '<img src="photos/' + x[0] + '.jpg" alt="' + escHtml(x[1]) + '" loading="lazy" decoding="async" style="object-position:' + x[3] + '"><figcaption><span>HD Awareness Day 2026</span><b>Photo: ' + (x[2] === 'jth' ? 'JTH Photography' : 'Jay Paul') + '</b></figcaption>';
-  var anchor = pane.querySelector('.dir-header, .pk-hero, .y-hero, .np-mast, h2');
-  if (anchor && anchor.parentNode === pane) pane.insertBefore(f, anchor); else pane.insertBefore(f, pane.firstChild);
-});
-
-
-// ── VIDEO STORIES (play in place, privacy-enhanced) ──────────────────────
-var VIDEOS = {
-  stories: [['rzhe8Jmr52Q', "Hannah's story", 'HDA UK'], ['CgQF-f0RWww', "Holly's story", 'HDA UK'], ['6WHd7Wu01sg', "David's story", 'HDA UK'],
-    ['HwoyFjTzgK4', "Caring for a loved one with Huntington's disease", 'HDA UK'], ['A43rHO1jFAw', "Jenny's story", 'HDA UK'], ['TARMDBULdzI', "Charlie's story", 'HDA UK']],
-  learn: [['wB_NqcOKQpU', "Huntington's Disease Research Update", 'MedStar Georgetown HD-CERC'], ['3vQ0JZXR-ck', '', 'MedStar Georgetown HD-CERC'], ['grZpb6Letsk', '', 'MedStar Georgetown HD-CERC'],
-    ['9R0LsNgpLDc', '', 'MedStar Georgetown HD-CERC'], ['l9yeeNQjjis', '', 'MedStar Georgetown HD-CERC'], ['_5964VFlgVk', '', 'MedStar Georgetown HD-CERC']]
-};
-var V_META = 'hdva_vtitles_v1';
-function vCard(v) {
-  var t = v[1] || ((erLS(V_META) || {})[v[0]] || 'Education Day talk');
-  return '<div class="v-card" id="v-' + v[0] + '"><button type="button" class="v-play" style="background-image:url(&quot;https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg&quot;)" onclick="vPlay(\'' + v[0] + '\')" aria-label="Play video: ' + escHtml(t) + '"></button><div class="v-body"><b>' + escHtml(t) + '</b><span>' + escHtml(v[2]) + '</span></div></div>';
-}
-function vPlay(id) {
-  var c = document.getElementById('v-' + id); if (!c) return;
-  var btn = c.querySelector('.v-play'), t = c.querySelector('b').textContent;
-  var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1'; f.title = t;
-  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
-  btn.replaceWith(f);
-  try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/video/' + id, title: t, event: true }); } catch (e) {}
-}
-var vDone = false;
-function renderVideos() {
-  if (vDone) return; vDone = true;
-  document.getElementById('v-stories').innerHTML = VIDEOS.stories.map(vCard).join('');
-  document.getElementById('v-learn').innerHTML = VIDEOS.learn.map(vCard).join('');
-  var known = erLS(V_META) || {}, need = VIDEOS.learn.filter(function(v) { return !v[1] && !known[v[0]]; });
-  if (!need.length || typeof PROXY_BASE === 'undefined') return;
-  Promise.all(need.map(function(v) {
-    return fetch(PROXY_BASE + '/api/rss?url=' + encodeURIComponent('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + v[0])).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
-      if (j && j.title) { known[v[0]] = String(j.title).replace(/^HD-CERC (Back to the Basics )?Education Day \d{4}:\s*/i, '').slice(0, 90); var c = document.getElementById('v-' + v[0]); if (c) { c.querySelector('b').textContent = known[v[0]]; c.querySelector('.v-play').setAttribute('aria-label', 'Play video: ' + known[v[0]]); } }
-    }).catch(function() {});
-  })).then(function() { erLS(V_META, known); });
-}
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
