@@ -2177,6 +2177,7 @@ function appendLoadingDots() {
   container.scrollTop = container.scrollHeight;
 }
 
+var AI_MODEL = 'claude-sonnet-5-5';
 async function sendMessage() {
   const input = document.getElementById('ai-input');
   const text = input.value.trim();
@@ -2194,7 +2195,7 @@ async function sendMessage() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
+        model: AI_MODEL,
         max_tokens: 1000,
         system: AI_SYSTEM_PROMPT,
         messages: chatHistory
@@ -2213,7 +2214,7 @@ async function sendMessage() {
     chatHistory.push({ role: 'assistant', content: reply });
   } catch(e) {
     document.getElementById('ai-loading')?.remove();
-    appendMessage('assistant', 'Note: Error: ' + (e.message || 'Unknown error') + ' — Please screenshot this and report it.');
+    appendMessage('assistant', 'Sorry, I could not answer just now. Please try again in a minute. If it keeps happening, use Report a problem at the bottom of the page.');
     console.error('AI error:', e);
   }
   isLoading = false;
