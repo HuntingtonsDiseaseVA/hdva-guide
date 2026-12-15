@@ -1,6 +1,6 @@
 // Built by build.py from src/sw.template.js. Offline support for hdvaguide.org.
-const VERSION = 'hdva-95c6d83f';
-const PRECACHE = ["./", "index.html", "start.html", "resources.html", "ssdi.html", "offline.html", "manifest.webmanifest", "icons/icon-192.png", "logo-300.jpg", "assets/app-1111d294.js", "assets/app2-56769c20.js"];
+const VERSION = 'hdva-d5511385';
+const PRECACHE = ["./", "index.html", "start.html", "resources.html", "ssdi.html", "offline.html", "manifest.webmanifest", "icons/icon-192.png", "logo-300.jpg", "assets/app-f35250e8.js", "assets/app2-56769c20.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

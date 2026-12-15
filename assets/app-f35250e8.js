@@ -2740,7 +2740,7 @@ function gsIndex() {
   });
   try { dirResources().forEach(function(r) { items.push({ k: 'dir', t: r["Resource"], d: [r._locLabel || r["Location"], r["Category"]].filter(Boolean).join(' · '), w: (r["Description"] || '') + ' ' + (r["Tags"] || '') + ' ' + (r["Category"] || '') + ' ' + (r["Location"] || ''), r: r }); }); } catch (e) {}
   try { TRIAL_RESULTS.forEach(function(x) { items.push({ k: 'trial', t: x.drug, d: 'Clinical trial: ' + x.txt.slice(0, 90) + '…', w: x.txt + ' trial research treatment', go: 'trials' }); }); } catch (e) {}
-  try { COE.forEach(function(c) { items.push({ k: 'guide', t: c.name, d: 'HD center: ' + c.where + ' · ' + c.book, w: c.team.map(function(t) { return t[0] + ' ' + t[1]; }).join(' ') + ' ' + c.offers.join(' ') + ' center of excellence clinic', go: 'clinics', coe: c.id }); c.team.forEach(function(t) { items.push({ k: 'guide', t: t[0], d: t[1] + ', ' + c.short, w: c.name + ' ' + t[1], go: 'clinics', coe: c.id }); }); }); } catch (e) {}
+  try { COE.forEach(function(c) { items.push({ k: 'guide', t: c.name, d: 'HD center: ' + c.where + ' · ' + c.book, w: c.team.map(function(t) { return t.n + ' ' + t.r; }).join(' ') + ' ' + c.offers.join(' ') + ' center of excellence clinic', go: 'clinics', coe: c.id }); c.team.concat(c.services || []).forEach(function(t) { items.push({ k: 'guide', t: t.n, d: t.r.split('.')[0] + ', ' + c.short, w: c.name + ' ' + t.r + ' ' + t.g + (t.g === 'pharm' ? ' pharmacy medication prescription refill' : t.g === 'pall' ? ' palliative hospice comfort' : t.g === 'rehab' ? ' therapy pt ot speech swallow' : t.g === 'gc' ? ' genetic counseling testing' : t.g === 'psych' ? ' psychiatry psychology mental health' : ''), go: 'clinics', coe: c.id }); }); }); } catch (e) {}
   items.push({ k: 'sec', t: 'Give to VCU\'s HD fund', d: 'Huntington\'s Disease Current Fund, MCV Foundation', w: 'donate donation give giving fund money support vcu mcv foundation research', url: VCU_HD_FUND });
   items.forEach(function(it) { it._t = it.t.toLowerCase(); it._w = (it.w || '').toLowerCase() + ' ' + (it.d || '').toLowerCase(); });
   _gsIdx = items; return items;
@@ -3117,48 +3117,135 @@ function textSubmit(e) {
 // Verified against each center's HDSA Center of Excellence page and the center's own site, December 2026.
 var VCU_HD_FUND = 'https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0';
 var COE = [
-  { id: 'vcu', short: 'VCU', where: 'Richmond area', name: 'VCU Health Parkinson\'s and Movement Disorders Center', hdsa: true,
-    address: '11958 W. Broad St., Henrico, VA 23233', place: 'Short Pump Pavilion', book: '(804) 360-4669', web: 'https://parkinsons.vcu.edu/',
-    team: [['Stephanie Bissonnette, DO', 'HD clinic director, movement disorders neurologist', '', ''], ['Brittany Gibson, MSN, CRRN', 'Clinic coordinator', '(804) 627-1398', ''],
-      ['Vondra Harrell, MSW', 'Social worker', '(804) 364-6333', 'vondra.harrell@vcuhealth.org'], ['Brian D. Berman, MD, MS, FAAN', 'Director, VCU Parkinson\'s and Movement Disorders Center', '', '']],
-    offers: ['Team HD clinic: neurology, psychiatry and neuropsychology', 'Genetic testing with counseling', 'Physical, occupational and speech therapy', 'Nutrition and social work', 'Clinical research and trials'],
-    good: ['VCU now has a dedicated Huntington\'s Disease Current Fund through the MCV Foundation. <a href="' + 'https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0' + '" target="_blank" rel="noopener" data-direct>Give to it here</a>; the fund is already selected for you.', 'HD clinic meets the first Wednesday of each month at Short Pump Pavilion.', 'HD support group meets the second Tuesday of each month at 6 pm.', 'Ask about financial assistance through Virginia Coordinated Care: (804) 628-0600.', 'Clinical trials contact: vicente.traynham@vcuhealth.org'] },
+  { id: 'vcu', short: 'VCU', where: 'Richmond area', name: 'VCU Health Huntington Disease Program', hdsa: true,
+    address: '11958 W. Broad St., Henrico, VA 23233', place: 'Parkinson\'s and Movement Disorders Center, Short Pump Pavilion', book: '(804) 360-4669', web: 'https://www.vcuhealth.org/services/parkinsons-and-movement-disorders-center/conditions-we-treat/huntington\'s-disease/',
+    team: [
+      { g: 'lead', n: 'Stephanie Bissonnette, DO, MPH', r: 'Program co-director, movement disorders neurologist' },
+      { g: 'gc', n: 'Ginger Norris, MGC, CGC', r: 'Program co-director, genetic counselor; testing and pre-symptomatic counseling' },
+      { g: 'lead', n: 'Kate Dieringer, FNP-C', r: 'Nurse practitioner, movement disorders' },
+      { g: 'lead', n: 'Mairead Busic, NP', r: 'Nurse practitioner, movement disorders' },
+      { g: 'lead', n: 'Brian D. Berman, MD, MS, FAAN', r: 'Director, Parkinson\'s and Movement Disorders Center' },
+      { g: 'psych', n: 'Robert B. Parkinson, PhD, LCP', r: 'Neuropsychologist' },
+      { g: 'psych', n: 'Sarah K. Lageman, PhD, ABPP-CN', r: 'Neuropsychologist' },
+      { g: 'psych', n: 'James "Trey" Bateman, MD, MPH', r: 'Behavioral neurologist' },
+      { g: 'rehab', n: 'Jessica Beekman, PT, DPT, NCS', r: 'Neuro physical therapist' },
+      { g: 'rehab', n: 'Alyssa Yeary, PT, DPT, NCS', r: 'Neuro physical therapist' },
+      { g: 'rehab', n: 'Stephanie Ross, PT, DPT, NCS', r: 'Neuro physical therapist' },
+      { g: 'rehab', n: 'Ashley Moneymaker, MS, OTR/L', r: 'Neuro occupational therapist' },
+      { g: 'rehab', n: 'Eric Handler, MEd, CCC-SLP', r: 'Speech-language pathologist' },
+      { g: 'rehab', n: 'Woodford A. Beach, PhD, CCC-SLP', r: 'Speech-language pathologist' },
+      { g: 'sw', n: 'Brittany Gibson, MSN, CRRN', r: 'Clinic coordinator and nurse navigator', ph: '(804) 627-1398' },
+      { g: 'sw', n: 'Annie Coy, BSN, RN, CNRN', r: 'Nurse navigator' },
+      { g: 'sw', n: 'Vondra Harrell, MSW', r: 'Social worker', ph: '(804) 364-6333', em: 'vondra.harrell@vcuhealth.org' },
+      { g: 'research', n: 'Vicente Traynham, BS', r: 'Clinical research coordinator', em: 'vicente.traynham@vcuhealth.org' }],
+    services: [
+      { g: 'pharm', n: 'VCU Health Specialty Pharmacy', r: '1030 Wilmer Ave., Suite 300, Richmond. Weekdays 8 to 4:30; after hours press 1 for the on-call pharmacist.', ph: '1-877-814-3475' },
+      { g: 'pall', n: 'VCU Health Palliative Care', r: 'Comfort and symptom care at any stage. Ask the HD team for a referral.', ph: '(804) 828-4624' }],
+    offers: ['Care for adult and juvenile onset HD', 'Genetic counseling and testing, including pre-symptomatic', 'Neurology, neuropsychology and psychiatry assessments', 'Physical, occupational and speech therapy', 'Clinical research and trials'],
+    good: ['VCU now has a dedicated Huntington\'s Disease Current Fund through the MCV Foundation. <a href="' + VCU_HD_FUND + '" target="_blank" rel="noopener" data-direct>Give to it here</a>; the fund is already selected for you.', 'No doctor\'s referral is needed. You can call and book for yourself or a family member.', 'HD clinic meets the first Wednesday of each month at Short Pump Pavilion.', 'HD support group meets the second Tuesday of each month at 6 pm.', 'Ask about financial assistance through Virginia Coordinated Care: (804) 628-0600.', 'Prescription refills, forms and nurse questions: call (804) 360-4669 and choose the option you need.'] },
   { id: 'uva', short: 'UVA', where: 'Charlottesville', name: 'UVA Health HD Program, Parkinson\'s and Movement Disorders', hdsa: true,
     address: '1221 Lee St., Adult Neurology Clinic, 4th Floor, Charlottesville, VA 22903', place: 'UVA Primary Care Center building', book: '(434) 297-5711', web: 'https://www.uvahealth.com/conditions/parkinsons-movement-disorders',
-    team: [['W. Alex Dalrymple, MD', 'Director, neurologist', '', ''], ['M. Agustina Rossetti, PhD', 'Co-director', '', ''],
-      ['Dana Morrissey, MSW, MPH', 'Clinic coordinator', '(434) 297-5711', 'DLM3W@uvahealth.org'], ['Laura Zbehlik, MSW', 'Social worker', '(434) 924-2706', 'UNM4BZ@uvahealth.org']],
+    team: [
+      { g: 'lead', n: 'W. Alex Dalrymple, MD', r: 'Director, neurologist' },
+      { g: 'lead', n: 'M. Agustina Rossetti, PhD', r: 'Co-director' },
+      { g: 'sw', n: 'Dana Morrissey, MSW, MPH', r: 'Clinic coordinator', ph: '(434) 297-5711', em: 'DLM3W@uvahealth.org' },
+      { g: 'sw', n: 'Laura Zbehlik, MSW', r: 'Social worker', ph: '(434) 924-2706', em: 'UNM4BZ@uvahealth.org' }],
+    services: [
+      { g: 'pharm', n: 'UVA Health Specialty Pharmacy', r: '1725 Discovery Dr., Suite 200, Charlottesville. Mails medicines to your home; no walk-ins.', ph: '(434) 443-2814' },
+      { g: 'rehab', n: 'UVA Physical Medicine and Rehabilitation', r: 'Physical, occupational and speech therapy. Ask the HD team for a referral.', ph: '(434) 234-5600' }],
     offers: ['HD specialty neurology and team care', 'Genetic counseling and testing', 'Enroll-HD research site, including caregiver studies', 'Access to UVA Health specialists'],
-    good: ['Start by calling the clinic coordinator. She can explain referrals and insurance.'] },
+    good: ['Start by calling the clinic coordinator. She can explain referrals and insurance.', 'For genetic counseling, psychiatry, nutrition or palliative care, ask the coordinator for a referral within UVA Health.'] },
   { id: 'carilion', short: 'Carilion', where: 'Roanoke', name: 'Carilion Clinic Huntington\'s Disease Program', hdsa: false,
     address: '3 Riverside Circle, Roanoke, VA 24016', place: 'Neurology Department', book: '(540) 521-8306', web: 'https://www.carilionclinic.org/huntingtons-disease',
-    team: [['Bonnie Hennig-Trestman, LCSW, DSW', 'Program director; HD family and youth specialist', '(540) 521-8306', ''], ['Robert Trestman, PhD, MD', 'Chair, Psychiatry and Behavioral Medicine', '', '']],
-    offers: ['Help deciding about testing, and HD gene testing', 'Neurology and psychiatry working together', 'Family support, including for children and teens', 'Help with Social Security disability', 'Visits in person or by video through MyChart'],
-    good: ['Anyone touched by HD can call: at risk, tested, symptomatic, or family.', 'Doctors can refer through Epic.', 'Dr. Hennig-Trestman wrote "Talking to Kids About HD."'] },
+    team: [
+      { g: 'lead', n: 'Bonnie Hennig-Trestman, LCSW, DSW', r: 'Program director; HD family, youth and testing support', ph: '(540) 521-8306' },
+      { g: 'psych', n: 'Robert Trestman, PhD, MD', r: 'Chair, Psychiatry and Behavioral Medicine' }],
+    services: [
+      { g: 'pharm', n: 'Carilion Clinic Specialty Pharmacy', r: '4336 Electric Rd., Roanoke. A pharmacist is on call 24/7 at this number.', ph: '(540) 772-8700' },
+      { g: 'pall', n: 'Carilion Clinic Palliative Medicine', r: '4434 Electric Rd., Roanoke. Weekdays 8 to 5.', ph: '(540) 527-4800' }],
+    offers: ['Help deciding about testing, and HD gene testing', 'Neurology and psychiatry working together', 'Family support, including for children and teens', 'Help with Social Security disability', 'Referrals to therapy and other specialists', 'Visits in person or by video through MyChart'],
+    good: ['Anyone touched by HD can call: at risk, tested, symptomatic, or family.', 'Doctors can refer through Epic.', 'Carilion offers speech and swallowing therapy in Roanoke, Salem, Christiansburg and nearby; ask the HD program for a referral.'] },
   { id: 'georgetown', short: 'Georgetown', where: 'Washington, DC', name: 'MedStar Georgetown HD Care, Education and Research Center (HD-CERC)', hdsa: true,
-    address: '3800 Reservoir Road NW, 7 PHC, Washington, DC 20007', place: 'MedStar Georgetown University Hospital', book: '(202) 687-1366', web: 'https://www.medstarhealth.org/services/huntingtons-disease-conditions',
-    team: [['Karen E. Anderson, MD', 'Director, neuropsychiatrist', '', ''], ['Mara McCartin', 'Clinic coordinator', '(202) 687-2451', 'mcm380@georgetown.edu'], ['Emily Weaver, LICSW', 'Social worker', '(202) 687-1366', 'ew785@georgetown.edu']],
-    offers: ['HD neurology and psychiatry', 'Social work and care planning', 'Annual HD Education Day for families', 'Clinical trials'],
+    address: '3800 Reservoir Road NW, 7 PHC, Washington, DC 20007', place: 'MedStar Georgetown University Hospital', book: '(202) 687-1366', web: 'https://neurology.georgetown.edu/hdcerc/',
+    team: [
+      { g: 'psych', n: 'Karen E. Anderson, MD', r: 'Director; professor of psychiatry and neurology' },
+      { g: 'lead', n: 'Fahd Amjad, MD, MS', r: 'Co-clinical director, neurologist' },
+      { g: 'lead', n: 'Steven E. Lo, MD', r: 'Neurologist, movement disorders' },
+      { g: 'lead', n: 'Fernando Pagan, MD', r: 'Co-director, Movement Disorders Program' },
+      { g: 'gc', n: 'Jan Blancato, PhD', r: 'Genetic counselor' },
+      { g: 'rehab', n: 'Lisa Ebb, PT, MS, NCS', r: 'Physical therapist' },
+      { g: 'sw', n: 'Emily Weaver, DSW, LICSW', r: 'Social worker', ph: '(202) 687-1366', em: 'ew785@georgetown.edu' },
+      { g: 'sw', n: 'Mara McCartin', r: 'Clinic coordinator', ph: '(202) 687-2451', em: 'mcm380@georgetown.edu' },
+      { g: 'research', n: 'Robin Kuprewicz, MA', r: 'Clinical trials director', em: 'rk1028@georgetown.edu' },
+      { g: 'research', n: 'Keeley Messick, BA', r: 'Outreach director', em: 'km2109@georgetown.edu' }],
+    services: [],
+    offers: ['HD neurology and psychiatry', 'Genetic counseling', 'Physical therapy', 'Social work and care planning', 'Annual HD Education Day for families', 'Clinical trials'],
     good: ['About 2 hours from Richmond and close to Northern Virginia.', 'Watch their Education Day talks in our <a href="#watch">Video stories</a>.'] },
   { id: 'hopkins', short: 'Johns Hopkins', where: 'Baltimore, MD', name: 'Johns Hopkins HD Center', hdsa: true,
     address: '600 N. Wolfe St., Meyer Building, Suite 2-181, Baltimore, MD 21287', place: 'Johns Hopkins Hospital', book: '(410) 955-2398', web: 'https://www.hopkinsmedicine.org/psychiatry/specialty-areas/huntingtons-disease',
-    team: [['Jee Bang, MD, MPH', 'Director, neurologist', '', ''], ['Christopher A. Ross, MD, PhD', 'Co-director, psychiatrist and researcher', '', ''],
-      ['Arletta Dailey', 'Clinic coordinator', '', 'adailey4@jhmi.edu'], ['Anjana Chacko, LCSW-C', 'Social worker', '(410) 955-2497', 'achacko1@jhmi.edu']],
+    team: [
+      { g: 'lead', n: 'Jee Bang, MD, MPH', r: 'Clinical director, neurologist' },
+      { g: 'psych', n: 'Christopher A. Ross, MD, PhD', r: 'Co-director, psychiatrist' },
+      { g: 'psych', n: 'Russell L. Margolis, MD', r: 'Psychiatrist' },
+      { g: 'gc', n: 'Weiyi Mu', r: 'Certified genetic counselor, neurogenetics' },
+      { g: 'sw', n: 'Arletta Dailey', r: 'Clinic coordinator', em: 'adailey4@jhmi.edu' },
+      { g: 'sw', n: 'Anjana Chacko, LCSW-C', r: 'Social worker', ph: '(410) 955-2497', em: 'achacko1@jhmi.edu' },
+      { g: 'research', n: 'Susan Robinson, MS', r: 'Clinical research manager', em: 'hdresearch@jhmi.edu' }],
+    services: [],
     offers: ['HD neurology and psychiatry', 'Genetic counseling and pre-symptomatic testing', 'Clinical trials and research', 'Social work and long-term care planning', 'Telehealth for follow-up visits'],
-    good: ['About an hour from Northern Virginia.', 'Research questions: hdresearch@jhmi.edu'] },
+    good: ['The first HDSA Center of Excellence in the country.', 'About an hour from Northern Virginia.'] },
   { id: 'duke', short: 'Duke', where: 'Durham, NC', name: 'Duke Health HD Center', hdsa: true,
     address: '932 Morreene Road, Durham, NC 27705', place: 'Duke Neurology', book: '(919) 681-0707', web: 'https://neurology.duke.edu/',
-    team: [['Burton Scott, PhD, MD', 'Director, neurologist', '', ''], ['Kathryn Moore, MD', 'Neurologist, movement disorders specialist', '', ''],
-      ['Anne Kosem, MSW, LCSW', 'Center coordinator and social worker', '(919) 681-2656', 'anne.kosem@duke.edu'], ['Aaron Foster-Coakley, MSW, LCSWA', 'Social worker', '(919) 684-8173', 'aaron.foster@duke.edu'],
-      ['Maddie Baker, MSW, LCSWA', 'Social worker', '(919) 668-0118', 'meb87@duke.edu']],
-    offers: ['Full HD team', 'Genetic counseling and testing', 'Clinical trials', 'Large social work team'],
+    team: [
+      { g: 'lead', n: 'Burton Scott, PhD, MD', r: 'Director, neurologist' },
+      { g: 'lead', n: 'Kathryn Moore, MD', r: 'Neurologist, movement disorders specialist' },
+      { g: 'sw', n: 'Anne Kosem, MSW, LCSW', r: 'Center coordinator and social worker', ph: '(919) 681-2656', em: 'anne.kosem@duke.edu' },
+      { g: 'sw', n: 'Aaron Foster-Coakley, MSW, LCSWA', r: 'Social worker', ph: '(919) 684-8173', em: 'aaron.foster@duke.edu' },
+      { g: 'sw', n: 'Maddie Baker, MSW, LCSWA', r: 'Social worker', ph: '(919) 668-0118', em: 'meb87@duke.edu' }],
+    services: [
+      { g: 'rehab', n: 'Duke HD clinic therapists', r: 'Physical, occupational and speech therapists who see HD patients in clinic' },
+      { g: 'pharm', n: 'Duke HD clinic pharmacist', r: 'A clinical pharmacist who helps patients get the medicines they need' }],
+    offers: ['Full HD team, including physical, occupational and speech therapists', 'A clinical pharmacist to help you get the medicines you need', 'Genetic counseling and testing', 'Clinical trials', 'Large social work team'],
     good: ['A close option for Southside Virginia and Hampton Roads families.'] },
-  { id: 'vanderbilt', short: 'Vanderbilt', where: 'Nashville, TN', name: 'Vanderbilt University Medical Center HD Clinic', hdsa: true,
-    address: '2220 Pierce Ave., Suite B1053, Nashville, TN 37232', place: 'Neurology Clinic, Preston Research Building', book: '(615) 936-1924', web: 'https://www.vanderbilthealth.com/clinicalneurosciences/44384',
-    team: [['Spencer Diehl', 'Social worker', '(615) 936-1924', 'spencer.diehl@vumc.org'], ['Elisa (Ely) Cancino', 'Social worker', '(615) 936-6302', 'elisa.cancino@vumc.org']],
-    offers: ['HD specialty neurology', 'Genetic counseling and testing', 'Clinical trials', 'Telehealth'],
+  { id: 'vanderbilt', short: 'Vanderbilt', where: 'Nashville, TN', name: 'Vanderbilt Huntington\'s Disease Program', hdsa: true,
+    address: '2220 Pierce Ave., Suite B1053, Nashville, TN 37232', place: 'Neurology Clinic, Preston Research Building', book: '(615) 936-6302', web: 'https://www.vanderbilthealth.com/program/huntingtons-disease',
+    team: [
+      { g: 'lead', n: 'Daniel O. Claassen, MD', r: 'Neurologist, movement disorders' },
+      { g: 'lead', n: 'Amy E. Brown, MS, MD', r: 'Neurologist, movement disorders' },
+      { g: 'lead', n: 'James E. Eaton III, MD', r: 'Neurologist' },
+      { g: 'lead', n: 'Katherine E. McDonell, MD', r: 'Neurologist' },
+      { g: 'lead', n: 'Katharine N. Sourbeer, MD', r: 'Neurologist' },
+      { g: 'lead', n: 'Cherry Yu, MD', r: 'Neurologist' },
+      { g: 'lead', n: 'Amy E. Cooper, AGACNP-BC, FNP', r: 'Nurse practitioner' },
+      { g: 'psych', n: 'Jeffrey G. Stovall, MD', r: 'Psychiatrist' },
+      { g: 'psych', n: 'Ciaran M. Considine, PhD', r: 'Neuropsychologist' },
+      { g: 'sw', n: 'Spencer Diehl', r: 'Social worker', ph: '(615) 936-1924', em: 'spencer.diehl@vumc.org' },
+      { g: 'sw', n: 'Elisa (Ely) Cancino', r: 'Social worker', ph: '(615) 936-6302', em: 'elisa.cancino@vumc.org' }],
+    services: [],
+    offers: ['HD specialty neurology', 'Psychiatry and neuropsychology', 'Genetic counseling and testing', 'Clinical trials', 'Telehealth'],
     good: ['Free valet parking at the Vanderbilt-Ingram Cancer Center entrance; take the Preston Research Building elevators to floor B.', 'An option for far Southwest Virginia.'] }
 ];
+var COE_GROUPS = [['lead', 'Doctors and nurse practitioners'], ['gc', 'Genetic counseling'], ['psych', 'Psychiatry and psychology'], ['rehab', 'Physical, occupational and speech therapy'], ['nutr', 'Nutrition'], ['sw', 'Social work and care coordination'], ['research', 'Research and trials']];
+var COE_ASK = { gc: 'genetic counseling', psych: 'psychiatry or neuropsychology', rehab: 'physical, occupational or speech therapy', nutr: 'a dietitian (people with HD often need extra calories)', pall: 'palliative care', pharm: 'which specialty pharmacy to use' };
 function coeInit(k) { return k.replace(/^(Dr\.?\s+)/, '').split(/\s+/).filter(function(w) { return /^[A-Z]/.test(w) && !/^(MD|DO|PhD|MSW|MPH|MSN|CRRN|LCSW|LICSW|LCSWA|FAAN|MS|DSW|LCSW-C)[,]?$/.test(w); }).slice(0, 2).map(function(w) { return w[0]; }).join(''); }
+
+function coePerson(t, c, tel) {
+  return '<div class="coe-person"><div class="coe-ava" aria-hidden="true">' + escHtml(coeInit(t.n)) + '</div><div><b>' + escHtml(t.n) + '</b><span class="r">' + escHtml(t.r) + '</span><div class="c">' +
+    (t.ph ? '<a href="' + tel(t.ph) + '">Call ' + escHtml(t.ph) + '</a>' : '') + (t.em ? '<a href="mailto:' + escHtml(t.em) + '">Email</a>' : '') + (!t.ph && !t.em ? '<span class="via">Book through the clinic line</span>' : '') + '</div></div></div>';
+}
+function coeTeamHtml(c) {
+  var tel = function(p) { return 'tel:' + String(p).replace(/\D/g, ''); }, html = '', missing = [];
+  COE_GROUPS.forEach(function(g) {
+    var ppl = c.team.filter(function(t) { return t.g === g[0]; }).concat((c.services || []).filter(function(t) { return t.g === g[0]; }));
+    if (!ppl.length) { if (COE_ASK[g[0]]) missing.push(COE_ASK[g[0]]); return; }
+    html += '<h4>' + g[1] + '</h4><div class="coe-team">' + ppl.map(function(t) { return coePerson(t, c, tel); }).join('') + '</div>';
+  });
+  var sv = (c.services || []).filter(function(t) { return t.g === 'pharm' || t.g === 'pall'; });
+  ['pharm', 'pall'].forEach(function(k) { if (!sv.some(function(t) { return t.g === k; })) missing.push(COE_ASK[k]); });
+  if (sv.length) html += '<h4>Pharmacy and palliative care</h4><div class="coe-team">' + sv.map(function(t) { return coePerson(t, c, tel); }).join('') + '</div>';
+  if (missing.length) html += '<p class="coe-ask"><b>Not listed here?</b> Ask the clinic coordinator at <a href="' + tel(c.book) + '">' + escHtml(c.book) + '</a> about ' + missing.join('; ') + '.</p>';
+  return html;
+}
 function coeRender(id) {
   var tabs = document.getElementById('coe-tabs'), box = document.getElementById('coe-profile'); if (!tabs) return;
   var c = COE.filter(function(x) { return x.id === id; })[0] || COE[0];
@@ -3168,14 +3255,11 @@ function coeRender(id) {
   box.innerHTML = '<div class="coe-head"><div class="coe-badges">' + (c.hdsa ? '<span class="gold">HDSA Center of Excellence</span>' : '<span class="gold">Dedicated HD program</span>') + '<span>' + escHtml(c.where) + '</span></div>' +
     '<h3 id="coe-' + c.id + '">' + escHtml(c.name) + '</h3><p>' + escHtml(c.place) + ' &middot; ' + escHtml(c.address) + '</p>' +
     '<div class="coe-acts"><a class="p" href="' + tel(c.book) + '">Call to book: ' + escHtml(c.book) + '</a><a href="' + maps + '" target="_blank" rel="noopener" data-direct>Directions</a><a href="' + escHtml(c.web) + '" target="_blank" rel="noopener">Website</a>' + (c.id === 'vcu' ? '<a href="' + VCU_HD_FUND + '" target="_blank" rel="noopener" data-direct>&#9825; Give to VCU\'s HD fund</a>' : '') + '</div></div>' +
-    '<div class="coe-body"><h4>Your care team</h4><div class="coe-team">' + c.team.map(function(t) {
-      return '<div class="coe-person"><div class="coe-ava" aria-hidden="true">' + escHtml(coeInit(t[0])) + '</div><div><b>' + escHtml(t[0]) + '</b><span class="r">' + escHtml(t[1]) + '</span><div class="c">' +
-        (t[2] ? '<a href="' + tel(t[2]) + '">Call ' + escHtml(t[2]) + '</a>' : '') + (t[3] ? '<a href="mailto:' + escHtml(t[3]) + '">Email</a>' : '') + (!t[2] && !t[3] ? '<a href="' + tel(c.book) + '">Book through the clinic</a>' : '') + '</div></div></div>';
-    }).join('') + '</div>' +
+    '<div class="coe-body">' + coeTeamHtml(c) +
     '<div class="coe-grid"><div><h4>What they offer</h4><ul>' + c.offers.map(function(o) { return '<li>' + escHtml(o) + '</li>'; }).join('') + '</ul></div>' +
     '<div><h4>Good to know</h4><ul>' + c.good.map(function(g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div>' +
     '<div class="coe-grid" style="margin-top:18px"><div><h4>Before your first visit</h4><ul><li>Ask your doctor to send a referral and recent records.</li><li>Bring a list of medicines, symptoms you have noticed, and questions.</li><li>Bring a family member; HD visits go better with two sets of ears.</li><li>Bring your <a href="#start" onclick="goCard(event)">HD emergency card</a>.</li></ul></div>' +
-    '<div><h4>Help paying</h4><ul><li>Ask the clinic about financial assistance.</li><li>See <a href="#medicare">Medicare and Medicaid</a> and HDSA\'s free social workers.</li></ul></div></div>' +
+    '<div><h4>Help paying, and HD medicines</h4><ul><li>HD chorea medicines (tetrabenazine, deutetrabenazine and valbenazine) usually come from a specialty pharmacy and need insurance approval first. The clinic and pharmacy handle that paperwork.</li><li>Drug makers run patient support programs that can lower costs; ask the pharmacy to enroll you.</li><li>Ask the clinic about financial assistance, and see <a href="#medicare">Medicare and Medicaid</a>.</li></ul></div></div>' +
     '<p class="coe-src">From the center\'s HDSA Center of Excellence page and its own website, checked December 2026. Staff change; please call to confirm. Something out of date? <a href="#" onclick="reportProblem(' + escHtml(JSON.stringify(c.name)).replace(/'/g, '&#39;') + ');return false">Tell us</a>.</p></div>';
   try { localStorage.setItem('hdva_coe', c.id); } catch (e) {}
 }
