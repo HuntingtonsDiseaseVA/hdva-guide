@@ -3449,7 +3449,8 @@ function plAddTemplate(id) {
   var tp = PL_TPL.filter(function(x) { return x.id === id; })[0]; if (!tp) return;
   var d = plLoad();
   if (d.p.some(function(p) { return p.src === id; })) { plTab('projects'); plRender(); return; }
-  d.p.unshift({ id: plId(), src: id, icon: tp.icon, t: tp.t, c: Date.now(), s: tp.s.map(function(s) { return { id: plId(), t: s[0], h: s[1], done: false, due: '', who: '' }; }) });
+  var cf = ''; try { cf = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {}
+  d.p.unshift({ id: plId(), src: id, f: cf, icon: tp.icon, t: tp.t, c: Date.now(), s: tp.s.map(function(s) { return { id: plId(), t: s[0], h: s[1], done: false, due: '', who: '' }; }) });
   plSave(d); plTab('projects'); plRender();
   var f = document.querySelector('#pl-projects .pl-proj'); if (f) sparkle(f);
 }
@@ -3476,7 +3477,7 @@ function plRenderToday() {
   next.sort(function(a, b) { return (a[1].due || '9999') < (b[1].due || '9999') ? -1 : 1; });
   var up = d.m.filter(function(m) { return m.when && m.when.slice(0, 10) >= today; }).sort(function(a, b) { return a.when < b.when ? -1 : 1; })[0];
   el.innerHTML = '<div class="pl-today"><h3>Your next steps</h3>' + (next.length ? '<ul>' + next.slice(0, 3).map(function(n) {
-    return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n[1].t) + '" onclick="plToggle(\'' + n[0].id + '\',\'' + n[1].id + '\')"></button><span>' + plLink(n[1].h, n[1].t) + '<small>' + n[0].icon + ' ' + escHtml(n[0].t) + (n[1].due ? ' &middot; due ' + escHtml(n[1].due) : '') + (n[1].who ? ' &middot; ' + escHtml(n[1].who) : '') + '</small></span></li>';
+    return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n[1].t) + '" onclick="plToggle(\'' + n[0].id + '\',\'' + n[1].id + '\')"></button><span>' + plLink(n[1].h, n[1].t) + '<small>' + n[0].icon + ' ' + (n[0].f ? escHtml(n[0].f) + ': ' : '') + escHtml(n[0].t) + (n[1].due ? ' &middot; due ' + escHtml(n[1].due) : '') + (n[1].who ? ' &middot; ' + escHtml(n[1].who) : '') + '</small></span></li>';
   }).join('') + '</ul>' : '<p>Everything is checked off. Nice work.</p>') +
     (up ? '<p class="pl-next-call"><b>Coming up:</b> ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</p>' : '') + '</div>';
 }
@@ -3491,8 +3492,9 @@ function plWeek(d) {
   return 'Week of ' + m.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
 }
 function plWeekSort(k) { if (k === 'Past due') return -2; if (k === 'This week') return -1; if (k === 'Next week') return 0; if (k === 'No date yet') return 1e13; if (k === 'Done') return 2e13; var m = k.match(/^Week of (.*)$/); return m ? new Date(m[1]).getTime() : 1e12; }
+function plSetFor(f) { try { localStorage.setItem('hdva_plan_for', f); } catch (e) {} plRender(); }
 function plView(pid, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p.view = v; plSave(d); plRender(); }
-function plProj(pid, f, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p[f] = String(v).slice(0, f === 'pn' ? 4000 : 120); plSave(d); plRenderToday(); }
+function plProj(pid, f, v) { var d = plLoad(), p = plFind(d, pid); if (!p) return; p[f] = String(v).trim().slice(0, f === 'pn' ? 4000 : 120); plSave(d); plRenderToday(); }
 function plRender() {
   var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
   try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello'); if (h && r) h.textContent = 'Welcome back'; } catch (e) {}
@@ -3500,7 +3502,10 @@ function plRender() {
   if (!d.p.length) {
     el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
   } else {
-    el.innerHTML = d.p.map(function(p) {
+    var people = []; d.p.forEach(function(p) { var f = p.f || 'Me'; if (people.indexOf(f) < 0) people.push(f); });
+    var cur = ''; try { cur = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {} if (cur && people.indexOf(cur) < 0) cur = '';
+    var chips = people.length > 1 ? '<div class="pl-people" role="group" aria-label="Whose plans to show"><span class="pl-muted">Show:</span>' + [['', 'Everyone']].concat(people.map(function(x) { return [x, x]; })).map(function(c) { var n = c[0] ? d.p.filter(function(p) { return (p.f || 'Me') === c[0]; }).length : d.p.length; return '<button type="button" aria-pressed="' + (cur === c[0]) + '" onclick="plSetFor(\'' + c[0].replace(/'/g, "\\'") + '\')">' + escHtml(c[1]) + ' <small>' + n + '</small></button>'; }).join('') + '</div>' : '';
+    el.innerHTML = chips + '<div class="pl-updbar"><button type="button" class="btn-line" onclick="plUpdOpen(\'\')">Got news? Update from a text, email or screenshot</button></div>' + d.p.filter(function(p) { return !cur || (p.f || 'Me') === cur; }).map(function(p) {
       var pr = plProgress(p), view = p.view || (p.s.some(function(s) { return s.g; }) ? 'topic' : 'list');
       var stepHtml = function(s) {
         return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
@@ -3517,11 +3522,12 @@ function plRender() {
       if (view === 'week') groups.sort(function(a, b) { return plWeekSort(a[0]) - plWeekSort(b[0]); });
       var body = groups.map(function(g) { var left = g[1].filter(function(s) { return !s.done; }).length; return (g[0] ? '<h4 class="pl-gh">' + escHtml(g[0]) + '<small>' + (left ? left + ' to do' : 'all done') + '</small></h4>' : '') + '<ul class="pl-steps">' + g[1].map(stepHtml).join('') + '</ul>'; }).join('');
       var views = [['list', 'List'], ['week', 'By week'], ['person', 'By person']].concat(p.s.some(function(s) { return s.g; }) ? [['topic', 'By topic']] : []);
-      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt"><b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done' + (p.chk ? ' &middot; next check-in ' + escHtml(p.chk) : '') + '</small></span></summary>' +
+      return '<details class="pl-proj"' + (pr[0] < pr[1] || !pr[1] ? ' open' : '') + '><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt">' + (p.f ? '<span class="pl-for">' + escHtml(p.f) + '</span>' : '') + '<b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' steps done' + (p.chk ? ' &middot; next check-in ' + escHtml(p.chk) : '') + '</small></span></summary>' +
         '<div class="pl-views" role="group" aria-label="Show steps">' + views.map(function(v) { return '<button type="button" aria-pressed="' + (view === v[0]) + '" onclick="plView(\'' + p.id + '\',\'' + v[0] + '\')">' + v[1] + '</button>'; }).join('') + '</div>' + body +
         '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
-        '<details class="pl-private"><summary>Next check-in and private notes</summary><label>Next check-in<input value="' + escHtml(p.chk || '') + '" placeholder="Tuesday, Dec 15 at 1 pm" onchange="plProj(\'' + p.id + '\',\'chk\',this.value)"></label><label>Private notes (only on this device, never shared)<textarea rows="3" onchange="plProj(\'' + p.id + '\',\'pn\',this.value)">' + escHtml(p.pn || '') + '</textarea></label></details>' +
-        '<div class="pl-acts"><button type="button" class="btn-line" onclick="plShare(\'' + p.id + '\')">Share with a helper</button><button type="button" class="lnk" onclick="plDelProject(\'' + p.id + '\')">Remove project</button></div></details>';
+        (p.log && p.log.length ? '<details class="pl-log"><summary>Updates (' + p.log.length + ')</summary><ul>' + p.log.slice(0, 10).map(function(l) { return '<li><small>' + escHtml(new Date(l.at).toLocaleDateString([], { month: 'short', day: 'numeric' })) + '</small> ' + escHtml(l.t) + '</li>'; }).join('') + '</ul></details>' : '') +
+        '<details class="pl-private"><summary>Whose plan, next check-in and private notes</summary><label>Whose plan is this?<input value="' + escHtml(p.f || '') + '" placeholder="Me" onchange="plProj(\'' + p.id + '\',\'f\',this.value);plRender()"></label><label>Next check-in<input value="' + escHtml(p.chk || '') + '" placeholder="Tuesday, Dec 15 at 1 pm" onchange="plProj(\'' + p.id + '\',\'chk\',this.value)"></label><label>Private notes (only on this device, never shared)<textarea rows="3" onchange="plProj(\'' + p.id + '\',\'pn\',this.value)">' + escHtml(p.pn || '') + '</textarea></label></details>' +
+        '<div class="pl-acts"><button type="button" class="btn-plum" onclick="plUpdOpen(\'' + p.id + '\')">Update from a text, email or screenshot</button><button type="button" class="btn-line" onclick="plShare(\'' + p.id + '\')">Share with a helper</button><button type="button" class="lnk" onclick="plDelProject(\'' + p.id + '\')">Remove project</button></div></details>';
     }).join('');
   }
   plRenderMeetings();
@@ -3542,7 +3548,7 @@ function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)
 function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
 function plShare(pid) {
   var p = plFind(plLoad(), pid); if (!p) return;
-  var link = location.origin + '/my-plan#share=' + plEncode({ id: p.id, t: p.t, icon: p.icon, chk: p.chk || '', s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, g: s.g || '', done: s.done, due: s.due, who: s.who }; }) });
+  var link = location.origin + '/my-plan#share=' + plEncode({ id: p.id, t: p.t, icon: p.icon, f: p.f || '', chk: p.chk || '', s: p.s.map(function(s) { return { id: s.id, t: s.t, h: s.h, g: s.g || '', done: s.done, due: s.due, who: s.who }; }) });
   var text = 'Can you help with "' + p.t + '"? Here are the steps. Mark what you can do: ' + link;
   if (navigator.share) { navigator.share({ title: p.t, text: text }).catch(function() {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { alert('Link copied. Paste it into a text or email to your helper.'); }, function() { prompt('Copy this link:', link); });
@@ -3558,7 +3564,7 @@ function plOpenShared() {
       o.s.forEach(function(s) { if (s.t && !mine.s.some(function(m) { return m.id === s.id; })) mine.s.push({ id: String(s.id).slice(0, 12), t: String(s.t).slice(0, 200), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', g: String(s.g || '').slice(0, 40), done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }); }); o.s.forEach(function(s) { mine.s.forEach(function(m) { if (m.id === s.id) { if (s.done) m.done = true; if (s.who && !m.who) m.who = String(s.who).slice(0, 60); if (s.due && !m.due) m.due = String(s.due).slice(0, 10); } }); });
       plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('Updates from your helper were added to "' + mine.t + '".'); }, 300);
     } else {
-      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), chk: String(o.chk || '').slice(0, 120), s: o.s.slice(0, 60).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 200), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', g: String(s.g || '').slice(0, 40), done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
+      d.p.unshift({ id: String(o.id).slice(0, 12), shared: true, icon: '&#128155;', t: String(o.t || 'Shared project').slice(0, 90), c: Date.now(), f: String(o.f || '').slice(0, 60), chk: String(o.chk || '').slice(0, 120), s: o.s.slice(0, 60).map(function(s) { return { id: String(s.id).slice(0, 12), t: String(s.t || '').slice(0, 200), h: /^(#|https?:)/.test(s.h || '') ? s.h : '', g: String(s.g || '').slice(0, 40), done: !!s.done, due: String(s.due || '').slice(0, 10), who: String(s.who || '').slice(0, 60) }; }) });
       plSave(d); setTimeout(function() { switchTab('plan', null); plRender(); alert('"' + String(o.t || 'This project').slice(0, 90) + '" was added to your plan. Check off what you do, then tap "Share with a helper" to send your updates.'); }, 300);
     }
   } catch (e) {}
@@ -3680,6 +3686,83 @@ document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').fo
   var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-save'; b.innerHTML = '&#43; Add to My Plan'; b.setAttribute('aria-label', 'Add this guide to My Plan as a checklist');
   b.onclick = function() { plFromGuide(g.id); }; sh.insertAdjacentElement('afterend', b);
 });
+// ── Update a project from a text message, email or screenshot ──
+var plUpdImgs = [], plUpdPid = '', plUpdProposal = null;
+function plImgToB64(file) {
+  return new Promise(function(resolve) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function() {
+      var s = Math.min(1, 1500 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = function() { resolve(''); }; img.src = url;
+  });
+}
+function plUpdOpen(pid) {
+  var d = plLoad(); plUpdImgs = []; plUpdProposal = null; plUpdPid = pid || (d.p[0] && d.p[0].id) || '';
+  if (!d.p.length) { plTab('add'); return; }
+  openReader('Update my plan', '#5B2D8E', '<h2 id="rd-title">Update from a text, email or screenshot</h2><div class="rd-body">' +
+    '<p>Paste a text message or email, or add screenshots. We read it and suggest what to check off and what to add. Nothing changes until you say yes.</p>' +
+    '<form class="fx" onsubmit="event.preventDefault();plUpdRead()">' +
+    '<label>Which project<select id="pl-upd-p">' + d.p.map(function(p) { return '<option value="' + p.id + '"' + (p.id === plUpdPid ? ' selected' : '') + '>' + escHtml(p.t) + '</option>'; }).join('') + '</select></label>' +
+    '<label>Paste the message here<textarea id="pl-upd-text" rows="6" placeholder="Paste a text or email. You can also paste a screenshot here."></textarea></label>' +
+    '<div class="pl-row"><label class="btn-line pk-file">Add screenshots<input type="file" accept="image/*" multiple onchange="plUpdFiles(this.files);this.value=\'\'"></label><button type="button" class="btn-line" onclick="plDictate(\'pl-upd-text\', this)">Talk</button></div>' +
+    '<div id="pl-upd-thumbs" class="pl-thumbs"></div>' +
+    '<button class="btn-plum" type="submit">Read it and suggest updates</button><div id="pl-upd-out" role="status" aria-live="polite"></div>' +
+    '<p class="su-privacy">Your message is sent to an AI service to read it. Cover or crop out Social Security, bank or other private numbers first.</p></form></div>');
+  var ta = document.getElementById('pl-upd-text');
+  ta.addEventListener('paste', function(e) { var items = (e.clipboardData && e.clipboardData.files) || []; if (items.length) { e.preventDefault(); plUpdFiles(items); } });
+}
+function plUpdFiles(files) {
+  [].slice.call(files || []).filter(function(f) { return /^image\//.test(f.type); }).slice(0, 4 - plUpdImgs.length).forEach(function(f) {
+    plImgToB64(f).then(function(b) { if (!b) return; plUpdImgs.push(b); plUpdThumbs(); });
+  });
+}
+function plUpdThumbs() {
+  var el = document.getElementById('pl-upd-thumbs'); if (!el) return;
+  el.innerHTML = plUpdImgs.map(function(b, i) { return '<span><img src="data:image/jpeg;base64,' + b + '" alt="Screenshot ' + (i + 1) + '"><button type="button" aria-label="Remove screenshot ' + (i + 1) + '" onclick="plUpdImgs.splice(' + i + ',1);plUpdThumbs()">&times;</button></span>'; }).join('');
+}
+var PL_SYS_UPD = 'You help a family update a Huntington\'s disease to-do list from a text message, email or screenshot. Today is ' + new Date().toISOString().slice(0, 10) + '. Compare the message with the current steps. Only use what the message actually says. Plain words, no em dashes. Reply ONLY with JSON: {"summary": "1 to 2 sentences on what the message says", "done": ["ids of steps the message shows are finished"], "update": [{"id": "step id", "due": "YYYY-MM-DD or empty", "who": "name or empty"}], "add": [{"t": "new step starting with a verb", "due": "YYYY-MM-DD or empty", "who": "name or empty", "g": "topic from the existing topics, or empty"}]}. Leave lists empty when nothing applies.';
+function plUpdRead() {
+  var pid = document.getElementById('pl-upd-p').value, txt = document.getElementById('pl-upd-text').value.trim(), out = document.getElementById('pl-upd-out');
+  var d = plLoad(), p = plFind(d, pid); if (!p) return; plUpdPid = pid;
+  if (!txt && !plUpdImgs.length) { out.innerHTML = '<p class="pl-muted">Paste a message or add a screenshot first.</p>'; return; }
+  out.innerHTML = '<p class="pl-muted">Reading it...</p>';
+  var steps = p.s.map(function(s) { return s.id + ' | ' + (s.done ? 'DONE' : 'open') + ' | ' + (s.g ? s.g + ' | ' : '') + s.t + (s.due ? ' | due ' + s.due : '') + (s.who ? ' | ' + s.who : ''); }).join('\n');
+  var content = plUpdImgs.map(function(b) { return { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b } }; });
+  content.push({ type: 'text', text: 'Project: ' + p.t + '\nCurrent steps (id | status | topic | step | due | who):\n' + steps + '\n\nMessage:\n' + (txt || '(see screenshots)').slice(0, 12000) });
+  fetch(PROXY_BASE + '/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: AI_MODEL, max_tokens: 1500, system: PL_SYS_UPD, messages: [{ role: 'user', content: content }] }) })
+    .then(function(r) { return r.json(); }).then(function(j) {
+      if (j.error) throw new Error('ai');
+      var o = plJSON(aiText(j)); if (!o) throw new Error('parse');
+      var byId = {}; p.s.forEach(function(s) { byId[s.id] = s; });
+      o.done = (o.done || []).filter(function(id) { return byId[id] && !byId[id].done; });
+      o.update = (o.update || []).filter(function(u) { return byId[u.id] && (u.due || u.who); });
+      o.add = (o.add || []).filter(function(a) { return a && a.t; }).slice(0, 10);
+      plUpdProposal = o;
+      if (!o.done.length && !o.update.length && !o.add.length) { out.innerHTML = '<div class="pl-reply"><p>' + escHtml(o.summary || '') + '</p><p>No changes to the steps were found. You can still save it as a note.</p><button type="button" class="btn-line" onclick="plUpdApply()">Save as a note</button></div>'; return; }
+      var row = function(k, i, html) { return '<label class="pl-prop"><input type="checkbox" checked data-k="' + k + '" data-i="' + i + '"><span>' + html + '</span></label>'; };
+      out.innerHTML = '<div class="pl-reply"><p>' + escHtml(o.summary || '') + '</p>' +
+        (o.done.length ? '<p><b>Check off</b></p>' + o.done.map(function(id, i) { return row('done', i, escHtml(byId[id].t)); }).join('') : '') +
+        (o.update.length ? '<p><b>Update</b></p>' + o.update.map(function(u, i) { return row('update', i, escHtml(byId[u.id].t) + ' <small>' + (u.due ? 'due ' + escHtml(plNice(u.due)) : '') + (u.due && u.who ? ', ' : '') + (u.who ? escHtml(u.who) : '') + '</small>'); }).join('') : '') +
+        (o.add.length ? '<p><b>Add new steps</b></p>' + o.add.map(function(a, i) { return row('add', i, escHtml(a.t) + (a.due || a.who ? ' <small>' + (a.due ? 'due ' + escHtml(plNice(a.due)) : '') + (a.due && a.who ? ', ' : '') + (a.who ? escHtml(a.who) : '') + '</small>' : '')); }).join('') : '') +
+        '<div class="pl-row"><button type="button" class="btn-plum" onclick="plUpdApply()">Update my plan</button></div></div>';
+    }).catch(function() { out.innerHTML = '<p class="pl-muted">Sorry, I could not read that just now. Please try again in a minute.</p>'; });
+}
+function plUpdApply() {
+  var o = plUpdProposal; if (!o) return;
+  var keep = function(k, i) { var c = document.querySelector('#pl-upd-out input[data-k="' + k + '"][data-i="' + i + '"]'); return !c || c.checked; };
+  var d = plLoad(), p = plFind(d, plUpdPid); if (!p) return; var n = 0;
+  (o.done || []).forEach(function(id, i) { if (!keep('done', i)) return; p.s.forEach(function(s) { if (s.id === id) { s.done = true; s.doneAt = Date.now(); n++; } }); });
+  (o.update || []).forEach(function(u, i) { if (!keep('update', i)) return; p.s.forEach(function(s) { if (s.id === u.id) { if (/^\d{4}-\d{2}-\d{2}$/.test(u.due || '')) s.due = u.due; if (u.who) s.who = String(u.who).slice(0, 60); n++; } }); });
+  (o.add || []).forEach(function(a, i) { if (!keep('add', i)) return; p.s.push({ id: plId(), t: String(a.t).slice(0, 200), h: '', g: String(a.g || '').slice(0, 40), done: false, due: /^\d{4}-\d{2}-\d{2}$/.test(a.due || '') ? a.due : '', who: String(a.who || '').slice(0, 60) }); n++; });
+  p.log = (p.log || []); p.log.unshift({ at: Date.now(), t: String(o.summary || 'Update added').slice(0, 400) }); p.log = p.log.slice(0, 50);
+  plSave(d); plUpdProposal = null; plUpdImgs = [];
+  var out = document.getElementById('pl-upd-out'); if (out) out.innerHTML = '<p><b>Done.</b> ' + n + ' change' + (n === 1 ? '' : 's') + ' made to your plan.</p><button type="button" class="btn-line" onclick="closeReader&&closeReader()">Close</button>';
+  plRender();
+}
 plOpenShared();
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
