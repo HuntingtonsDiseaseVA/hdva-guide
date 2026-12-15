@@ -906,7 +906,12 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .tr-asof{font-size:13px;color:#DCD0EC;margin:10px 0 0}
 
 /* Directory as a shop */
-#res-list.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+#res-list.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+body.on-resources .main{max-width:1340px}
+@media(max-width:1200px){#res-list.shop{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){#res-list.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#res-list.shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-img{height:84px}.shop-img span{font-size:30px}.shop-name{font-size:15px}.shop-desc{font-size:13.5px}.shop-acts{flex-direction:column}.shop-add,.shop-more{width:100%}}
+@media(max-width:420px){#res-list.shop{grid-template-columns:1fr}.shop-acts{flex-direction:row}}
 .shop-card{background:#fff;border:1px solid #E4DAF2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .shop-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,27,61,.09)}
 .shop-img{height:110px;display:grid;place-items:center;position:relative;cursor:pointer;border:0;width:100%;font:inherit;padding:0}
@@ -1706,7 +1711,7 @@ body.on-picks .cart-pill{display:none !important}
   <div id="pane-resources" class="pane">
     <div class="dir-header">
       <h2>Virginia HD Resource Directory</h2>
-      <p><span id="res-total"></span> resources. Tap any one to read the details here, and add the ones that help you to your list. Veterans resources are in the Veterans tab.</p>
+      <p><span id="res-total"></span> resources, everything on this site in one place, including therapists, youth and veterans resources. Tap any one to read the details here, and add the ones that help you to your list.</p>
     </div>
     <div class="filter-bar">
       <input type="text" id="search" placeholder=" Search resources…" oninput="renderResources()"/>
@@ -3732,27 +3737,69 @@ function switchTab(id, btn) {
 // ── RESOURCE DIRECTORY ────────────────────────────────────────────────────
 const nonVetResources = EMBEDDED_RESOURCES.filter(r => (r["Category"]||"").trim() !== "Veterans" && !(r["Tags"]||"").includes("Veterans Only"));
 
+
+// ── FULL DIRECTORY: every resource on the site in one place ───────────────
+var _dirAll = null;
+function dirKey(n) { return String(n || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function dirResources() {
+  if (_dirAll) return _dirAll;
+  var out = [], seen = {};
+  var add = function(r) {
+    var k = dirKey(r["Resource"]); if (!k) return;
+    if (seen[k]) {
+      var o = seen[k];
+      if ((r["Description"] || '').length > (o["Description"] || '').length) o["Description"] = r["Description"];
+      var t = (o["Tags"] || '').split(',').concat((r["Tags"] || '').split(',')).map(function(x) { return x.trim(); }).filter(Boolean);
+      o["Tags"] = t.filter(function(x, i) { return t.indexOf(x) === i; }).join(', ');
+      if (!o["Link to Resource"] && r["Link to Resource"]) o["Link to Resource"] = r["Link to Resource"];
+      if (!o["Notes"] && r["Notes"]) o["Notes"] = r["Notes"];
+      if (r._vet) o._vet = true;
+      return;
+    }
+    seen[k] = r; out.push(r);
+  };
+  EMBEDDED_RESOURCES.forEach(function(r) {
+    var c = Object.assign({}, r), vet = (c["Category"] || '').trim() === 'Veterans' || /Veterans Only/.test(c["Tags"] || '');
+    if (vet) { c._vet = true; if ((c["Category"] || '').trim() === 'Veterans') c["Category"] = 'Financial & Legal'; }
+    add(c);
+  });
+  var provCat = function(t) { t = String(t || ''); return /mental|counsel|psych/i.test(t) ? 'Mental Health Support' : /home health|home care|aide/i.test(t) ? 'In Home Assistance & Care' : 'Symptom Management'; };
+  var provLoc = { centralva: 'Central Virginia', northernva: 'Northern Virginia', hamptonroads: 'Hampton Roads', swva: 'Roanoke' };
+  var prov = function(p, loc) {
+    add({ Resource: p.name, Category: provCat(p.type + ' ' + p.name), Location: loc,
+      Tags: [p.type].concat((p.badges || []).map(function(b) { return String(b).trim(); })).filter(Boolean).join(', '),
+      Description: p.desc || '', Notes: p.phone ? 'Phone: ' + p.phone : '', "Link to Resource": p.url || '' });
+  };
+  try { Object.keys(SUPPORTING_PROVIDERS).forEach(function(k) { (SUPPORTING_PROVIDERS[k].providers || []).forEach(function(p) { prov(p, provLoc[k] || 'Virginia'); }); }); } catch (e) {}
+  try { SUPPORTING_ALL_REGIONS.forEach(function(p) { prov(p, 'Virginia'); }); } catch (e) {}
+  try { YOUTH_RESOURCES.forEach(function(y) { add({ Resource: y.title, Category: 'Support Groups & Organizations', Location: 'National', Tags: ['Youth & Families'].concat(y.tags || []).join(', '), Description: y.desc || '', Notes: y.note || '', "Link to Resource": y.url || '' }); }); } catch (e) {}
+  try { NATIONAL_RESOURCES.forEach(function(n) { add({ Resource: n.name, Category: 'Support Groups & Organizations', Location: /Virginia/.test(n.role || '') ? 'Virginia' : 'National', Tags: '', Description: n.role || '', Notes: n.phone ? 'Phone: ' + n.phone : '', "Link to Resource": n.url || '' }); }); } catch (e) {}
+  _dirAll = out;
+  return out;
+}
+
 function populateFilters() {
-  const cats = [...new Set(nonVetResources.map(r => r["Category"]||"").filter(Boolean))].sort();
-  const locs = [...new Set(nonVetResources.map(r => r["Location"]||"").filter(Boolean))].sort();
+  const cats = [...new Set(dirResources().map(r => r["Category"]||"").filter(Boolean))].sort();
+  const locs = [...new Set(dirResources().map(r => r["Location"]||"").filter(Boolean))].sort();
   const cf = document.getElementById('catFilter');
   const lf = document.getElementById('locFilter');
   cats.forEach(c => { const o=document.createElement('option'); o.value=c; o.textContent=c; cf.appendChild(o); });
+  { const o=document.createElement('option'); o.value='__vet'; o.textContent='Veterans only'; cf.appendChild(o); }
   locs.forEach(l => { const o=document.createElement('option'); o.value=l; o.textContent=l; lf.appendChild(o); });
-  document.getElementById('res-total').textContent = nonVetResources.length;
+  document.getElementById('res-total').textContent = dirResources().length;
 }
 
 function renderResources() {
   const q = document.getElementById('search').value.toLowerCase();
   const cat = document.getElementById('catFilter').value;
   const loc = document.getElementById('locFilter').value;
-  const filtered = nonVetResources.filter(r => {
-    if (cat && (r["Category"]||"").trim() !== cat) return false;
+  const filtered = dirResources().filter(r => {
+    if (cat === '__vet') { if (!r._vet) return false; } else if (cat && (r["Category"]||"").trim() !== cat) return false;
     if (loc && (r["Location"]||"").trim() !== loc) return false;
-    if (q && !(r["Resource"]||"").toLowerCase().includes(q) && !(r["Description"]||"").toLowerCase().includes(q)) return false;
+    if (q && !(r["Resource"]||"").toLowerCase().includes(q) && !(r["Description"]||"").toLowerCase().includes(q) && !(r["Tags"]||"").toLowerCase().includes(q)) return false;
     return true;
   }).slice().sort((a,b) => (a["Resource"]||"").localeCompare(b["Resource"]||""));
-  document.getElementById('res-count').textContent = filtered.length + ' of ' + nonVetResources.length;
+  document.getElementById('res-count').textContent = filtered.length + ' of ' + dirResources().length;
   shownResources = [];
   document.getElementById('res-list').innerHTML = filtered.map(r => resCard(r)).join('');
   updateCart();
@@ -5843,7 +5890,7 @@ function paintHomeFaces(faces) {
   });
 }
 (function initHomeStats() {
-  try { var st = document.getElementById('stat-res'); if (st && typeof nonVetResources !== 'undefined') st.textContent = nonVetResources.length; } catch (e) {}
+  try { var st = document.getElementById('stat-res'); if (st) st.textContent = dirResources().length; } catch (e) {}
   // Show the mural photos saved from a previous visit straight away.
   try { var c = JSON.parse(localStorage.getItem('hdva_faces_cache_v1') || 'null'); if (c && c.length) paintHomeFaces(c); } catch (e) {}
   try { var n = JSON.parse(localStorage.getItem('hdva_news_cache_v1') || 'null'); if (n && n.items && n.items.length && !allNewsItems.length) { allNewsItems = n.items.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);}); paintHomeNews(); } } catch (e) {}
