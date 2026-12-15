@@ -1158,6 +1158,22 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-meta input{font:inherit;font-size:14.5px;border:1px solid #D9CCE8;border-radius:8px;padding:5px 8px;max-width:150px}
 .pl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pl-row input{flex:1;min-width:160px;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:11px 12px}
 .pl-addrow{margin:10px 0}
+.tf{background:#fff;border:2px solid #CBE8D9;border-radius:22px;padding:18px;margin:0 0 20px}
+.tf>h3{font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,3vw,28px);margin:0 0 4px;color:#2A1B3D}.tf-lead{margin:0 0 12px;font-size:16px;color:#4A3D5C}
+.tf-q{margin:0 0 14px;font-size:16px}.tf-q[hidden]{display:none}.tf-q>b{display:block;margin-bottom:6px;color:#2A1B3D}.tf-help{margin:0 0 8px;font-size:14.5px;color:#6B5E7B}
+.tf-q input{font:inherit;font-size:17px;width:100px;border:1px solid #D9CCE8;border-radius:10px;padding:9px;margin-left:6px}
+.tf-opts{display:flex;flex-wrap:wrap;gap:8px}.tf-opts button{font:inherit;font-size:15.5px;font-weight:600;border:1.5px solid #D9C8EE;background:#F9F6FC;color:#2A1B3D;border-radius:14px;padding:10px 14px;cursor:pointer;min-height:44px}.tf-opts button[aria-checked="true"]{background:#0F766E;border-color:#0F766E;color:#fff}
+.tf-sum{background:#EAF6F0;border-radius:14px;padding:12px 14px;font-size:16px;margin:6px 0 4px}.tf-sum a{color:#0B5F59;font-weight:700}
+.tf-h4{font-size:18px;color:#2A1B3D;margin:16px 0 8px}
+.tf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tf-card{border:1px solid #E7DFF0;border-left:6px solid #B9AFC6;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:15px;background:#fff}
+.tf-card.tf-yes{border-left-color:#0F766E}.tf-card.tf-maybe{border-left-color:#C08A00}.tf-card.tf-no{background:#FAF9FB}
+.tf-card b{font-size:16.5px;color:#2A1B3D}.tf-card p{margin:0;line-height:1.5}.tf-kind{color:#6B5E7B;font-size:14px}
+.tf-fit{align-self:flex-start;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#F1ECE4;color:#5A4A2E}.tf-yes .tf-fit{background:#EAF6F0;color:#0B5F59}.tf-maybe .tf-fit{background:#FFF4D6;color:#7A5200}
+.tf-va{background:#F5F0FB;color:#5B2D8E;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 8px}
+.tf-acts{display:flex;gap:14px;align-items:center;margin-top:4px}.tf-acts a{color:#5B2D8E;font-weight:700}
+.tf-ask{background:#F5F0FB;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15.5px}.tf-ask ul{margin:6px 0 8px 20px;padding:0}.tf-ask a{color:#5B2D8E;font-weight:700}
+@media(max-width:700px){.tf-grid{grid-template-columns:1fr}}
 .pl-people{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}.pl-people button{font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid #D9C8EE;background:#fff;color:#2A1B3D;border-radius:999px;padding:7px 13px;cursor:pointer}.pl-people button[aria-pressed="true"]{background:#2A1B3D;color:#fff;border-color:#2A1B3D}.pl-people small{opacity:.7}
 .pl-for{align-self:flex-start;background:#EAF6F0;color:#0B5F59;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px}
 .pl-updbar{margin:0 0 12px}.pl-updbar .btn-line{width:100%}
@@ -2968,6 +2984,22 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <p>Find HD trials, Virginia trial sites, and research tools all in one place.</p>
     </div>
     <a class="rs-teaser" href="#ev-research"><b>New to the research? Start with 2026 in plain words</b><span>The FDA decision on AMT-130, the pills in large trials, and what is next, in eight short cards. Talk with your HD neurologist before joining any trial.</span></a>
+    <section class="tf" id="trial-finder" aria-labelledby="tf-h">
+      <h3 id="tf-h">Find trials that may fit you</h3>
+      <p class="tf-lead">Answer three quick questions. Your HD clinic (Center of Excellence) can tell you your scores. Nothing you choose leaves this device.</p>
+      <div class="tf-q"><b>1. Which is closest to you?</b><div class="tf-opts" role="radiogroup" aria-label="Which is closest to you">
+        <button type="button" role="radio" aria-checked="false" data-v="sym" onclick="tfSet('who',this)">I have HD symptoms</button>
+        <button type="button" role="radio" aria-checked="false" data-v="gene" onclick="tfSet('who',this)">I have the HD gene, no symptoms yet</button>
+        <button type="button" role="radio" aria-checked="false" data-v="risk" onclick="tfSet('who',this)">I am at risk, not tested</button>
+        <button type="button" role="radio" aria-checked="false" data-v="fam" onclick="tfSet('who',this)">I am family or a caregiver</button></div></div>
+      <div class="tf-q" id="tf-q2"><b>2. Your daily function score (TFC), if you know it</b>
+        <p class="tf-help">Total Functional Capacity runs from 0 to 13. Your HD clinic scores it at visits; 13 means fully independent at work, money, chores and daily care. Ask for it at your next visit.</p>
+        <div class="tf-opts tf-tfc" role="radiogroup" aria-label="TFC score"><button type="button" role="radio" aria-checked="false" data-v="13" onclick="tfSet('tfc',this)">13</button><button type="button" role="radio" aria-checked="false" data-v="11" onclick="tfSet('tfc',this)">11 to 12</button><button type="button" role="radio" aria-checked="false" data-v="10" onclick="tfSet('tfc',this)">10</button><button type="button" role="radio" aria-checked="false" data-v="7" onclick="tfSet('tfc',this)">7 to 9</button><button type="button" role="radio" aria-checked="false" data-v="3" onclick="tfSet('tfc',this)">6 or lower</button><button type="button" role="radio" aria-checked="false" data-v="" onclick="tfSet('tfc',this)">I don't know</button></div></div>
+      <div class="tf-q"><b>3. Your age</b> <input id="tf-age" type="number" min="1" max="100" inputmode="numeric" aria-label="Your age" oninput="tfRun()"></div>
+      <div id="tf-out" aria-live="polite"></div>
+      <p class="mini-note">Trial details checked on ClinicalTrials.gov, December 15, 2026. This is a starting point, not a decision: every trial has more rules, and the study team decides. Talk with your HD neurologist before joining any trial.</p>
+    </section>
+
 
     <a class="give-vcu" href="https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0" target="_blank" rel="noopener" data-direct><b>&#9825; Support HD care and research in Virginia</b><span>Give to VCU's new Huntington's Disease Current Fund (MCV Foundation). This link opens the form with the HD fund already chosen.</span></a>
     <!-- Section pills -->
@@ -4159,7 +4191,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-5e3759b3.js"></script>
+<script defer src="assets/app-65f1eacd.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

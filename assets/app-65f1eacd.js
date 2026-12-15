@@ -3686,6 +3686,68 @@ document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').fo
   var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-save'; b.innerHTML = '&#43; Add to My Plan'; b.setAttribute('aria-label', 'Add this guide to My Plan as a checklist');
   b.onclick = function() { plFromGuide(g.id); }; sh.insertAdjacentElement('afterend', b);
 });
+// ── TRIAL FINDER: plain-language fit check (checked against ClinicalTrials.gov, Dec 15 2026) ──
+var TF = { who: '', tfc: null };
+var TF_TRIALS = [
+  { id: 'NCT07326709', name: 'INVEST-HD: votoplam (Novartis)', kind: 'Daily pill that lowers the HD protein', phase: 'Phase 3', st: 'now', near: 'VCU in Richmond, Georgetown (DC), Johns Hopkins (Baltimore), Duke and UNC (North Carolina), Vanderbilt (Nashville)', va: true,
+    age: [21, 70], need: 'Early HD: full daily function (TFC of 13), mild movement signs, walking on your own. No past gene therapy or brain surgery for HD.', who: ['sym', 'gene'], fit: function(t) { return t === null ? 'maybe' : t >= 13 ? 'yes' : 'no'; } },
+  { id: 'NCT07378644', name: 'FALCON-HD: SKY-0515 (Skyhawk)', kind: 'Daily pill that lowers the HD protein and PMS1', phase: 'Phase 2/3', st: 'now', near: 'Colorado, Massachusetts and Ohio so far; more U.S. sites are being added', va: false,
+    age: [25, 120], need: 'Age 25 or older, TFC of 10 or more, some movement signs. No gene therapy ever. No suicidal thoughts or attempts in the past year.', who: ['sym'], fit: function(t) { return t === null ? 'maybe' : t >= 10 ? 'yes' : 'no'; } },
+  { id: 'NCT07609108', name: 'PRECISE-HD: pridopidine (Prilenia)', kind: 'Daily pill to help brain cells stay healthy', phase: 'Phase 3', st: 'now', near: 'Duke (Durham, NC) and Vanderbilt now; Georgetown and Johns Hopkins opening soon', va: false,
+    age: [23, 65], need: 'Clear HD symptoms that started at 21 or older, TFC of 7 or more, and needing some help day to day.', who: ['sym'], fit: function(t) { return t === null ? 'maybe' : t >= 7 && t <= 12 ? 'yes' : t >= 13 ? 'maybe' : 'no'; } },
+  { id: 'NCT06826612', name: 'SPK-10001 gene therapy (Roche)', kind: 'One-time gene therapy given by brain surgery', phase: 'Phase 1/2', st: 'now', near: 'Massachusetts, Ohio and Pennsylvania', va: false,
+    age: [25, 65], need: 'Early HD with some movement signs and early brain changes on MRI, TFC of 11 or more.', who: ['sym'], fit: function(t) { return t === null ? 'maybe' : t >= 11 ? 'yes' : 'no'; } },
+  { id: 'NCT07451613', name: 'REGEN4HD: neural stem cells (UC Irvine)', kind: 'Stem cells placed in the brain by surgery', phase: 'Phase 1/2', st: 'now', near: 'California only', va: false,
+    age: [18, 65], need: 'Adults with HD symptoms. Ask the UC Irvine team about stage and travel.', who: ['sym'], fit: function(t) { return t === null ? 'maybe' : t >= 7 ? 'maybe' : 'no'; } },
+  { id: 'NCT07965763', name: 'Latus Bio gene therapy (AAV-miRNA)', kind: 'One-time gene therapy', phase: 'Phase 1/2', st: 'soon', near: 'Maryland (planned)', va: false,
+    age: [25, 60], need: 'Early HD. Not enrolling yet.', who: ['sym', 'gene'], fit: function(t) { return t === null ? 'maybe' : t >= 11 ? 'maybe' : 'no'; } },
+  { id: '', name: 'Brezosiran (Alnylam)', kind: 'Spinal injection about twice a year that lowers the HD protein', phase: 'Phase 3 planned for 2027', st: 'soon', near: 'Sites not announced yet', va: false,
+    age: [18, 120], need: 'Details not posted yet. Ask your HD clinic to watch for it.', who: ['sym', 'gene'], fit: function() { return 'maybe'; } },
+  { id: '', name: 'AMT-130 gene therapy (uniQure)', kind: 'One-time gene therapy given by brain surgery', phase: 'FDA decision expected May 2027', st: 'soon', near: 'Not enrolling new people now', va: false,
+    age: [18, 120], need: 'If approved, your HD clinic will explain who can get it.', who: ['sym'], fit: function() { return 'maybe'; } },
+  { id: '', name: 'Enroll-HD research study', kind: 'Yearly research visits, no study drug', phase: 'Observational', st: 'now', near: 'VCU, UVA and most HD clinics', va: true, url: 'https://www.enroll-hd.org/',
+    age: [0, 120], need: 'Open to people with HD, gene carriers, people at risk, and family members. Being in Enroll-HD helps trials find you.', who: ['sym', 'gene', 'risk', 'fam'], fit: function() { return 'yes'; } }
+];
+function tfSet(k, b) {
+  b.parentNode.querySelectorAll('button').forEach(function(x) { x.setAttribute('aria-checked', String(x === b)); });
+  if (k === 'who') TF.who = b.getAttribute('data-v');
+  if (k === 'tfc') TF.tfc = b.getAttribute('data-v') === '' ? null : +b.getAttribute('data-v');
+  var q2 = document.getElementById('tf-q2'); if (q2) q2.hidden = TF.who === 'risk' || TF.who === 'fam';
+  tfRun();
+}
+function tfRun() {
+  var out = document.getElementById('tf-out'); if (!out || !TF.who) return;
+  var age = +document.getElementById('tf-age').value || 0, t = (TF.who === 'sym' || TF.who === 'gene') ? TF.tfc : null;
+  var rows = TF_TRIALS.map(function(tr) {
+    var f = tr.who.indexOf(TF.who) < 0 ? 'no' : tr.fit(t);
+    if (age && (age < tr.age[0] || age > tr.age[1])) f = 'no';
+    if (TF.who === 'gene' && f === 'yes' && tr.id) f = 'maybe';
+    return { tr: tr, f: f };
+  });
+  var rank = { yes: 0, maybe: 1, no: 2 };
+  var card = function(r) {
+    var tr = r.tr, label = r.f === 'yes' ? 'May fit you' : r.f === 'maybe' ? 'Ask your HD clinic' : 'Probably not right now';
+    var link = tr.url || (tr.id ? 'https://clinicaltrials.gov/study/' + tr.id : '');
+    return '<div class="tf-card tf-' + r.f + '"><span class="tf-fit">' + label + '</span><b>' + escHtml(tr.name) + '</b><span class="tf-kind">' + escHtml(tr.kind) + ' &middot; ' + escHtml(tr.phase) + '</span>' +
+      '<p><b>Who it is for:</b> ' + escHtml(tr.need) + '</p><p><b>Nearest sites:</b> ' + escHtml(tr.near) + (tr.va ? ' <span class="tf-va">In Virginia</span>' : '') + '</p>' +
+      '<div class="tf-acts">' + (link ? '<a href="' + link + '" target="_blank" rel="noopener">Full details</a>' : '') + '<button type="button" class="lnk" onclick="tfToPlan(\'' + escHtml(tr.name).replace(/'/g, '') + '\')">Add to My Plan</button></div></div>';
+  };
+  var now = rows.filter(function(r) { return r.tr.st === 'now'; }).sort(function(a, b) { return rank[a.f] - rank[b.f]; });
+  var soon = rows.filter(function(r) { return r.tr.st === 'soon'; }).sort(function(a, b) { return rank[a.f] - rank[b.f]; });
+  var n = rows.filter(function(r) { return r.f === 'yes'; }).length;
+  out.innerHTML = '<div class="tf-sum">' + (TF.who === 'risk' ? 'Most drug trials need a confirmed HD gene test. Enroll-HD welcomes people at risk, and our <a href="#g-testing">gene testing guide</a> can help you decide about testing.' :
+    TF.who === 'fam' ? 'Family members can join Enroll-HD and help a loved one look for trials. Use "I have HD symptoms" to check trials for them.' :
+    (t === null ? 'Without a TFC score we cannot narrow this much. Ask your HD clinic for your TFC, TMS (movement) and Independence Scale scores.' : (n ? n + ' trial' + (n > 1 ? 's' : '') + ' may fit. Bring this list to your HD clinic.' : 'No drug trials look like a fit right now. Enroll-HD still helps, and new trials open often.'))) + '</div>' +
+    '<h4 class="tf-h4">Enrolling now</h4><div class="tf-grid">' + now.map(card).join('') + '</div>' +
+    '<h4 class="tf-h4">Coming soon</h4><div class="tf-grid">' + soon.map(card).join('') + '</div>' +
+    '<div class="tf-ask"><b>Questions to ask your HD clinic</b><ul><li>What are my TFC, Total Motor Score and Independence Scale scores?</li><li>Which of these trials could I qualify for, and which would you pick?</li><li>Would joining one trial keep me out of another later?</li><li>Who is the trial coordinator I should call?</li></ul><a href="#clinics">Find your HD clinic\'s trial contacts</a></div>';
+}
+function tfToPlan(name) {
+  var d = plLoad();
+  d.p.unshift({ id: plId(), icon: '&#128300;', t: 'Trial: ' + name, c: Date.now(), s: [['Ask my HD clinic if this trial fits me', '#clinics'], ['Get my TFC, motor and independence scores', ''], ['Call the trial coordinator', '#clinics'], ['Plan travel and who will come with me', ''], ['Read 2026 research in plain words', '#ev-research']].map(function(x) { return { id: plId(), t: x[0], h: x[1], done: false, due: '', who: '' }; }) });
+  plSave(d); switchTab('plan', null); plTab('projects'); plRender();
+}
+
 // ── Update a project from a text message, email or screenshot ──
 var plUpdImgs = [], plUpdPid = '', plUpdProposal = null;
 function plImgToB64(file) {
