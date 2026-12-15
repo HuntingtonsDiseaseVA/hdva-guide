@@ -126,6 +126,15 @@ def main():
                            'END:VEVENT', 'END:VCALENDAR', ''])
         open(os.path.join(ROOT, 'cal', slug + '.ics'), 'w', encoding='utf-8', newline='').write(ics)
 
+    # ---- service worker (offline + app install). Version changes with every build.
+    js_files = sorted(os.path.basename(f) for f in glob.glob(os.path.join(ROOT, 'assets', 'app*-*.js')))
+    precache = ['./', 'index.html', 'start.html', 'resources.html', 'ssdi.html', 'offline.html', 'manifest.webmanifest',
+                'icons/icon-192.png', 'logo-300.jpg'] + ['assets/' + f for f in js_files]
+    ver = h8(''.join(js_files) + open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())
+    sw = open(os.path.join(ROOT, 'src', 'sw.template.js'), encoding='utf-8').read()
+    sw = sw.replace('__VERSION__', ver).replace('__PRECACHE__', repr(precache).replace("'", '"'))
+    open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw)
+
     # ---- sitemap + robots
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

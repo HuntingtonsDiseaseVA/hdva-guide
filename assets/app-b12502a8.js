@@ -3008,6 +3008,26 @@ function youPick(k) {
 youRender();
 
 
+
+// ── INSTALLABLE APP + OFFLINE ─────────────────────────────────────────────
+var _installEvt = null;
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); _installEvt = e; });
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+function installApp() {
+  if (isStandalone()) { alertLite('You are already using the app.'); return; }
+  if (_installEvt) { _installEvt.prompt(); _installEvt.userChoice.then(function() { _installEvt = null; }); return; }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  openReader('Get the app', '#5B2D8E', '<h2 id="rd-title">Put the HD Guide on your phone</h2><div class="rd-body">' +
+    '<p>It works like an app: its own icon, full screen, and the pages you have opened still work without a signal, like in a hospital or waiting room.</p>' +
+    (ios ? '<ol><li>In <b>Safari</b>, tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
+         : '<ol><li>Open your browser menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>') +
+    '<p>It is free, and nothing is tracked.</p></div>');
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function() {}); });
+}
+if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) ib.hidden = true; }
+
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],

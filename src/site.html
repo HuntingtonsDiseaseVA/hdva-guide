@@ -15,6 +15,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://geocoding.geo.census.gov https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src * data:; img-src * data: blob:; connect-src *; frame-src *;">
 <meta name="twitter:image" content="https://huntingtonsdiseaseva.github.io/hdva-guide/logo.jpeg"/>
 <script data-goatcounter="https://hdvaguide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="manifest" href="manifest.webmanifest"/>
+<meta name="theme-color" content="#2A1B3D"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="HD Guide"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://hdva-proxy.huntingtonsdiseaseva.workers.dev" crossorigin/>
@@ -3283,6 +3291,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <button type="button" onclick="toggleEasy()">Bigger text and buttons</button>
       <button type="button" onclick="toggleListen()">Read this page aloud</button>
       <a href="https://hdvaguide-org.translate.goog/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es" rel="noopener">Ver todo el sitio en español</a>
+      <button type="button" onclick="installApp()" id="install-btn">Get the app</button>
       <button type="button" onclick="reportProblem()">Report a problem</button>
       <button type="button" onclick="openPrivacy()">Privacy</button>
       <button type="button" onclick="openAccessibility()">Accessibility</button>
@@ -6300,6 +6309,26 @@ function youPick(k) {
 }
 youRender();
 
+
+
+// ── INSTALLABLE APP + OFFLINE ─────────────────────────────────────────────
+var _installEvt = null;
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); _installEvt = e; });
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+function installApp() {
+  if (isStandalone()) { alertLite('You are already using the app.'); return; }
+  if (_installEvt) { _installEvt.prompt(); _installEvt.userChoice.then(function() { _installEvt = null; }); return; }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  openReader('Get the app', '#5B2D8E', '<h2 id="rd-title">Put the HD Guide on your phone</h2><div class="rd-body">' +
+    '<p>It works like an app: its own icon, full screen, and the pages you have opened still work without a signal, like in a hospital or waiting room.</p>' +
+    (ios ? '<ol><li>In <b>Safari</b>, tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>'
+         : '<ol><li>Open your browser menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>') +
+    '<p>It is free, and nothing is tracked.</p></div>');
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function() {}); });
+}
+if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) ib.hidden = true; }
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
