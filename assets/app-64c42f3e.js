@@ -652,6 +652,7 @@ function switchTab(id, btn) {
   if (id === 'faces') { renderMural(); }
   if (id === 'photos') { renderAlbums(); }
   if (id === 'picks') { renderPicks(); }
+  if (id === 'watch') { renderVideos(); }
   document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
@@ -2664,13 +2665,13 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch'
 };
 
 function switchTabByHash(hash) {
@@ -2710,6 +2711,7 @@ var GS_SECTIONS = [
   ['news', 'HD News', 'Research and community news', 'news research latest updates'],
   ['youth', 'HD Youth', 'For kids, teens and young adults', 'kids teens children young adult school parent youth'],
   ['faces', '#FacesofHD', 'Community mural; add your photo', 'faces mural photo community stories'],
+  ['watch', 'Video stories', 'Families and experts, in their own words', 'video videos watch stories story youtube talk'],
   ['photos', 'Photo Albums', 'Moments from community events', 'photos album pictures awareness day'],
   ['events', 'Events', 'Education days, walks, conferences', 'events walk conference calendar awareness day convention'],
   ['advocacy', 'Advocacy', 'Write your lawmakers in minutes', 'advocacy lawmaker legislator congress senator delegate letter proclamation parity act'],
@@ -3017,6 +3019,7 @@ var PB = {
   planning: ['awareness-day-2026-jth/JTH-63', 'A family together at Virginia HD Awareness Day', 'jth', '50% 30%'],
   ltc: ['awareness-day-2026/DSC09350', 'An embrace at Virginia HD Awareness Day', 'jp', '50% 30%'],
   trials: ['awareness-day-2026-jth/JTH-44', 'A talk on the HD research pipeline', 'jth', '50% 40%'],
+  watch: ['awareness-day-2026-jth/JTH-21', 'Presenting the Virginia HD Awareness Day proclamation', 'jth', '50% 40%'],
   news: ['awareness-day-2026-jth/JTH-47', 'A speaker sharing her story', 'jth', '50% 35%'],
   youth: ['awareness-day-2026/DSC09381', 'Young adults at Virginia HD Awareness Day', 'jp', '50% 30%'],
   events: ['awareness-day-2026-jth/JTH-33', 'A full room at Virginia HD Awareness Day', 'jth', '50% 45%'],
@@ -3027,16 +3030,51 @@ var PB = {
 Object.keys(PB).forEach(function(pid) {
   var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.pb')) return;
   var x = PB[pid], f = document.createElement('figure'); f.className = 'pb';
-  f.innerHTML = '<img src="photos/' + x[0] + '.jpg" alt="' + escHtml(x[1]) + '" loading="lazy" decoding="async" style="object-position:' + x[3] + '"><figcaption><span>Virginia HD Awareness Day 2026</span><b>' + (x[2] === 'jth' ? 'Photo: JTH Photography' : 'Photo: Jay Paul') + '</b></figcaption>';
+  f.innerHTML = '<img src="photos/' + x[0] + '.jpg" alt="' + escHtml(x[1]) + '" loading="lazy" decoding="async" style="object-position:' + x[3] + '"><figcaption><span>HD Awareness Day 2026</span><b>Photo: ' + (x[2] === 'jth' ? 'JTH Photography' : 'Jay Paul') + '</b></figcaption>';
   var anchor = pane.querySelector('.dir-header, .pk-hero, .y-hero, .np-mast, h2');
   if (anchor && anchor.parentNode === pane) pane.insertBefore(f, anchor); else pane.insertBefore(f, pane.firstChild);
 });
 
+
+// ── VIDEO STORIES (play in place, privacy-enhanced) ──────────────────────
+var VIDEOS = {
+  stories: [['rzhe8Jmr52Q', "Hannah's story", 'HDA UK'], ['CgQF-f0RWww', "Holly's story", 'HDA UK'], ['6WHd7Wu01sg', "David's story", 'HDA UK'],
+    ['HwoyFjTzgK4', "Caring for a loved one with Huntington's disease", 'HDA UK'], ['A43rHO1jFAw', "Jenny's story", 'HDA UK'], ['TARMDBULdzI', "Charlie's story", 'HDA UK']],
+  learn: [['wB_NqcOKQpU', "Huntington's Disease Research Update", 'MedStar Georgetown HD-CERC'], ['3vQ0JZXR-ck', '', 'MedStar Georgetown HD-CERC'], ['grZpb6Letsk', '', 'MedStar Georgetown HD-CERC'],
+    ['9R0LsNgpLDc', '', 'MedStar Georgetown HD-CERC'], ['l9yeeNQjjis', '', 'MedStar Georgetown HD-CERC'], ['_5964VFlgVk', '', 'MedStar Georgetown HD-CERC']]
+};
+var V_META = 'hdva_vtitles_v1';
+function vCard(v) {
+  var t = v[1] || ((erLS(V_META) || {})[v[0]] || 'Education Day talk');
+  return '<div class="v-card" id="v-' + v[0] + '"><button type="button" class="v-play" style="background-image:url(&quot;https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg&quot;)" onclick="vPlay(\'' + v[0] + '\')" aria-label="Play video: ' + escHtml(t) + '"></button><div class="v-body"><b>' + escHtml(t) + '</b><span>' + escHtml(v[2]) + '</span></div></div>';
+}
+function vPlay(id) {
+  var c = document.getElementById('v-' + id); if (!c) return;
+  var btn = c.querySelector('.v-play'), t = c.querySelector('b').textContent;
+  var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1'; f.title = t;
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
+  btn.replaceWith(f);
+  try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/video/' + id, title: t, event: true }); } catch (e) {}
+}
+var vDone = false;
+function renderVideos() {
+  if (vDone) return; vDone = true;
+  document.getElementById('v-stories').innerHTML = VIDEOS.stories.map(vCard).join('');
+  document.getElementById('v-learn').innerHTML = VIDEOS.learn.map(vCard).join('');
+  var known = erLS(V_META) || {}, need = VIDEOS.learn.filter(function(v) { return !v[1] && !known[v[0]]; });
+  if (!need.length || typeof PROXY_BASE === 'undefined') return;
+  Promise.all(need.map(function(v) {
+    return fetch(PROXY_BASE + '/api/rss?url=' + encodeURIComponent('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + v[0])).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
+      if (j && j.title) { known[v[0]] = String(j.title).replace(/^HD-CERC (Back to the Basics )?Education Day \d{4}:\s*/i, '').slice(0, 90); var c = document.getElementById('v-' + v[0]); if (c) { c.querySelector('b').textContent = known[v[0]]; c.querySelector('.v-play').setAttribute('aria-label', 'Play video: ' + known[v[0]]); } }
+    }).catch(function() {});
+  })).then(function() { erLS(V_META, known); });
+}
+
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
-  news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['photos', 'events', 'youth'],
-  photos: ['faces', 'events', 'advocacy'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
+  photos: ['faces', 'watch', 'events'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');

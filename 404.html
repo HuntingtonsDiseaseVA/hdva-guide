@@ -1095,9 +1095,28 @@ body.on-picks .cart-pill{display:none !important}
 .pb{position:relative;margin:16px 0 4px;border-radius:24px;overflow:hidden;height:clamp(150px,24vw,260px);background:#EDE6F7}
 .pb img{width:100%;height:100%;object-fit:cover;display:block}
 .pb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,61,0) 55%,rgba(42,27,61,.55))}
-.pb figcaption{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;color:#fff;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pb figcaption{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;color:#fff;font-size:12.5px;white-space:nowrap;display:flex;justify-content:space-between;gap:10px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .pb figcaption b{font-weight:700}
 @media print{.pb{display:none}}
+
+/* Video stories */
+.v-h{font-family:'Fraunces',Georgia,serif;font-size:24px;color:#2A1B3D;margin:28px 0 2px}
+.v-sub{margin:0 0 14px;color:#6B5E7B;font-size:15.5px}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.v-card{background:#fff;border:1px solid #E7DFF0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.v-play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#2A1B3D center/cover no-repeat;cursor:pointer}
+.v-play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,61,.05),rgba(42,27,61,.45))}
+.v-play::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#FFD45C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%232A1B3D'/%3E%3C/svg%3E") 55% 50%/30px no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.v-play:hover::after,.v-play:focus-visible::after{transform:scale(1.08)}
+.v-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.v-body{padding:14px 16px 16px}
+.v-body b{display:block;font-size:17px;line-height:1.3;color:#2A1B3D}
+.v-body span{display:block;font-size:14px;color:#6B5E7B;margin-top:4px}
+.v-share{margin:28px 0 8px;background:linear-gradient(160deg,#FFF7E3,#FDEEE6);border:1px solid #F2DEAE;border-radius:22px;padding:20px}
+.v-share h3{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:0 0 6px}
+.v-share p{margin:0 0 12px;color:#4A3D5C}
+@media(max-width:980px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.v-grid{grid-template-columns:1fr}}
 /* Footer, accessibility, calendar */
 .site-foot{background:#2A1B3D;color:#E9E3F2;margin-top:40px;padding:28px 16px calc(96px + env(safe-area-inset-bottom))}
 .sf-in{max-width:1100px;margin:0 auto}
@@ -1135,7 +1154,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 <div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
 <div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
-<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
+<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
@@ -1173,7 +1192,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -2755,6 +2774,25 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 
   <!-- FACES OF HD -->
+  <div id="pane-watch" class="pane">
+    <div class="dir-header">
+      <h2>Video stories</h2>
+      <p>Hear from people who live with Huntington's disease, the families who love them, and the clinicians who care for them. Videos play right here.</p>
+    </div>
+    <h3 class="v-h">Stories from the HD community</h3>
+    <p class="v-sub">Shared by the Huntington's Disease Association (UK).</p>
+    <div class="v-grid" id="v-stories"></div>
+    <h3 class="v-h">Learn from HD experts near Virginia</h3>
+    <p class="v-sub">Talks from MedStar Georgetown's HD Care, Education and Research Center (HD-CERC) Education Days in Washington, DC.</p>
+    <div class="v-grid" id="v-learn"></div>
+    <div class="v-share">
+      <h3>Share your story</h3>
+      <p>Would you like to share your family's story on video? HDVA would love to help. Your story helps the next family feel less alone.</p>
+      <a class="btn-plum" href="mailto:huntingtonsdiseaseva@gmail.com?subject=I%27d%20like%20to%20share%20my%20HD%20story" data-direct>Tell HDVA</a>
+    </div>
+    <p class="mini-note">Videos are hosted on YouTube and load only when you press play, using YouTube's privacy-enhanced mode.</p>
+  </div>
+
   <div id="pane-faces" class="pane">
 
     <!-- Hero banner -->
@@ -3269,7 +3307,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-7f4847ca.js"></script>
+<script defer src="assets/app-64c42f3e.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
