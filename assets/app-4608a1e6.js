@@ -2643,7 +2643,7 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
@@ -4135,6 +4135,25 @@ function erRemove(i) {
   erPost(x.u, '', '', '', 'remove', pass);
 }
 try { if (erIsAdmin()) setTimeout(erLoad, 400); } catch (e) {}
+function erPaste() {
+  var u = document.getElementById('er-url'), msg = document.getElementById('er-msg');
+  if (!navigator.clipboard || !navigator.clipboard.readText) { u.focus(); msg.textContent = 'Press and hold in the box, then tap Paste.'; return; }
+  navigator.clipboard.readText().then(function(x) { var m = String(x || '').match(/https?:\/\/\S+/); u.value = m ? m[0] : String(x || '').trim(); u.focus(); }).catch(function() { u.focus(); msg.textContent = 'Press and hold in the box, then tap Paste.'; });
+}
+function erOpenAdd(prefill) {
+  switchTab('picks', null);
+  var f = document.getElementById('er-form'); if (!f) return;
+  f.hidden = false; document.getElementById('er-admin-toggle').setAttribute('aria-expanded', 'true'); erAdminSync();
+  if (prefill) document.getElementById('er-url').value = prefill;
+  setTimeout(function() { document.getElementById('pk-erin').scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('er-url').focus(); }, 120);
+}
+(function() {
+  try {
+    var q = new URLSearchParams(location.search), shared = q.get('url') || ((q.get('text') || '').match(/https?:\/\/\S+/) || [])[0];
+    if (shared) { history.replaceState(null, '', location.pathname + '#picks'); setTimeout(function() { erOpenAdd(shared); }, 300); }
+    else if (/^#(add-erin|erin-add|addErin)$/i.test(location.hash)) setTimeout(function() { erOpenAdd(''); }, 300);
+  } catch (e) {}
+})();
 function erLock() { try { localStorage.removeItem(ER_PASS); } catch (e) {} location.reload(); }
 function erAddFromDir(i, btn) {
   var r = shownResources[i], pass = erLS(ER_PASS); if (!r || !pass) return;
@@ -4161,14 +4180,15 @@ function pkDecode(str) {
     var b = String(str).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
     var o = JSON.parse(decodeURIComponent(escape(atob(b))));
     if (!o || !o.p || !Array.isArray(o.i)) return null;
-    o.p = { n: String(o.p.n || '').slice(0, 40), r: String(o.p.r || '').slice(0, 40), a: String(o.p.a || '').slice(0, 240), c: /^#[0-9a-f]{6}$/i.test(o.p.c) ? o.p.c : PK_COLORS[0] };
+    o.p = { n: String(o.p.n || '').slice(0, 40), r: String(o.p.r || '').slice(0, 40), a: String(o.p.a || '').slice(0, 240), c: /^#[0-9a-f]{6}$/i.test(o.p.c) ? o.p.c : PK_COLORS[0], ph: pkPhotoOk(o.p.ph) };
     o.i = o.i.slice(0, 60).map(function(x) { return { n: String(x.n || '').slice(0, 80), u: pkSafeUrl(x.u), k: String(x.k || 'joy'), w: String(x.w || '').slice(0, 240) }; }).filter(function(x) { return x.n; });
     return o;
   } catch (e) { return null; }
 }
 function pkProfileHtml(p) {
   var ini = (p.n || '?').trim().charAt(0).toUpperCase() || '?';
-  return '<div class="pk-profile"><div class="pk-ava" style="--ava:' + escHtml(p.c) + '">' + escHtml(ini) + '</div><div><b>' + escHtml(p.n || 'Your name') + (p.n ? '’s picks' : '') + '</b><small>' + escHtml(p.r) + '</small>' + (p.a ? '<p>' + escHtml(p.a) + '</p>' : '') + '</div></div>';
+  var ph = pkPhotoOk(p.ph);
+  return '<div class="pk-profile"><div class="pk-ava" style="--ava:' + escHtml(p.c) + '">' + (ph ? '<img src="' + escHtml(ph) + '" alt="" loading="lazy">' : escHtml(ini)) + '</div><div><b>' + escHtml(p.n || 'Your name') + (p.n ? '’s picks' : '') + '</b><small>' + escHtml(p.r) + '</small>' + (p.a ? '<p>' + escHtml(p.a) + '</p>' : '') + '</div></div>';
 }
 function pkItemsHtml(items, editable, filter, erin) {
   var list = items.map(function(x, idx) { return { x: x, idx: idx }; }).filter(function(o) { return !filter || o.x.k === filter; });
@@ -4227,6 +4247,46 @@ function pkSaveProfile() {
   m.p.a = document.getElementById('pk-about').value.slice(0, 240);
   pkStore(); document.getElementById('pk-my-list').firstElementChild.outerHTML = pkProfileHtml(m.p);
 }
+function pkPhotoOk(u) { u = String(u || ''); return /^https:\/\/res\.cloudinary\.com\/dmt9o7o91\/image\/upload\/[\w\/.,:-]+$/.test(u) ? u : ''; }
+function pkPhotoSet(u) { var m = pkLoad(); m.p.ph = pkPhotoOk(u); pkStore(); renderPicks(); var rm = document.getElementById('pk-photo-rm'); if (rm) rm.hidden = !m.p.ph; }
+function cldUpload(file, tag) {
+  var fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY_PRESET); fd.append('tags', tag);
+  return fetch('https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/image/upload', { method: 'POST', body: fd }).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+function pkPhotoUrl(src) {
+  var msg = document.getElementById('pk-photo-msg'); msg.textContent = 'Adding your photo...';
+  return cldUpload(src, 'hdva_picks_profile').then(function(j) {
+    pkPhotoSet('https://res.cloudinary.com/' + CLOUDINARY_CLOUD + '/image/upload/w_200,h_200,c_fill,g_face,q_auto,f_auto/' + j.public_id);
+    msg.textContent = 'Photo added. You can change it any time.';
+  }).catch(function() { msg.textContent = 'That photo did not upload. Please try another.'; });
+}
+function pkPhotoFile(inp) { var f = inp.files && inp.files[0]; if (!f) return; shrinkPhoto(f).then(pkPhotoUrl); inp.value = ''; }
+// Facebook photo: turns on when FB_APP_ID is set (a Meta developer app for hdvaguide.org).
+var FB_APP_ID = '';
+function fbFace(url) {
+  facesQueue = [url];
+  var c = document.getElementById('faces-preview-container');
+  if (c) c.innerHTML = '<img src="' + escHtml(url) + '" alt="Your Facebook photo" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #c4b5fd">';
+  document.getElementById('faces-form').style.display = 'block';
+}
+function fbReady() {
+  if (window.FB) return Promise.resolve(window.FB);
+  return new Promise(function(res, rej) {
+    window.fbAsyncInit = function() { FB.init({ appId: FB_APP_ID, version: 'v19.0', xfbml: false, cookie: false }); res(FB); };
+    var s = document.createElement('script'); s.src = 'https://connect.facebook.net/en_US/sdk.js'; s.async = true; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+function fbPhoto(then) {
+  if (!FB_APP_ID) return;
+  fbReady().then(function(FB) {
+    FB.login(function(r) {
+      if (!r || !r.authResponse) return;
+      FB.api('/me/picture', { type: 'large', width: 400, height: 400, redirect: false }, function(p) { if (p && p.data && p.data.url) then(p.data.url); FB.logout && FB.logout(); });
+    }, { scope: 'public_profile' });
+  }).catch(function() {});
+}
+if (FB_APP_ID) document.querySelectorAll('.fb-btn').forEach(function(b) { b.hidden = false; });
+try { if (pkLoad().p.ph) document.getElementById('pk-photo-rm').hidden = false; } catch (e) {}
 function pkSetColor(c) { pkLoad().p.c = c; pkStore(); renderPicks(); }
 function pkAddItem() {
   var n = document.getElementById('pk-i-name'), u = document.getElementById('pk-i-url'), w = document.getElementById('pk-i-why'), k = document.getElementById('pk-i-cat');

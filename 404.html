@@ -803,7 +803,13 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .pk-sec>h3{font-family:'Fraunces',Georgia,serif;font-size:26px;margin:0 0 6px;color:#2A1B3D}
 .pk-sec>p.lede{margin:0 0 16px;color:#4A3D5C;font-size:16px}
 .pk-profile{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
-.pk-ava{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:700;color:#fff;background:var(--ava,#5B2D8E)}
+.pk-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pk-photo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.pk-file{position:relative;overflow:hidden;cursor:pointer}.pk-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pk-file:focus-within{outline:3px solid #5B2D8E;outline-offset:2px}
+.pk-photo-msg{font-size:13.5px;color:#6B5E7B;margin:4px 0 0;min-height:1em}
+.fb-btn{border-color:#1458C2!important;color:#1458C2!important}.fb-btn[hidden],#pk-photo-rm[hidden]{display:none!important}
+.pk-ava{overflow:hidden;flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:700;color:#fff;background:var(--ava,#5B2D8E)}
 .pk-profile b{font-size:19px;color:#2A1B3D;display:block}
 .pk-profile small{display:block;color:#6B5E7B;font-size:14px;margin-top:2px}
 .pk-profile p{margin:6px 0 0;color:#4A3D5C;font-size:15px;line-height:1.5}
@@ -831,6 +837,8 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .er-form label{display:grid;gap:4px;font-size:14px;font-weight:600;color:#2A1B3D}
 .er-form input,.er-form textarea,.er-form select{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #D9CCE8;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
 .er-form .er-link input{font-size:17px;padding:14px}
+.er-paste-row{display:flex;gap:8px}.er-paste-row input{flex:1;min-width:0}.er-paste-row .btn-line{flex:0 0 auto}
+.er-tip{font-size:13.5px;color:#6B5E7B;margin:0}
 .er-more summary{cursor:pointer;color:#5B2D8E;font-weight:600;font-size:14.5px;padding:4px 0}
 .er-more[open]{display:grid;gap:10px}
 .er-row{display:flex;gap:10px;flex-wrap:wrap}
@@ -1592,7 +1600,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div class="er-admin" id="er-admin">
         <button type="button" class="er-admin-toggle" id="er-admin-toggle" onclick="erAdminOpen()" aria-expanded="false">For Larkin: add to Erin's list</button>
         <form id="er-form" class="er-form" hidden onsubmit="erSubmit(event)">
-          <label class="er-link">Paste a link<input id="er-url" type="url" inputmode="url" placeholder="https://www.amazon.com/..." required autocomplete="off"></label>
+          <label class="er-link">Paste a link<span class="er-paste-row"><input id="er-url" type="url" inputmode="url" placeholder="https://www.amazon.com/..." required autocomplete="off"><button type="button" class="btn-line" onclick="erPaste()">Paste</button></span></label>
           <details class="er-more"><summary>Add a note (optional)</summary>
             <label>What is it?<input id="er-name" maxlength="80" placeholder="Leave blank and the site fills it in"></label>
             <label>How it helped Erin<textarea id="er-why" maxlength="300" placeholder="He can eat on his own again"></textarea></label>
@@ -1601,6 +1609,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           <label class="er-pass" id="er-pass-wrap">Passcode<input id="er-pass" type="password" autocomplete="off"></label>
           <div class="er-row"><button class="btn-plum" type="submit">Add to Erin's list</button><button type="button" class="btn-line" onclick="erLock()" id="er-lock" hidden>Lock this device</button></div>
           <p class="er-msg" id="er-msg" role="status"></p>
+          <p class="er-tip">Fastest way: save <b>hdvaguide.org/#add-erin</b> to your phone's home screen. It opens straight to this box. On Android with the HD Guide app installed, you can also tap Share on any product and choose HD Guide.</p>
         </form>
       </div>
     </section>
@@ -1614,6 +1623,9 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           <label>Your name, or a nickname<input id="pk-name" maxlength="40" oninput="pkSaveProfile()"></label>
           <label>Who you are<select id="pk-role" onchange="pkSaveProfile()"><option>Living with HD</option><option>Caregiver</option><option>Family member</option><option>Clinician</option><option>Friend</option></select></label>
           <label>What your days are like (optional)<textarea id="pk-about" maxlength="240" oninput="pkSaveProfile()" placeholder="For example: mid-stage HD, chorea at meals, lots of falls at home"></textarea></label>
+          <div class="pk-photo"><span style="font-size:14px;font-weight:600;color:#2A1B3D">Your photo (optional)</span>
+            <div class="pk-photo-row"><label class="btn-line pk-file">Choose a photo<input type="file" accept="image/*" onchange="pkPhotoFile(this)"></label><button type="button" class="btn-line fb-btn" onclick="fbPhoto(pkPhotoUrl)" hidden>Use my Facebook photo</button><button type="button" class="lnk" id="pk-photo-rm" onclick="pkPhotoSet('')" hidden>Remove photo</button></div>
+            <p class="pk-photo-msg" id="pk-photo-msg" role="status"></p></div>
           <div><span style="font-size:14px;font-weight:600;color:#2A1B3D">Your color</span><div class="pk-swatches" id="pk-swatches"></div></div>
           <h4 style="margin-top:10px">Add something that works</h4>
           <label>What is it?<input id="pk-i-name" maxlength="80" placeholder="Weighted spoon set"></label>
@@ -3404,6 +3416,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           style="background:#5b2d8e;color:white;border:none;border-radius:8px;padding:10px 20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">
           Choose Photo
         </button>
+        <button type="button" class="btn-line fb-btn" onclick="fbPhoto(fbFace)" hidden>Use my Facebook photo</button>
       </div>
 
       <!-- Name / caption form -->
@@ -3899,7 +3912,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-eabf8446.js"></script>
+<script defer src="assets/app-4608a1e6.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
