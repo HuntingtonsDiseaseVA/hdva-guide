@@ -904,6 +904,32 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .tr-card .res{font-size:13.5px;color:#14532D;background:#ECFDF3;border-radius:8px;padding:6px 8px}
 .tr-card .more{font-size:13.5px;font-weight:700;color:#5B2D8E;margin-top:auto}
 .tr-asof{font-size:13px;color:#DCD0EC;margin:10px 0 0}
+
+/* Directory as a shop */
+#res-list.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.shop-card{background:#fff;border:1px solid #E4DAF2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.shop-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,27,61,.09)}
+.shop-img{height:110px;display:grid;place-items:center;position:relative;cursor:pointer;border:0;width:100%;font:inherit;padding:0}
+.shop-img span{font-family:'Fraunces',Georgia,serif;font-size:40px;font-weight:700;color:rgba(255,255,255,.95);text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.shop-img em{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.92);color:#2A1B3D;padding:3px 9px;border-radius:999px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.shop-name{font-weight:700;font-size:16px;line-height:1.3;color:#2A1B3D;background:none;border:0;padding:0;text-align:left;font-family:inherit;cursor:pointer}
+.shop-name:hover{color:#5B2D8E;text-decoration:underline}
+.shop-loc{font-size:13px;color:#0F766E;font-weight:600}
+.shop-desc{font-size:14px;color:#4A3D5C;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.shop-tags{display:flex;flex-wrap:wrap;gap:5px}
+.shop-tags span{font-size:11.5px;background:#F6F1FB;color:#5B2D8E;border-radius:999px;padding:2px 8px}
+.shop-acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.shop-add{flex:1;min-height:42px;border-radius:999px;border:0;background:#FFD45C;color:#2A1B3D;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.shop-add:hover{background:#F7C531}
+.shop-add.on{background:#E6F4F1;color:#0F766E}
+.shop-more{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #D9CFE6;background:#fff;color:#2A1B3D;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.cart-pill{position:fixed;right:18px;bottom:22px;z-index:120;display:none;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:999px;background:#2A1B3D;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cart-pill b{background:#FFD45C;color:#2A1B3D;border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-size:14px}
+body.on-resources .cart-pill.has,body.on-picks .cart-pill.has{display:inline-flex}
+body.on-picks .cart-pill{display:none !important}
+@media(max-width:1000px){.cart-pill{bottom:84px;right:12px}}
+.pk-curate{background:#FFF7E8;border:1px solid #F4D9A6;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14.5px;color:#4A3D5C;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1171,7 +1197,8 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 
     <section class="pk-sec" id="pk-make">
       <h3>Make your own list</h3>
-      <p class="lede">Your list saves on this device. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
+      <p class="lede">Your list saves on this device. Add products here, or tap "Add to list" on anything in the <a href="#resources">Resource Directory</a>. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
+      <div class="pk-curate"><b>Building Erin's picks?</b> Set the name to Erin, add his favorites here and from the Resource Directory, then tap "Send to HDVA to feature". The link in that email publishes his list.</div>
       <div class="pk-builder">
         <div class="pk-form">
           <h4>Your profile</h4>
@@ -1679,7 +1706,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
   <div id="pane-resources" class="pane">
     <div class="dir-header">
       <h2>Virginia HD Resource Directory</h2>
-      <p><span id="res-total"></span> resources listed alphabetically. Veterans resources are in the Veterans tab.</p>
+      <p><span id="res-total"></span> resources. Tap any one to read the details here, and add the ones that help you to your list. Veterans resources are in the Veterans tab.</p>
     </div>
     <div class="filter-bar">
       <input type="text" id="search" placeholder=" Search resources…" oninput="renderResources()"/>
@@ -1687,7 +1714,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
       <select id="locFilter" onchange="renderResources()"><option value="">All Locations</option></select>
       <span class="filter-count" id="res-count"></span>
     </div>
-    <div class="res-list" id="res-list"></div>
+    <div class="res-list shop" id="res-list"></div>
     <div class="dir-footer">Last reviewed December 2026. Contact HDVA to suggest additions or corrections.</div>
   </div>
 
@@ -3693,6 +3720,7 @@ function switchTab(id, btn) {
   if (id === 'faces') { renderMural(); }
   if (id === 'photos') { renderAlbums(); }
   if (id === 'picks') { renderPicks(); }
+  document.body.classList.toggle('on-resources', id === 'resources'); document.body.classList.toggle('on-picks', id === 'picks'); try { updateCart(); } catch (e) {}
   if (id === 'veterans') {
     document.querySelectorAll('.vet-nav-section').forEach(function(s){ s.style.display='none'; });
     var vd = document.getElementById('vet-section-directory');
@@ -3727,34 +3755,58 @@ function renderResources() {
     return true;
   }).slice().sort((a,b) => (a["Resource"]||"").localeCompare(b["Resource"]||""));
   document.getElementById('res-count').textContent = filtered.length + ' of ' + nonVetResources.length;
+  shownResources = [];
   document.getElementById('res-list').innerHTML = filtered.map(r => resCard(r)).join('');
+  updateCart();
 }
 
+var shownResources = [];
+function resInitials(n) { var w = String(n || '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(function(x) { return x && !/^(the|of|and|for|a|an|in|at)$/i.test(x); }); return ((w[0] || '?').charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase(); }
+function resUrl(r) { var link = (r["Link to Resource"] || "").trim(); return link && !/^https?:/i.test(link) ? "https://" + link : link; }
+function resInList(r) { var m = pkLoad(), n = r["Resource"]; return m.i.some(function(x) { return x.n === n; }); }
 function resCard(r) {
-  const cat = (r["Category"]||"").trim();
-  const cc = ccol(cat);
-  const link = (r["Link to Resource"]||"").trim();
-  const url = link && !link.startsWith("http") ? "https://"+link : link;
-  const tags = (r["Tags"]||"").split(",").map(t=>t.trim()).filter(Boolean);
-  const isContractor = tags.includes("Home Modification Specialist");
-  const stripeColor = isContractor ? "#8B4513" : (cat ? cc.bg : 'transparent');
-  return `<div class="res-card">
-    <div class="res-stripe" style="background:${stripeColor}"></div>
-    <div class="res-body">
-      <div class="res-top">
-        <div>
-          <span class="res-name">${r["Resource"]}</span>
-          ${cat?`<span class="res-badge" style="background:${cc.light};color:${cc.bg}">${cat}</span>`:''}
-          ${r["Date Added"]?`<span class="res-date">Added ${r["Date Added"]}</span>`:''}
-        </div>
-        ${r["Location"]?`<span class="res-loc"> ${r["Location"]}</span>`:''}
-      </div>
-      ${r["Description"]?`<p class="res-desc">${r["Description"]}</p>`:''}
-      ${r["Notes"]?`<p class="res-note"> ${r["Notes"]}</p>`:''}
-      ${tags.length?`<div class="res-tags">${tags.map(t=>`<span class="res-tag">${t}</span>`).join('')}</div>`:''}
-      ${url?`<div class="res-link"><a href="${url}" target="_blank" rel="noreferrer"> ${url.replace(/^https?:\/\//, '').split('/')[0]}</a></div>`:''}
-    </div>
-  </div>`;
+  var i = shownResources.length; shownResources.push(r);
+  var cat = (r["Category"] || "").trim(), cc = ccol(cat), url = resUrl(r);
+  var tags = (r["Tags"] || "").split(",").map(function(t) { return t.trim(); }).filter(Boolean).slice(0, 3);
+  var on = resInList(r);
+  return '<div class="shop-card"><button type="button" class="shop-img" style="background:linear-gradient(135deg,' + cc.bg + ',' + cc.bg + 'bb)" onclick="openResource(' + i + ')" aria-label="Details for ' + escHtml(r["Resource"]) + '">' + (cat ? '<em>' + escHtml(cat) + '</em>' : '') + '<span>' + escHtml(resInitials(r["Resource"])) + '</span></button>' +
+    '<div class="shop-body"><button type="button" class="shop-name" onclick="openResource(' + i + ')">' + escHtml(r["Resource"]) + '</button>' +
+    (r["Location"] ? '<span class="shop-loc">' + escHtml(r["Location"]) + '</span>' : '') +
+    (r["Description"] ? '<p class="shop-desc">' + escHtml(r["Description"]) + '</p>' : '') +
+    (tags.length ? '<div class="shop-tags">' + tags.map(function(t) { return '<span>' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+    '<div class="shop-acts"><button type="button" class="shop-add' + (on ? ' on' : '') + '" onclick="resToggle(' + i + ',this)">' + (on ? '&#10003; On my list' : '&#9825; Add to list') + '</button><button type="button" class="shop-more" onclick="openResource(' + i + ')">Details</button></div></div></div>';
+}
+function resPickFrom(r) {
+  var d = String(r["Description"] || ''), first = d.split(/(?<=\.)\s/)[0] || d;
+  return { n: String(r["Resource"]).slice(0, 80), u: pkSafeUrl(resUrl(r)), k: 'help', w: first.slice(0, 240) };
+}
+function resToggle(i, btn) {
+  var r = shownResources[i]; if (!r) return;
+  var m = pkLoad(), n = r["Resource"], at = -1;
+  m.i.forEach(function(x, j) { if (x.n === n) at = j; });
+  if (at >= 0) { m.i.splice(at, 1); } else { m.i.push(resPickFrom(r)); if (btn) sparkle(btn); }
+  pkStore(); updateCart();
+  if (btn) { var on = at < 0; btn.classList.toggle('on', on); btn.innerHTML = on ? '&#10003; On my list' : '&#9825; Add to list'; }
+  var rb = document.getElementById('rd-add'); if (rb) { rb.textContent = at < 0 ? 'On my list' : 'Add to my list'; }
+}
+function updateCart() {
+  var n = pkLoad().i.length, pill = document.getElementById('cart-pill'), c = document.getElementById('cart-n');
+  if (c) c.textContent = n; if (pill) pill.classList.toggle('has', n > 0);
+}
+function openResource(i) {
+  var r = shownResources[i]; if (!r) return;
+  var cat = (r["Category"] || "").trim(), cc = ccol(cat), url = resUrl(r), host = url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
+  var tags = (r["Tags"] || "").split(",").map(function(t) { return t.trim(); }).filter(Boolean);
+  var notes = String(r["Notes"] || '').split('|').map(function(x) { return x.trim(); }).filter(Boolean);
+  var on = resInList(r);
+  openReader(cat || 'Resource', cc.bg,
+    '<div class="shop-img" style="height:150px;border-radius:16px;margin:0 0 14px;background:linear-gradient(135deg,' + cc.bg + ',' + cc.bg + 'bb)"><span>' + escHtml(resInitials(r["Resource"])) + '</span></div>' +
+    '<h2 id="rd-title">' + escHtml(r["Resource"]) + '</h2><p class="rd-meta">' + escHtml([r["Location"], cat].filter(Boolean).join(' · ')) + '</p>' +
+    (r["Description"] ? '<div class="rd-body"><p>' + escHtml(r["Description"]) + '</p></div>' : '') +
+    (notes.length ? '<h3>Good to know</h3><ul class="rd-sites">' + notes.map(function(x) { return '<li>' + escHtml(x) + '</li>'; }).join('') + '</ul>' : '') +
+    (tags.length ? '<div class="shop-tags" style="margin:14px 0">' + tags.map(function(t) { return '<span>' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+    '<div class="rd-cta"><button type="button" class="btn-plum" id="rd-add" onclick="resToggle(' + i + ');renderResources()">' + (on ? 'On my list' : 'Add to my list') + '</button>' + (url ? '<a class="btn-line" href="' + escHtml(url) + '" target="_blank" rel="noopener">Visit ' + escHtml(host) + '</a>' : '') + '</div>' +
+    '<div class="rd-credit">Listed in HDVA’s Virginia HD Resource Directory. Details can change, so call ahead. Something out of date? Email huntingtonsdiseaseva@gmail.com.</div>');
 }
 
 // ── VETERANS ──────────────────────────────────────────────────────────────
@@ -6091,7 +6143,8 @@ var PK_CATS = [
   ['mind', 'Communication & memory', '#FEF6DA', '#92400E'],
   ['dress', 'Clothing & dressing', '#FCE7F3', '#9D174D'],
   ['care', 'For caregivers', '#ECFDF3', '#166534'],
-  ['joy', 'Joy & fun', '#FFF1D6', '#B45309']
+  ['joy', 'Joy & fun', '#FFF1D6', '#B45309'],
+  ['help', 'Services & support', '#E8EEF8', '#1D4E89']
 ];
 var PK_COLORS = ['#5B2D8E', '#0F766E', '#C2410C', '#1D4E89', '#9D174D', '#B45309'];
 // Erin's picks. Larkin builds the list with "Make your own list", then sends the share link to publish it here.
@@ -6378,6 +6431,8 @@ setTimeout(function() { try { renderMural(); } catch (e) {} }, 300);
     <div id="rd-content"></div>
   </article>
 </div>
+
+<a class="cart-pill" id="cart-pill" href="#picks" aria-label="My list">&#9825; My list <b id="cart-n">0</b></a>
 
 <!-- CROP PREVIEW MODAL -->
 <div id="crop-modal">
