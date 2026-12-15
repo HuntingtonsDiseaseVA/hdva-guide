@@ -544,10 +544,10 @@ const centers = [
   },
   {
     id: "hamptonroads",
-    name: "Hampton Roads HD Providers",
-    shortName: "Hampton Roads",
+    name: "Hampton Roads & Williamsburg HD Providers",
+    shortName: "Hampton Roads & Williamsburg",
     isGroup: true,
-    tag: "Virginia Beach & Chesapeake",
+    tag: "Virginia Beach, Chesapeake, Williamsburg & the Peninsula",
     color: "#2a5c8a", accent: "#e6f0f8",
     badges: ["2 HD Providers", "Virginia Beach", "Chesapeake"],
     providers: [
@@ -694,7 +694,7 @@ function dirResources() {
     add(c);
   });
   var provCat = function(t) { t = String(t || ''); return /mental|counsel|psych/i.test(t) ? 'Mental Health Support' : /home health|home care|aide/i.test(t) ? 'In Home Assistance & Care' : 'Symptom Management'; };
-  var provLoc = { centralva: 'Central Virginia', northernva: 'Northern Virginia', hamptonroads: 'Hampton Roads', swva: 'Roanoke' };
+  var provLoc = { centralva: 'Central Virginia', northernva: 'Northern Virginia', hamptonroads: 'Hampton Roads & Williamsburg', swva: 'Roanoke' };
   var prov = function(p, loc) {
     add({ Resource: p.name, Category: provCat(p.type + ' ' + p.name), Location: loc,
       Tags: [p.type].concat((p.badges || []).map(function(b) { return String(b).trim(); })).filter(Boolean).join(', '),
@@ -887,6 +887,7 @@ function renderPills() {
     </button>`).join('');
 }
 
+function goRegion(id) { selectClinic(id); var s = document.getElementById('region-sec'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function selectClinic(id) { activeClinic=id; renderPills(); renderClinicCard(); renderSupportingProviders(id); }
 
 var COE_NAME_MAP = [[/VCU Parkinson/i, 'vcu'], [/UVA Parkinson/i, 'uva'], [/Carilion/i, 'carilion'], [/Duke/i, 'duke'], [/Vanderbilt/i, 'vanderbilt'], [/Georgetown/i, 'georgetown'], [/Johns Hopkins/i, 'hopkins']];
@@ -2642,18 +2643,18 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'caregivers':'#caregivers'
 };
 
 function switchTabByHash(hash) {
   var gEl = /^#g-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
-  if (gEl && gEl.closest('#pane-guides')) { switchTab('guides', null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
+  var gPane = gEl && gEl.closest('.pane'); if (gPane) { switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
   if (!tabId || !document.getElementById('pane-' + tabId)) return false;
   switchTab(tabId, null);
@@ -2686,6 +2687,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['caregivers', 'Caregiver support', 'Respite, training, getting paid, and HD caregiver groups', 'caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
   ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
   ['news', 'HD News', 'Research and community news', 'news research latest updates'],
@@ -2953,7 +2955,7 @@ var YOU = {
     ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
     ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
   caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
-    ['dir:Caregiver Support', 'Caregiver support near you', 'Respite, support groups and day programs'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
+    ['#caregivers', 'Caregiver support', 'Respite, training, getting paid, HD caregiver groups'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
     ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
   atrisk: ['&#129516;', 'At risk or curious', 'Take your time. Information first, decisions later.', [
     ['dir:Genetic Counseling & Family Planning', 'Thinking about testing', 'Genetic counselors and what to expect'], ['#planning', 'Insurance before testing', 'Protect life and long-term care coverage first'],
@@ -3019,9 +3021,9 @@ if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) i
 // ── EXPERT REVIEW BADGES ──────────────────────────────────────────────────
 // When an expert reviews a page, add them here, for example:
 // ssdi: { by: 'Jane Smith, Esq.', role: 'disability attorney', date: 'January 2027' }
-var REVIEWS = { ssdi: null, medicare: null, veterans: null, planning: null, ltc: null, start: null, guides: null, clinics: null, trials: null };
+var REVIEWS = { ssdi: null, medicare: null, veterans: null, planning: null, ltc: null, start: null, guides: null, caregivers: null, clinics: null, trials: null };
 var REVIEW_UPDATED = 'December 2026';
-var REVIEW_NEED = { ssdi: 'disability attorney or benefits expert', medicare: 'Medicare or Medicaid counselor', veterans: 'VA-accredited representative', planning: 'elder law attorney', ltc: 'HD social worker', start: 'HD clinician', guides: 'HD clinician or social worker', clinics: 'HD clinician', trials: 'HD researcher' };
+var REVIEW_NEED = { ssdi: 'disability attorney or benefits expert', medicare: 'Medicare or Medicaid counselor', veterans: 'VA-accredited representative', planning: 'elder law attorney', ltc: 'HD social worker', start: 'HD clinician', guides: 'HD clinician or social worker', caregivers: 'HD social worker', clinics: 'HD clinician', trials: 'HD researcher' };
 Object.keys(REVIEWS).forEach(function(pid) {
   var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.rv')) return;
   var r = REVIEWS[pid], ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
@@ -3366,7 +3368,7 @@ function renderVideos() {
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
   news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
-  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');

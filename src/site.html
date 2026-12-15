@@ -214,6 +214,11 @@ button.tab-btn.active[onclick*="events"]{background:linear-gradient(135deg,#0369
 .res-link{margin-top:8px}
 .res-link a{font-size:13px;color:#1e3a6e;word-break:break-all;text-decoration:none}
 .res-link a:hover{text-decoration:underline}
+.near{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#F5F0FB;border:1px solid #E3D7F2;border-radius:18px;padding:12px 14px;margin:14px 0 18px}
+.near>b{font-size:15px;color:#2A1B3D;margin-right:4px}
+.near button,.near a{font:inherit;font-size:15px;font-weight:600;background:#fff;color:#5B2D8E;border:1px solid #D9C8EE;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.near button:hover,.near a:hover{background:#5B2D8E;color:#fff}
+.hc-near{margin:12px 0 0;font-size:16px;color:#4A3D5C}.hc-near a{color:#5B2D8E;font-weight:700}
 .clinic-pills{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 0}
 .ccard{border-radius:6px;margin-top:16px;overflow:hidden;border:2px solid}
 .ccard-hdr{padding:20px 24px;color:white}
@@ -1125,6 +1130,11 @@ body.on-picks .cart-pill{display:none !important}
 .gd-short>b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#FFD45C;margin-bottom:6px}
 .gd-short ul{margin:0 0 0 20px}.gd-short li{color:#fff;margin:0 0 6px}.gd-short b{color:#fff}
 .gd-src{font-size:13.5px;color:#6B5E7B;border-top:1px solid #EEE8F4;padding-top:10px;margin-top:16px!important}
+.cg-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.cg-group{display:flex;flex-direction:column;gap:4px;border:1px solid #E7DFF0;border-left:5px solid #1877F2;border-radius:16px;padding:14px 16px;text-decoration:none;color:#2A1B3D!important;background:#FBF9FD}
+.cg-group b{font-size:16px;line-height:1.3}.cg-group span{font-size:14px;color:#6B5E7B;font-weight:400;line-height:1.45}
+.cg-group:hover{box-shadow:0 10px 22px -16px rgba(42,27,61,.5)}
+@media(max-width:820px){.cg-groups{grid-template-columns:1fr}}
 @media(max-width:980px){.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gd-cards{grid-template-columns:1fr}.guide{padding:18px 16px}}
 
@@ -1284,7 +1294,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </a>
     <nav class="main-nav" aria-label="Main">
 <div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
-<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
+<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiver Support</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
 <div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
@@ -1324,7 +1334,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiver Support</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -1368,6 +1378,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div class="hc-top"><h2 class="h-sec" id="hc-h">HD Centers of Excellence</h2><a href="#clinics" class="hc-all">See every center and care team</a></div>
       <p class="hc-sub">Specialty teams for HD: neurology, psychiatry, genetic counseling, therapy and social work in one place. Tap a center to meet the team.</p>
       <div class="hc-grid" id="home-centers"></div>
+      <p class="hc-near">Not near a center? <a href="#clinics" onclick="setTimeout(function(){goRegion('hamptonroads')},80)">Hampton Roads &amp; Williamsburg</a>, <a href="#clinics" onclick="setTimeout(function(){goRegion('northernva')},80)">Northern Virginia</a> and other areas have local doctors who treat HD.</p>
     </section>
 
     <h2 class="h-sec">Free and low-cost help worth knowing</h2>
@@ -3090,6 +3101,113 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </article>
   </div>
 
+  <div id="pane-caregivers" class="pane">
+    <div class="dir-header">
+      <h2>Caregiver support</h2>
+      <p>Caring for someone with HD is a long road, and you need support too. Here is where to get a break, learn the skills, get paid for the care you give, and talk with people who understand.</p>
+    </div>
+    <nav class="gd-cards" aria-label="Caregiver support topics">
+      <a href="#g-respite"><b>Respite: get a break</b><span>Vouchers, waiver hours, VA respite and day programs</span></a>
+      <a href="#g-training"><b>Training and skills</b><span>HD-specific help and free caregiver classes</span></a>
+      <a href="#g-paid"><b>Getting paid to care</b><span>Medicaid, VA stipends, tax credits and leave</span></a>
+      <a href="#g-groups"><b>HD caregiver groups</b><span>Private Facebook groups for HD caregivers only</span></a>
+    </nav>
+
+    <article class="guide" id="g-respite">
+      <h3>Respite: get a break</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Respite means someone else gives care for a few hours or days so you can rest.</li>
+        <li>Virginia's Lifespan Respite Voucher pays back part of what you spend on respite. Funds are limited, so apply early.</li>
+        <li>Medicaid waiver members and enrolled veterans can get respite hours through their programs.</li>
+        <li>Adult day centers give daytime care and activities on a regular schedule.</li>
+      </ul></div>
+      <h4>Virginia Lifespan Respite Voucher Program</h4>
+      <p>Run by Virginia's Department for Aging and Rehabilitative Services (DARS). It reimburses families for respite care, up to a yearly limit per household (recent rounds paid up to $595). You choose the provider, including a friend or relative who does not live with you. The caregiver must live with the person at least part of the time. Funds open in rounds and can run out, so check the page for the current round. <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank" rel="noopener">Apply or check the current round</a> or email vlrvp@dars.virginia.gov.</p>
+      <h4>Medicaid waiver respite</h4>
+      <p>If the person with HD has the Virginia Medicaid CCC Plus waiver, the plan can include respite hours each year (up to 480 hours per state fiscal year). Ask the care coordinator to add it. See <a href="#medicare">Medicare &amp; Medicaid</a> to apply for the waiver.</p>
+      <h4>VA respite for veterans</h4>
+      <p>Veterans enrolled in VA health care can get respite care at home, in an adult day program or a short stay in a VA facility. Call the VA Caregiver Support Line at 1-855-260-3274 or visit <a href="https://www.caregiver.va.gov/" target="_blank" rel="noopener">caregiver.va.gov</a>. See <a href="#veterans">Veterans</a>.</p>
+      <h4>Adult day centers and finding respite</h4>
+      <ul>
+        <li><a href="https://archrespite.org/respitelocator/" target="_blank" rel="noopener">ARCH National Respite Locator</a>: search respite providers by ZIP code.</li>
+        <li><a href="https://soar365.org/find-support/adult-day-support/" target="_blank" rel="noopener">SOAR365 adult day support</a> (Richmond area).</li>
+        <li>Your local Area Agency on Aging can point you to respite and day programs near you. <a href="https://www.dars.virginia.gov/" target="_blank" rel="noopener">Find yours through DARS</a>.</li>
+        <li>Browse <a href="#resources" onclick="homeFilter(event,'','Caregiver Support')">caregiver support in the directory</a>.</li>
+      </ul>
+      <p class="gd-src">Sources: Virginia DARS; Virginia DMAS; U.S. Department of Veterans Affairs.</p>
+    </article>
+
+    <article class="guide" id="g-training">
+      <h3>Training and skills</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>Your HD clinic is the best place to start. Ask the social worker and therapists to teach you.</li>
+        <li>PT and OT can show you safe transfers and fall prevention. Speech therapy can teach safer eating and swallowing.</li>
+        <li>Free online classes teach stress management and problem solving for caregivers.</li>
+      </ul></div>
+      <h4>HD-specific help</h4>
+      <ul>
+        <li><b>Your HD clinic team.</b> Ask for a caregiver visit or a home safety review. Each <a href="#clinics">HD center profile</a> lists its social workers and therapists.</li>
+        <li><b><a href="https://hdsa.org/find-help/community-social-support/social-workers/" target="_blank" rel="noopener">HDSA social workers</a></b> help families plan care, find services and handle hard changes.</li>
+        <li><b><a href="https://hdsa.org/find-help/community-social-support/" target="_blank" rel="noopener">HDSA support groups</a></b>, in person and online, including groups for caregivers.</li>
+        <li><b><a href="https://www.caregiver.org/resource/huntingtons-disease-caregivers-youre-not-alone-article/" target="_blank" rel="noopener">Family Caregiver Alliance: HD caregivers</a></b>, a plain-language guide to what to expect.</li>
+        <li>Our own <a href="#guides">guides for the hard parts</a>: swallowing, behavior crisis plans, driving, guardianship and hospice.</li>
+      </ul>
+      <h4>Free caregiver classes</h4>
+      <ul>
+        <li><b><a href="https://va.buildingbettercaregivers.org/" target="_blank" rel="noopener">Building Better Caregivers</a></b>: a free 6-week online workshop for caregivers of veterans.</li>
+        <li><b><a href="https://www.caregiver.va.gov/REACH_VA_Program.asp" target="_blank" rel="noopener">REACH VA</a></b>: one-on-one coaching for caregivers of veterans.</li>
+        <li><b><a href="https://teepasnow.com/" target="_blank" rel="noopener">Teepa Snow, Positive Approach to Care</a></b>: practical techniques for thinking and behavior changes. Written for dementia, and many HD families find it useful.</li>
+      </ul>
+      <h4>Support for you</h4>
+      <ul>
+        <li><b><a href="https://wellspouse.org/" target="_blank" rel="noopener">Well Spouse Association</a></b>: peer support for spouses and partners who are caregivers.</li>
+        <li><b><a href="https://hiddenheroes.org/" target="_blank" rel="noopener">Elizabeth Dole Foundation Hidden Heroes</a></b>: community for military and veteran caregivers.</li>
+        <li>Hard day? Call or text <a href="tel:988">988</a> any time.</li>
+      </ul>
+      <p class="gd-src">Sources: Huntington's Disease Society of America (HDSA); Family Caregiver Alliance; U.S. Department of Veterans Affairs.</p>
+    </article>
+
+    <article class="guide" id="g-paid">
+      <h3>Getting paid to care</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>With the Virginia Medicaid CCC Plus waiver, the person with HD can hire a family member as their paid attendant.</li>
+        <li>Spouses and parents of minor children can be paid too in some cases, with extra rules.</li>
+        <li>Caregivers of some veterans can get a monthly VA stipend.</li>
+        <li>FMLA protects your job while you take unpaid leave to give care.</li>
+      </ul></div>
+      <h4>Virginia Medicaid: consumer-directed care</h4>
+      <p>Under the CCC Plus waiver, the person with HD (or someone acting for them) can choose consumer-directed personal care and hire their own attendant, including an adult child, sibling or other relative. See <a href="#medicare">Medicare &amp; Medicaid</a> to apply for the waiver.</p>
+      <h4>Spouses and parents (legally responsible individuals)</h4>
+      <p>Virginia can pay a spouse, or a parent of a minor child, for "extraordinary care" beyond what a family member would normally give. Rules include: help with daily activities like bathing, dressing and eating; up to 40 hours a week; and no respite hours while the family member is the paid caregiver. Ask the care coordinator about form DMAS 95B, or email CDLRI@dmas.virginia.gov. <a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/legally-responsible-individuals/" target="_blank" rel="noopener">Read the DMAS rules</a>.</p>
+      <h4>Veterans</h4>
+      <ul>
+        <li><b><a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" rel="noopener">VA Program of Comprehensive Assistance for Family Caregivers</a></b>: a monthly stipend, training and health coverage for caregivers of eligible veterans (generally a 70 percent or higher service-connected rating).</li>
+        <li><b><a href="https://www.va.gov/pension/aid-attendance-housebound/" target="_blank" rel="noopener">Aid and Attendance</a></b>: extra VA pension money when a veteran or surviving spouse needs help with daily activities. It can help pay for in-home care.</li>
+        <li><b>Veteran Directed Care</b>: in some areas, veterans get a budget to hire their own caregivers, including family. Ask your VA social worker.</li>
+      </ul>
+      <h4>Taxes and work</h4>
+      <ul>
+        <li><b>Child and Dependent Care Credit:</b> if you pay for care for a spouse or dependent who cannot care for themselves so that you can work, part of the cost may come back as a federal tax credit. Ask a tax preparer.</li>
+        <li><b>FMLA:</b> up to 12 weeks a year of unpaid, job-protected leave to care for a spouse, child or parent. See <a href="#g-work">Work, rights and leave</a>.</li>
+      </ul>
+      <p class="gd-src">Sources: Virginia DMAS; U.S. Department of Veterans Affairs; IRS; U.S. Department of Labor. Rules change; confirm with each program.</p>
+    </article>
+
+    <article class="guide" id="g-groups">
+      <h3>HD caregiver groups</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>These are private Facebook groups for people caring for someone with HD. Posts are only seen by members.</li>
+        <li>Answer the membership questions when you ask to join, or the admins may not approve you.</li>
+      </ul></div>
+      <div class="cg-groups">
+        <a class="cg-group" href="https://www.facebook.com/groups/1595650367334038/" target="_blank" rel="noopener"><b>Huntington's Disease Caregiver Support</b><span>Private group, about 1,200 members. Caregivers of people with HD.</span></a>
+        <a class="cg-group" href="https://www.facebook.com/groups/815783005129791/" target="_blank" rel="noopener"><b>HD/JHD Caregivers</b><span>Private group for caregivers of people with adult or juvenile HD.</span></a>
+        <a class="cg-group" href="https://www.facebook.com/groups/hdcarerssupportgroup/" target="_blank" rel="noopener"><b>Huntington's Disease Carers Support Group</b><span>Private group for HD carers and family caregivers.</span></a>
+      </div>
+      <p>For the whole family, not only caregivers: the <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group</a>. Want to talk one-on-one with another caregiver? <a href="#home" onclick="event.preventDefault();openMentor()">Ask for a peer mentor</a>.</p>
+    </article>
+  </div>
+
   <div id="pane-watch" class="pane">
     <div class="dir-header">
       <h2>Video stories</h2>
@@ -3591,12 +3709,20 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   <!-- HD CLINICS & DOCTORS -->
   <div id="pane-clinics" class="pane">
     <div class="dir-header">
-      <h2>HD Centers of Excellence</h2>
-      <p>Specialty centers where a whole team cares for HD: neurology, psychiatry, genetic counseling, therapy and social work in one place. Pick a center to see its care team and how to reach each person.</p>
+      <h2>HD Clinics &amp; Doctors</h2>
+      <p>Centers of Excellence have a whole HD team in one place. Closer to home, these local doctors also treat HD. Pick what fits you.</p>
     </div>
+    <nav class="near" aria-label="Find HD care near you"><b>Doctors near you</b>
+      <button type="button" onclick="goRegion('centralva')">Richmond &amp; Charlottesville</button>
+      <button type="button" onclick="goRegion('hamptonroads')">Hampton Roads &amp; Williamsburg</button>
+      <button type="button" onclick="goRegion('northernva')">Northern Virginia</button>
+      <button type="button" onclick="goRegion('swva')">Roanoke &amp; Southwest</button>
+      <a href="#coe-tabs" onclick="event.preventDefault();document.getElementById('coe-tabs').scrollIntoView({behavior:'smooth',block:'start'})">Centers of Excellence &#8595;</a>
+    </nav>
     <div class="coe-tabs" id="coe-tabs" role="tablist" aria-label="Choose a center"></div>
     <div id="coe-profile" class="coe-profile" role="tabpanel" aria-live="polite"></div>
-    <h2 class="h-sec" style="margin-top:36px">More HD providers by region</h2>
+    <h2 class="h-sec" id="region-sec" style="margin-top:36px;scroll-margin-top:90px">Local doctors who treat HD</h2>
+    <p class="sp-lead">Not a Center of Excellence, but these neurologists and clinics see HD patients closer to home. Many families use one for regular visits and a Center of Excellence once or twice a year.</p>
     <div class="clinic-pills" id="clinic-pills"></div>
     <div id="clinic-card"></div>
     <div class="nat-section">
@@ -4179,10 +4305,10 @@ const centers = [
   },
   {
     id: "hamptonroads",
-    name: "Hampton Roads HD Providers",
-    shortName: "Hampton Roads",
+    name: "Hampton Roads & Williamsburg HD Providers",
+    shortName: "Hampton Roads & Williamsburg",
     isGroup: true,
-    tag: "Virginia Beach & Chesapeake",
+    tag: "Virginia Beach, Chesapeake, Williamsburg & the Peninsula",
     color: "#2a5c8a", accent: "#e6f0f8",
     badges: ["2 HD Providers", "Virginia Beach", "Chesapeake"],
     providers: [
@@ -4329,7 +4455,7 @@ function dirResources() {
     add(c);
   });
   var provCat = function(t) { t = String(t || ''); return /mental|counsel|psych/i.test(t) ? 'Mental Health Support' : /home health|home care|aide/i.test(t) ? 'In Home Assistance & Care' : 'Symptom Management'; };
-  var provLoc = { centralva: 'Central Virginia', northernva: 'Northern Virginia', hamptonroads: 'Hampton Roads', swva: 'Roanoke' };
+  var provLoc = { centralva: 'Central Virginia', northernva: 'Northern Virginia', hamptonroads: 'Hampton Roads & Williamsburg', swva: 'Roanoke' };
   var prov = function(p, loc) {
     add({ Resource: p.name, Category: provCat(p.type + ' ' + p.name), Location: loc,
       Tags: [p.type].concat((p.badges || []).map(function(b) { return String(b).trim(); })).filter(Boolean).join(', '),
@@ -4522,6 +4648,7 @@ function renderPills() {
     </button>`).join('');
 }
 
+function goRegion(id) { selectClinic(id); var s = document.getElementById('region-sec'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function selectClinic(id) { activeClinic=id; renderPills(); renderClinicCard(); renderSupportingProviders(id); }
 
 var COE_NAME_MAP = [[/VCU Parkinson/i, 'vcu'], [/UVA Parkinson/i, 'uva'], [/Carilion/i, 'carilion'], [/Duke/i, 'duke'], [/Vanderbilt/i, 'vanderbilt'], [/Georgetown/i, 'georgetown'], [/Johns Hopkins/i, 'hopkins']];
@@ -6277,18 +6404,18 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#watch':'watch', '#guides':'guides', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'caregivers':'#caregivers'
 };
 
 function switchTabByHash(hash) {
   var gEl = /^#g-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
-  if (gEl && gEl.closest('#pane-guides')) { switchTab('guides', null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
+  var gPane = gEl && gEl.closest('.pane'); if (gPane) { switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
   if (!tabId || !document.getElementById('pane-' + tabId)) return false;
   switchTab(tabId, null);
@@ -6321,6 +6448,7 @@ var GS_SECTIONS = [
   ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
   ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
   ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['caregivers', 'Caregiver support', 'Respite, training, getting paid, and HD caregiver groups', 'caregiver caregiving carer respite break voucher adult day training class paid pay compensation stipend consumer directed spouse family facebook group support burnout'],
   ['guides', 'Guides for the hard parts', 'Gene testing, driving, work, swallowing, crisis plans and more', 'guide testing gene juvenile jhd driving dmv work job fmla ada swallowing choking eating crisis behavior anger guardianship hospice end of life grief'],
   ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
   ['news', 'HD News', 'Research and community news', 'news research latest updates'],
@@ -6588,7 +6716,7 @@ var YOU = {
     ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
     ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
   caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
-    ['dir:Caregiver Support', 'Caregiver support near you', 'Respite, support groups and day programs'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
+    ['#caregivers', 'Caregiver support', 'Respite, training, getting paid, HD caregiver groups'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
     ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
   atrisk: ['&#129516;', 'At risk or curious', 'Take your time. Information first, decisions later.', [
     ['dir:Genetic Counseling & Family Planning', 'Thinking about testing', 'Genetic counselors and what to expect'], ['#planning', 'Insurance before testing', 'Protect life and long-term care coverage first'],
@@ -6654,9 +6782,9 @@ if (isStandalone()) { var ib = document.getElementById('install-btn'); if (ib) i
 // ── EXPERT REVIEW BADGES ──────────────────────────────────────────────────
 // When an expert reviews a page, add them here, for example:
 // ssdi: { by: 'Jane Smith, Esq.', role: 'disability attorney', date: 'January 2027' }
-var REVIEWS = { ssdi: null, medicare: null, veterans: null, planning: null, ltc: null, start: null, guides: null, clinics: null, trials: null };
+var REVIEWS = { ssdi: null, medicare: null, veterans: null, planning: null, ltc: null, start: null, guides: null, caregivers: null, clinics: null, trials: null };
 var REVIEW_UPDATED = 'December 2026';
-var REVIEW_NEED = { ssdi: 'disability attorney or benefits expert', medicare: 'Medicare or Medicaid counselor', veterans: 'VA-accredited representative', planning: 'elder law attorney', ltc: 'HD social worker', start: 'HD clinician', guides: 'HD clinician or social worker', clinics: 'HD clinician', trials: 'HD researcher' };
+var REVIEW_NEED = { ssdi: 'disability attorney or benefits expert', medicare: 'Medicare or Medicaid counselor', veterans: 'VA-accredited representative', planning: 'elder law attorney', ltc: 'HD social worker', start: 'HD clinician', guides: 'HD clinician or social worker', caregivers: 'HD social worker', clinics: 'HD clinician', trials: 'HD researcher' };
 Object.keys(REVIEWS).forEach(function(pid) {
   var pane = document.getElementById('pane-' + pid); if (!pane || pane.querySelector('.rv')) return;
   var r = REVIEWS[pid], ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
@@ -7001,7 +7129,7 @@ function renderVideos() {
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
   planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
   news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
-  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');
