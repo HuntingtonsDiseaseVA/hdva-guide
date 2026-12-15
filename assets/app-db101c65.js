@@ -2,11 +2,9 @@
 // ── VETERANS TAB ──────────────────────────────────────────────────────────
 function showVetSection(id, btn) {
   document.querySelectorAll('.vet-nav-section').forEach(function(s) { s.style.display = 'none'; });
-  document.querySelectorAll('.vet-nav-pill').forEach(function(b) {
-    b.style.background = '#f5f0f8'; b.style.color = '#6b2d6b'; b.style.borderColor = '#d0b8d8'; b.style.borderWidth = '1px';
-  });
+  document.querySelectorAll('.vet-nav-pill').forEach(function(b) { b.classList.remove('is-on', 'active-ssdi', 'active-vet-pill', 'active-med-pill'); b.removeAttribute('style'); b.setAttribute('aria-pressed', 'false'); });
   document.getElementById('vet-section-' + id).style.display = 'block';
-  btn.style.background = '#5b2d8e'; btn.style.color = 'white'; btn.style.borderColor = '#5b2d8e'; btn.style.borderWidth = '2px';
+  if (btn) { btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); }
   if (id === 'directory') {
     var cf = document.getElementById('vet-catFilter');
     if (cf && cf.options.length <= 1) { populateVetFilters(); }
@@ -17,21 +15,17 @@ function showVetSection(id, btn) {
 // ── SSDI TAB ──────────────────────────────────────────────────────────────
 function showSSDISection(id, btn) {
   document.querySelectorAll('.ssdi-section').forEach(function(s) { s.style.display = 'none'; });
-  document.querySelectorAll('.ssdi-pill').forEach(function(b) {
-    b.style.background = '#f5f0f8'; b.style.color = '#6b2d6b'; b.style.borderColor = '#d0b8d8'; b.style.borderWidth = '1px';
-  });
+  document.querySelectorAll('.ssdi-pill').forEach(function(b) { b.classList.remove('is-on', 'active-ssdi', 'active-vet-pill', 'active-med-pill'); b.removeAttribute('style'); b.setAttribute('aria-pressed', 'false'); });
   document.getElementById('ssdi-section-' + id).style.display = 'block';
-  btn.style.background = '#5b2d8e'; btn.style.color = 'white'; btn.style.borderColor = '#5b2d8e'; btn.style.borderWidth = '2px';
+  if (btn) { btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); }
 }
 
 // ── MEDICARE TAB ──────────────────────────────────────────────────────────
 function showMedSection(id, btn) {
   document.querySelectorAll('.med-section').forEach(function(s) { s.style.display = 'none'; });
-  document.querySelectorAll('.med-pill').forEach(function(b) {
-    b.style.background = '#f5f0f8'; b.style.color = '#6b2d6b'; b.style.borderColor = '#d0b8d8'; b.style.borderWidth = '1px';
-  });
+  document.querySelectorAll('.med-pill').forEach(function(b) { b.classList.remove('is-on', 'active-ssdi', 'active-vet-pill', 'active-med-pill'); b.removeAttribute('style'); b.setAttribute('aria-pressed', 'false'); });
   document.getElementById('med-section-' + id).style.display = 'block';
-  btn.style.background = '#5b2d8e'; btn.style.color = 'white'; btn.style.borderColor = '#5b2d8e'; btn.style.borderWidth = '2px';
+  if (btn) { btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); }
 }
 
 const HDVA_FACEBOOK = "https://www.facebook.com/groups/1277295854467760/";
@@ -871,36 +865,13 @@ function renderVeterans() {
   const cat = document.getElementById('vet-catFilter').value;
   const filtered = vetResources.filter(r => {
     if (cat && (r["Category"]||"").trim() !== cat) return false;
-    if (q && !(r["Resource"]||"").toLowerCase().includes(q) && !(r["Description"]||"").toLowerCase().includes(q)) return false;
+    if (q && !((r["Resource"]||"") + ' ' + (r["Description"]||"") + ' ' + (r["Tags"]||"")).toLowerCase().includes(q)) return false;
     return true;
   }).slice().sort((a,b) => (a["Resource"]||"").localeCompare(b["Resource"]||""));
-  document.getElementById('vet-count').textContent = filtered.length + ' of ' + vetResources.length;
-  document.getElementById('vet-list').innerHTML = filtered.map(r => {
-    const cat = (r["Category"]||"").trim();
-    const isPrimary = cat === "Veterans";
-    const cc = isPrimary ? {bg:"#5c3a1a",light:"#f5ede6"} : ccol(cat);
-    const link = (r["Link to Resource"]||"").trim();
-    const url = link && !link.startsWith("http") ? "https://"+link : link;
-    const tags = (r["Tags"]||"").split(",").map(t=>t.trim()).filter(Boolean);
-    const isContractor = tags.includes("Home Modification Specialist");
-    const stripeColor = isContractor ? "#8B4513" : cc.bg;
-    return `<div class="res-card">
-      <div class="res-stripe" style="background:${stripeColor}"></div>
-      <div class="res-body">
-        <div class="res-top">
-          <div>
-            <span class="res-name">${r["Resource"]}</span>
-            ${cat?`<span class="res-badge" style="background:${cc.light};color:${cc.bg}">${cat}</span>`:''}
-          </div>
-          ${r["Location"]?`<span class="res-loc"> ${r["Location"]}</span>`:''}
-        </div>
-        ${r["Description"]?`<p class="res-desc">${r["Description"]}</p>`:''}
-        ${r["Notes"]?`<p class="res-note"> ${r["Notes"]}</p>`:''}
-        ${tags.length?`<div class="res-tags">${tags.map(t=>`<span class="res-tag">${t}</span>`).join('')}</div>`:''}
-        ${url?`<div class="res-link"><a href="${url}" target="_blank" rel="noreferrer"> ${url.replace(/^https?:\/\//, '').split('/')[0]}</a></div>`:''}
-      </div>
-    </div>`;
-  }).join('');
+  document.getElementById('vet-count').textContent = filtered.length + ' of ' + vetResources.length + ' veteran resources';
+  const list = document.getElementById('vet-list');
+  list.className = 'shop'; list.removeAttribute('style');
+  list.innerHTML = filtered.map(r => resCard(Object.assign({}, r, { "Category": ((r["Category"]||"").trim() === 'Veterans' ? 'Financial & Legal' : r["Category"]), "Tags": (r["Tags"]||"").split(',').map(t => t.trim()).filter(t => t && !/^Veterans( Only)?$/.test(t)).join(', ') }))).join('');
 }
 
 // ── HD CLINICS & DOCTORS ──────────────────────────────────────────────────
@@ -2724,6 +2695,194 @@ window.addEventListener('hashchange', function() {
 });
 
 
+
+// ── SEARCH THE WHOLE GUIDE ────────────────────────────────────────────────
+var GS_SECTIONS = [
+  ['start', 'New to HD? Start Here', 'First steps checklist, emergency card', 'diagnosed new start first steps checklist emergency card begin'],
+  ['clinics', 'HD Clinics & Doctors', 'VCU, UVA, Carilion and specialists', 'clinic doctor neurologist vcu uva carilion specialist center appointment'],
+  ['resources', 'Resource Directory', 'Every service in one place', 'directory services help near me find local care'],
+  ['ssdi', 'SSDI / SSI', 'Disability benefits step by step', 'ssdi ssi disability social security apply denied appeal compassionate allowance money income'],
+  ['medicare', 'Medicare & Medicaid', 'Coverage and the 29-month wait', 'medicare medicaid insurance coverage waiver ccc plus health insurance 29 month'],
+  ['veterans', 'Veterans', 'VA care, caregiver program, claims', 'veteran va military pcafc caregiver stipend service connection sah grant'],
+  ['planning', 'Legal & Financial Planning', 'Directives, power of attorney, ABLE', 'legal will power of attorney advance directive trust able account guardianship lawyer elder law'],
+  ['ltc', 'Long-Term Care', 'In-home help to nursing care', 'nursing home assisted living home care hospice long term care facility respite'],
+  ['trials', 'Clinical Trials', 'Live trials and research near you', 'trial research study amt-130 votoplam gene therapy treatment cure enroll'],
+  ['news', 'HD News', 'Research and community news', 'news research latest updates'],
+  ['youth', 'HD Youth', 'For kids, teens and young adults', 'kids teens children young adult school parent youth'],
+  ['faces', '#FacesofHD', 'Community mural; add your photo', 'faces mural photo community stories'],
+  ['photos', 'Photo Albums', 'Moments from community events', 'photos album pictures awareness day'],
+  ['events', 'Events', 'Education days, walks, conferences', 'events walk conference calendar awareness day convention'],
+  ['advocacy', 'Advocacy', 'Write your lawmakers in minutes', 'advocacy lawmaker legislator congress senator delegate letter proclamation parity act'],
+  ['picks', 'Picks that help', 'What has worked for Erin', 'products equipment picks erin list shopping amazon spoon'],
+  ['espanol', 'Español', 'Recursos en español', 'spanish espanol español latino']
+];
+var _gsIdx = null;
+function gsIndex() {
+  if (_gsIdx) return _gsIdx;
+  var items = [];
+  GS_SECTIONS.forEach(function(x) { items.push({ k: 'sec', t: x[1], d: x[2], w: x[3], go: x[0] }); });
+  document.querySelectorAll('.pane').forEach(function(p) {
+    var pid = p.id.replace('pane-', '');
+    if (pid === 'home' || pid === 'resources' || pid === 'search') return;
+    p.querySelectorAll('.med-card-title, .sec-title, .pane h3, .step-item b, .step-item h4').forEach(function(h) {
+      var t = (h.textContent || '').trim().replace(/\s+/g, ' '); if (t.length < 4 || t.length > 120) return;
+      var card = h.closest('.med-card, .step-item, section, .callout') || h.parentNode;
+      var d = (card.textContent || '').replace(/\s+/g, ' ').replace(t, '').trim();
+      var sec = GS_SECTIONS.filter(function(x) { return x[0] === pid; })[0];
+      items.push({ k: 'guide', t: t, d: (sec ? sec[1] + ': ' : '') + d.slice(0, 110), w: d.slice(0, 600), go: pid, el: h });
+    });
+  });
+  try { dirResources().forEach(function(r) { items.push({ k: 'dir', t: r["Resource"], d: [r._locLabel || r["Location"], r["Category"]].filter(Boolean).join(' · '), w: (r["Description"] || '') + ' ' + (r["Tags"] || '') + ' ' + (r["Category"] || '') + ' ' + (r["Location"] || ''), r: r }); }); } catch (e) {}
+  try { TRIAL_RESULTS.forEach(function(x) { items.push({ k: 'trial', t: x.drug, d: 'Clinical trial: ' + x.txt.slice(0, 90) + '…', w: x.txt + ' trial research treatment', go: 'trials' }); }); } catch (e) {}
+  items.forEach(function(it) { it._t = it.t.toLowerCase(); it._w = (it.w || '').toLowerCase() + ' ' + (it.d || '').toLowerCase(); });
+  _gsIdx = items; return items;
+}
+var GS_SYN = { ssdi: 'disability', ssi: 'disability', ramp: 'home accessibility|wheelchair', wheelchair: 'mobility', lawyer: 'legal|attorney', money: 'financial', respite: 'caregiver|adult day', nursing: 'long-term care|nursing home', doctor: 'clinic|neurolog', therapist: 'therapy', pt: 'physical therapy', ot: 'occupational therapy', speech: 'speech-language|swallow', swallow: 'swallow', va: 'veteran', military: 'veteran', test: 'genetic testing', testing: 'genetic', counselor: 'counseling|mental health', depression: 'mental health|counseling' };
+function gsSearch(q) {
+  q = String(q || '').toLowerCase().trim(); if (q.length < 2) return [];
+  var words = q.split(/[^a-z0-9ñáéíóú-]+/).filter(function(w) { return w.length > 1 && !/^(the|and|for|how|do|i|a|to|of|in|my|is|can|what|with|get|apply)$/.test(w); });
+  if (!words.length) words = [q];
+  var exp = words.map(function(w) { return [w].concat((GS_SYN[w] || '').split('|').filter(Boolean)); });
+  return gsIndex().map(function(it) {
+    var sc = 0, all = true;
+    exp.forEach(function(alts) {
+      var hit = 0;
+      alts.forEach(function(w, ai) { var m = ai ? 0.6 : 1; if (it._t.indexOf(w) >= 0) hit = Math.max(hit, (it._t.indexOf(w) === 0 ? 6 : 4) * m); else if (it._w.indexOf(w) >= 0) hit = Math.max(hit, 1.2 * m); });
+      if (!hit) all = false; sc += hit;
+    });
+    if (!all) sc *= 0.35;
+    if (it.k === 'sec') sc *= 1.5;
+    return { it: it, sc: sc };
+  }).filter(function(x) { return x.sc >= 1.2; }).sort(function(a, b) { return b.sc - a.sc; }).map(function(x) { return x.it; });
+}
+var _gsLast = [];
+function gsRender(q, boxId) {
+  var box = document.getElementById(boxId); if (!box) return;
+  q = String(q || '').trim();
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  var res = gsSearch(q), groups = { sec: [], guide: [], trial: [], dir: [] };
+  res.forEach(function(it) { if (groups[it.k].length < (it.k === 'dir' ? 5 : it.k === 'guide' ? 5 : 3)) groups[it.k].push(it); });
+  _gsLast = [];
+  var ico = { sec: '&#9654;', guide: '&#9776;', trial: '&#9879;', dir: '&#9733;' };
+  var label = { sec: 'Sections', guide: 'In the guide', trial: 'Research', dir: 'Services' };
+  var html = '';
+  var order = []; res.forEach(function(it) { if (order.indexOf(it.k) < 0) order.push(it.k); });
+  if (order.indexOf('sec') > 0) { order.splice(order.indexOf('sec'), 1); order.unshift('sec'); }
+  order.forEach(function(k) {
+    if (!groups[k].length) return;
+    html += '<div class="gs-group">' + label[k] + '</div>';
+    groups[k].forEach(function(it) { var n = _gsLast.push(it) - 1; html += '<button type="button" class="gs-item" role="option" onclick="gsGo(' + n + ')"><span class="gs-ico" aria-hidden="true">' + ico[k] + '</span><span><b>' + escHtml(it.t) + '</b><span>' + escHtml(it.d || '') + '</span></span></button>'; });
+  });
+  html += '<button type="button" class="gs-item gs-ask" onclick="gsAsk(' + escHtml(JSON.stringify(q)).replace(/'/g, '&#39;') + ')"><span class="gs-ico" aria-hidden="true">?</span><span><b>Ask our assistant</b><span>&ldquo;' + escHtml(q) + '&rdquo;</span></span></button>';
+  box.innerHTML = html; box.hidden = false;
+}
+var _gsT = null;
+function gsLive(q, boxId) { clearTimeout(_gsT); _gsT = setTimeout(function() { gsRender(q, boxId); }, 120); }
+function gsGo(n) {
+  var it = _gsLast[n]; if (!it) return;
+  ['home-results', 'gs-modal-results'].forEach(function(id) { var b = document.getElementById(id); if (b) b.hidden = true; });
+  var hq = document.getElementById('home-q'); if (hq) hq.value = '';
+  if (it.k === 'dir') { var i = shownResources.push(it.r) - 1; openResource(i); return; }
+  try { closeReader(); } catch (e) {}
+  switchTab(it.go, null);
+  setTimeout(function() {
+    var el = it.el;
+    if (el) {
+      var sec = el.closest('.ssdi-section, .med-section, .vet-nav-section');
+      if (sec && getComputedStyle(sec).display === 'none') {
+        var id = sec.id, fn = id.indexOf('ssdi-section-') === 0 ? 'showSSDISection' : id.indexOf('med-section-') === 0 ? 'showMedSection' : 'showVetSection';
+        var key = id.replace(/^(ssdi-section-|med-section-|vet-section-)/, '');
+        var pill = document.querySelector('[onclick*="' + fn + "('" + key + "'" + '"]');
+        try { window[fn](key, pill); } catch (e) {}
+      }
+      var card = el.closest('.med-card, .step-item, section') || el;
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' }); card.classList.remove('gs-hit'); void card.offsetWidth; card.classList.add('gs-hit');
+    } else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 80);
+}
+function gsAsk(q) {
+  try { closeReader(); } catch (e) {}
+  location.hash = '#search';
+  setTimeout(function() { var inp = document.getElementById('ai-input'); if (inp) { inp.value = q; try { sendMessage(); } catch (err) {} } }, 80);
+}
+function openSearch() {
+  openReader('Search', '#5B2D8E', '<h2 id="rd-title" style="margin-bottom:12px">Search the guide</h2><form class="gs-box" role="search" onsubmit="event.preventDefault();var f=document.querySelector(\'#gs-modal-results .gs-item\');if(f)f.click()"><input id="gs-q" type="search" placeholder="Try SSDI, ramp, respite, Roanoke" autocomplete="off" oninput="gsLive(this.value,\'gs-modal-results\')" aria-controls="gs-modal-results"></form><div class="gs-results" id="gs-modal-results" hidden></div><p class="gs-hint">Searches every page, guide and service on this site.</p>');
+  setTimeout(function() { var i = document.getElementById('gs-q'); if (i) i.focus(); }, 60);
+}
+document.addEventListener('click', function(e) { var b = document.getElementById('home-results'); if (b && !b.hidden && !e.target.closest('#home-results, .hero-search')) b.hidden = true; });
+
+// ── KEEP PEOPLE ON THE SITE: preview outside links here first ───────────
+var LP_META = 'hdva_meta_v1';
+function lpSkip(a, e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return true;
+  var h = a.getAttribute('href') || '';
+  if (!/^https?:\/\//i.test(h)) return true;
+  try { if (new URL(h).host.replace(/^www\./, '') === location.host.replace(/^www\./, '')) return true; } catch (x) { return true; }
+  if (a.hasAttribute('download') || a.closest('#reader, .fh-cta, .ev-add, .sf-tools, .es-full, .rt, .pk-item, .su-form, [data-direct], .nav-menu, .sheet, .bottom-bar, .lightbox, #faces-form')) return true;
+  if (/translate\.goog|calendar\.google|docs\.google\.com\/forms|facebook\.com\/groups\/1277295854467760/i.test(h)) return true;
+  return false;
+}
+function lpContext(a) {
+  var card = a.closest('.med-card, .step-item, .callout, .fh-card, .ev-item, section, .pane') || a.parentNode;
+  var head = card.querySelector('.med-card-title, h3, h2');
+  var block = a.closest('p, li, .lg-box, td, .callout') || card;
+  var text = (block.innerText || block.textContent || '').replace(/\s+/g, ' ').trim();
+  if (text.length > 360) { var at = text.indexOf((a.innerText || a.textContent || '').trim()); var st = Math.max(0, at - 180); text = (st ? '…' : '') + text.slice(st, st + 340).trim() + '…'; }
+  return { title: head && !head.contains(a) ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 90) : '', text: text };
+}
+function lpOpen(url, label, ctx) {
+  var d = null; try { d = erDirMatch(url); } catch (e) {}
+  if (d) { var i = shownResources.push(d) - 1; openResource(i); return; }
+  var host = pkHost(url), meta = (erLS(LP_META) || {})[erNorm(url)] || null;
+  var key = erNorm(url);
+  var ri = (typeof RES_IMG !== 'undefined' && (RES_IMG[url] || RES_IMG[url.replace(/\/$/, '')] || RES_IMG[url + '/'])) || '';
+  var draw = function(m) {
+    var img = (m && m.i) || String(ri || '').replace(/^i:/, ''), logo = !(m && m.i) && /^i:/.test(String(ri || ''));
+    var title = (m && m.t) || (label && label.length > 3 && !/^(here|link|click|more|visit|website|→)$/i.test(label) ? label : host);
+    return (img && /^https:/.test(img) ? '<div class="lp-hero' + (logo ? ' logo' : '') + '" style="background-image:url(&quot;' + escHtml(img) + '&quot;)"></div>' : '') +
+      (title !== host ? '<p class="lp-host"><img alt="" src="https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host) + '" onerror="this.remove()">' + escHtml(host) + '</p>' : '') +
+      '<h2 id="rd-title">' + escHtml(title) + '</h2>' +
+      (m && m.d ? '<p class="lp-desc">' + escHtml(m.d) + '</p>' : (m ? '' : '<p class="lp-wait" id="lp-wait">Getting a preview…</p>')) +
+      (ctx && ctx.text ? '<div class="lp-ctx"><b>' + (ctx.title ? 'From our guide: ' + escHtml(ctx.title) : 'From our guide') + '</b>' + escHtml(ctx.text) + '</div>' : '') +
+      '<div class="rd-cta"><a class="btn-plum" href="' + escHtml(url) + '" target="_blank" rel="noopener">Open ' + escHtml(host) + ' &#8599;</a><button type="button" class="btn-line" onclick="lpSave(' + escHtml(JSON.stringify([url, title])).replace(/'/g, '&#39;') + ')">&#9825; Save to my list</button></div>' +
+      '<p class="rd-credit">This opens a site HDVA does not run. Details there can change, so call ahead.</p>';
+  };
+  openReader('Before you go', '#5B2D8E', '<div id="lp-body">' + draw(meta) + '</div>');
+  if (meta || typeof PROXY_BASE === 'undefined') return;
+  var ctl = new AbortController(); setTimeout(function() { ctl.abort(); }, 8000);
+  fetch(PROXY_BASE + '/api/rss?url=' + encodeURIComponent(url), { signal: ctl.signal }).then(function(r) { return r.ok ? r.text() : ''; }).then(function(h) {
+    var pick = function(re) { var m = h.match(re); return m ? m[1].replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&#8217;/g, '’').trim() : ''; };
+    var og = function(p) { return pick(new RegExp('<meta[^>]+(?:property|name)=["\']' + p + '["\'][^>]+content=["\']([^"\']+)', 'i')) || pick(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + p + '["\']', 'i')); };
+    var t = og('og:title') || pick(/<title[^>]*>([^<]+)/i), dsc = og('og:description') || og('description'), im = og('og:image');
+    if (/not found|404|forbidden|access denied|captcha|just a moment/i.test(t)) { t = ''; dsc = ''; }
+    var m = { t: t.slice(0, 100), d: dsc.slice(0, 300), i: /^https:\/\//.test(im) ? im : '' };
+    var all = erLS(LP_META) || {}; all[key] = m; erLS(LP_META, all);
+    var body = document.getElementById('lp-body'); if (body && !document.getElementById('reader').hidden) body.innerHTML = draw(m);
+  }).catch(function() { var w = document.getElementById('lp-wait'); if (w) w.remove(); });
+}
+function lpSave(arr) {
+  var m = pkLoad(); if (!m.i.some(function(x) { return x.u === arr[0]; })) { m.i.push({ n: String(arr[1]).slice(0, 80), u: pkSafeUrl(arr[0]), k: 'help', w: '' }); pkStore(); updateCart(); }
+  var b = event && event.target; if (b) { b.textContent = 'Saved to My list'; sparkle(b); }
+}
+document.addEventListener('click', function(e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || lpSkip(a, e)) return;
+  e.preventDefault();
+  lpOpen(a.href, (a.textContent || '').replace(/[→↗›»]/g, '').trim(), lpContext(a));
+}, false);
+
+// ── KEEP GOING: related sections at the end of every page ───────────────
+var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
+  planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
+  news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['photos', 'events', 'youth'],
+  photos: ['faces', 'events', 'advocacy'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+Object.keys(KG).forEach(function(pid) {
+  var p = document.getElementById('pane-' + pid); if (!p) return;
+  var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');
+  var d = document.createElement('nav'); d.className = 'kg'; d.setAttribute('aria-label', 'Keep going');
+  d.innerHTML = '<h3>' + (pid === 'espanol' ? 'Siga explorando' : 'Keep going') + '</h3><div class="kg-row">' + cards + '</div>';
+  p.appendChild(d);
+});
+
 // ── EASY MODE, READ ALOUD, TAP TO CALL, CALENDAR, REPORT, PRIVACY ────────
 function toggleEasy(force) {
   var on = typeof force === 'boolean' ? force : !document.documentElement.classList.contains('easy');
@@ -2832,7 +2991,7 @@ function reportProblem(what) {
   location.href = 'mailto:huntingtonsdiseaseva@gmail.com?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
 }
 function openPrivacy() {
-  openReader('Privacy', '#EDE6F7', '<h2 id="rd-title">Privacy</h2><div class="rd-body">' +
+  openReader('Privacy', '#5B2D8E', '<h2 id="rd-title">Privacy</h2><div class="rd-body">' +
     '<p>hdvaguide.org is run by HDVA, Huntington\'s Disease Virginia. We keep this simple.</p>' +
     '<p><b>Signup form.</b> If you sign up for updates, we keep your name, email, ZIP code and interests in HDVA\'s Google account. We use them only to send HDVA updates. We never sell or share them. To unsubscribe or have your information deleted, email <a href="mailto:huntingtonsdiseaseva@gmail.com">huntingtonsdiseaseva@gmail.com</a>.</p>' +
     '<p><b>Your lists, checklists and settings</b> (My list, the Start Here checklist, bigger text) are saved only on your own device. We cannot see them. If you share a list, the link itself carries the list.</p>' +
@@ -2965,7 +3124,10 @@ function closeSheet() { var s = document.getElementById('nav-sheet'); if (s) s.h
 
 function homeAsk(e) {
   e.preventDefault();
-  var q = document.getElementById('home-q').value.trim();
+  var q0 = document.getElementById('home-q').value.trim();
+  var first = document.querySelector('#home-results .gs-item');
+  if (q0 && first && !first.classList.contains('gs-ask')) { first.click(); return; }
+  var q = q0;
   location.hash = '#search';
   if (!q) return;
   setTimeout(function() {

@@ -932,12 +932,12 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .tr-asof{font-size:13px;color:#DCD0EC;margin:10px 0 0}
 
 /* Directory as a shop */
-#res-list.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#res-list.shop,#vet-list.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 body.on-resources .main{max-width:1340px}
-@media(max-width:1200px){#res-list.shop{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:980px){#res-list.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){#res-list.shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-img{height:84px}.shop-img span{font-size:30px}.shop-name{font-size:15px}.shop-desc{font-size:13.5px}.shop-acts{flex-direction:column}.shop-add,.shop-more,.shop-erin{width:100%}}
-@media(max-width:420px){#res-list.shop{grid-template-columns:1fr}.shop-acts{flex-direction:row}.shop-acts{flex-wrap:wrap}.shop-acts>button{flex:1 1 130px;width:auto;white-space:nowrap}}
+@media(max-width:1200px){#res-list.shop,#vet-list.shop{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){#res-list.shop,#vet-list.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#res-list.shop,#vet-list.shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-img{height:84px}.shop-img span{font-size:30px}.shop-name{font-size:15px}.shop-desc{font-size:13.5px}.shop-acts{flex-direction:column}.shop-add,.shop-more,.shop-erin{width:100%}}
+@media(max-width:420px){#res-list.shop,#vet-list.shop{grid-template-columns:1fr}.shop-acts{flex-direction:row}.shop-acts{flex-wrap:wrap}.shop-acts>button{flex:1 1 130px;width:auto;white-space:nowrap}}
 .shop-card{background:#fff;border:1px solid #E4DAF2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .shop-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,27,61,.09)}
 .shop-img{height:130px;display:grid;place-items:center;position:relative;cursor:pointer;border:0;width:100%;font:inherit;padding:0}
@@ -970,6 +970,71 @@ body.on-picks .cart-pill{display:none !important}
 .shop-img em{z-index:2}
 .shop-img svg.ci{width:46px;height:46px;color:rgba(255,255,255,.95)}
 .shop-img.fail img{display:none}
+
+/* ── Unified look for guide pages (SSDI, Medicare, Veterans, Events) ── */
+#pane-ssdi,#pane-medicare,#pane-veterans,#pane-events,#pane-planning,#pane-ltc{font-size:16.5px;line-height:1.65;color:#2A1B3D}
+.pane .med-card{background:#fff;border:1px solid #E7DFF0;border-left:0;border-radius:20px;padding:22px 22px 18px;margin:0 0 16px;box-shadow:0 1px 0 rgba(42,27,61,.04),0 8px 24px -18px rgba(42,27,61,.25)}
+.pane .med-card-title{font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;line-height:1.3;color:#2A1B3D;margin:0 0 12px;letter-spacing:-.005em}
+.pane .med-card p,.pane .med-card li,.pane .med-card div,.pane .med-card td{font-size:inherit}
+.pane .med-card p{margin:0 0 12px;line-height:1.65}
+.pane .med-card ul,.pane .med-card ol{margin:6px 0 12px 22px;line-height:1.65}
+.pane .med-card a:not(.btn-plum):not(.btn-line):not(.tel-link){color:#5B2D8E;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.lg-box{border-radius:14px;padding:14px 16px;margin:12px 0;border:1px solid transparent}
+.lg-blue{background:#EEF3FB;border-color:#D6E1F3}
+.lg-yellow{background:#FFF7E3;border-color:#F2DEAE}
+.lg-green{background:#EAF6F0;border-color:#CBE8D9}
+.lg-purple{background:#F5F0FB;border-color:#E3D7F2}
+.lg-red{background:#FDF0EE;border-color:#F5D3CD}
+.lg-gray{background:#F6F4F8;border-color:#E7E3EC}
+.lg-dark{background:#2A1B3D;color:#fff;border-color:#2A1B3D}.lg-dark *{color:#fff!important}
+.pane table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+.pane th,.pane td{padding:10px 12px;border-bottom:1px solid #EEE8F4;text-align:left;vertical-align:top}
+.pane th{background:#F5F0FB;font-weight:700}
+.ssdi-pill.is-on,.vet-nav-pill.is-on,.med-pill.is-on{background:#5B2D8E!important;color:#fff!important;border-color:#5B2D8E!important}
+.ssdi-pill,.vet-nav-pill,.med-pill{min-height:44px;font-size:14.5px}
+.dir-header h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.01em;color:#2A1B3D}
+.dir-header>p{font-size:17px;line-height:1.6;color:#4A3D5C;max-width:720px}
+@media(max-width:600px){.pane .med-card{padding:18px 16px 14px;border-radius:18px}.pane .med-card-title{font-size:19px}[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}}
+
+/* Search, link previews, keep going */
+.gs-results{background:#fff;border:1px solid #E7DFF0;border-radius:16px;box-shadow:0 18px 40px -20px rgba(42,27,61,.35);margin-top:8px;padding:6px;max-height:min(60vh,520px);overflow:auto;position:relative;z-index:5}
+.gs-group{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A7C99;padding:10px 12px 4px}
+.gs-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:#2A1B3D;min-height:48px}
+.gs-item:hover,.gs-item:focus-visible{background:#F5F0FB;outline:none}
+.gs-item b{display:block;font-size:16px;line-height:1.3}
+.gs-item span{display:block;font-size:14px;color:#6B5E7B;line-height:1.4;margin-top:2px}
+.gs-ico{flex:0 0 34px;height:34px;border-radius:10px;background:#F1EAFB;color:#5B2D8E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.gs-ask .gs-ico{background:#FFD45C;color:#2A1B3D}
+.gs-box{display:flex;gap:8px;align-items:center;border:2px solid #D9CBEA;border-radius:14px;padding:6px 6px 6px 14px;background:#fff}
+.gs-box:focus-within{border-color:#5B2D8E}
+.gs-box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:12px 4px}
+.gs-hint{font-size:14px;color:#6B5E7B;margin:10px 2px 0}
+.gs-hit{animation:gsflash 2.2s ease}
+@keyframes gsflash{0%,40%{box-shadow:0 0 0 4px #FFD45C}100%{box-shadow:none}}
+.lp-hero{position:relative;height:180px;border-radius:16px;margin:0 0 14px;background:#F1EAFB center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lp-hero.logo{background-color:#fff;background-size:contain;background-origin:content-box;padding:22px;border:1px solid #EEE8F4}
+.lp-host{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#6B5E7B;margin:0 0 6px}
+.lp-host img{width:18px;height:18px;border-radius:4px}
+.lp-ctx{background:#F5F0FB;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15.5px;line-height:1.6}
+.lp-ctx b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#5B2D8E;margin-bottom:4px}
+.lp-desc{font-size:16.5px;line-height:1.6;color:#2A1B3D}
+.lp-wait{color:#8A7C99;font-size:14.5px}
+.kg{margin:36px 0 8px;padding-top:24px;border-top:1px solid #EEE8F4}
+.kg h3{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:0 0 12px;color:#2A1B3D}
+.kg-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kg-row a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:16px 18px;text-decoration:none;color:#2A1B3D;transition:transform .15s,box-shadow .15s;min-height:88px}
+.kg-row a:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(42,27,61,.4)}
+.kg-row b{font-size:17px}.kg-row span{font-size:14.5px;color:#6B5E7B;line-height:1.45}
+.kg-row a::after{content:"\2192";color:#5B2D8E;font-weight:800;margin-top:auto}
+@media(max-width:760px){.kg-row{grid-template-columns:1fr}}
+@media print{.kg,.gs-results{display:none}}
+@media(min-width:981px){#vet-list.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1500px){.header-actions .hdr-btn .hdr-btn-label{display:none}.header-actions .hdr-btn{padding:9px 11px}}
+.header-actions{display:flex;gap:6px;flex-shrink:0}
+#vet-search,#vet-catFilter{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D9CBEA;border-radius:12px;background:#fff;min-height:48px;color:#2A1B3D}#vet-search{flex:1 1 240px}#vet-search:focus,#vet-catFilter:focus{outline:none;border-color:#5B2D8E}#vet-total{display:none!important}#vet-count{font-size:14.5px;color:#6B5E7B}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pane.active{animation:paneIn .28s ease both}
+@media(prefers-reduced-motion:reduce){.pane.active,.gs-hit{animation:none}}
 /* Footer, accessibility, calendar */
 .site-foot{background:#2A1B3D;color:#E9E3F2;margin-top:40px;padding:28px 16px calc(96px + env(safe-area-inset-bottom))}
 .sf-in{max-width:1100px;margin:0 auto}
@@ -1012,6 +1077,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
+      <button class="hdr-btn" type="button" onclick="openSearch()" title="Search the guide" aria-label="Search the guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="hdr-btn-label">Search</span>
+      </button>
       <button class="hdr-btn" id="easy-btn" type="button" onclick="toggleEasy()" aria-pressed="false" title="Bigger text and buttons" aria-label="Bigger text and buttons">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-14 5 14M5 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg>
         <span class="hdr-btn-label">Bigger text</span>
@@ -1061,9 +1130,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <form class="hero-search" role="search" onsubmit="homeAsk(event)">
           <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
-          <input id="home-q" type="search" placeholder="Ask anything, like &quot;How do I apply for SSDI?&quot;" autocomplete="off"/>
-          <button type="submit">Ask</button>
+          <input id="home-q" type="search" placeholder="Search or ask, like &quot;SSDI&quot; or &quot;ramp grants&quot;" autocomplete="off" oninput="gsLive(this.value,'home-results')" aria-controls="home-results"/>
+          <button type="submit">Search</button>
         </form>
+        <div class="gs-results" id="home-results" role="listbox" aria-label="Search results" hidden></div>
         <p class="hero-crisis">In crisis? Call or text <strong>988</strong>. Emergency: <strong>911</strong>.</p>
       </div>
       <div class="hero-faces">
@@ -1806,72 +1876,72 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
   <!-- MEDICARE & MEDICAID -->
   <div id="pane-medicare" class="pane">
-    <div class="dir-header" style="padding-top:20px">
-      <h2 style="color:#065f46"> Medicare & Medicaid for HD Families</h2>
+    <div class="dir-header">
+      <h2> Medicare & Medicaid for HD Families</h2>
       <p>Navigating Medicare and Medicaid with Huntington's Disease is complex. This guide covers what you're entitled to, how to get it, and what HD families in Virginia need to know.</p>
-      <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:8px;padding:10px 14px;font-size:13px;color:#065f46;margin-top:10px;line-height:1.6">
+      <div class="lg-box lg-green" style="margin-top:10px">
          HD qualifies for SSDI's <strong>Compassionate Allowances</strong> program. Once approved, Medicare follows after a 29-month waiting period. Backpay counts, so most HD families wait far less.
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px">
-      <button class="med-pill active-med-pill" onclick="showMedSection('medicare',this)" style="padding:8px 16px;border:2px solid #5b2d8e;border-radius:20px;background:#5b2d8e;color:white;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Medicare</button>
-      <button class="med-pill" onclick="showMedSection('medicaid',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Medicaid & CCC Plus</button>
-      <button class="med-pill" onclick="showMedSection('dual',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Dual Eligible</button>
-      <button class="med-pill" onclick="showMedSection('help',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Get Help & Apply</button>
+      <button class="med-pill active-med-pill" onclick="showMedSection('medicare',this)">Medicare</button>
+      <button class="med-pill" onclick="showMedSection('medicaid',this)">Medicaid & CCC Plus</button>
+      <button class="med-pill" onclick="showMedSection('dual',this)">Dual Eligible</button>
+      <button class="med-pill" onclick="showMedSection('help',this)">Get Help & Apply</button>
       
     </div>
     <div id="med-section-medicare" class="med-section">
-      <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card">
         <div class="med-card-title">How HD Patients Qualify for Medicare</div>
-        <div style="background:#f0fdf4;border-radius:8px;padding:14px 16px;margin:10px 0;font-size:13px;line-height:1.9">
+        <div class="lg-box lg-green" style="margin:10px 0">
           <strong>Step 1:</strong> Apply for SSDI (HD qualifies under Compassionate Allowances)<br>
           <strong>Step 2:</strong> 5-month SSDI waiting period<br>
           <strong>Step 3:</strong> 24 qualifying SSDI payments — backpay counts, so most wait far less than 29 months<br>
           <strong>Step 4:</strong> Medicare Part A and Part B begin automatically
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#0f766e">
+      <div class="med-card">
         <div class="med-card-title">Medicare Parts A, B, C, D for HD</div>
         <div style="display:grid;gap:10px;margin-top:4px">
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6"><strong style="color:#065f46">Part A — Hospital:</strong> Inpatient stays, skilled nursing (up to 100 days), hospice, home health. Most pay $0 premium.</div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6"><strong style="color:#065f46">Part B — Medical:</strong> HD neurologist, outpatient PT/OT/SLP, DME, home health. ~$185/month (2025).</div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6"><strong style="color:#065f46">Part C — Medicare Advantage:</strong> Bundles A+B+usually D. 143 plans in Virginia 2026. Verify HD neurologist is in-network.</div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6"><strong style="color:#065f46">Part D — Prescriptions:</strong> Covers tetrabenazine/Austedo, antidepressants, antipsychotics. Starting $0/month in Virginia.</div>
+          <div class="lg-box lg-green"><strong>Part A — Hospital:</strong> Inpatient stays, skilled nursing (up to 100 days), hospice, home health. Most pay $0 premium.</div>
+          <div class="lg-box lg-green"><strong>Part B — Medical:</strong> HD neurologist, outpatient PT/OT/SLP, DME, home health. ~$185/month (2025).</div>
+          <div class="lg-box lg-green"><strong>Part C — Medicare Advantage:</strong> Bundles A+B+usually D. 143 plans in Virginia 2026. Verify HD neurologist is in-network.</div>
+          <div class="lg-box lg-green"><strong>Part D — Prescriptions:</strong> Covers tetrabenazine/Austedo, antidepressants, antipsychotics. Starting $0/month in Virginia.</div>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card">
         <div class="med-card-title">What Medicare Covers for HD</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
            HD neurologist (Part B) &nbsp;  PT, OT, SLP (Part B) &nbsp;  Durable medical equipment / AAC devices (Part B)<br>
            Home health when homebound (Part A/B) &nbsp;  Hospice (Part A) &nbsp;  Skilled nursing up to 100 days (Part A)<br>
            Tetrabenazine/Austedo for chorea (Part D) &nbsp;  Psychiatric medications (Part D)<br>
            Long-term custodial care (Medicaid covers this) &nbsp;  Most dental/vision/hearing
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#0f766e">
-        <div class="med-card-title">Medigap — Virginia 2026</div>
-        <p style="font-size:13px;line-height:1.6">Fills gaps in Original Medicare. Critical for HD families who use healthcare frequently.</p>
-        <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8">
+      <div class="med-card">
+        <div class="med-card-title">Medigap: Virginia 2026</div>
+        <p>Fills gaps in Original Medicare. Critical for HD families who use healthcare frequently.</p>
+        <div class="lg-box lg-green" style="margin:10px 0">
           <strong>Virginia Birthday Rule (July 1, 2025):</strong> 60-day window on your birthday each year to switch Medigap plans without medical underwriting — cannot be denied for HD.<br>
           <strong>Best window:</strong> Within 6 months of starting Part B.
         </div>
-        <a href="https://www.scc.virginia.gov/consumers/insurance/health-insurance-consumer/tips,-guides-publications/virginia-medigap-guide/" target="_blank" style="font-size:13px;color:#065f46;font-weight:600"> Virginia Medigap Guide →</a>
+        <a href="https://www.scc.virginia.gov/consumers/insurance/health-insurance-consumer/tips,-guides-publications/virginia-medigap-guide/" target="_blank"> Virginia Medigap Guide →</a>
       </div>
     </div>
     <div id="med-section-medicaid" class="med-section" style="display:none">
-      <div class="med-card" style="border-left-color:#7c3aed">
-        <div class="med-card-title">Virginia Medicaid — Cardinal Care</div>
-        <div style="background:#ede9fe;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8">
-          <strong>Apply:</strong> <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#4c1d95;font-weight:600">CommonHelp.virginia.gov</a> or <strong>1-833-522-5582</strong><br>
+      <div class="med-card">
+        <div class="med-card-title">Virginia Medicaid: Cardinal Care</div>
+        <div class="lg-box lg-purple" style="margin:10px 0">
+          <strong>Apply:</strong> <a href="https://commonhelp.virginia.gov" target="_blank">CommonHelp.virginia.gov</a> or <strong>1-833-522-5582</strong><br>
           <strong>Income limits (2026, one person):</strong> about $1,064/month for most adults with disabilities (ABD Medicaid); up to $2,982/month for long-term care and waiver services. Adults 19 to 64 can also qualify under expansion (below).<br>
           <strong>Processing:</strong> 45–90 days | <strong>DMAS:</strong> (804) 786-7933
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#065f46">
-        <div class="med-card-title"> Medicaid Home & Community-Based Services (HCBS) Waivers — What They Are & Why HD Families Need Them</div>
-        <p style="font-size:13px;line-height:1.7">Medicare alone does not cover the long-term personal care and support services that HD requires as the disease progresses. <strong>Medicaid HCBS waivers are the critical link</strong> — they allow individuals with HD to receive in-home care, nursing services, personal assistance, and other supports while staying at home or in the community, rather than moving into a nursing facility.</p>
-        <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.9">
-          <strong style="color:#065f46">What HCBS waivers cover for HD:</strong><br>
+      <div class="med-card">
+        <div class="med-card-title"> Medicaid Home & Community-Based Services (HCBS) Waivers: What They Are & Why HD Families Need Them</div>
+        <p>Medicare alone does not cover the long-term personal care and support services that HD requires as the disease progresses. <strong>Medicaid HCBS waivers are the critical link</strong> — they allow individuals with HD to receive in-home care, nursing services, personal assistance, and other supports while staying at home or in the community, rather than moving into a nursing facility.</p>
+        <div class="lg-box lg-green" style="margin:12px 0">
+          <strong>What HCBS waivers cover for HD:</strong><br>
            Personal care attendants and home health aides<br>
            Skilled nursing visits at home<br>
            Adult day health care programs<br>
@@ -1882,100 +1952,100 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
            Personal emergency response systems (PERS)<br>
            Supported employment and day programs
         </div>
-        <div style="background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.7;margin-bottom:10px">
+        <div class="lg-box lg-yellow" style="margin-bottom:10px">
           Note: <strong>Why this matters for HD specifically:</strong> HD is a progressive, degenerative disease — care needs increase over time and can be significant years before end of life. HCBS waivers act as a vital safety net that allows HD patients to receive intensive, specialized care <strong>at home</strong>, delaying or avoiding nursing facility placement entirely. Because HD affects individuals in their 30s–50s — working-age adults — these waivers are often the only way to access the level of care needed while Medicare's coverage gaps remain unfilled.
         </div>
-        <p style="font-size:13px;line-height:1.7">In Virginia, the primary HCBS waiver for HD is the <strong>Commonwealth Coordinated Care Plus (CCC Plus) Waiver</strong> — see below. Apply as early as possible — eligibility is based on both financial need and medical necessity, and it is worth applying even if you are not yet at the most advanced stage of HD.</p>
+        <p>In Virginia, the primary HCBS waiver for HD is the <strong>Commonwealth Coordinated Care Plus (CCC Plus) Waiver</strong> — see below. Apply as early as possible — eligibility is based on both financial need and medical necessity, and it is worth applying even if you are not yet at the most advanced stage of HD.</p>
       </div>
 
-      <div class="med-card" style="border-left-color:#5b2d8e">
-        <div class="med-card-title">Commonwealth Coordinated Care Plus (CCC Plus) Waiver — Most Important for HD</div>
-        <div style="background:#ede9fe;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.9">
+      <div class="med-card">
+        <div class="med-card-title">Commonwealth Coordinated Care Plus (CCC Plus) Waiver: Most Important for HD</div>
+        <div class="lg-box lg-purple" style="margin:10px 0">
            <strong>No waiting list</strong> &nbsp;&nbsp;  <strong>Consumer direction</strong> — hire family members as paid caregivers<br>
            Covers: Personal care, adult day, respite, home modifications, assistive technology, PT/OT/SLP<br>
            Income limit: $2,901/month — Medically Needy Pathway available if over limit
         </div>
-        <div style="font-size:13px;line-height:2">
-          <strong>To apply:</strong> Contact local Department of Social Services for a Long-Term Services and Supports (LTSS) screening → apply for Medicaid at <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#4c1d95;font-weight:600">CommonHelp.virginia.gov</a>
+        <div>
+          <strong>To apply:</strong> Contact local Department of Social Services for a Long-Term Services and Supports (LTSS) screening → apply for Medicaid at <a href="https://commonhelp.virginia.gov" target="_blank">CommonHelp.virginia.gov</a>
         </div>
-        <a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/ccc-plus-waiver/" target="_blank" style="display:inline-block;margin-top:10px;font-size:13px;color:#4c1d95;font-weight:600"> CCC Plus Waiver — DMAS →</a>
+        <a href="https://www.dmas.virginia.gov/for-members/benefits-and-services/waivers/ccc-plus-waiver/" target="_blank" style="display:inline-block;margin-top:10px"> CCC Plus Waiver — DMAS →</a>
       </div>
     </div>
     <div id="med-section-dual" class="med-section" style="display:none">
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Dual Eligible — Medicare + Medicaid Together</div>
-        <p style="font-size:13px;line-height:1.6">Many HD patients eventually qualify for both — the strongest coverage combination available.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
-          <div style="background:#e0e7ff;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>Medicare:</strong> Hospital, doctors, therapy, prescriptions, DME</div>
-          <div style="background:#e0e7ff;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>Medicaid:</strong> Personal care, adult day, respite, home modifications</div>
+      <div class="med-card">
+        <div class="med-card-title">Dual Eligible: Medicare + Medicaid Together</div>
+        <p>Many HD patients eventually qualify for both — the strongest coverage combination available.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="lg-box lg-blue"><strong>Medicare:</strong> Hospital, doctors, therapy, prescriptions, DME</div>
+          <div class="lg-box lg-blue"><strong>Medicaid:</strong> Personal care, adult day, respite, home modifications</div>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e40af">
-        <div class="med-card-title">Dual Special Needs Plans (D-SNP) — Best Option for Dual Eligible</div>
-        <p style="font-size:13px;line-height:1.6">Coordinates both Medicare and Medicaid through one plan — one card, one care coordinator. 5 plans in Virginia as of July 2025. Usually $0 premium.</p>
-        <a href="https://www.medicare.gov/plan-compare/" target="_blank" style="font-size:13px;color:#1e3a8a;font-weight:600"> Compare D-SNP Plans — Medicare Plan Finder →</a>
+      <div class="med-card">
+        <div class="med-card-title">Dual Special Needs Plans (D-SNP): Best Option for Dual Eligible</div>
+        <p>Coordinates both Medicare and Medicaid through one plan — one card, one care coordinator. 5 plans in Virginia as of July 2025. Usually $0 premium.</p>
+        <a href="https://www.medicare.gov/plan-compare/" target="_blank"> Compare D-SNP Plans — Medicare Plan Finder →</a>
       </div>
     </div>
     <div id="med-section-help" class="med-section" style="display:none">
-      <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card">
         <div class="med-card-title"> Free Help in Virginia</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:13px">
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>Virginia Insurance Counseling and Assistance Program (VICAP)</strong> — Free Medicare counseling<br> 1-800-552-3402 | <a href="https://www.vda.virginia.gov/vicap.htm" target="_blank" style="color:#065f46;font-weight:600">vda.virginia.gov/vicap →</a></div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>CommonHelp — Apply for Medicaid</strong><br> <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#065f46;font-weight:600">commonhelp.virginia.gov</a> |  1-833-522-5582</div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>Huntington's Disease Society of America (HDSA) Social Workers</strong><br> 1-800-345-4372 | <a href="https://hdsa.org/find-help/" target="_blank" style="color:#065f46;font-weight:600">hdsa.org/find-help →</a></div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>disAbility Law Center of Virginia (dLCV)</strong> — Medicaid denials and appeals<br> 1-800-552-3962 | <a href="https://www.dlcv.org" target="_blank" style="color:#065f46;font-weight:600">dlcv.org →</a></div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>Social Security Administration (SSA)</strong><br> 1-800-772-1213 | <a href="https://www.ssa.gov" target="_blank" style="color:#065f46;font-weight:600">ssa.gov →</a></div>
-          <div style="background:#f0fdf4;border-radius:8px;padding:12px 14px"><strong>Patient Advocate Foundation</strong><br> 1-800-532-5274 | <a href="https://www.patientadvocate.org" target="_blank" style="color:#065f46;font-weight:600">patientadvocate.org →</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <div class="lg-box lg-green"><strong>Virginia Insurance Counseling and Assistance Program (VICAP)</strong> — Free Medicare counseling<br> 1-800-552-3402 | <a href="https://www.vda.virginia.gov/vicap.htm" target="_blank">vda.virginia.gov/vicap →</a></div>
+          <div class="lg-box lg-green"><strong>CommonHelp — Apply for Medicaid</strong><br> <a href="https://commonhelp.virginia.gov" target="_blank">commonhelp.virginia.gov</a> |  1-833-522-5582</div>
+          <div class="lg-box lg-green"><strong>Huntington's Disease Society of America (HDSA) Social Workers</strong><br> 1-800-345-4372 | <a href="https://hdsa.org/find-help/" target="_blank">hdsa.org/find-help →</a></div>
+          <div class="lg-box lg-green"><strong>disAbility Law Center of Virginia (dLCV)</strong> — Medicaid denials and appeals<br> 1-800-552-3962 | <a href="https://www.dlcv.org" target="_blank">dlcv.org →</a></div>
+          <div class="lg-box lg-green"><strong>Social Security Administration (SSA)</strong><br> 1-800-772-1213 | <a href="https://www.ssa.gov" target="_blank">ssa.gov →</a></div>
+          <div class="lg-box lg-green"><strong>Patient Advocate Foundation</strong><br> 1-800-532-5274 | <a href="https://www.patientadvocate.org" target="_blank">patientadvocate.org →</a></div>
         </div>
       </div>
     </div>
     
-    <div class="dir-footer" style="margin-top:20px;border-color:#6ee7b7;background:#f0fdf4;color:#065f46">
+    <div class="dir-footer lg-box lg-green" style="margin-top:20px">
       Note: Medicare and Medicaid rules change annually. Verify with Virginia Insurance Counseling and Assistance Program (VICAP) (1-800-552-3402) or Huntington's Disease Society of America (HDSA) Social Workers (1-800-345-4372). This is general guidance — not legal or financial advice.
     </div>
   </div>
 
   <!-- SSDI / SSI -->
   <div id="pane-ssdi" class="pane">
-    <div class="dir-header" style="padding-top:20px">
-      <h2 style="color:#1e3a8a"> SSDI & SSI for HD Families</h2>
+    <div class="dir-header">
+      <h2> SSDI & SSI for HD Families</h2>
       <p>Social Security disability benefits are often the financial lifeline for HD patients and their families.</p>
-      <div style="background:#dbeafe;border:1.5px solid #93c5fd;border-radius:8px;padding:10px 14px;font-size:13px;color:#1e3a8a;margin-top:10px;line-height:1.6">
+      <div class="lg-box lg-blue" style="margin-top:10px">
          <strong>HD is on the Compassionate Allowances list (CAL Code: DI 23022.923)</strong> — applications are expedited — cases are prioritized over standard claims. There is no guaranteed timeline; every family's case is different. Always include this code when applying.
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px">
-      <button class="ssdi-pill active-ssdi" onclick="showSSDISection('apply',this)" style="padding:8px 16px;border:2px solid #5b2d8e;border-radius:20px;background:#5b2d8e;color:white;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">How to Apply</button>
-      <button class="ssdi-pill" onclick="showSSDISection('documents',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Documents Needed</button>
-      <button class="ssdi-pill" onclick="showSSDISection('appeal',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">If Denied — Appeals</button>
-      <button class="ssdi-pill" onclick="showSSDISection('able',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">ABLE Accounts</button>
+      <button class="ssdi-pill active-ssdi" onclick="showSSDISection('apply',this)">How to Apply</button>
+      <button class="ssdi-pill" onclick="showSSDISection('documents',this)">Documents Needed</button>
+      <button class="ssdi-pill" onclick="showSSDISection('appeal',this)">If Denied — Appeals</button>
+      <button class="ssdi-pill" onclick="showSSDISection('able',this)">ABLE Accounts</button>
       
     </div>
     <div id="ssdi-section-apply" class="ssdi-section">
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">SSDI vs SSI — Which Applies to You?</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;font-size:13px;line-height:1.7">
-          <div style="background:#f0f4ff;border-left:3px solid #1e3a8a;border-radius:6px;padding:10px 14px">
+      <div class="med-card">
+        <div class="med-card-title">SSDI vs SSI: Which Applies to You?</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+          <div class="lg-box lg-blue">
             <strong>SSDI — Work-Based:</strong> For individuals who have paid into Social Security through work history. Benefit amount is based on your earnings record.
           </div>
-          <div style="background:#f0f4ff;border-left:3px solid #4c1d95;border-radius:6px;padding:10px 14px">
+          <div class="lg-box lg-blue">
             <strong>SSI — Need-Based:</strong> Monthly payments for low-income and low-asset individuals, including children and juvenile HD cases. No work history required.
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;margin-bottom:12px">
-          <div style="background:#dbeafe;border-radius:10px;padding:14px 16px">
-            <div style="font-weight:700;font-size:14px;color:#1e3a8a;margin-bottom:10px">SSDI<br><span style="font-size:11px;font-weight:400">Social Security Disability Insurance</span></div>
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <div class="lg-box lg-blue">
+            <div style="margin-bottom:10px">SSDI<br><span>Social Security Disability Insurance</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
               <div><strong>Work Credits:</strong> 40 total, 20 earned in last 10 years</div>
-              <div><strong>SGA Limit:</strong> Must earn &lt;$1,690/month gross (2026) — was $1,620 in 2025. This amount adjusts annually; verify the current year's limit at <a href="https://www.ssa.gov/oact/cola/sga.html" target="_blank" style="color:#1e3a6e">ssa.gov</a>.</div>
+              <div><strong>SGA Limit:</strong> Must earn &lt;$1,690/month gross (2026) — was $1,620 in 2025. This amount adjusts annually; verify the current year's limit at <a href="https://www.ssa.gov/oact/cola/sga.html" target="_blank">ssa.gov</a>.</div>
               <div><strong>Medical:</strong> HD qualifies under CAL Code DI 23022.923</div>
               <div><strong>Leads to:</strong> Medicare (29-month wait)</div>
               <div><strong>No asset limit</strong></div>
             </div>
           </div>
-          <div style="background:#e0e7ff;border-radius:10px;padding:14px 16px">
-            <div style="font-weight:700;font-size:14px;color:#4c1d95;margin-bottom:10px">SSI<br><span style="font-size:11px;font-weight:400">Supplemental Security Income</span></div>
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <div class="lg-box lg-blue">
+            <div style="margin-bottom:10px">SSI<br><span>Supplemental Security Income</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
               <div><strong>Income limit:</strong> Countable income below $967/month</div>
               <div><strong>Asset limit:</strong> $2,000 individual / $3,000 couple</div>
               <div><strong>Medical:</strong> Same as SSDI — CAL applies</div>
@@ -1984,40 +2054,40 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
             </div>
           </div>
         </div>
-        <div style="background:#f5f3ff;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-purple">
            <strong>Blue Book HD Listings:</strong> <strong>Listing 11.17</strong> (neurological — motor/functional impairment) · <strong>Listing 12.02</strong> (neurocognitive — cognitive symptoms) · <strong>Listing 111.17</strong> (Juvenile HD — SSI). ABLE accounts up to $100,000 are excluded from SSI asset limits.
         </div>
       </div>
 
-      <div class="med-card" style="border-left-color:#92400e">
-        <div class="med-card-title">Onset Date — The Most Important Date</div>
-        <p style="font-size:13px;line-height:1.6">SSA starts the Medicare clock from the date you became disabled — not application date, not approval date. Documenting the earliest supportable onset date directly accelerates Medicare eligibility and maximizes back pay.</p>
-        <div style="background:#fffbeb;border-radius:8px;padding:12px 14px;margin:8px 0;font-size:13px;line-height:1.9">
+      <div class="med-card">
+        <div class="med-card-title">Onset Date: The Most Important Date</div>
+        <p>SSA starts the Medicare clock from the date you became disabled — not application date, not approval date. Documenting the earliest supportable onset date directly accelerates Medicare eligibility and maximizes back pay.</p>
+        <div class="lg-box lg-yellow" style="margin:8px 0">
           <strong>Medicare clock starts from onset date</strong><br>
           <strong>Back pay calculated from onset date</strong> — earlier onset = more back pay<br>
           SSDI pays up to 12 months before application date<br>
           Note: Wrong onset date can cost thousands in lost benefits
         </div>
-        <div style="font-size:13px;line-height:1.8;margin-top:8px">
+        <div style="margin-top:8px">
           <strong>Onset date</strong> = when HD symptoms first impacted your ability to work — typically EARLIER than diagnosis date.<br><br>
           <strong>Document with:</strong> Employer performance records, medical notes from that period, caregiver statements, neurologist letter.<br><br>
           <strong>Anosognosia:</strong> HD patients underestimate their own limitations. Caregiver accounts are more accurate — include them.
         </div>
-        <a href="https://hdsa.org/wp-content/uploads/2020/07/4_Disability-Onset-Date-Worksheet_Final.pdf" target="_blank" style="display:inline-block;margin-top:10px;font-size:13px;color:#b45309;font-weight:600">HDSA Disability Onset Date Worksheet →</a>
+        <a href="https://hdsa.org/wp-content/uploads/2020/07/4_Disability-Onset-Date-Worksheet_Final.pdf" target="_blank" style="display:inline-block;margin-top:10px">HDSA Disability Onset Date Worksheet →</a>
       </div>
 
-      <div class="med-card" style="border-left-color:#1e3a8a">
+      <div class="med-card">
         <div class="med-card-title">How to Apply</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           <strong>1.</strong> Apply as soon as possible — the 5-month wait and 29-month Medicare clock start from onset date, not application date.<br>
-          <strong>2.</strong> Apply online at <a href="https://www.ssa.gov/applyfordisability/" target="_blank" style="color:#1e3a8a;font-weight:600">ssa.gov/applyfordisability</a>, by phone <strong>1-800-772-1213</strong>, or in person.<br>
-          <strong>3.</strong> <strong style="color:#b45309">Note: At the very beginning of your application</strong> — include this in the Remarks section: <em>"Please flag my claim for Compassionate Allowance processing per DI 23022.923 because I have Huntington's Disease."</em> This must be included from the start or the designation can be missed.<br>
+          <strong>2.</strong> Apply online at <a href="https://www.ssa.gov/applyfordisability/" target="_blank">ssa.gov/applyfordisability</a>, by phone <strong>1-800-772-1213</strong>, or in person.<br>
+          <strong>3.</strong> <strong>Note: At the very beginning of your application</strong> — include this in the Remarks section: <em>"Please flag my claim for Compassionate Allowance processing per DI 23022.923 because I have Huntington's Disease."</em> This must be included from the start or the designation can be missed.<br>
           <strong>4.</strong> Use the earliest onset date your medical records support — not your diagnosis date.<br>
           <strong>5.</strong> Submit complete medical evidence with the application — don't wait for SSA to request it.<br>
           <strong>6.</strong> Apply for SSI simultaneously.<br>
           <strong>7.</strong> Get an attorney involved early if you plan to work with one.<br>
           <strong>8.</strong> Gather your documents before you apply — having these ready speeds the process significantly:<br>
-          <div style="margin:8px 0 0 18px;line-height:2;font-size:13px">
+          <div style="margin:8px 0 0 18px">
             &bull; <strong>Letter from your neurologist</strong> stating your diagnosis, onset date, and functional limitations — request this specifically and early<br>
             &bull; Work history for the past 15 years (job titles, dates, duties)<br>
             &bull; Medical records from all treating providers<br>
@@ -2026,38 +2096,38 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
             &bull; Birth certificate and Social Security card
           </div>
         </div>
-        <div style="background:#dbeafe;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.8">
+        <div class="lg-box lg-blue" style="margin-top:10px">
            <strong>Compassionate Allowance does not guarantee any approval timeline.</strong> Cases are expedited, but timelines differ for every family. <strong>Back pay</strong> paid as lump sum pay</strong> paid as lump sum when approved. <strong>SSI has no 5-month waiting period.</strong><br>
-          ⏱ <strong>Medicare wait:</strong> SSDI approval triggers a 29-month wait before Medicare begins. The clock starts from your onset date — use the earliest date your records support. The HD community is fighting to end this wait via the <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;" style="color:#1e3a8a;font-weight:700">HD Parity Act →</a>
+          ⏱ <strong>Medicare wait:</strong> SSDI approval triggers a 29-month wait before Medicare begins. The clock starts from your onset date — use the earliest date your records support. The HD community is fighting to end this wait via the <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;">HD Parity Act →</a>
         </div>
       </div>
 
-      <div class="med-card" style="border-left-color:#b45309">
- <div class="med-card-title">Compassionate Allowance — Code DI 23022.923</div>
- <div style="background:#1e3a8a;border-radius:8px;padding:12px 16px;margin-bottom:14px">
- <div style="font-size:13px;font-weight:800;color:white;letter-spacing:.02em;margin-bottom:6px">DO THIS AT THE VERY START OF YOUR APPLICATION — DO NOT WAIT</div>
- <div style="font-size:13px;color:white;line-height:1.7">HD qualifies for SSA's Compassionate Allowance program — but <strong style="color:white">only if you request it at the beginning of your application.</strong> If you do not include this language from the start, your claim will be processed on the standard timeline and the Compassionate Allowance designation can be missed entirely.</div>
+      <div class="med-card">
+ <div class="med-card-title">Compassionate Allowance: Code DI 23022.923</div>
+ <div class="lg-box lg-dark" style="margin-bottom:14px">
+ <div style="margin-bottom:6px">DO THIS AT THE VERY START OF YOUR APPLICATION — DO NOT WAIT</div>
+ <div>HD qualifies for SSA's Compassionate Allowance program — but <strong>only if you request it at the beginning of your application.</strong> If you do not include this language from the start, your claim will be processed on the standard timeline and the Compassionate Allowance designation can be missed entirely.</div>
  </div>
- <div style="background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#78350f;line-height:1.7">
+ <div class="lg-box lg-yellow" style="margin-bottom:14px">
  <strong>Include this exact language in the Remarks section at the beginning of your SSDI/SSI application:</strong><br><br>
- <em style="font-size:14px;font-weight:700">"Please flag my claim for Compassionate Allowance processing per DI 23022.923 because I have Huntington's Disease."</em>
+ <em>"Please flag my claim for Compassionate Allowance processing per DI 23022.923 because I have Huntington's Disease."</em>
  </div>
- <div style="font-size:13px;line-height:1.9;margin-bottom:12px">
+ <div style="margin-bottom:12px">
  <strong>Compassionate Allowance does not guarantee any approval timeline.</strong> Cases are not fast tracked within 2–6 weeks. Cases are expedited, but it is different for every family.<br>
  You do <strong>not</strong> need a genetic test — symptom documentation alone can qualify.<br>
  Back pay is paid as a lump sum upon approval, calculated from your onset date.<br>
  ⏱ <strong>Medicare wait:</strong> Once approved for SSDI, there is a <strong>29-month waiting period</strong> before Medicare begins — 5 months SSDI waiting period + 24 months after that. The clock starts from your established onset date, not your application date. Advocate for the earliest onset date your records support.<br>
- <strong>The HD community is actively fighting to end this 29-month wait.</strong> <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;" style="color:#b45309;font-weight:700">See the HD Parity Act on the Advocacy tab →</a>
+ <strong>The HD community is actively fighting to end this 29-month wait.</strong> <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;">See the HD Parity Act on the Advocacy tab →</a>
  </div>
- <a href="https://hdsa.org/wp-content/uploads/2019/07/HD-Compassionate-Allowance.pdf" target="_blank" style="display:inline-block;font-size:13px;color:#b45309;font-weight:600"> HDSA Compassionate Allowance Guide →</a>
+ <a href="https://hdsa.org/wp-content/uploads/2019/07/HD-Compassionate-Allowance.pdf" target="_blank" style="display:inline-block"> HDSA Compassionate Allowance Guide →</a>
  </div>
     
 
       <!-- Ask Allison -->
-      <div class="med-card" style="border-left-color:#5b2d8e">
-        <div class="med-card-title">Ask Allison — Free HD Disability Attorney</div>
-        <p style="font-size:13px;line-height:1.7">HDSA's <strong>Allison Bartlett, Esq.</strong> is a disability attorney and HDSA's Manager of Disability Programs who specializes exclusively in helping HD families navigate the Social Security disability process. She comes from the Caring Voice Coalition where she represented rare disease patients — including HD — in disability proceedings. Her help is <strong>free</strong>.</p>
-        <div style="background:#ede9fe;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.9">
+      <div class="med-card">
+        <div class="med-card-title">Ask Allison: Free HD Disability Attorney</div>
+        <p>HDSA's <strong>Allison Bartlett, Esq.</strong> is a disability attorney and HDSA's Manager of Disability Programs who specializes exclusively in helping HD families navigate the Social Security disability process. She comes from the Caring Voice Coalition where she represented rare disease patients — including HD — in disability proceedings. Her help is <strong>free</strong>.</p>
+        <div class="lg-box lg-purple" style="margin-top:10px">
           <strong>Ask Allison about:</strong><br>
           &bull; SSDI and SSI applications and eligibility for HD<br>
           &bull; What to do if you've been denied<br>
@@ -2066,20 +2136,20 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           &bull; Benefits planning and work incentives<br>
           &bull; Any step in the disability process you don't understand
         </div>
-        <div style="margin-top:12px;font-size:13px;line-height:1.9">
-           <a href="mailto:abartlett@hdsa.org" style="color:#5b2d8e;font-weight:600">abartlett@hdsa.org</a><br>
-           <a href="https://hdsa.org/find-help/healthcare-and-future-planning/ask-allison/" target="_blank" style="color:#5b2d8e;font-weight:600">hdsa.org/ask-allison →</a><br>
+        <div style="margin-top:12px">
+           <a href="mailto:abartlett@hdsa.org">abartlett@hdsa.org</a><br>
+           <a href="https://hdsa.org/find-help/healthcare-and-future-planning/ask-allison/" target="_blank">hdsa.org/ask-allison →</a><br>
            HDSA Helpline: <strong>1-800-345-HDSA</strong>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px">
           <a href="https://hdsa.org/find-help/healthcare-and-future-planning/ask-allison/" target="_blank" rel="noreferrer"
-             style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#5b2d8e;color:white;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none"
+             style="display:inline-flex;align-items:center;gap:6px"
              onmouseover="this.style.background='#4c1d95'" onmouseout="this.style.background='#5b2d8e'">
             Contact Allison via HDSA
           </a>
           <a href="https://www.youtube.com/watch?v=hxBG7N4yGzI&amp;list=PLLQmMRDsNEY1R6kYm2Q7xKuBJYb1pEjz0&amp;index=28"
              target="_blank" rel="noreferrer"
-             style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#d97706;color:white;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none"
+             style="display:inline-flex;align-items:center;gap:6px"
              onmouseover="this.style.background='#b45309'" onmouseout="this.style.background='#d97706'">
             Watch: How to Apply (Video)
           </a>
@@ -2087,41 +2157,41 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       </div>
 
       <!-- Medicaid Bridge -->
-      <div class="med-card" style="border-left-color:#065f46">
-        <div class="med-card-title"> The Medicaid Bridge — Coverage During the 29-Month Medicare Wait</div>
-        <p style="font-size:13px;line-height:1.7">Once approved for SSDI, there is a <strong>29-month gap</strong> before Medicare begins — 5 months SSDI waiting period + 24 months. During this time you are recognized as disabled by the federal government but have no Medicare coverage. This is one of the most difficult gaps for HD families. Here are your options to bridge it:</p>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;font-size:13px">
-          <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;line-height:1.7">
-            <strong style="color:#065f46"> Option 1 — Medicaid (Best Option for Most HD Families)</strong><br>
-            Virginia has expanded Medicaid under the ACA. If your income is at or below 138% of the Federal Poverty Level (about $22,025/year, or $1,836/month, for one person in 2026), you likely qualify for Medicaid immediately. SSI recipients qualify automatically. Apply through <a href="https://commonhelp.virginia.gov" target="_blank" style="color:#065f46;font-weight:600">commonhelp.virginia.gov</a> — apply as soon as SSDI is approved. If you receive SSI alongside SSDI, Medicaid starts immediately through SSI.
+      <div class="med-card">
+        <div class="med-card-title"> The Medicaid Bridge: Coverage During the 29-Month Medicare Wait</div>
+        <p>Once approved for SSDI, there is a <strong>29-month gap</strong> before Medicare begins — 5 months SSDI waiting period + 24 months. During this time you are recognized as disabled by the federal government but have no Medicare coverage. This is one of the most difficult gaps for HD families. Here are your options to bridge it:</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+          <div class="lg-box lg-green">
+            <strong> Option 1 — Medicaid (Best Option for Most HD Families)</strong><br>
+            Virginia has expanded Medicaid under the ACA. If your income is at or below 138% of the Federal Poverty Level (about $22,025/year, or $1,836/month, for one person in 2026), you likely qualify for Medicaid immediately. SSI recipients qualify automatically. Apply through <a href="https://commonhelp.virginia.gov" target="_blank">commonhelp.virginia.gov</a> — apply as soon as SSDI is approved. If you receive SSI alongside SSDI, Medicaid starts immediately through SSI.
           </div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.7">
-            <strong style="color:#1e3a8a">Option 2 — ACA Marketplace Plan</strong><br>
-            If you don't qualify for Medicaid, apply for a plan on the ACA Marketplace at <a href="https://healthcare.gov" target="_blank" style="color:#1e3a8a;font-weight:600">healthcare.gov</a>. SSDI approval is a qualifying life event that opens a Special Enrollment Period. SSDI income is often low enough to qualify for significant premium subsidies. Cannot be denied for pre-existing conditions.
+          <div class="lg-box lg-blue">
+            <strong>Option 2 — ACA Marketplace Plan</strong><br>
+            If you don't qualify for Medicaid, apply for a plan on the ACA Marketplace at <a href="https://healthcare.gov" target="_blank">healthcare.gov</a>. SSDI approval is a qualifying life event that opens a Special Enrollment Period. SSDI income is often low enough to qualify for significant premium subsidies. Cannot be denied for pre-existing conditions.
           </div>
-          <div style="background:#fef3c7;border-radius:8px;padding:12px 14px;line-height:1.7">
-            <strong style="color:#78350f">Option 3 — COBRA Extension (Up to 29 Months)</strong><br>
+          <div class="lg-box lg-yellow">
+            <strong>Option 3 — COBRA Extension (Up to 29 Months)</strong><br>
             If you had employer health insurance when you became disabled, COBRA allows you to continue that coverage. Important: if SSA determined your disability onset date was before your 60th day of COBRA, you can extend COBRA from the standard 18 months to <strong>29 months</strong> — which aligns perfectly with the Medicare wait. The disability extension costs up to 150% of full premium but keeps you on the same plan.
           </div>
-          <div style="background:#f5f3ff;border-radius:8px;padding:12px 14px;line-height:1.7">
-            <strong style="color:#4c1d95">Option 4 — Spousal or Family Coverage</strong><br>
+          <div class="lg-box lg-purple">
+            <strong>Option 4 — Spousal or Family Coverage</strong><br>
             If a spouse or family member has employer-sponsored coverage, this is often the most cost-effective bridge. SSDI approval may qualify as a special enrollment event for the spouse's plan.
           </div>
         </div>
-        <div style="background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-yellow" style="margin-top:12px">
           Note: <strong>Important:</strong> Backpay months count toward the 24-month Medicare clock — meaning many HD families have already completed part or all of the wait by the time they receive their approval letter. Check your established onset date carefully.<br><br>
-           The HD community is fighting to eliminate this wait permanently via the <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;" style="color:#92400e;font-weight:700">HD Parity Act — see the Advocacy tab →</a>
+           The HD community is fighting to eliminate this wait permanently via the <a href="#advocacy" onclick="switchTab('advocacy', document.querySelector('[onclick*=\'advocacy\']'));return false;">HD Parity Act — see the Advocacy tab →</a>
         </div>
       </div>
 
       </div>
     <div id="ssdi-section-documents" class="ssdi-section" style="display:none">
-      <div class="med-card" style="border-left-color:#1e3a8a">
+      <div class="med-card">
         <div class="med-card-title">Complete Document Checklist</div>
-        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a8a;margin:10px 0 6px">Personal</div>
-        <div style="font-size:13px;line-height:2"> Social Security card  Birth certificate  W-2/tax returns (last 2 years)  DD-214 if veteran  Bank account for direct deposit</div>
-        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a8a;margin:14px 0 6px">Medical — Most Critical</div>
-        <div style="font-size:13px;line-height:2">
+        <div style="margin:10px 0 6px">Personal</div>
+        <div> Social Security card  Birth certificate  W-2/tax returns (last 2 years)  DD-214 if veteran  Bank account for direct deposit</div>
+        <div style="margin:14px 0 6px">Medical — Most Critical</div>
+        <div>
            <strong>HD gene test results</strong> (40+ CAG repeats — strongest evidence)<br>
            Neurologist records documenting HD symptoms and functional limitations<br>
            Brain imaging (MRI/CT) if performed<br>
@@ -2130,34 +2200,34 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
            <strong>Neurologist letter</strong> stating onset date and functional limitations — request this specifically<br>
            All PCP, hospital, and specialist records
         </div>
-        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a8a;margin:14px 0 6px">Work & Function</div>
-        <div style="font-size:13px;line-height:2">
+        <div style="margin:14px 0 6px">Work & Function</div>
+        <div>
            Work history for last 15 years<br>
            <strong>Employer records</strong> showing performance decline — reviews, accommodation letters<br>
            <strong>Third-party function report</strong> (SSA Form SSA-787) — completed by caregiver
         </div>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-yellow" style="margin-top:12px">
           Note: <strong>Anosognosia:</strong> HD patients underreport limitations. Have caregivers help complete function reports and write separate third-party statements.
         </div>
       </div>
     </div>
     <div id="ssdi-section-appeal" class="ssdi-section" style="display:none">
-      <div class="med-card" style="border-left-color:#5b2d8e">
-        <div class="med-card-title">If Denied — Don't Give Up</div>
-        <p style="font-size:13px;line-height:1.6">Most initial SSDI applications are denied — even with HD. You have <strong>60 days</strong> from the denial date to appeal.</p>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
+      <div class="med-card">
+        <div class="med-card-title">If Denied: Don't Give Up</div>
+        <p>Most initial SSDI applications are denied — even with HD. You have <strong>60 days</strong> from the denial date to appeal.</p>
+        <div style="margin-top:8px">
           <strong>Level 1 — Reconsideration:</strong> Different examiner reviews. File within 60 days.<br>
           <strong>Level 2 — Administrative Law Judge (ALJ) Hearing:</strong> Highest approval rate. <strong>Get an attorney before this.</strong><br>
           <strong>Level 3 — Appeals Council</strong><br>
           <strong>Level 4 — Federal District Court</strong>
         </div>
-        <div style="background:#fee2e2;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px">
+        <div class="lg-box lg-red" style="margin-top:10px">
            Attorneys work on contingency — 25% of back pay (capped at $7,200) only if you win. No upfront cost.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
+      <div class="med-card">
         <div class="med-card-title">Free Help with Appeals in Virginia</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
            <strong>HDSA Social Workers:</strong> 1-800-345-4372<br>
            <strong>disAbility Law Center of Virginia (dLCV):</strong> 1-800-552-3962 | dlcv.org<br>
            <strong>Legal Aid Justice Center:</strong> 1-866-534-5243 | justice4all.org<br>
@@ -2166,66 +2236,66 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       </div>
     </div>
     <div id="ssdi-section-able" class="ssdi-section" style="display:none">
-      <div class="med-card" style="border-left-color:#059669">
-        <div class="med-card-title">ABLE Accounts — Save Money Without Losing Benefits</div>
-        <p style="font-size:13px;line-height:1.6">An ABLE account lets people with disabilities save money without it counting toward the SSI $2,000 asset limit or affecting Medicaid eligibility.</p>
-        <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.9">
+      <div class="med-card">
+        <div class="med-card-title">ABLE Accounts: Save Money Without Losing Benefits</div>
+        <p>An ABLE account lets people with disabilities save money without it counting toward the SSI $2,000 asset limit or affecting Medicaid eligibility.</p>
+        <div class="lg-box lg-green" style="margin:10px 0">
            Up to $20,000/year contributed (2026) &nbsp;&nbsp;  Up to $100,000 excluded from SSI limits<br>
            Tax-free growth &nbsp;&nbsp;  Caregiver can contribute<br>
            Used for medical, housing, transportation, assistive technology, personal care<br>
           Note: Disability must have onset before age 46
         </div>
-        <div style="font-size:13px;line-height:1.8;margin-top:8px">
+        <div style="margin-top:8px">
           <strong>Virginia ABLE Now:</strong> Open to all eligible US residents<br>
-           <a href="https://www.vaable.org" target="_blank" style="color:#047857;font-weight:600">vaable.org</a> |  1-888-221-2921<br><br>
+           <a href="https://www.vaable.org" target="_blank">vaable.org</a> |  1-888-221-2921<br><br>
            <strong>Strategy:</strong> If close to the $2,000 SSI asset limit, move funds into an ABLE account immediately to preserve SSI eligibility.
         </div>
       </div>
     </div>
 
     
-    <div class="dir-footer" style="margin-top:20px;border-color:#93c5fd;background:#dbeafe;color:#1e3a8a">
+    <div class="dir-footer lg-box lg-blue" style="margin-top:20px">
       SSDI/SSI rules change annually. Verify at <strong>ssa.gov</strong>. For help: HDSA Social Workers <strong>1-800-345-4372</strong> · disAbility Law Center of Virginia (dLCV) <strong>1-800-552-3962</strong>
     </div>
   </div>
 
   <!-- VETERANS -->
   <div id="pane-veterans" class="pane">
-    <div class="dir-header" style="padding-top:20px">
-      <h2> Veterans with HD — Navigation Guide</h2>
+    <div class="dir-header">
+      <h2> Veterans with HD: Navigation Guide</h2>
       <p>Navigating the VA system with Huntington's Disease is one of the hardest things a veteran or family will ever do. This guide is written from real experience — not from a brochure. The system will not come to you. You have to drive every single step.</p>
-      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:12px 14px;font-size:13px;color:#7f1d1d;margin-top:10px;line-height:1.7">
+      <div class="lg-box lg-red" style="margin-top:10px">
         Note: <strong>A note on navigating the system:</strong> VA social workers often carry heavy caseloads and may not be familiar with HD-specific programs and needs. You may need to be your own advocate — follow up on every request, keep notes of every conversation, and don't wait for the next step to come to you.
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px">
-      <button class="vet-nav-pill active-vet-pill" onclick="showVetSection('directory',this)" style="padding:8px 16px;border:2px solid #5b2d8e;border-radius:20px;background:#5b2d8e;color:white;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Veterans Resources</button>
-      <button class="vet-nav-pill" onclick="showVetSection('roadmap',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> Step-by-Step Roadmap</button>
-      <button class="vet-nav-pill" onclick="showVetSection('rating',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> VA Rating & Service Connection</button>
-      <button class="vet-nav-pill" onclick="showVetSection('housing',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> Housing Grants</button>
-      <button class="vet-nav-pill" onclick="showVetSection('caregiver',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> Caregiver & Home Programs</button>
-      <button class="vet-nav-pill" onclick="showVetSection('adl',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> ADL Rating & Documentation</button>
-      <button class="vet-nav-pill" onclick="showVetSection('service',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> Service Connection & HD</button>
-      <button class="vet-nav-pill" onclick="showVetSection('vso',this)" style="padding:8px 16px;border:1px solid #d0b8d8;border-radius:20px;background:#f5f0f8;color:#6b2d6b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer"> VSOs & Free Help</button>
+      <button class="vet-nav-pill active-vet-pill" onclick="showVetSection('directory',this)">Veterans Resources</button>
+      <button class="vet-nav-pill" onclick="showVetSection('roadmap',this)"> Step-by-Step Roadmap</button>
+      <button class="vet-nav-pill" onclick="showVetSection('rating',this)"> VA Rating & Service Connection</button>
+      <button class="vet-nav-pill" onclick="showVetSection('housing',this)"> Housing Grants</button>
+      <button class="vet-nav-pill" onclick="showVetSection('caregiver',this)"> Caregiver & Home Programs</button>
+      <button class="vet-nav-pill" onclick="showVetSection('adl',this)"> ADL Rating & Documentation</button>
+      <button class="vet-nav-pill" onclick="showVetSection('service',this)"> Service Connection & HD</button>
+      <button class="vet-nav-pill" onclick="showVetSection('vso',this)"> VSOs & Free Help</button>
     </div>
 
     <div id="vet-section-directory" class="vet-nav-section">
-      <div id="vet-disclaimer" style="background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;padding:10px 14px;font-size:13px;color:#78350f;margin-bottom:14px;line-height:1.6">
-        Note: Veterans programs have specific eligibility requirements. Being a veteran with HD does <strong>not</strong> automatically qualify you for all VA programs.<span id="vet-total" style="display:block;font-size:12px;color:#92400e;margin-top:4px"></span>
+      <div class="lg-box lg-yellow" id="vet-disclaimer" style="margin-bottom:14px">
+        Note: Veterans programs have specific eligibility requirements. Being a veteran with HD does <strong>not</strong> automatically qualify you for all VA programs.<span id="vet-total" style="display:block;margin-top:4px"></span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center">
-        <input id="vet-search" type="text" placeholder="Search veteran resources..." oninput="renderVeterans()" style="padding:8px 12px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:13px;font-family:inherit;flex:1;min-width:180px">
-        <select id="vet-catFilter" onchange="renderVeterans()" style="padding:8px 12px;border:1.5px solid #ddd6fe;border-radius:8px;font-size:13px;font-family:inherit;background:white"><option value="">All Categories</option></select>
+        <input id="vet-search" type="text" placeholder="Search veteran resources..." oninput="renderVeterans()" style="flex:1">
+        <select id="vet-catFilter" onchange="renderVeterans()"><option value="">All Categories</option></select>
       </div>
       <div id="vet-filters" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
-      <div id="vet-count" style="font-size:13px;color:#6b7280;margin-bottom:10px"></div>
+      <div id="vet-count" style="margin-bottom:10px"></div>
       <div id="vet-list" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
 
     <div id="vet-section-roadmap" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#5b2d8e">
-        <div class="med-card-title">Note: Before You Start — Read This</div>
-        <div style="font-size:13px;line-height:2">
+      <div class="med-card">
+        <div class="med-card-title">Note: Before You Start: Read This</div>
+        <div>
           • <strong>Enroll in VA healthcare even if you have Tricare.</strong> They are completely separate systems with different benefits. Enroll in both.<br>
           • <strong>Social workers are assigned — but don't count on them.</strong> You may need to be your own case manager. Follow up on every request in writing.<br>
           • <strong>Every benefit is a separate application.</strong> Nothing automatically flows to the next thing.<br>
@@ -2235,65 +2305,65 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           • <strong>Start every application before you desperately need it.</strong> Veteran Directed Care (VDC) has a 6–8 week lead time. Program of Comprehensive Assistance for Family Caregivers (PCAFC) has weeks of intake. SSDI will likely be denied the first time.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 1 — Enroll in VA Healthcare</div>
-        <p style="font-size:13px;line-height:1.6">This is the first gate. Nothing else is accessible until you are enrolled. Even with Tricare or private insurance, enroll separately — it unlocks Parkinson's Disease Research, Education and Clinical Center (PADRECC), home programs, caregiver benefits, and housing grants.</p>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
-           <a href="https://www.va.gov/health-care/apply-for-health-care-form-10-10ez/introduction" target="_blank" style="color:#1e3a8a;font-weight:600">Apply online — Form 10-10EZ →</a><br>
+      <div class="med-card">
+        <div class="med-card-title">Step 1: Enroll in VA Healthcare</div>
+        <p>This is the first gate. Nothing else is accessible until you are enrolled. Even with Tricare or private insurance, enroll separately — it unlocks Parkinson's Disease Research, Education and Clinical Center (PADRECC), home programs, caregiver benefits, and housing grants.</p>
+        <div style="margin-top:8px">
+           <a href="https://www.va.gov/health-care/apply-for-health-care-form-10-10ez/introduction" target="_blank">Apply online — Form 10-10EZ →</a><br>
            Or call: <strong>1-877-222-8387</strong>
         </div>
-        <div style="background:#dbeafe;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-blue" style="margin-top:10px">
            Your Primary Care Manager (PCM) becomes your gatekeeper for all referrals. They can order Community Care referrals, assist with Aid and Attendance (A&A) applications, and complete Activities of Daily Living (ADL) assessments as needs change.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 2 — Meet Your VA Social Worker and Primary Care Manager (PCM) — Then Don't Wait</div>
-        <p style="font-size:13px;line-height:1.6">Request a meeting immediately. Give them a written list of everything you need. Follow up in writing every week. Keep a log of every call — date, who you spoke with, what was said, what the next step is.</p>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title">Step 2: Meet Your VA Social Worker and Primary Care Manager (PCM): Then Don't Wait</div>
+        <p>Request a meeting immediately. Give them a written list of everything you need. Follow up in writing every week. Keep a log of every call — date, who you spoke with, what was said, what the next step is.</p>
+        <div class="lg-box lg-yellow" style="margin-top:8px">
           Note: <strong>Real talk:</strong> Social workers are often overloaded and may not proactively advocate for you. The veterans and families who get the most benefits are persistent, organized, and follow up in writing.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 3 — Get HD-Specific Neurological Care (Not the Parkinson's Clinic)</div>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title">Step 3: Get HD-Specific Neurological Care (Not the Parkinson's Clinic)</div>
+        <div class="lg-box lg-yellow" style="margin-top:8px">
            Say exactly this: <em>"I need a referral to a neurologist with experience in Huntington's Disease specifically — not just general movement disorders. Please refer me through Community Care to an HD specialist."</em>
         </div>
-        <div style="font-size:13px;line-height:2;margin-top:10px">
+        <div style="margin-top:10px">
            PADRECC Richmond: <strong>(804) 675-5000</strong> — HD specialty hub for Virginia veterans<br>
-           <a href="https://www.parkinsons.va.gov/richmond/" target="_blank" style="color:#1e3a8a;font-weight:600">parkinsons.va.gov/richmond →</a>
+           <a href="https://www.parkinsons.va.gov/richmond/" target="_blank">parkinsons.va.gov/richmond →</a>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 4 — File for VA Disability Rating Immediately</div>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title">Step 4: File for VA Disability Rating Immediately</div>
+        <div class="lg-box lg-yellow" style="margin-top:8px">
           Note: <strong>Real experience:</strong> An initial rating of 30% for HD was successfully appealed to 100%. The key was documenting <strong>loss of use of hands and feet</strong>, <strong>gait disturbances</strong>, and <strong>motor control loss due to chorea</strong> — all framed as Activities of Daily Living (ADL) impact.
         </div>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
-           <a href="https://www.va.gov/disability/file-disability-claim-form-21-526ez/" target="_blank" style="color:#1e3a8a;font-weight:600">File a claim — Form 21-526EZ →</a><br>
+        <div style="margin-top:8px">
+           <a href="https://www.va.gov/disability/file-disability-claim-form-21-526ez/" target="_blank">File a claim — Form 21-526EZ →</a><br>
            Virginia Department of Veterans Services (VDVS): <strong>(804) 675-6546</strong>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 5 — Appeal for 100% Permanent and Total (P&T)</div>
-        <p style="font-size:13px;line-height:1.6">HD is terminal and progressive. A rating below 100% should almost always be appealed. 100% P&T unlocks Specially Adapted Housing (SAH) grant, vehicle grant, Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA), Dependents' Educational Assistance (DEA), free dental, and Priority Group 1 health care.</p>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
+      <div class="med-card">
+        <div class="med-card-title">Step 5: Appeal for 100% Permanent and Total (P&T)</div>
+        <p>HD is terminal and progressive. A rating below 100% should almost always be appealed. 100% P&T unlocks Specially Adapted Housing (SAH) grant, vehicle grant, Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA), Dependents' Educational Assistance (DEA), free dental, and Priority Group 1 health care.</p>
+        <div style="margin-top:8px">
           • <strong>100% Schedular</strong> — conditions combine to 100%<br>
           • <strong>Total Disability Individual Unemployability (TDIU)</strong> — paid at 100% if HD prevents all employment. File VA Form 21-8940.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 6 — Apply for SSDI Simultaneously</div>
-        <p style="font-size:13px;line-height:1.6">VA rating and SSDI are completely separate systems. Apply for both at the same time.</p>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title">Step 6: Apply for SSDI Simultaneously</div>
+        <p>VA rating and SSDI are completely separate systems. Apply for both at the same time.</p>
+        <div class="lg-box lg-yellow" style="margin-top:8px">
           Note: <strong>Real experience:</strong> SSDI was denied on the first application. Approved after appeal. Get an attorney early. Always include: <em>"Please flag my claim for CAL processing per DI 23022.923 because I have Huntington's Disease."</em>
         </div>
-        <div style="font-size:13px;margin-top:8px"> SSA: <strong>1-800-772-1213</strong> |  Virginia DDS: <strong>(804) 367-4707</strong></div>
+        <div style="margin-top:8px"> SSA: <strong>1-800-772-1213</strong> |  Virginia DDS: <strong>(804) 367-4707</strong></div>
       </div>
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title">Step 7 — Activate Home & Caregiver Programs</div>
-        <div style="font-size:13px;line-height:2">
+      <div class="med-card">
+        <div class="med-card-title">Step 7: Activate Home & Caregiver Programs</div>
+        <div>
            <strong>Veteran Directed Care (VDC)</strong> — 6–8 week lead time. Your Primary Care Manager (PCM) must order a consult.<br>
-           <strong>Program of Comprehensive Assistance for Family Caregivers (PCAFC)</strong> — Weeks of intake. <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" style="color:#1e3a8a;font-weight:600">Form 10-10CG →</a><br>
+           <strong>Program of Comprehensive Assistance for Family Caregivers (PCAFC)</strong> — Weeks of intake. <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank">Form 10-10CG →</a><br>
            <strong>Aid and Attendance (A&A)</strong> — Your Primary Care Manager (PCM) or VA nurse can complete VA Form 21-2680.<br>
            <strong>Housing grants</strong> — after 100% rating is established.<br><br>
            <strong>You can be enrolled in both Veteran Directed Care (VDC) and Program of Comprehensive Assistance for Family Caregivers (PCAFC) simultaneously</strong> if needs are documented and high enough.
@@ -2302,12 +2372,12 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </div>
 
     <div id="vet-section-rating" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#7c3aed">
-        <div class="med-card-title">VA Disability Rating — What You Need to Know</div>
-        <div style="background:#fef3c7;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title">VA Disability Rating: What You Need to Know</div>
+        <div class="lg-box lg-yellow" style="margin:10px 0">
           Note: <strong>Real experience:</strong> Initial rating of 30% for HD was successfully appealed to 100% by documenting <strong>loss of use of hands and feet</strong>, gait disturbances, and motor control loss due to chorea — all articulated as Activities of Daily Living (ADL) impact.
         </div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           <strong>Two paths to 100%:</strong><br>
           • <strong>100% Schedular:</strong> Individual or combined conditions reach 100%<br>
           • <strong>Total Disability Individual Unemployability (TDIU):</strong> Paid at 100% if HD prevents all gainful employment — VA Form 21-8940<br><br>
@@ -2321,9 +2391,9 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
            Virginia property tax exemption
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#7c3aed">
+      <div class="med-card">
         <div class="med-card-title">How to Appeal a Low Rating</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           1. Request Rating Decision letter and Compensation & Pension (C&P) exam results<br>
           2. Get a private nexus letter from your neurologist documenting functional limitations in ADL language<br>
           3. File Supplemental Claim (new evidence) or Higher-Level Review<br>
@@ -2339,85 +2409,85 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </div>
 
     <div id="vet-section-housing" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#1e3a8a">
+      <div class="med-card">
         <div class="med-card-title">Housing Grant Hierarchy</div>
-        <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-blue" style="margin-bottom:12px">
           <strong>You cannot receive both Specially Adapted Housing (SAH) and Special Home Adaptation (SHA).</strong> VA awards whichever is larger. Apply for SAH first. Home Improvements and Structural Alterations (HISA) can be used alongside SAH for specific items not covered.
         </div>
-        <div style="display:grid;gap:10px;font-size:13px">
-          <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;padding:14px 16px;line-height:1.8">
-            <strong style="font-size:14px;color:#1e3a8a">Specially Adapted Housing Grant (SAH)</strong><br>
+        <div style="display:grid;gap:10px">
+          <div class="lg-box lg-blue">
+            <strong>Specially Adapted Housing Grant (SAH)</strong><br>
             <strong>Amount:</strong> Up to $126,000 | <strong>Requires:</strong> 100% service-connected P&T rating<br>
              Wade Tharpe, SAH Coordinator: (877) 827-3702 ext. 221521 | wade.tharpe@va.gov<br>
-             <a href="https://www.va.gov/housing-assistance/disability-housing-grants/" target="_blank" style="color:#1e3a8a;font-weight:600">va.gov/housing-assistance/disability-housing-grants →</a>
+             <a href="https://www.va.gov/housing-assistance/disability-housing-grants/" target="_blank">va.gov/housing-assistance/disability-housing-grants →</a>
           </div>
-          <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;padding:14px 16px;line-height:1.8">
-            <strong style="font-size:14px;color:#1e3a8a">Special Home Adaptation Grant (SHA)</strong><br>
+          <div class="lg-box lg-blue">
+            <strong>Special Home Adaptation Grant (SHA)</strong><br>
             <strong>Amount:</strong> Up to $23,444 | Not awarded alongside SAH — VA gives larger grant only
           </div>
-          <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;padding:14px 16px;line-height:1.8">
-            <strong style="font-size:14px;color:#1e3a8a">Home Improvements and Structural Alterations (HISA)</strong><br>
+          <div class="lg-box lg-blue">
+            <strong>Home Improvements and Structural Alterations (HISA)</strong><br>
             <strong>Amount:</strong> Up to $6,800 (lifetime) | Can stack with SAH for specific items
           </div>
-          <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;padding:14px 16px;line-height:1.8">
-            <strong style="font-size:14px;color:#1e3a8a">Vocational Rehabilitation and Employment (VR&E) Independent Living — Chapter 31</strong><br>
-            <strong>Amount:</strong> Up to $116,000 | <a href="https://www.va.gov/careers-employment/vocational-rehabilitation/apply-vre-form-28-1900/introduction" target="_blank" style="color:#1e3a8a;font-weight:600">Form 28-1900 →</a>
+          <div class="lg-box lg-blue">
+            <strong>Vocational Rehabilitation and Employment (VR&E) Independent Living — Chapter 31</strong><br>
+            <strong>Amount:</strong> Up to $116,000 | <a href="https://www.va.gov/careers-employment/vocational-rehabilitation/apply-vre-form-28-1900/introduction" target="_blank">Form 28-1900 →</a>
           </div>
         </div>
       </div>
     </div>
 
     <div id="vet-section-caregiver" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card">
         <div class="med-card-title">Program of Comprehensive Assistance for Family Caregivers (PCAFC)</div>
-        <p style="font-size:13px;line-height:1.6">Provides monthly stipend, health insurance (Civilian Health and Medical Program of the Department of Veterans Affairs — CHAMPVA), respite care, and mental health support for the primary caregiver.</p>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
+        <p>Provides monthly stipend, health insurance (Civilian Health and Medical Program of the Department of Veterans Affairs — CHAMPVA), respite care, and mental health support for the primary caregiver.</p>
+        <div style="margin-top:8px">
           1. Submit Form 10-10CG online<br>2. Initial intake phone call<br>3. Gather medical records — submit by deadline<br>4. Provide medical/healthcare directive<br>5. Video call or home visit with VA nurse<br>6. Caregiver completes required training modules<br>7. Direct deposit enrollment<br><br>
           ⏱ <strong>This process takes weeks. Start immediately.</strong>
         </div>
-        <div style="background:#d1fae5;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-green" style="margin-top:10px">
            <strong>You can be enrolled in both Veteran Directed Care (VDC) and Program of Comprehensive Assistance for Family Caregivers (PCAFC) simultaneously</strong> if needs are documented and high enough.
         </div>
-        <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" style="display:inline-block;margin-top:10px;font-size:13px;color:#065f46;font-weight:600"> Apply — PCAFC Form 10-10CG →</a>
+        <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/apply-form-10-10cg/introduction" target="_blank" style="display:inline-block;margin-top:10px"> Apply — PCAFC Form 10-10CG →</a>
       </div>
-      <div class="med-card" style="border-left-color:#065f46">
+      <div class="med-card">
         <div class="med-card-title">Veteran Directed Care (VDC)</div>
-        <p style="font-size:13px;line-height:1.6">Veteran controls their own care budget — including the ability to hire family members as paid caregivers.</p>
-        <div style="font-size:13px;line-height:2;margin-top:8px">
+        <p>Veteran controls their own care budget — including the ability to hire family members as paid caregivers.</p>
+        <div style="margin-top:8px">
           1. Ask VA social worker to submit request to your Primary Care Manager (PCM) for a Veteran Directed Care (VDC) consult<br>
           2. Primary Care Manager (PCM) orders the consult<br>
           3. Veteran Directed Care (VDC) team contacts veteran — <strong>6–8 week lead time</strong><br>
           4. If no one reaches out, follow up again with social worker and Primary Care Manager (PCM)
         </div>
-        <a href="https://www.va.gov/geriatrics/docs/Veteran-Directed_Care.pdf" target="_blank" style="display:inline-block;margin-top:10px;font-size:13px;color:#065f46;font-weight:600"> VDC Program Guide →</a>
+        <a href="https://www.va.gov/geriatrics/docs/Veteran-Directed_Care.pdf" target="_blank" style="display:inline-block;margin-top:10px"> VDC Program Guide →</a>
       </div>
-      <div class="med-card" style="border-left-color:#047857">
-        <div class="med-card-title">Aid and Attendance (A&A) — Pension Benefit</div>
-        <p style="font-size:13px;line-height:1.6">VA pension benefit for veterans needing help with Activities of Daily Living (ADLs). Your Primary Care Manager (PCM) or VA nurse can assist with VA Form 21-2680.</p>
-        <a href="https://www.va.gov/find-forms/about-form-21-2680/" target="_blank" style="font-size:13px;color:#047857;font-weight:600"> VA Form 21-2680 →</a>
+      <div class="med-card">
+        <div class="med-card-title">Aid and Attendance (A&A): Pension Benefit</div>
+        <p>VA pension benefit for veterans needing help with Activities of Daily Living (ADLs). Your Primary Care Manager (PCM) or VA nurse can assist with VA Form 21-2680.</p>
+        <a href="https://www.va.gov/find-forms/about-form-21-2680/" target="_blank"> VA Form 21-2680 →</a>
       </div>
-      <div class="med-card" style="border-left-color:#047857">
+      <div class="med-card">
         <div class="med-card-title">Other Home & Community Programs</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           <strong>Home-Based Primary Care (HBPC)</strong> — Designed for veterans who are <strong>homebound</strong> or have <strong>complex medical conditions</strong>. HD often qualifies on both counts. <em>Not available in all regions</em> — ask your Primary Care Manager (PCM) or social worker.<br><br>
           <strong>Homemaker/Home Health Aide (H/HHA)</strong> — Personal care at home<br>
           <strong>Community Adult Day Healthcare (CADHC)</strong> — VA-funded adult day program<br>
-          <strong>Virginia Lifespan Respite Voucher</strong> — Up to $595/year | <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank" style="color:#047857;font-weight:600">vda.virginia.gov/vlrv →</a>
+          <strong>Virginia Lifespan Respite Voucher</strong> — Up to $595/year | <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank">vda.virginia.gov/vlrv →</a>
         </div>
       </div>
     </div>
 
     <div id="vet-section-adl" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#b45309">
-        <div class="med-card-title"> Activities of Daily Living (ADL) Rating — The Most Important Documentation Strategy</div>
-        <p style="font-size:13px;line-height:1.6">The VA rating system responds to functional language — specifically how symptoms affect Activities of Daily Living (ADLs). Every symptom must be translated into what the veteran cannot do.</p>
-        <div style="background:#fef3c7;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title"> Activities of Daily Living (ADL) Rating: The Most Important Documentation Strategy</div>
+        <p>The VA rating system responds to functional language — specifically how symptoms affect Activities of Daily Living (ADLs). Every symptom must be translated into what the veteran cannot do.</p>
+        <div class="lg-box lg-yellow" style="margin:10px 0">
            "Chorea" means little to a VA rater. "Loss of use of hands — unable to button clothing, hold utensils, or write" means everything.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#b45309">
+      <div class="med-card">
         <div class="med-card-title">HD Symptoms → Activities of Daily Living (ADL) Language</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           <strong>Motor → ADL:</strong><br>
           Chorea → <em>"Loss of use of hands — cannot grip utensils, button clothing, write, or handle objects safely"</em><br>
           Gait disturbance → <em>"Loss of use of feet — cannot walk without fall risk, cannot climb stairs"</em><br>
@@ -2431,9 +2501,9 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           Apathy → <em>"Cannot initiate daily activities without prompting"</em>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#b45309">
+      <div class="med-card">
         <div class="med-card-title">Who Can Document Activities of Daily Living (ADLs)</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
            <strong>Your VA Primary Care Manager (PCM) or Nurse</strong> — can complete ADL assessments as needs change. Also assists with Aid and Attendance (A&A) applications (VA Form 21-2680).<br>
            <strong>Occupational Therapist (OT)</strong> — most qualified for ADL documentation<br>
            <strong>Caregiver statements</strong> — third-party accounts carry significant weight<br>
@@ -2441,78 +2511,78 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           <strong>Anosognosia note:</strong> HD patients often underestimate their own limitations. Caregiver accounts are often more accurate. Mention this to your VA team.
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#7c3aed">
-        <div class="med-card-title"> Special Monthly Compensation (SMC) — The Rating Scale HD Veterans Should Know</div>
-        <p style="font-size:13px;line-height:1.6">Beyond 0–100% ratings, the VA has a lettered scale called Special Monthly Compensation (SMC) for severe functional impairments. <strong>SMC is not automatically awarded. You must claim it.</strong></p>
-        <div style="background:#ede9fe;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;line-height:1.7">
+      <div class="med-card">
+        <div class="med-card-title"> Special Monthly Compensation (SMC): The Rating Scale HD Veterans Should Know</div>
+        <p>Beyond 0–100% ratings, the VA has a lettered scale called Special Monthly Compensation (SMC) for severe functional impairments. <strong>SMC is not automatically awarded. You must claim it.</strong></p>
+        <div class="lg-box lg-purple" style="margin:10px 0">
            SMC-K is the only level added <em>on top of</em> existing disability pay. All others (L through T) <em>replace</em> standard compensation with a higher rate. Two SMC-L qualifications combine to equal SMC-O.
         </div>
-        <div style="overflow-x:hidden;margin-top:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:12px">
-            <thead><tr style="background:#4c1d95;color:white">
-              <th style="padding:8px 10px;text-align:left">SMC Level</th>
-              <th style="padding:8px 10px;text-align:left">What It Covers</th>
-              <th style="padding:8px 10px;text-align:left">HD Relevance</th>
-              <th style="padding:8px 10px;text-align:left">2026 Rate</th>
+        <div style="margin-top:12px">
+          <table style="width:100%">
+            <thead><tr>
+              <th style="text-align:left">SMC Level</th>
+              <th style="text-align:left">What It Covers</th>
+              <th style="text-align:left">HD Relevance</th>
+              <th style="text-align:left">2026 Rate</th>
             </tr></thead>
             <tbody>
-              <tr style="background:#f5f3ff;border-bottom:1px solid #ddd6fe"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-K</td><td style="padding:8px 10px">Loss/loss of use of one body part — one hand, foot, eye, speech. Up to 3 awards.</td><td style="padding:8px 10px">Chorea causing loss of use of one hand or foot</td><td style="padding:8px 10px;font-weight:600">+$139/mo<br><span style="font-size:11px;color:#6b7280">Added to existing pay</span></td></tr>
-              <tr style="background:white;border-bottom:1px solid #ddd6fe"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-L</td><td style="padding:8px 10px">Loss of use of both feet OR both hands OR one hand+foot; OR bedridden; OR regular Aid and Attendance needed</td><td style="padding:8px 10px">HD with gait loss AND hand motor loss; OR caregiver needed for ADLs</td><td style="padding:8px 10px;font-weight:600">~$4,780/mo</td></tr>
-              <tr style="background:#f5f3ff;border-bottom:1px solid #ddd6fe"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-O</td><td style="padding:8px 10px">Two SMC-L qualifications combined; OR full paralysis; OR most severe multi-condition combinations</td><td style="padding:8px 10px">Two separate SMC-L conditions combine automatically to SMC-O</td><td style="padding:8px 10px;font-weight:600">~$5,891/mo</td></tr>
-              <tr style="background:white;border-bottom:1px solid #ddd6fe"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-S</td><td style="padding:8px 10px">Permanently housebound due to service-connected disabilities</td><td style="padding:8px 10px">Cannot leave home safely due to gait, fall risk, or cognitive impairment</td><td style="padding:8px 10px;font-weight:600">~$4,064/mo</td></tr>
-              <tr style="background:#f5f3ff;border-bottom:1px solid #ddd6fe"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-R1</td><td style="padding:8px 10px">Already at SMC-O AND requires daily Aid and Attendance for all basic ADLs</td><td style="padding:8px 10px">Late-stage HD requiring daily caregiver for all ADLs</td><td style="padding:8px 10px;font-weight:600">~$9,827/mo</td></tr>
-              <tr style="background:white"><td style="padding:8px 10px;font-weight:700;color:#4c1d95">SMC-R2</td><td style="padding:8px 10px">Same as R1 but requires licensed medical professional (nurse, certified aide)</td><td style="padding:8px 10px">Late-stage HD requiring skilled nursing or professional aide daily</td><td style="padding:8px 10px;font-weight:600">~$11,272/mo</td></tr>
+              <tr><td>SMC-K</td><td>Loss/loss of use of one body part — one hand, foot, eye, speech. Up to 3 awards.</td><td>Chorea causing loss of use of one hand or foot</td><td>+$139/mo<br><span>Added to existing pay</span></td></tr>
+              <tr><td>SMC-L</td><td>Loss of use of both feet OR both hands OR one hand+foot; OR bedridden; OR regular Aid and Attendance needed</td><td>HD with gait loss AND hand motor loss; OR caregiver needed for ADLs</td><td>~$4,780/mo</td></tr>
+              <tr><td>SMC-O</td><td>Two SMC-L qualifications combined; OR full paralysis; OR most severe multi-condition combinations</td><td>Two separate SMC-L conditions combine automatically to SMC-O</td><td>~$5,891/mo</td></tr>
+              <tr><td>SMC-S</td><td>Permanently housebound due to service-connected disabilities</td><td>Cannot leave home safely due to gait, fall risk, or cognitive impairment</td><td>~$4,064/mo</td></tr>
+              <tr><td>SMC-R1</td><td>Already at SMC-O AND requires daily Aid and Attendance for all basic ADLs</td><td>Late-stage HD requiring daily caregiver for all ADLs</td><td>~$9,827/mo</td></tr>
+              <tr><td>SMC-R2</td><td>Same as R1 but requires licensed medical professional (nurse, certified aide)</td><td>Late-stage HD requiring skilled nursing or professional aide daily</td><td>~$11,272/mo</td></tr>
             </tbody>
           </table>
         </div>
-        <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:13px;line-height:1.8">
-          Note: Rates are approximate 2026 rates for a single veteran with no dependents. Verify at <a href="https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/" target="_blank" style="color:#78350f;font-weight:600">va.gov SMC rates →</a><br>
+        <div class="lg-box lg-yellow" style="margin-top:12px">
+          Note: Rates are approximate 2026 rates for a single veteran with no dependents. Verify at <a href="https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/" target="_blank">va.gov SMC rates →</a><br>
           <strong>To claim:</strong> File VA Form 21-526EZ + VA Form 21-2680 completed by physician. A Veteran Service Organization (VSO) or attorney can help identify which level applies.
         </div>
       </div>
     </div>
 
     <div id="vet-section-service" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#065f46">
-        <div class="med-card-title">Service Connection for HD — The Stress Aggravation Argument</div>
-        <p style="font-size:13px;line-height:1.6">The VA's default position is that HD is a genetic condition that existed before service and cannot be service-connected. <strong>This is not the complete legal or medical picture.</strong></p>
-        <div style="background:#d1fae5;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8">
+      <div class="med-card">
+        <div class="med-card-title">Service Connection for HD: The Stress Aggravation Argument</div>
+        <p>The VA's default position is that HD is a genetic condition that existed before service and cannot be service-connected. <strong>This is not the complete legal or medical picture.</strong></p>
+        <div class="lg-box lg-green" style="margin:10px 0">
           <strong>The science:</strong> CAG repeat length explains only ~60% of variation in HD onset age. Chronic stress is a documented modifier of HD onset and progression — published research demonstrates that stress accelerates memory deficits and exacerbates cellular dysfunction in HD. Military service is among the most chronically stressful environments humans experience.
         </div>
-        <div style="font-size:13px;line-height:2;margin-top:10px">
+        <div style="margin-top:10px">
           <strong>Legal pathways:</strong><br>
           <strong>1. Service Aggravation (38 CFR 3.306)</strong> — If symptoms appeared earlier than expected given the veteran's CAG repeat length, military stress may have accelerated onset beyond natural progression.<br>
           <strong>2. Presumption of Soundness</strong> — If HD was not noted on the entrance physical, VA must prove with "clear and unmistakable evidence" that HD both pre-existed service AND was not aggravated by service.<br>
           <strong>3. Earlier-Than-Expected Onset</strong> — The gap between predicted and actual onset age based on CAG repeat count is the aggravation argument.<br>
           <strong>4. Eight-Year Rule</strong> — Veterans with 8+ years of active duty have additional pathways for hereditary conditions manifesting during service.
         </div>
-        <div style="background:#fef3c7;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.7">
+        <div class="lg-box lg-yellow" style="margin-top:10px">
           Note: VA examiners often write that "HD cannot be aggravated" — this is scientifically contested and legally challengeable. Work with a Veteran Service Organization (VSO) or veterans attorney. Do not accept the first denial.
         </div>
       </div>
     </div>
 
     <div id="vet-section-vso" class="vet-nav-section" style="display:none">
-      <div class="med-card" style="border-left-color:#1e3a8a">
-        <div class="med-card-title"> Veteran Service Organizations (VSOs) — Free Help</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:13px">
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>Virginia Department of Veterans Services (VDVS)</strong><br> Main: (804) 675-6546 | Henrico Community Based Outpatient Clinic (CBOC): (804) 952-6112 — Doreena Miles<br> <a href="https://www.dvs.virginia.gov" target="_blank" style="color:#1e3a8a;font-weight:600">dvs.virginia.gov →</a></div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>Disabled American Veterans (DAV)</strong><br> Richmond: (804) 745-3453</div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>American Legion</strong><br> Richmond: (804) 353-6606</div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>AMVETS</strong><br> (336) 618-1466 |  kathryn.miner@va.gov</div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>disAbility Law Center of Virginia (dLCV)</strong> — Free legal help for VA and SSDI appeals<br> 1-800-552-3962 | <a href="https://www.dlcv.org" target="_blank" style="color:#1e3a8a;font-weight:600">dlcv.org →</a></div>
-          <div style="background:#dbeafe;border-radius:8px;padding:12px 14px;line-height:1.8"><strong>Vets 4 Warriors — Peer Support</strong><br> 1-855-838-8255</div>
+      <div class="med-card">
+        <div class="med-card-title"> Veteran Service Organizations (VSOs): Free Help</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <div class="lg-box lg-blue"><strong>Virginia Department of Veterans Services (VDVS)</strong><br> Main: (804) 675-6546 | Henrico Community Based Outpatient Clinic (CBOC): (804) 952-6112 — Doreena Miles<br> <a href="https://www.dvs.virginia.gov" target="_blank">dvs.virginia.gov →</a></div>
+          <div class="lg-box lg-blue"><strong>Disabled American Veterans (DAV)</strong><br> Richmond: (804) 745-3453</div>
+          <div class="lg-box lg-blue"><strong>American Legion</strong><br> Richmond: (804) 353-6606</div>
+          <div class="lg-box lg-blue"><strong>AMVETS</strong><br> (336) 618-1466 |  kathryn.miner@va.gov</div>
+          <div class="lg-box lg-blue"><strong>disAbility Law Center of Virginia (dLCV)</strong> — Free legal help for VA and SSDI appeals<br> 1-800-552-3962 | <a href="https://www.dlcv.org" target="_blank">dlcv.org →</a></div>
+          <div class="lg-box lg-blue"><strong>Vets 4 Warriors — Peer Support</strong><br> 1-855-838-8255</div>
         </div>
       </div>
-      <div class="med-card" style="border-left-color:#1e40af">
+      <div class="med-card">
         <div class="med-card-title">Non-VA Resources for Veterans with HD</div>
-        <div style="font-size:13px;line-height:2">
+        <div>
           <strong>Chive Charities</strong> — Grants for medical equipment and home modifications<br>
-           <a href="https://chivecharities.org/recipient" target="_blank" style="color:#1e40af;font-weight:600">chivecharities.org/recipient →</a><br><br>
+           <a href="https://chivecharities.org/recipient" target="_blank">chivecharities.org/recipient →</a><br><br>
           <strong>The Arc of Virginia</strong> — Statewide disability advocacy<br>
-           <a href="https://www.thearcofva.org" target="_blank" style="color:#1e40af;font-weight:600">thearcofva.org →</a><br><br>
+           <a href="https://www.thearcofva.org" target="_blank">thearcofva.org →</a><br><br>
           <strong>Virginia Lifespan Respite Voucher Program</strong> — Up to $595/year<br>
-           <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank" style="color:#1e40af;font-weight:600">vda.virginia.gov/vlrv →</a>
+           <a href="https://www.vda.virginia.gov/vlrv.htm" target="_blank">vda.virginia.gov/vlrv →</a>
         </div>
       </div>
     </div>
@@ -2874,7 +2944,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:8px"> Virginia State Advocacy</div>
 
     <div class="med-card" style="border-left-color:#5b2d8e">
-      <div class="med-card-title">Virginia HD Proclamations — A Historic First</div>
+      <div class="med-card-title">Virginia HD Proclamations: A Historic First</div>
       <p style="font-size:13px;line-height:1.6">In May 2026, the Commonwealth of Virginia and the City of Richmond both issued their first-ever Huntington's Disease Proclamations — a landmark recognition of HD's impact on Virginia families. This is the result of direct community advocacy and the foundation for continued state-level action.</p>
       <div style="background:#ede9fe;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;line-height:1.7">
          <strong>Your turn:</strong> <a href="#host-day" onclick="document.getElementById('host-day').scrollIntoView({behavior:'smooth'});return false" style="color:#5b2d8e;font-weight:700">Get your city or county to proclaim an HD Awareness Day</a>.<br><strong>Next step for Virginia:</strong> Use the proclamations as a foundation to push for HD-specific budget line items, state insurance protections for genetic testing, and expanded Medicaid waiver access for HD patients.
@@ -2908,7 +2978,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:20px"> National Advocacy</div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HDSA Take Action Hub — One-Click Contact to Congress</div>
+      <div class="med-card-title">HDSA Take Action Hub: One-Click Contact to Congress</div>
       <p style="font-size:13px;line-height:1.6">HDSA's advocacy hub lets you send a message directly to your Members of Congress in minutes. Pre-written templates are available — personalize with your own HD story for maximum impact. Current campaigns include AMT-130/FDA review, Medicare 29-month waiting period, and research funding.</p>
       <div style="font-size:13px;margin-top:8px">
          <a href="https://hdsa.org/takeaction" target="_blank" style="color:#1e3a8a;font-weight:600">hdsa.org/takeaction →</a><br>
@@ -2917,7 +2987,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HDSA Annual Advocacy Forum — Washington DC (Annual, Spring)</div>
+      <div class="med-card-title">HDSA Annual Advocacy Forum: Washington DC (Annual, Spring)</div>
       <p style="font-size:13px;line-height:1.6">Each spring, HDSA brings HD patients, families, and advocates to Capitol Hill for in-person meetings with Members of Congress and their staff. Training is provided — no prior experience needed. Travel and lodging assistance available.</p>
       <div style="font-size:13px;margin-top:8px">
          <a href="https://hdsa.org/advocacyhome/" target="_blank" style="color:#1e3a8a;font-weight:600">hdsa.org/advocacyhome →</a>
@@ -2925,7 +2995,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">Rare Disease Week on Capitol Hill — EveryLife Foundation (February, Annual)</div>
+      <div class="med-card-title">Rare Disease Week on Capitol Hill: EveryLife Foundation (February, Annual)</div>
       <p style="font-size:13px;line-height:1.6">Annual rare disease advocacy week in Washington DC, coordinated by the EveryLife Foundation. HD community members participate alongside advocates from 200+ rare diseases for Congressional meetings, FDA Day, and NIH Rare Disease Day.</p>
       <div style="font-size:13px;margin-top:8px">
          <a href="https://everylifefoundation.org/rare-disease-week/" target="_blank" style="color:#1e3a8a;font-weight:600">everylifefoundation.org/rare-disease-week →</a>
@@ -2948,7 +3018,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </div>
 
     <div class="med-card" style="border-left-color:#065f46">
-      <div class="med-card-title">⏱ HD Parity Act — End the 29-Month Medicare Wait</div>
+      <div class="med-card-title">⏱ HD Parity Act: End the 29-Month Medicare Wait</div>
       <p style="font-size:13px;line-height:1.6">People approved for SSDI must wait 29 months before Medicare begins — a cruel gap for HD patients who are losing function and needing care now. The HD Parity Act would eliminate this wait for HD patients specifically.</p>
       <div style="font-size:13px;line-height:1.9;margin-top:8px">
         <strong>Action:</strong> Ask your Members of Congress to co-sponsor and pass the HD Parity Act.<br>
@@ -2996,13 +3066,13 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:20px"> Advocacy Tools & Organizations</div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">Help 4 HD International — Advocacy & Patient Support</div>
+      <div class="med-card-title">Help 4 HD International: Advocacy & Patient Support</div>
       <p style="font-size:13px;line-height:1.6">One of the organizations that hand-delivered 48,000+ petition signatures to FDA headquarters in January 2026. Provides care advocates, education, and grassroots advocacy coordination for the HD community.</p>
       <div style="font-size:13px;margin-top:8px"> <a href="https://help4hd.org" target="_blank" style="color:#1e3a8a;font-weight:600">help4hd.org →</a></div>
     </div>
 
     <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HD Care — Rare Disease Week & Policy Updates</div>
+      <div class="med-card-title">HD Care: Rare Disease Week & Policy Updates</div>
       <p style="font-size:13px;line-height:1.6">Coordinates HD community participation in Rare Disease Week on Capitol Hill and provides HD policy news and advocacy resources.</p>
       <div style="font-size:13px;margin-top:8px"> <a href="https://hdcare.org" target="_blank" style="color:#1e3a8a;font-weight:600">hdcare.org →</a></div>
     </div>
@@ -3047,75 +3117,75 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <p class="mini-note">Dates checked December 2026. Always confirm with the organizer before you travel. Know of an HD event in Virginia? Tell HDVA and we'll add it.</p>
 
     <!-- UPCOMING VIRGINIA EVENTS -->
-    <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:8px"> Virginia & Regional Events</div>
+    <div style="margin-bottom:14px;margin-top:8px"> Virginia & Regional Events</div>
 
-    <div class="med-card" style="border-left-color:#5b2d8e">
-      <div class="med-card-title">HD Community Education Day — VCU & UVA (Annual)</div>
-      <p style="font-size:13px;line-height:1.6">Co-hosted annually by VCU Parkinson's & Movement Disorders Center and UVA Parkinson's & Movement Disorders Center. Covers medical updates, legal planning, caregiver resources, symptom management, and research. Open to patients, at-risk individuals, families, and healthcare providers. Scholarships available for travel.</p>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px">
+    <div class="med-card">
+      <div class="med-card-title">HD Community Education Day: VCU & UVA (Annual)</div>
+      <p>Co-hosted annually by VCU Parkinson's & Movement Disorders Center and UVA Parkinson's & Movement Disorders Center. Covers medical updates, legal planning, caregiver resources, symptom management, and research. Open to patients, at-risk individuals, families, and healthcare providers. Scholarships available for travel.</p>
+      <div style="margin-top:8px">
          VCU Larrick Center, 900 Turpin Street, Richmond VA 23219 (typical venue — verify annually)<br>
          VCU: (804) 828-3747 |  pdcenter@vcu.edu<br>
-         <a href="https://parkinsons.vcu.edu" target="_blank" style="color:#5b2d8e;font-weight:600">parkinsons.vcu.edu →</a>
+         <a href="https://parkinsons.vcu.edu" target="_blank">parkinsons.vcu.edu →</a>
       </div>
     </div>
 
-    <div class="med-card" style="border-left-color:#5b2d8e">
-      <div class="med-card-title">HDSA Team Hope Walk — Virginia Beach (Annual, usually September)</div>
-      <p style="font-size:13px;line-height:1.6">HDSA's fundraising walk for HD families, held at Mount Trashmore Park in Virginia Beach. Check HDSA's events page for the next date. Walks in nearby states (North Carolina, Maryland) are also listed there.</p>
-      <div style="font-size:13px;margin-top:8px">
-         <a href="https://hdsa.org/events/" target="_blank" style="color:#5b2d8e;font-weight:600">hdsa.org/events → Team Hope Walks →</a>
+    <div class="med-card">
+      <div class="med-card-title">HDSA Team Hope Walk: Virginia Beach (Annual, usually September)</div>
+      <p>HDSA's fundraising walk for HD families, held at Mount Trashmore Park in Virginia Beach. Check HDSA's events page for the next date. Walks in nearby states (North Carolina, Maryland) are also listed there.</p>
+      <div style="margin-top:8px">
+         <a href="https://hdsa.org/events/" target="_blank">hdsa.org/events → Team Hope Walks →</a>
       </div>
     </div>
 
     <!-- NATIONAL CONFERENCES -->
-    <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:20px"> National Conferences & Events</div>
+    <div style="margin-bottom:14px;margin-top:20px"> National Conferences & Events</div>
 
-    <div class="med-card" style="border-left-color:#1e3a8a">
+    <div class="med-card">
       <div class="med-card-title">HDSA Convention (Annual, Summer)</div>
-      <p style="font-size:13px;line-height:1.6">The largest annual gathering of the HD community in the United States. Research updates, clinical presentations, caregiver workshops, peer support, and advocacy sessions. Open to patients, families, researchers, and clinicians. Financial assistance available through HDSA.</p>
-      <div style="font-size:13px;margin-top:8px">
-         <a href="https://hdsa.org/convention" target="_blank" style="color:#1e3a8a;font-weight:600">hdsa.org/convention →</a><br>
+      <p>The largest annual gathering of the HD community in the United States. Research updates, clinical presentations, caregiver workshops, peer support, and advocacy sessions. Open to patients, families, researchers, and clinicians. Financial assistance available through HDSA.</p>
+      <div style="margin-top:8px">
+         <a href="https://hdsa.org/convention" target="_blank">hdsa.org/convention →</a><br>
          1-800-345-HDSA
       </div>
     </div>
 
-    <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HD Therapeutics Conference — CHDI Foundation (Annual, late winter)</div>
-      <p style="font-size:13px;line-height:1.6">The yearly meeting where companies and scientists share HD drug development news. It is for researchers and industry, but HDBuzz publishes plain-language coverage for families. 2026 was held February 23 to 26 in Palm Springs.</p>
-      <div style="font-size:13px;margin-top:8px">
-         <a href="https://chdifoundation.org/2026-conference/" target="_blank" style="color:#1e3a8a;font-weight:600">CHDI conference →</a> &nbsp; <a href="https://en.hdbuzz.net/" target="_blank" style="color:#1e3a8a;font-weight:600">HDBuzz coverage →</a>
+    <div class="med-card">
+      <div class="med-card-title">HD Therapeutics Conference: CHDI Foundation (Annual, late winter)</div>
+      <p>The yearly meeting where companies and scientists share HD drug development news. It is for researchers and industry, but HDBuzz publishes plain-language coverage for families. 2026 was held February 23 to 26 in Palm Springs.</p>
+      <div style="margin-top:8px">
+         <a href="https://chdifoundation.org/2026-conference/" target="_blank">CHDI conference →</a> &nbsp; <a href="https://en.hdbuzz.net/" target="_blank">HDBuzz coverage →</a>
       </div>
     </div>
 
-    <div class="med-card" style="border-left-color:#1e3a8a">
+    <div class="med-card">
       <div class="med-card-title">ENROLL-HD Research Days & HD Community Forums (Ongoing)</div>
-      <p style="font-size:13px;line-height:1.6">ENROLL-HD periodically hosts community forums and research briefings for HD patients and families — both in-person and virtual. Open to all ENROLL-HD participants and the broader HD community.</p>
-      <div style="font-size:13px;margin-top:8px">
-         <a href="https://www.enroll-hd.org" target="_blank" style="color:#1e3a8a;font-weight:600">enroll-hd.org →</a>
+      <p>ENROLL-HD periodically hosts community forums and research briefings for HD patients and families — both in-person and virtual. Open to all ENROLL-HD participants and the broader HD community.</p>
+      <div style="margin-top:8px">
+         <a href="https://www.enroll-hd.org" target="_blank">enroll-hd.org →</a>
       </div>
     </div>
 
-    <div class="med-card" style="border-left-color:#1e3a8a">
-      <div class="med-card-title">HD Awareness Month — May (Annual)</div>
-      <p style="font-size:13px;line-height:1.6">May is HD Awareness Month. International HD Awareness Day is May 15. Events, walks, and community gatherings happen throughout the month across Virginia and the country. Use <strong>#LetsTalkAboutHD</strong> on social media to share and connect.</p>
-      <div style="font-size:13px;margin-top:8px">
-         <a href="https://hdsa.org/events/" target="_blank" style="color:#1e3a8a;font-weight:600">hdsa.org/events → Find local events →</a>
+    <div class="med-card">
+      <div class="med-card-title">HD Awareness Month: May (Annual)</div>
+      <p>May is HD Awareness Month. International HD Awareness Day is May 15. Events, walks, and community gatherings happen throughout the month across Virginia and the country. Use <strong>#LetsTalkAboutHD</strong> on social media to share and connect.</p>
+      <div style="margin-top:8px">
+         <a href="https://hdsa.org/events/" target="_blank">hdsa.org/events → Find local events →</a>
       </div>
     </div>
 
     <!-- FIND MORE EVENTS -->
-    <div style="font-size:14px;font-weight:700;color:#5b2d8e;border-bottom:2px solid #ede9fe;padding-bottom:6px;margin-bottom:14px;margin-top:20px"> Find More Events</div>
+    <div style="margin-bottom:14px;margin-top:20px"> Find More Events</div>
 
-    <div class="med-card" style="border-left-color:#065f46">
+    <div class="med-card">
       <div class="med-card-title">HDSA Events Calendar</div>
-      <p style="font-size:13px;line-height:1.6">Complete listing of all HDSA-affiliated walks, education days, fundraisers, and community events nationwide. Filter by state or date.</p>
-      <div style="font-size:13px;margin-top:8px"> <a href="https://hdsa.org/events/" target="_blank" style="color:#065f46;font-weight:600">hdsa.org/events →</a></div>
+      <p>Complete listing of all HDSA-affiliated walks, education days, fundraisers, and community events nationwide. Filter by state or date.</p>
+      <div style="margin-top:8px"> <a href="https://hdsa.org/events/" target="_blank">hdsa.org/events →</a></div>
     </div>
 
-    <div class="med-card" style="border-left-color:#065f46">
+    <div class="med-card">
       <div class="med-card-title">HDVA Facebook Group</div>
-      <p style="font-size:13px;line-height:1.6">Virginia-wide HD community group where local events, meetups, and announcements are posted. The most up-to-date source for Virginia-specific HD happenings.</p>
-      <div style="font-size:13px;margin-top:8px"> <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" style="color:#065f46;font-weight:600">HDVA Facebook Group →</a></div>
+      <p>Virginia-wide HD community group where local events, meetups, and announcements are posted. The most up-to-date source for Virginia-specific HD happenings.</p>
+      <div style="margin-top:8px"> <a href="https://www.facebook.com/groups/1277295854467760/" target="_blank">HDVA Facebook Group →</a></div>
     </div>
 
     <div class="dir-footer" style="margin-top:20px">
@@ -3157,7 +3227,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-8e570d16.js"></script>
+<script defer src="assets/app-db101c65.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
