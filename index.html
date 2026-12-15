@@ -17,15 +17,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://hdva-proxy.huntingtonsdiseaseva.workers.dev" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Lato',sans-serif;background:linear-gradient(160deg,#f5f3ff 0%,#ede9fe 40%,#e0e7ff 100%);min-height:100vh;color:#1e1b4b}
+body{font-family:'Lato',sans-serif;background:#FBF8F4;min-height:100vh;color:#1e1b4b}
 .header{background:#fff;border-bottom:4px solid #6b2d6b;padding:16px 24px}
 .header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:20px}
 .header-logo{height:100px;width:auto;flex-shrink:0;border-radius:4px;padding:4px}
-.header-text h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.2;color:#1e3a6e}
-.header-text h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#6b2d6b;margin-top:3px;line-height:1.2}
+.header-text h1{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;line-height:1.2;color:#1e3a6e}
+.header-text h2{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:700;color:#6b2d6b;margin-top:3px;line-height:1.2}
 .header-text p{margin-top:5px;font-size:12px;color:#666}
 .tabbar{background:#f5f0f8;border-bottom:3px solid #6b2d6b;padding:10px 12px 0}
 .tabbar-inner{max-width:960px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px;min-width:0}
@@ -179,7 +179,7 @@ button.tab-btn.active[onclick*="events"]{background:linear-gradient(135deg,#0369
 .main{max-width:960px;margin:0 auto;padding:0 16px 48px}
 .pane{display:none}.pane.active{display:block}
 .dir-header{padding:20px 0 0}
-.dir-header h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.3}
+.dir-header h2{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;line-height:1.3}
 .dir-header p{margin-top:8px;font-size:14px;color:#555;line-height:1.7}
 .dir-footer{margin-top:32px;padding:16px 20px;background:#f5f0f8;border:1px solid #d0b8d8;border-radius:8px;font-size:13px;color:#555;line-height:1.7}
 .dir-footer a{color:#6b2d6b}
@@ -208,7 +208,7 @@ button.tab-btn.active[onclick*="events"]{background:linear-gradient(135deg,#0369
 .clinic-pills{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 0}
 .ccard{border-radius:6px;margin-top:16px;overflow:hidden;border:2px solid}
 .ccard-hdr{padding:20px 24px;color:white}
-.ccard-hdr h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.ccard-hdr h2{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700}
 .cbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .cbadge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:3px 10px;font-size:11px}
 .cwarn{padding:10px 24px;background:#fff3cd;border-bottom:1px solid #ffc107;font-size:13px;color:#856404}
@@ -244,7 +244,7 @@ button.tab-btn.active[onclick*="events"]{background:linear-gradient(135deg,#0369
   }
 
   /* Global text */
-  body { color: #1e1b4b; background: #f5f3ff; }
+  body { color: #1e1b4b; background: #FBF8F4; }
 
   /* Header */
   .header { background: #ffffff; border-bottom: 4px solid #7c3aed; }
@@ -446,50 +446,283 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
   body.printing-card #card-print-area{display:flex !important;flex-direction:column;gap:0.25in;padding:0.4in}
   body.printing-card #card-print-area .hd-card{box-shadow:none;border:1px dashed #9ca3af}
 }
+
+/* ══ OPTION A: HEADER, GROUPED MENU, HOME ══════════════════════════ */
+:root{--ink:#1F1633;--ink-2:#4A3D5C;--plum:#5B2D8E;--plum-dk:#2A1747;--coral:#C2410C;--line:#E9E1F2;--cream:#FBF8F4;--lav:#F3ECFA}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:200}
+.skip-link:focus{left:8px}
+.site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:90}
+.site-header-inner{max-width:992px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand-logo{width:52px;height:52px;object-fit:contain}
+.brand-name{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:17px;line-height:1.15}
+.main-nav{display:flex;gap:2px;align-items:center;flex:1;flex-wrap:wrap}
+.nav-group{position:relative}
+.nav-top{display:inline-flex;align-items:center;gap:4px;padding:10px 12px;border:none;border-radius:8px;background:transparent;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;line-height:1.2}
+.nav-top:hover,.nav-group.open .nav-top,.nav-top.current{background:var(--lav);color:var(--plum)}
+.nav-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(42,23,71,.14);padding:6px;z-index:95}
+.nav-group.open .nav-menu{display:block}
+.nav-menu a{display:block;padding:11px 12px;border-radius:8px;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.nav-menu a:hover,.nav-menu a.current{background:var(--lav);color:var(--plum);font-weight:700}
+.site-header .header-actions{margin-left:auto}
+.bottom-bar{display:none}
+.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:150}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(31,22,51,.45)}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:85vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:8px 18px 28px;font-family:Inter,system-ui,sans-serif}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;font-size:17px;color:var(--ink)}
+.sheet-head button{width:44px;height:44px;border:none;background:var(--lav);border-radius:50%;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sheet-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:14px 0 4px}
+.sheet a{display:block;padding:12px 4px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid #f1ecf6}
+.sheet a.current{color:var(--plum)}
+.sheet-home{margin-top:2px}
+@media(max-width:860px){
+  .main-nav{display:none}
+  .bottom-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+  .bottom-bar a,.bottom-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:none;background:none;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;color:#6B5E7B;text-decoration:none;cursor:pointer}
+  .bottom-bar svg{width:22px;height:22px}
+  .bottom-bar .current{color:var(--plum);font-weight:800}
+  body{padding-bottom:84px}
+  .brand-logo{width:42px;height:42px}
+  .brand-name{font-size:16px}
+}
+
+/* Home */
+.home{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.home h2.h-sec{font-family:'Fraunces',Georgia,serif;font-size:30px;line-height:1.2;color:var(--plum-dk);margin:0 0 18px}
+.home a{color:var(--plum)}
+.hero{display:flex;gap:44px;flex-wrap:wrap;align-items:center;padding:48px 0 36px}
+.hero-text{flex:1 1 440px;min-width:0}
+.kicker{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.hero h1{margin:0;font-family:'Fraunces',Georgia,serif;font-size:56px;line-height:1.04;font-weight:700;color:var(--plum-dk)}
+.hero-sub{margin:16px 0 24px;font-size:19px;line-height:1.6;color:var(--ink-2)}
+.hero-search{display:flex;gap:8px;background:#fff;border:2px solid #D9CBEA;border-radius:14px;padding:6px 6px 6px 14px;align-items:center}
+.hero-search:focus-within{border-color:var(--plum)}
+.hero-search input{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:17px;padding:12px 4px;background:transparent;color:var(--ink)}
+.hero-search button{padding:13px 22px;border:none;border-radius:10px;background:var(--plum);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.hero-crisis{margin:12px 0 0;font-size:14px;color:#6B5E7B}
+.hero-crisis strong{color:var(--ink)}
+.hero-faces{flex:1 1 400px;min-width:0}
+.face-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.face-mosaic .fm{aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#EADCF6}
+.face-mosaic .fm:nth-child(3n+2){background:#FCE3D3}.face-mosaic .fm:nth-child(3n){background:#E2E8F6}
+.face-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-faces .more{display:inline-block;margin-top:12px;font-size:15px;font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:44px}
+.door{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.door svg{width:34px;height:34px}
+.door h3{margin:0;font-size:21px;color:var(--plum-dk)}
+.door p{margin:0 0 4px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.door a{font-size:15px;text-decoration:none}
+.door a:first-of-type{font-weight:700}
+.door a:hover{text-decoration:underline}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -16px 44px;padding:40px 16px}
+.band-inner{max-width:1148px;margin:0 auto;display:flex;gap:36px;flex-wrap:wrap}
+.band-news{flex:2 1 480px;min-width:0}
+.band-side{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-head a{font-size:15px;font-weight:600}
+.hn-list{display:flex;flex-direction:column;gap:12px}
+.hn-item{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink) !important}
+.hn-item:hover{border-color:#CDBDE2;background:#FDFBFF}
+.hn-src{font-size:13px;font-weight:700}
+.hn-title{display:block;margin-top:4px;font-size:17px;font-weight:600;line-height:1.4}
+.hn-skel{height:76px;border-radius:12px;background:linear-gradient(90deg,#f4eff9,#faf7fd,#f4eff9);background-size:200% 100%;animation:skel 1.4s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.side-card{border-radius:18px;padding:24px}
+.side-dark{background:var(--plum-dk);color:#fff}
+.side-dark .k{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F5C9A8}
+.side-dark .t{margin:8px 0 14px;font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.3}
+.side-dark a{display:inline-block;padding:11px 18px;border-radius:999px;background:#fff;color:var(--plum-dk) !important;font-weight:700;font-size:15px;text-decoration:none}
+.side-lav{background:var(--lav)}
+.side-lav .t{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--plum-dk)}
+.side-lav p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.side-lav a{font-weight:700;font-size:15px}
+.regions{display:flex;gap:10px;flex-wrap:wrap}
+.regions button{padding:12px 18px;border-radius:999px;border:1.5px solid #D9CBEA;background:#fff;font-family:inherit;font-size:15px;font-weight:600;color:var(--plum-dk);cursor:pointer}
+.regions button:hover{border-color:var(--plum);background:var(--lav)}
+.stats{margin:28px 0 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-top:3px solid var(--plum);padding-top:12px}
+.stat:nth-child(2){border-color:var(--coral)}.stat:nth-child(3){border-color:#1D4E89}
+.stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:40px;font-weight:700;color:var(--plum-dk);line-height:1.1}
+.stat span{font-size:15px;color:var(--ink-2)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:48px}
+.topic{display:flex;gap:14px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink) !important;transition:border-color .15s,box-shadow .15s}
+.topic:hover{border-color:#CDBDE2;box-shadow:0 4px 16px rgba(42,23,71,.08)}
+.topic svg{width:28px;height:28px;flex-shrink:0;color:var(--plum)}
+.topic b{display:block;font-size:16px;line-height:1.3}
+.topic span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+@media(max-width:600px){
+  .hero{padding:24px 0 20px;gap:20px}
+  .hero h1{font-size:36px}
+  .hero-sub{font-size:17px;margin:12px 0 18px}
+  .hero-search button{padding:12px 16px}
+  .home h2.h-sec{font-size:24px}
+  .face-mosaic{gap:8px}
+  .face-mosaic .fm:nth-child(n+4){display:none}
+  .stat b{font-size:32px}
+}
+@media print{.site-header{position:static}.bottom-bar,.sheet,.main-nav{display:none !important}}
 </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <img src="logo-300.jpg" alt="HDVA" class="header-logo" width="100" height="100" fetchpriority="high" decoding="async"/>
-    <div class="header-text">
-      <h1>Virginia Resource Guide for</h1>
-      <h2>Huntington's Disease</h2>
-      <p>Contact information, services &amp; specialists across Virginia</p>
-    </div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="#home" class="brand" aria-label="Virginia HD Resource Guide home">
+      <img src="logo-300.jpg" alt="" class="brand-logo" width="52" height="52" fetchpriority="high" decoding="async"/>
+      <span class="brand-name">Virginia HD<br/>Resource Guide</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
+<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a></div></div>
+<div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
+<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a></div></div>
+      <a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
+    </nav>
     <div class="header-actions">
-      <button class="hdr-btn" onclick="window.print()" title="Print or save this tab as a PDF" aria-label="Print or save this tab as a PDF">
+      <button class="hdr-btn" onclick="window.print()" title="Print or save this page as a PDF" aria-label="Print or save this page as a PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
-        <span class="hdr-btn-label">Print / Save PDF</span>
+        <span class="hdr-btn-label">Print</span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="tabbar">
-  <div class="tabbar-inner">
-    <button class="tab-btn" onclick="switchTab('search',this)"> Ask a Question</button>
-    <button class="tab-btn" onclick="switchTab('resources',this)"> Resource Directory</button>
-    <button class="tab-btn" onclick="switchTab('veterans',this)"> Veterans</button>
-    <button class="tab-btn" onclick="switchTab('ssdi',this)"> SSDI / SSI</button>
-    <button class="tab-btn" onclick="switchTab('medicare',this)"> Medicare & Medicaid</button>
-    <button class="tab-btn" onclick="switchTab('planning',this)">Legal &amp; Financial Planning</button>
-    <button class="tab-btn" onclick="switchTab('ltc',this)">Long-Term Care</button>
-    <button class="tab-btn" onclick="switchTab('trials',this)"> Clinical Trials</button>
-    <button class="tab-btn active" onclick="switchTab('news',this)"> HD News</button>
-    <button class="tab-btn" onclick="switchTab('start',this)">New to HD? Start Here</button>
-    <button class="tab-btn" onclick="switchTab('youth',this)"> HD Youth</button>
-    <button class="tab-btn" onclick="switchTab('faces',this)">#FacesofHD</button>
-    <button class="tab-btn" onclick="switchTab('advocacy',this)"> Advocacy</button>
-    <button class="tab-btn" onclick="switchTab('events',this)"> Events</button>
-    <button class="tab-btn" onclick="switchTab('clinics',this)"> HD Clinics &amp; Doctors</button>
-    <button class="tab-btn" onclick="switchTab('espanol',this)" lang="es">Español</button>
+<nav class="bottom-bar" aria-label="Quick">
+  <a href="#home" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#resources" data-tab="resources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find help</a>
+  <a href="#news" data-tab="news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>News</a>
+  <a href="#faces" data-tab="faces"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/></svg>Community</a>
+  <button type="button" onclick="openSheet()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+</nav>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="All sections" hidden>
+  <div class="sheet-backdrop" onclick="closeSheet()"></div>
+  <div class="sheet-panel">
+    <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#home" data-tab="home" class="sheet-home">Home</a>
+    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events</a><a href="#advocacy" data-tab="advocacy">Advocacy</a></div>
+    <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
 
-<div class="main" role="main">
+<div class="main" role="main" id="main-content">
 
+
+
+  <!-- HOME (Option A) -->
+  <div id="pane-home" class="pane active home">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">Huntington's Disease Virginia</p>
+        <h1>You are not facing HD alone.</h1>
+        <p class="hero-sub">Virginia's free guide for families living with Huntington's disease: clinics, benefits, care and community, all in one place.</p>
+        <form class="hero-search" role="search" onsubmit="homeAsk(event)">
+          <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
+          <input id="home-q" type="search" placeholder="Ask anything, like &quot;How do I apply for SSDI?&quot;" autocomplete="off"/>
+          <button type="submit">Ask</button>
+        </form>
+        <p class="hero-crisis">In crisis? Call or text <strong>988</strong>. Emergency: <strong>911</strong>.</p>
+      </div>
+      <div class="hero-faces">
+        <div class="face-mosaic" id="home-faces" aria-label="Faces from the #FacesofHD community mural">
+          <div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div>
+        </div>
+        <a class="more" href="#faces">See the #FacesofHD mural and add your face</a>
+      </div>
+    </section>
+
+    <h2 class="h-sec">Where are you right now?</h2>
+    <div class="doors">
+      <div class="door">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#5B2D8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+        <h3>Just diagnosed</h3>
+        <p>A calm, step-by-step path for the first weeks and months.</p>
+        <a href="#start">Start here</a>
+        <a href="#clinics">Find an HD clinic</a>
+        <a href="#start" onclick="goCard(event)">Make an emergency card</a>
+      </div>
+      <div class="door">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <h3>Caring for someone</h3>
+        <p>Benefits, respite, long-term care and support for you, too.</p>
+        <a href="#resources" onclick="homeFilter(event,'','Caregiver Support')">Caregiver support</a>
+        <a href="#ssdi">SSDI, Medicaid &amp; veterans</a>
+        <a href="#ltc">Long-term care options</a>
+      </div>
+      <div class="door">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 4 10 5 10 9s-10 5-10 9M17 3c0 4-10 5-10 9s10 5 10 9M8 7h8M8 17h8"/></svg>
+        <h3>At risk or curious</h3>
+        <p>Genetic testing, insurance first, and joining research.</p>
+        <a href="#resources" onclick="homeFilter(event,'','Genetic Counseling &amp; Family Planning')">Thinking about testing</a>
+        <a href="#planning">Insurance before testing</a>
+        <a href="#trials">Clinical trials</a>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="band-inner">
+        <div class="band-news">
+          <div class="sec-head"><h2 class="h-sec">Latest HD news</h2><a href="#news">All news</a></div>
+          <div class="hn-list" id="home-news" aria-live="polite">
+            <div class="hn-skel"></div><div class="hn-skel"></div><div class="hn-skel"></div>
+          </div>
+        </div>
+        <div class="band-side">
+          <div class="side-card side-dark">
+            <p class="k">Events</p>
+            <p class="t">Education days, awareness walks and conferences for HD families.</p>
+            <a href="#events">See upcoming events</a>
+          </div>
+          <div class="side-card side-lav">
+            <p class="t">Make your voice heard</p>
+            <p>Speak up for HD families in Richmond and Washington. Ready-to-send messages take about two minutes.</p>
+            <a href="#advocacy">Take action</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h-sec">Find help near you</h2>
+    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Clinics, support groups and services by region.</p>
+    <div class="regions">
+      <button type="button" onclick="homeFilter(event,'Richmond','')">Richmond</button>
+      <button type="button" onclick="homeFilter(event,'Charlottesville','')">Charlottesville</button>
+      <button type="button" onclick="homeFilter(event,'Roanoke','')">Roanoke</button>
+      <button type="button" onclick="homeFilter(event,'Hampton Roads','')">Hampton Roads</button>
+      <button type="button" onclick="homeFilter(event,'Northern Virginia','')">Northern Virginia</button>
+      <button type="button" onclick="homeFilter(event,'Virginia','')">Statewide</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stat-res">&nbsp;</b><span>resources in the directory</span></div>
+      <div class="stat"><b id="stat-faces">&nbsp;</b><span>faces in the #FacesofHD mural</span></div>
+      <div class="stat"><b>3</b><span>HD specialty centers in Virginia</span></div>
+    </div>
+
+    <h2 class="h-sec">Browse by topic</h2>
+    <div class="topics">
+<a class="topic" href="#start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><div><b>New to HD? Start Here</b><span>A first-steps checklist and emergency card</span></div></a>
+<a class="topic" href="#search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><div><b>Ask a Question</b><span>Ask in your own words, get pointed to help</span></div></a>
+<a class="topic" href="#clinics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M12 7v6M9 10h6"/></svg><div><b>HD Clinics &amp; Doctors</b><span>VCU, UVA, Carilion and specialists</span></div></a>
+<a class="topic" href="#resources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><div><b>Resource Directory</b><span>Hundreds of services, searchable by area</span></div></a>
+<a class="topic" href="#ssdi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h3"/></svg><div><b>SSDI / SSI</b><span>Disability benefits, step by step</span></div></a>
+<a class="topic" href="#medicare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 9v6M9 12h6"/></svg><div><b>Medicare &amp; Medicaid</b><span>Coverage and the 29-month wait</span></div></a>
+<a class="topic" href="#veterans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>Veterans</b><span>VA care, caregiver program, claims</span></div></a>
+<a class="topic" href="#planning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg><div><b>Legal &amp; Financial Planning</b><span>Directives, power of attorney, ABLE</span></div></a>
+<a class="topic" href="#ltc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>Long-Term Care</b><span>In-home help to nursing care</span></div></a>
+<a class="topic" href="#trials"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg><div><b>Clinical Trials</b><span>Live trials and research near you</span></div></a>
+<a class="topic" href="#news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>HD News</b><span>The latest research and community news</span></div></a>
+<a class="topic" href="#youth"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg><div><b>HD Youth</b><span>For kids, teens and young adults</span></div></a>
+<a class="topic" href="#faces"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><div><b>#FacesofHD</b><span>Our community mural; add your photo</span></div></a>
+<a class="topic" href="#events"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Events</b><span>Education days, walks and conferences</span></div></a>
+<a class="topic" href="#advocacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><div><b>Advocacy</b><span>Make your voice heard</span></div></a>
+<a class="topic" href="#espanol" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Español</b><span>Recursos en español</span></div></a>
+    </div>
+  </div>
 
   <!-- START HERE -->
   <div id="pane-start" class="pane">
@@ -550,7 +783,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
         <div class="step-text"><strong>Support the young people in your family</strong>Kids and teens in HD families need honest, age-appropriate information and their own support.</div>
         <a class="step-go" href="#youth">HD Youth</a></li>
       <li class="step-item"><input type="checkbox" class="step-check" data-key="voice" aria-label="Done: advocacy"/>
-        <div class="step-text"><strong>Use your voice, when you are ready</strong>Families have changed laws in Virginia and in Washington. Even one message helps.</div>
+        <div class="step-text"><strong>Use your voice, when you are ready</strong>Lawmakers in Richmond and Washington listen to HD families. Even one message helps.</div>
         <a class="step-go" href="#advocacy">Advocacy</a></li>
     </ul>
 
@@ -877,7 +1110,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
     <!-- Header -->
     <div style="display:flex;align-items:center;gap:16px;padding:20px 0 16px">
       <div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1e3a6e;margin-bottom:4px">Ask Your Guide</h2>
+        <h2 style="font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;color:#1e3a6e;margin-bottom:4px">Ask Your Guide</h2>
         <p style="font-size:14px;color:#4b5563;line-height:1.5;margin:0">Ask anything about HD resources, benefits, care, or finding help in Virginia.</p>
       </div>
     </div>
@@ -1787,7 +2020,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
   </div>
 
   <!-- HD NEWS -->
-  <div id="pane-news" class="pane active">
+  <div id="pane-news" class="pane">
     <div class="dir-header" style="padding-top:20px">
       <h2>HD News & Research Updates</h2>
       <p>Latest Huntington's disease news pulled live from leading HD sources.</p>
@@ -2960,6 +3193,7 @@ let trialsLoaded = false;
 function switchTab(id, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  markNav(id);
   var pane = document.getElementById('pane-' + id);
   if (pane) pane.classList.add('active');
   if (btn && btn.classList) btn.classList.add('active');
@@ -3493,6 +3727,7 @@ function showNewsItems(items) {
   allNewsItems = items.slice().sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
   document.getElementById('news-loading').style.display = 'none';
   renderNews();
+  paintHomeNews();
 }
 
 async function loadNews() {
@@ -3923,6 +4158,7 @@ function faceImgError(img) {
 }
 
 function paintMural(faces) {
+  paintHomeFaces(faces);
   const mural = document.getElementById('faces-mural');
   const empty = document.getElementById('faces-empty');
   const stats = document.getElementById('faces-stats');
@@ -4818,28 +5054,21 @@ var HASH_TO_TAB = {
   '#resources':'resources', '#veterans':'veterans', '#ssdi':'ssdi',
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
-  '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
+  '#home':'home', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
   '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol'
+  'home':'#home', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol'
 };
 
 function switchTabByHash(hash) {
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
-  if (!tabId) return false;
-  var btns = document.querySelectorAll('.tab-btn');
-  for (var i = 0; i < btns.length; i++) {
-    var oc = btns[i].getAttribute('onclick') || '';
-    if (oc.indexOf("'" + tabId + "'") >= 0) {
-      switchTab(tabId, btns[i]);
-      return true;
-    }
-  }
-  return false;
+  if (!tabId || !document.getElementById('pane-' + tabId)) return false;
+  switchTab(tabId, null);
+  return true;
 }
 
 var _origSwitchTab = switchTab;
@@ -4850,8 +5079,8 @@ switchTab = function(id, btn) {
 
 window.addEventListener('hashchange', function() {
   if (switchTabByHash(window.location.hash)) {
-    var tb = document.querySelector('.tabbar');
-    if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ behavior: 'smooth' });
+    closeNavMenus(); closeSheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });
 
@@ -4945,6 +5174,89 @@ function printHDCard(prefix) {
 updateHDCard('start');
 updateHDCard('espanol');
 
+
+// ── OPTION A: GROUPED MENU + HOME ────────────────────────────────────────
+function markNav(id) {
+  document.querySelectorAll('[data-tab]').forEach(function(a) {
+    var on = a.getAttribute('data-tab') === id;
+    a.classList.toggle('current', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.nav-group').forEach(function(g) {
+    g.querySelector('.nav-top').classList.toggle('current', !!g.querySelector('[data-tab="' + id + '"]'));
+  });
+}
+function closeNavMenus(except) {
+  document.querySelectorAll('.nav-group.open').forEach(function(g) {
+    if (g === except) return;
+    g.classList.remove('open');
+    g.querySelector('.nav-top').setAttribute('aria-expanded', 'false');
+  });
+}
+function toggleNavGroup(btn) {
+  var g = btn.closest('.nav-group');
+  closeNavMenus(g);
+  var open = !g.classList.contains('open');
+  g.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e) { if (!e.target.closest('.nav-group')) closeNavMenus(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeNavMenus(); closeSheet(); } });
+function openSheet() { var s = document.getElementById('nav-sheet'); s.hidden = false; var b = s.querySelector('.sheet-head button'); if (b) b.focus(); }
+function closeSheet() { var s = document.getElementById('nav-sheet'); if (s) s.hidden = true; }
+
+function homeAsk(e) {
+  e.preventDefault();
+  var q = document.getElementById('home-q').value.trim();
+  location.hash = '#search';
+  if (!q) return;
+  setTimeout(function() {
+    var inp = document.getElementById('ai-input');
+    if (inp) { inp.value = q; try { sendMessage(); } catch (err) {} }
+    document.getElementById('home-q').value = '';
+  }, 60);
+}
+function homeFilter(e, loc, cat) {
+  if (e) e.preventDefault();
+  switchTab('resources', null);
+  var lf = document.getElementById('locFilter'), cf = document.getElementById('catFilter'), q = document.getElementById('search');
+  if (q) q.value = '';
+  if (lf) lf.value = loc || '';
+  if (cf) cf.value = cat ? cat.replace(/&amp;/g, '&') : '';
+  try { renderResources(); } catch (err) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goCard(e) {
+  e.preventDefault();
+  switchTab('start', null);
+  setTimeout(function() { var c = document.getElementById('start-card'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60);
+}
+function paintHomeNews() {
+  var box = document.getElementById('home-news');
+  if (!box || !allNewsItems || !allNewsItems.length) return;
+  box.innerHTML = allNewsItems.slice(0, 3).map(function(it) {
+    return '<a class="hn-item" href="' + hdEsc(it.link) + '" target="_blank" rel="noopener">' +
+      '<span class="hn-src" style="color:' + hdEsc(it.color) + '">' + hdEsc(it.sourceLabel) + (it.dateStr ? ' &middot; ' + hdEsc(it.dateStr) : '') + '</span>' +
+      '<span class="hn-title">' + hdEsc(it.title) + '</span></a>';
+  }).join('');
+}
+function paintHomeFaces(faces) {
+  var box = document.getElementById('home-faces');
+  var st = document.getElementById('stat-faces');
+  if (st) st.textContent = faces && faces.length ? faces.length : '0';
+  if (!box || !faces || !faces.length) return;
+  var cells = box.querySelectorAll('.fm');
+  faces.slice(0, cells.length).forEach(function(f, i) {
+    cells[i].innerHTML = '<img src="' + hdEsc(f.url) + '" alt="' + hdEsc(f.name) + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" onerror="this.remove()"/>';
+  });
+}
+(function initHomeStats() {
+  try { var st = document.getElementById('stat-res'); if (st && typeof nonVetResources !== 'undefined') st.textContent = nonVetResources.length; } catch (e) {}
+  // Show the mural photos saved from a previous visit straight away.
+  try { var c = JSON.parse(localStorage.getItem('hdva_faces_cache_v1') || 'null'); if (c && c.length) paintHomeFaces(c); } catch (e) {}
+  try { var n = JSON.parse(localStorage.getItem('hdva_news_cache_v1') || 'null'); if (n && n.items && n.items.length && !allNewsItems.length) { allNewsItems = n.items.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);}); paintHomeNews(); } } catch (e) {}
+})();
+
 // ── INIT ──────────────────────────────────────────────────────────────────
 populateFilters();
 renderResources();
@@ -4959,10 +5271,12 @@ renderNational();
 if (window.location.hash && window.location.hash !== '#') {
   switchTabByHash(window.location.hash);
 } else {
-  switchTabByHash('#news');
+  switchTabByHash('#home');
 }
+// Home shows headlines, so load the news right away.
+if (!newsLoaded) { newsLoaded = true; loadNews(); }
 // Preload the #FacesofHD mural quietly so it is ready when the tab opens.
-setTimeout(function() { try { renderMural(); } catch (e) {} }, 2500);
+setTimeout(function() { try { renderMural(); } catch (e) {} }, 300);
 </script>
 
 <!-- CROP PREVIEW MODAL -->
