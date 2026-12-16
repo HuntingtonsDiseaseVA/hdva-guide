@@ -1230,6 +1230,33 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-meet>summary{cursor:pointer;padding:12px 0;display:flex;flex-direction:column;gap:2px}.pl-meet>summary small{color:#6B5E7B}
 .pl-meet ol{margin:0 0 8px 22px;padding:0}.pl-notes{margin:0 0 8px}
 .pl-lead{font-size:16.5px;margin:0 0 12px}
+.ct-top{display:grid;gap:10px;margin-bottom:14px}
+.ct-who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ct-who input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:10px 12px}
+.ct-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ct-g{background:#fff;border:1px solid #E7DFF0;border-radius:18px;margin-bottom:10px}
+.ct-g>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#2A1B3D;min-height:48px}
+.ct-g>summary::-webkit-details-marker{display:none}
+.ct-g>summary small{font-weight:600;color:#6B5E7B;font-size:14px;white-space:nowrap}
+.ct-g>summary::after{content:'';width:9px;height:9px;border-right:2px solid #5B2D8E;border-bottom:2px solid #5B2D8E;transform:rotate(45deg);flex:0 0 auto;margin-left:4px}
+.ct-g[open]>summary::after{transform:rotate(-135deg)}
+.ct-body{padding:0 16px 14px;display:grid;gap:10px}
+.ct-hint{font-size:14.5px;color:#6B5E7B;margin:0}
+.ct-card{border:1px solid #EFE7F7;border-radius:14px;padding:12px 14px;background:#FBF9FD;display:grid;gap:3px}
+.ct-card .ct-role{font-size:13.5px;font-weight:700;color:#5B2D8E;text-transform:uppercase;letter-spacing:.03em}
+.ct-card b{font-size:16.5px;color:#2A1B3D}
+.ct-card .ct-line{font-size:15.5px;overflow-wrap:anywhere}
+.ct-card .ct-line a{color:#5B2D8E;font-weight:600}
+.ct-card .ct-ed{justify-self:start;margin-top:4px}
+.ct-sugg{display:flex;flex-wrap:wrap;gap:6px}
+.ct-sugg button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px dashed #B9A3D6;background:#fff;color:#5B2D8E;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
+.ct-form{border:1.5px solid #B9A3D6;border-radius:14px;padding:12px;display:grid;gap:8px;background:#fff}
+.ct-form label{display:grid;gap:3px;font-size:14.5px;font-weight:600;color:#3D2E52}
+.ct-form input,.ct-form textarea{font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:10px;padding:9px 11px;min-width:0}
+.ct-form .ct-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.ct-form .ct-2{grid-template-columns:1fr}}
+.ct-warn{background:#FFF4E5;border:1px solid #F0C78A;color:#6B3E00;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.ct-banner{background:#EFE7F7;border-radius:14px;padding:12px 14px;display:grid;gap:8px;margin-bottom:12px}
 .pl-roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .pl-role{font:inherit;font-size:15px;font-weight:600;border:1.5px solid #E3D7F2;background:#F5F0FB;color:#2A1B3D;border-radius:999px;padding:8px 14px;cursor:pointer}.pl-role.on{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
 .pl-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -3553,6 +3580,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="pl-tabs" role="tablist" aria-label="My plan sections">
       <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My plan</button>
       <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
+      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">Care contacts</button>
       <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
       <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
     </div>
@@ -3587,6 +3615,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div class="pl-box" id="pl-cal"></div>
       <h3 class="pl-h">My calls and notes</h3>
       <div id="pl-meetings"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-contacts" role="tabpanel" aria-labelledby="pl-t-contacts" hidden>
+      <div id="pl-ct"></div>
     </section>
 
     <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
@@ -6906,6 +6938,7 @@ var TAB_TO_HASH = {
 };
 
 function switchTabByHash(hash) {
+  if (hash === '#plan-contacts') { switchTab('plan', null); plTab('contacts'); return true; }
   var gEl = /^#(g|ev)-[a-z-]+$/.test(hash) && document.getElementById(hash.slice(1));
   var gPane = gEl && gEl.closest('.pane'); if (gPane) { if (gEl.tagName === 'DETAILS') gEl.open = true; switchTab(gPane.id.replace('pane-', ''), null); setTimeout(function() { gEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return true; }
   var tabId = HASH_TO_TAB[hash.toLowerCase()];
@@ -7641,8 +7674,10 @@ function renderVideos() {
 var PL_KEY = 'hdva_plan_v1', PL_ROLE = 'hdva_plan_role_v1';
 var PL_ROLES = [['living', 'Living with HD'], ['caregiver', 'Caregiver or spouse'], ['family', 'Family member or at risk'], ['clinician', 'Clinician or professional'], ['friend', 'Friend or helper']];
 var PL_TPL = [
+  { id: 'contacts', icon: '&#128222;', t: 'Build a medical contact sheet to share', for: 'living caregiver family clinician friend', s: [
+    ['Open Care contacts and add the HD clinic team', '#plan-contacts'], ['Add primary care, other doctors and the dentist', '#plan-contacts'], ['Add therapists, home care, pharmacy and equipment', '#plan-contacts'], ['Add insurance, VA and benefits contacts', '#plan-contacts'], ['Add patient portal web addresses (never passwords; use a password manager)', '#plan-contacts'], ['Share the sheet with family and helpers', '#plan-contacts'], ['Print copies for the fridge, the car and the hospital bag', '#plan-contacts']] },
   { id: 'start', icon: '&#127793;', t: 'First weeks after a diagnosis', for: 'living caregiver family', s: [
-    ['Find an HD specialty clinic and book a first visit', '#clinics'], ['Make an emergency card that says you have HD', '#start'], ['Write down questions for the first visit', ''], ['Tell one trusted person what is going on', ''], ['Learn the basics: read Start Here', '#start']] },
+    ['Find an HD specialty clinic and book a first visit', '#clinics'], ['Make an emergency card that says you have HD', '#start'], ['Start a medical contact sheet you can share', '#plan-contacts'], ['Write down questions for the first visit', ''], ['Tell one trusted person what is going on', ''], ['Learn the basics: read Start Here', '#start']] },
   { id: 'ssdi', icon: '&#128176;', t: 'Apply for Social Security disability (SSDI or SSI)', for: 'living caregiver', s: [
     ['Read the short version of SSDI and SSI', '#ssdi'], ['Ask the HD doctor for a letter about how HD affects work', ''], ['Gather work history and medical records', ''], ['Apply online at ssa.gov or call 1-800-772-1213', '#ssdi'], ['Book a free call with Ask Allison (HDSA benefits expert)', 'https://calendly.com/aebartlett/disability-phone-consultation'], ['Write down your claim number and follow-up dates', '']] },
   { id: 'home', icon: '&#127968;', t: 'Get help at home (Medicaid CCC Plus waiver)', for: 'caregiver living family', s: [
@@ -7732,11 +7767,11 @@ function plAcctRender() {
 }
 function plAcctPayload(d) {
   d = d || plLoad();
-  return JSON.stringify({ p: d.p, m: d.m, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
+  return JSON.stringify({ p: d.p, m: d.m, ct: d.ct || null, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
 }
 function plMergePlans(a, b) {
   // a = cloud, b = this device. Keep every project and step from both; a step done on either side stays done.
-  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice() };
+  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice(), ct: a.ct || b.ct || null };
   (b.p || []).forEach(function(lp) {
     var cp = out.p.filter(function(x) { return x.id === lp.id; })[0];
     if (!cp) { out.p.push(lp); return; }
@@ -7751,9 +7786,9 @@ function plMergePlans(a, b) {
   return out;
 }
 function plApplyRemote(o) {
-  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [] })); } catch (e) {}
+  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [], ct: o.ct || null })); } catch (e) {}
   if (o.cal) plLS('hdva_plan_cal_v1', o.cal); if (o.role) plLS(PL_ROLE, o.role);
-  if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
+  if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plCtRender(); } catch (e) {} try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
 }
 function plAcctChanged(u) {
   plFb.user = u || null;
@@ -7771,7 +7806,7 @@ function plAcctChanged(u) {
       if (!remote) { plCloudPush(true); return; }
       var merged = local.p.length || local.m.length ? plMergePlans(remote, local) : remote;
       plApplyRemote(Object.assign({}, remote, merged));
-      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m)) plCloudPush(true);
+      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m) || JSON.stringify(merged.ct || null) !== JSON.stringify(remote.ct || null)) plCloudPush(true);
       else plFb.last = data.plan;
       return;
     }
@@ -7812,11 +7847,12 @@ function plLink(href, text) {
   return '<a href="' + escHtml(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(text) + '</a>';
 }
 function plTab(k) {
-  ['projects', 'meetings', 'add', 'team'].forEach(function(x) {
+  ['projects', 'meetings', 'contacts', 'add', 'team'].forEach(function(x) {
     var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
     if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
   });
   if (k === 'add') plRenderAdd();
+  if (k === 'contacts') plCtRender();
 }
 function plAddTemplate(id) {
   var tp = PL_TPL.filter(function(x) { return x.id === id; })[0]; if (!tp) return;
@@ -7949,6 +7985,109 @@ function plRenderAdd() {
   }).join('');
 }
 function plSetRole(r) { try { localStorage.setItem(PL_ROLE, r); } catch (e) {} plCloudQueue(); plRenderAdd(); }
+// ── CARE CONTACTS: a medical contact sheet people can print or share (sections modeled on a real caregiver's sheet) ──
+var CT_GROUPS = [
+  ['main', 'Emergency and main contacts', 'Who to call first, and who can speak for the person.', ['Emergency contact', 'Main caregiver', 'Health care agent (power of attorney)']],
+  ['hd', 'HD clinic team', 'The HD specialty clinic or Center of Excellence team.', ['HD doctor (neurologist)', 'Nurse navigator', 'HD social worker', 'Psychiatrist or psychologist', 'Speech therapist', 'Occupational therapist', 'Genetic counselor', 'Clinic main line']],
+  ['doc', 'Primary care and other doctors', '', ['Primary care doctor', 'Neurologist', 'Dentist', 'Eye doctor', 'Other specialist']],
+  ['home', 'Therapy and care at home', '', ['Physical therapy', 'Home health agency', 'In-home care aide', 'Adult day program', 'Massage or music therapy']],
+  ['rx', 'Pharmacy and equipment', '', ['Pharmacy', 'Specialty pharmacy', 'Medical equipment supplier']],
+  ['va', 'VA (for veterans)', 'Skip this if the person is not a veteran.', ['Home Based Primary Care', 'VA social worker', 'Caregiver Support Program', 'Veteran Directed Care', 'Community Care office', 'Patient advocate', 'VA pharmacy', 'Prosthetics']],
+  ['ben', 'Benefits, insurance and advocates', 'Plan names and phone numbers. Keep member and Social Security numbers off copies you share.', ['Health insurance', 'Medicaid care coordinator', 'Veterans service officer (VSO)', 'Social Security office', 'Elder law attorney']],
+  ['web', 'Patient portals and websites', 'Web addresses only. Never write passwords here; keep them in a password manager.', ['Patient portal', 'Insurance website']],
+  ['past', 'Past providers', 'Doctors you used to see. Helpful when records need to be sent.', ['Former doctor', 'Former therapist']]
+];
+var plCtEdit = null, plCtShared = null;
+function plCtGet(d) { d = d || plLoad(); var c = d.ct; if (!c || !Array.isArray(c.c)) c = { who: '', c: [] }; return c; }
+function plCtTel(n) { var x = String(n || '').replace(/[^0-9+]/g, ''); return x.length >= 7 ? x : ''; }
+var CT_SECRET = /\b(pass ?word|passcode|pw|pin|ssn|social security (number|#)|routing|account (number|#))\s*[:#=]/i;
+function plCtLines(r, links) {
+  var out = [], ph = function(lbl, v) { if (!v) return; var t = plCtTel(v); out.push('<div class="ct-line">' + lbl + (links && t ? '<a href="tel:' + escHtml(t) + '">' + escHtml(v) + '</a>' : escHtml(v)) + '</div>'); };
+  ph('', r.ph); ph('Cell: ', r.cell); if (r.fax) out.push('<div class="ct-line">Fax: ' + escHtml(r.fax) + '</div>');
+  if (r.em) out.push('<div class="ct-line">' + (links ? '<a href="mailto:' + escHtml(r.em) + '">' + escHtml(r.em) + '</a>' : escHtml(r.em)) + '</div>');
+  if (r.web) { var u = /^https?:/i.test(r.web) ? r.web : 'https://' + r.web; out.push('<div class="ct-line">' + (links ? '<a href="' + escHtml(u) + '" target="_blank" rel="noopener">' + escHtml(r.web) + '</a>' : escHtml(r.web)) + '</div>'); }
+  if (r.addr) out.push('<div class="ct-line">' + escHtml(r.addr) + '</div>');
+  if (r.note) out.push('<div class="ct-line"><i>' + escHtml(r.note) + '</i></div>');
+  return out.join('');
+}
+function plCtForm(g, r) {
+  r = r || {}; var f = function(k, lbl, type, ph) { return '<label>' + lbl + '<input data-k="' + k + '" type="' + (type || 'text') + '" value="' + escHtml(r[k] || '') + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></label>'; };
+  return '<div class="ct-form" data-g="' + g + '" data-id="' + escHtml(r.id || '') + '">' + f('role', 'Role') + f('name', 'Name') +
+    '<div class="ct-2">' + f('ph', 'Phone', 'tel', '(804) 555-0100 ext 123') + f('cell', 'Cell', 'tel') + '</div><div class="ct-2">' + f('em', 'Email', 'email') + f('fax', 'Fax', 'tel') + '</div>' +
+    f('web', 'Website or portal address', 'url') + f('addr', 'Address') + '<label>Notes<textarea data-k="note" rows="2" placeholder="Best times to call, who to ask for, referral numbers">' + escHtml(r.note || '') + '</textarea></label>' +
+    '<p class="ct-warn" hidden></p><div class="pl-row"><button type="button" class="btn-plum" onclick="plCtSave(this)">Save</button><button type="button" class="btn-line" onclick="plCtEdit=null;plCtRender()">Cancel</button>' + (r.id ? '<button type="button" class="lnk" onclick="plCtDel(\'' + r.id + '\')">Remove</button>' : '') + '</div></div>';
+}
+function plCtRender() {
+  var el = document.getElementById('pl-ct'); if (!el) return;
+  var shared = plCtShared, c = shared || plCtGet(), ro = !!shared, open = plCtEdit ? plCtEdit.g : null;
+  var head = ro ? '<div class="ct-banner"><b>Someone shared a medical contact sheet' + (c.who ? ' for ' + escHtml(c.who) : '') + ' with you.</b><div class="ct-acts"><button type="button" class="btn-plum" onclick="plCtKeep()">Keep a copy in my plan</button><button type="button" class="btn-line" onclick="plCtPrint()">Print</button><button type="button" class="lnk" onclick="plCtShared=null;plCtRender()">Close</button></div></div>'
+    : '<div class="ct-top"><p class="pl-lead" style="margin:0">One page with every doctor, nurse, therapist and helper. Share it with family, give it to a new doctor, or print it for the fridge and the hospital bag.</p>' +
+      '<div class="ct-who"><label for="ct-who" class="pl-muted">This sheet is for</label><input id="ct-who" value="' + escHtml(c.who || '') + '" placeholder="Name of the person with HD" onchange="plCtWho(this.value)"></div>' +
+      (c.c.length ? '<div class="ct-acts"><button type="button" class="btn-plum" onclick="plCtShare()">Share</button><button type="button" class="btn-line" onclick="plCtPrint()">Print or save as PDF</button><button type="button" class="btn-line" onclick="plCtCopy()">Copy as text</button></div><p id="ct-msg" class="pl-muted" role="status"></p>' : '') + '</div>';
+  el.innerHTML = head + CT_GROUPS.map(function(G) {
+    var rows = c.c.filter(function(r) { return r.g === G[0]; });
+    if (ro && !rows.length) return '';
+    var have = rows.map(function(r) { return (r.role || '').toLowerCase(); });
+    var sugg = ro ? '' : G[3].filter(function(x) { return have.indexOf(x.toLowerCase()) < 0; });
+    var body = (G[2] && !ro ? '<p class="ct-hint">' + G[2] + '</p>' : '') + rows.map(function(r) {
+      if (!ro && plCtEdit && plCtEdit.id === r.id) return plCtForm(G[0], r);
+      return '<div class="ct-card">' + (r.role ? '<span class="ct-role">' + escHtml(r.role) + '</span>' : '') + (r.name ? '<b>' + escHtml(r.name) + '</b>' : '') + plCtLines(r, true) + (ro ? '' : '<button type="button" class="lnk ct-ed" onclick="plCtOpen(\'' + G[0] + '\',\'' + r.id + '\')">Edit</button>') + '</div>';
+    }).join('') + (ro ? '' : (plCtEdit && plCtEdit.g === G[0] && !plCtEdit.id ? plCtForm(G[0], { role: plCtEdit.role }) :
+      '<div class="ct-sugg">' + sugg.map(function(x) { return '<button type="button" onclick="plCtOpen(\'' + G[0] + '\',\'\',\'' + x.replace(/'/g, "\\'") + '\')">+ ' + escHtml(x) + '</button>'; }).join('') + '<button type="button" onclick="plCtOpen(\'' + G[0] + '\',\'\',\'\')">+ Someone else</button></div>'));
+    return '<details class="ct-g"' + (open === G[0] || ro ? ' open' : '') + '><summary>' + G[1] + '<small>' + (rows.length ? rows.length + (rows.length === 1 ? ' contact' : ' contacts') : 'Empty') + '</small></summary><div class="ct-body">' + body + '</div></details>';
+  }).join('') + (ro ? '' : '<p class="mini-note">Saved with your plan' + (plFb.user ? ' and your account' : ' on this device') + '. Only add what you are comfortable sharing; never passwords, Social Security or bank numbers.</p>');
+  var f = el.querySelector('.ct-form input[data-k="' + (plCtEdit && plCtEdit.role ? 'name' : 'role') + '"]'); if (f) f.focus();
+}
+function plCtOpen(g, id, role) { plCtEdit = { g: g, id: id || '', role: role || '' }; plCtRender(); }
+function plCtWho(v) { var d = plLoad(); d.ct = plCtGet(d); d.ct.who = String(v).trim().slice(0, 80); plSave(d); }
+function plCtSave(btn) {
+  var box = btn.closest('.ct-form'), r = { id: box.getAttribute('data-id') || plId(), g: box.getAttribute('data-g') }, all = '';
+  box.querySelectorAll('[data-k]').forEach(function(i) { r[i.getAttribute('data-k')] = i.value.trim().slice(0, i.tagName === 'TEXTAREA' ? 600 : 200); all += ' ' + i.value; });
+  var w = box.querySelector('.ct-warn');
+  if (CT_SECRET.test(all)) { w.hidden = false; w.textContent = 'This looks like a password or private number. Please leave those out: this sheet is meant to be shared. Keep passwords in a password manager.'; return; }
+  if (!r.name && !r.ph && !r.em && !r.web) { w.hidden = false; w.textContent = 'Add at least a name, phone, email or web address.'; return; }
+  var d = plLoad(); d.ct = plCtGet(d); var i = d.ct.c.map(function(x) { return x.id; }).indexOf(r.id);
+  if (i > -1) d.ct.c[i] = r; else d.ct.c.push(r);
+  plSave(d); plCtEdit = { g: r.g, id: null }; plCtEdit = null; plCtRender();
+  var g = document.querySelectorAll('.ct-g')[CT_GROUPS.map(function(x) { return x[0]; }).indexOf(r.g)]; if (g) g.open = true;
+}
+function plCtDel(id) { var d = plLoad(); d.ct = plCtGet(d); d.ct.c = d.ct.c.filter(function(x) { return x.id !== id; }); plSave(d); plCtEdit = null; plCtRender(); }
+function plCtText(c) {
+  var out = ['Medical contact sheet' + (c.who ? ' for ' + c.who : ''), ''];
+  CT_GROUPS.forEach(function(G) { var rows = c.c.filter(function(r) { return r.g === G[0]; }); if (!rows.length) return; out.push(G[1].toUpperCase());
+    rows.forEach(function(r) { out.push('- ' + [r.role, r.name].filter(Boolean).join(': ') + [r.ph, r.cell && 'cell ' + r.cell, r.fax && 'fax ' + r.fax, r.em, r.web, r.addr, r.note].filter(Boolean).map(function(x) { return '\n  ' + x; }).join('')); }); out.push(''); });
+  out.push('Made with My HD Plan, hdvaguide.org'); return out.join('\n');
+}
+function plCtMsg(t) { var m = document.getElementById('ct-msg'); if (m) m.textContent = t; }
+function plCtCopy() { var t = plCtText(plCtGet()); if (navigator.clipboard) navigator.clipboard.writeText(t).then(function() { plCtMsg('Copied. Paste it into a text, email or note.'); }, function() { prompt('Copy this:', t); }); else prompt('Copy this:', t); }
+function plCtShare() {
+  var c = plCtGet(), link = location.origin + '/my-plan#contacts=' + plEncode({ who: c.who, c: c.c });
+  var text = 'Here is ' + (c.who ? c.who + "'s" : 'our') + ' medical contact sheet: ' + link;
+  if (navigator.share) { navigator.share({ title: 'Medical contact sheet', text: text }).catch(function() {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { plCtMsg('Link copied. Paste it into a text or email. Anyone with the link can see the sheet.'); }, function() { prompt('Copy this link:', link); });
+  else prompt('Copy this link:', link);
+}
+function plCtPrint() {
+  var c = plCtShared || plCtGet(), w = window.open('', '_blank'); if (!w) { plCtMsg('Allow pop-ups to print, or use Copy as text.'); return; }
+  var body = CT_GROUPS.map(function(G) { var rows = c.c.filter(function(r) { return r.g === G[0]; }); if (!rows.length) return '';
+    return '<h2>' + G[1] + '</h2><table>' + rows.map(function(r) { return '<tr><td class="r">' + escHtml(r.role || '') + (r.name ? '<br><b>' + escHtml(r.name) + '</b>' : '') + '</td><td>' + plCtLines(r, false) + '</td></tr>'; }).join('') + '</table>'; }).join('');
+  w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Medical contact sheet' + (c.who ? ' - ' + escHtml(c.who) : '') + '</title><style>body{font:14px/1.45 Georgia,serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;border-bottom:2px solid #5B2D8E;padding-bottom:3px;color:#2A1B3D}table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:6px 8px;border-bottom:1px solid #ddd}td.r{width:38%}p.s{color:#555;margin:0}@media print{body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><h1>Medical contact sheet' + (c.who ? ': ' + escHtml(c.who) : '') + '</h1><p class="s">Updated ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. Made with My HD Plan at hdvaguide.org</p>' + body + '<script>setTimeout(function(){print()},300)<\/script></body></html>');
+  w.document.close();
+}
+function plCtKeep() {
+  var o = plCtShared; if (!o) return; var d = plLoad(), cur = plCtGet(d);
+  if (cur.c.length && !window.confirm('You already have a contact sheet. Add these contacts to it?')) return;
+  o.c.forEach(function(r) { if (!cur.c.some(function(x) { return x.id === r.id; })) cur.c.push(r); }); if (!cur.who) cur.who = o.who || '';
+  d.ct = cur; plSave(d); plCtShared = null; plCtRender();
+}
+function plCtOpenShared() {
+  if (!/^#contacts=/.test(location.hash)) return;
+  var o = plDecode(location.hash.slice(10)); if (!o || !Array.isArray(o.c)) return;
+  var keys = ['id', 'g', 'role', 'name', 'ph', 'cell', 'em', 'fax', 'web', 'addr', 'note'], ok = CT_GROUPS.map(function(x) { return x[0]; });
+  plCtShared = { who: String(o.who || '').slice(0, 80), c: o.c.slice(0, 200).filter(function(r) { return r && ok.indexOf(r.g) > -1; }).map(function(r) { var x = {}; keys.forEach(function(k) { x[k] = String(r[k] || '').slice(0, 600); }); if (!x.id) x.id = plId(); return x; }) };
+  try { history.replaceState(null, '', location.pathname.replace(/[^/]*$/, '') + (location.protocol === 'file:' ? 'my-plan.html' : 'my-plan')); } catch (x) {}
+  setTimeout(function() { switchTab('plan', null); plTab('contacts'); }, 250);
+}
 // Sharing: the link carries a copy of the project. Helpers mark steps and send their link back.
 function plEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function plDecode(s) { try { var b = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } }
@@ -8077,7 +8216,7 @@ function plExport() {
 }
 function plImport(inp) {
   var f = inp.files && inp.files[0], msg = document.getElementById('pl-bk-msg'); if (!f) return;
-  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [] }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
+  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [], ct: o.ct || null }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
   inp.value = '';
 }
 // "Add to My Plan" on guides: turns a guide's short version into a project.
@@ -8264,6 +8403,7 @@ function plUpdApply() {
   plRender();
 }
 plOpenShared();
+plCtOpenShared();
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],

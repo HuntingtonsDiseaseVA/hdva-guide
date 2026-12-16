@@ -1237,6 +1237,33 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-meet>summary{cursor:pointer;padding:12px 0;display:flex;flex-direction:column;gap:2px}.pl-meet>summary small{color:#6B5E7B}
 .pl-meet ol{margin:0 0 8px 22px;padding:0}.pl-notes{margin:0 0 8px}
 .pl-lead{font-size:16.5px;margin:0 0 12px}
+.ct-top{display:grid;gap:10px;margin-bottom:14px}
+.ct-who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ct-who input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:10px 12px}
+.ct-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ct-g{background:#fff;border:1px solid #E7DFF0;border-radius:18px;margin-bottom:10px}
+.ct-g>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#2A1B3D;min-height:48px}
+.ct-g>summary::-webkit-details-marker{display:none}
+.ct-g>summary small{font-weight:600;color:#6B5E7B;font-size:14px;white-space:nowrap}
+.ct-g>summary::after{content:'';width:9px;height:9px;border-right:2px solid #5B2D8E;border-bottom:2px solid #5B2D8E;transform:rotate(45deg);flex:0 0 auto;margin-left:4px}
+.ct-g[open]>summary::after{transform:rotate(-135deg)}
+.ct-body{padding:0 16px 14px;display:grid;gap:10px}
+.ct-hint{font-size:14.5px;color:#6B5E7B;margin:0}
+.ct-card{border:1px solid #EFE7F7;border-radius:14px;padding:12px 14px;background:#FBF9FD;display:grid;gap:3px}
+.ct-card .ct-role{font-size:13.5px;font-weight:700;color:#5B2D8E;text-transform:uppercase;letter-spacing:.03em}
+.ct-card b{font-size:16.5px;color:#2A1B3D}
+.ct-card .ct-line{font-size:15.5px;overflow-wrap:anywhere}
+.ct-card .ct-line a{color:#5B2D8E;font-weight:600}
+.ct-card .ct-ed{justify-self:start;margin-top:4px}
+.ct-sugg{display:flex;flex-wrap:wrap;gap:6px}
+.ct-sugg button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px dashed #B9A3D6;background:#fff;color:#5B2D8E;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
+.ct-form{border:1.5px solid #B9A3D6;border-radius:14px;padding:12px;display:grid;gap:8px;background:#fff}
+.ct-form label{display:grid;gap:3px;font-size:14.5px;font-weight:600;color:#3D2E52}
+.ct-form input,.ct-form textarea{font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:10px;padding:9px 11px;min-width:0}
+.ct-form .ct-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.ct-form .ct-2{grid-template-columns:1fr}}
+.ct-warn{background:#FFF4E5;border:1px solid #F0C78A;color:#6B3E00;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.ct-banner{background:#EFE7F7;border-radius:14px;padding:12px 14px;display:grid;gap:8px;margin-bottom:12px}
 .pl-roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .pl-role{font:inherit;font-size:15px;font-weight:600;border:1.5px solid #E3D7F2;background:#F5F0FB;color:#2A1B3D;border-radius:999px;padding:8px 14px;cursor:pointer}.pl-role.on{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
 .pl-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -3562,6 +3589,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="pl-tabs" role="tablist" aria-label="My plan sections">
       <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My plan</button>
       <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
+      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">Care contacts</button>
       <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
       <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
     </div>
@@ -3596,6 +3624,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <div class="pl-box" id="pl-cal"></div>
       <h3 class="pl-h">My calls and notes</h3>
       <div id="pl-meetings"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-contacts" role="tabpanel" aria-labelledby="pl-t-contacts" hidden>
+      <div id="pl-ct"></div>
     </section>
 
     <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
@@ -4243,7 +4275,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-cd7dc1a5.js"></script>
+<script defer src="assets/app-05a03ef4.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
