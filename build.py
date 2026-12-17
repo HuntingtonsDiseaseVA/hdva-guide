@@ -33,7 +33,7 @@ SECTIONS = [
     ('youth', 'youth', "HD Youth Zone: For Kids, Teens and Young Adults", "Support, games and resources for young people growing up with Huntington's disease in the family."),
     ('events', 'events', "Huntington's Disease Events in Virginia and Beyond", "HD awareness days, conferences, walks and advocacy events, with add-to-calendar links."),
     ('advocacy', 'advocacy', "HD Advocacy: Contact Your Virginia Lawmakers", "Find your Virginia and U.S. lawmakers by address and send a ready-to-go letter about Huntington's disease."),
-    ('picks', 'picks', "Picks That Help: What Has Worked for Erin", "Products and services that have made daily life with Huntington's disease easier, shared by an HDVA family. Make and share your own list."),
+    ('picks', 'picks', "Picks That Help: Make and Share Your List", "Make a list of the products and tips that help your family with Huntington's disease, and share it with one link. Saved on your device."),
     ('espanol', 'espanol', "Guía en español: enfermedad de Huntington en Virginia", "Recursos en español para familias con la enfermedad de Huntington en Virginia."),
 ]
 

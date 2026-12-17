@@ -70,25 +70,6 @@
           "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "Add to Erin's list",
-      "url": "/#add-erin",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
-  ],
-  "share_target": {
-    "action": "/",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  ]
 }

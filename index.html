@@ -1712,7 +1712,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 <a class="topic" href="#events"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Events</b><span>Education days, walks and conferences</span></div></a>
 <a class="topic" href="#advocacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><div><b>Advocacy</b><span>Make your voice heard</span></div></a>
 <a class="topic" href="#espanol" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Español</b><span>Recursos en español</span></div></a>
-<a class="topic" href="#picks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div><b>Picks that help</b><span>What has worked for Erin, and lists from families</span></div></a>
+<a class="topic" href="#picks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div><b>Picks that help</b><span>Make and share your own list of what helps</span></div></a>
     </div>
 
     <h2 class="h-sec" id="stay-connected">Stay connected</h2>
@@ -1744,7 +1744,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         </div>
         <div class="cx-card cx-picks">
           <h3>Share what works for you</h3>
-          <p>Make a list of the products and tips that help your family, then share it with one link. Start with Erin's picks.</p>
+          <p>Make a list of the products and tips that help your family, then share it with one link.</p>
           <a class="btn-line" href="#picks">See Picks that help</a>
         </div>
         <div class="cx-card cx-mentor">
@@ -1766,32 +1766,11 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   <div id="pane-picks" class="pane">
     <section class="pk-hero">
       <h2>Picks that help</h2>
-      <p>Real things that have made daily life with HD a little easier. We share what has worked for Erin, in case it helps you too. You can make your own list and share it with one link.</p>
-      <div class="row"><a class="btn-plum" href="#pk-erin" onclick="pkJump(event,'pk-erin')">What has worked for Erin</a><a class="btn-line" href="#pk-make" onclick="pkJump(event,'pk-make')">Make my list</a></div>
+      <p>Real things that have made daily life with HD a little easier. Make a list of the products and tips that help your family and share it with one link. Your list saves on this device.</p>
+      <div class="row"><a class="btn-plum" href="#pk-make" onclick="pkJump(event,'pk-make')">Make my list</a></div>
     </section>
 
     <div id="pk-shared" class="pk-sec" hidden></div>
-
-    <section class="pk-sec" id="pk-erin">
-      <h3>What has worked for Erin</h3>
-      <p class="lede">Erin lives with HD. We share what has worked for him, from everyday products to services that made a real difference. Not medical advice, just what has helped our family.</p>
-      <div id="pk-erin-list"></div>
-      <div class="er-admin" id="er-admin">
-        <button type="button" class="er-admin-toggle" id="er-admin-toggle" onclick="erAdminOpen()" aria-expanded="false">For Larkin: add to Erin's list</button>
-        <form id="er-form" class="er-form" hidden onsubmit="erSubmit(event)">
-          <label class="er-link">Paste a link<span class="er-paste-row"><input id="er-url" type="url" inputmode="url" placeholder="https://www.amazon.com/..." required autocomplete="off"><button type="button" class="btn-line" onclick="erPaste()">Paste</button></span></label>
-          <details class="er-more"><summary>Add a note (optional)</summary>
-            <label>What is it?<input id="er-name" maxlength="80" placeholder="Leave blank and the site fills it in"></label>
-            <label>How it helped Erin<textarea id="er-why" maxlength="300" placeholder="He can eat on his own again"></textarea></label>
-            <label>Category<select id="er-cat"><option value="">Pick for me</option></select></label>
-          </details>
-          <label class="er-pass" id="er-pass-wrap">Passcode<input id="er-pass" type="password" autocomplete="off"></label>
-          <div class="er-row"><button class="btn-plum" type="submit">Add to Erin's list</button><button type="button" class="btn-line" onclick="erLock()" id="er-lock" hidden>Lock this device</button></div>
-          <p class="er-msg" id="er-msg" role="status"></p>
-          <p class="er-tip">Fastest way: save <b>hdvaguide.org/#add-erin</b> to your phone's home screen. It opens straight to this box. On Android with the HD Guide app installed, you can also tap Share on any product and choose HD Guide.</p>
-        </form>
-      </div>
-    </section>
 
     <section class="pk-sec" id="pk-make">
       <h3>Make your own list</h3>
@@ -3301,7 +3280,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <ul><li>Coughing or choking while eating or drinking</li><li>A wet or gurgly voice after swallowing</li><li>Food left in the cheeks, meals taking much longer, or avoiding foods</li><li>Weight loss or repeated chest infections</li></ul>
       <h4>Safer meals</h4>
       <ul><li>Sit fully upright, and stay upright for 30 minutes after eating.</li><li>Small bites and sips, one at a time; no talking with food in the mouth.</li><li>Turn off the TV and keep meals calm and unhurried.</li><li>Be careful with mixed textures (like cereal in milk) and dry, crumbly foods.</li><li>Follow the SLP's advice about thickened liquids or softer foods.</li></ul>
-      <p>Weighted utensils, cups with lids and non-slip mats help with chorea. See <a href="#picks">What has worked for Erin</a>.</p>
+      <p>Weighted utensils, cups with lids and non-slip mats help with chorea. See <a href="#picks">Picks that help</a> to make your own list.</p>
       <h4>Thinking ahead about feeding tubes</h4>
       <p>A feeding tube is a personal decision. Talk about it early, while the person with HD can share their wishes, and write those wishes into an advance directive. See <a href="#planning">Legal &amp; Financial Planning</a>.</p>
       <p class="gd-src">Sources: HDSA; American Speech-Language-Hearing Association.</p>
@@ -4274,7 +4253,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-05a03ef4.js"></script>
+<script defer src="assets/app-94b48389.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

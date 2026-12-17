@@ -829,7 +829,7 @@ function resCard(r) {
     (r["Description"] ? '<p class="shop-desc">' + escHtml(r["Description"]) + '</p>' : '') +
     (tags.length ? '<div class="shop-tags">' + tags.map(function(t) { return '<span>' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
     '<div class="shop-acts"><button type="button" class="shop-add' + (on ? ' on' : '') + '" onclick="resToggle(' + i + ',this)">' + (on ? '&#10003; On my list' : '&#9825; Add to list') + '</button>' +
-    (erIsAdmin() ? (function() { var eon = ERIN_PICKS.i.some(function(x) { return erNorm(x.u) === erNorm(url); }); return '<button type="button" class="shop-erin' + (eon ? ' on' : '') + '" onclick="erAddFromDir(' + i + ',this)" title="Add to what has worked for Erin">' + (eon ? '&#10003; Erin' : '+ Erin') + '</button>'; })() : '<button type="button" class="shop-more" onclick="openResource(' + i + ')">Details</button>') + '</div></div></div>';
+    '<button type="button" class="shop-more" onclick="openResource(' + i + ')">Details</button>' + '</div></div></div>';
 }
 function resPickFrom(r) {
   var d = String(r["Description"] || ''), first = d.split(/(?<=\.)\s/)[0] || d;
@@ -2717,7 +2717,7 @@ var GS_SECTIONS = [
   ['events', 'Events, talks and research news', 'Plain-language 2026 research news, recorded talks, webinars and events', 'events walk conference calendar awareness day convention webinar talk video recording research news amt-130 votoplam sky-0515 brezosiran pridopidine tominersen fda msh3'],
   ['advocacy', 'Advocacy', 'Write your lawmakers in minutes', 'advocacy lawmaker legislator congress senator delegate letter proclamation parity act'],
   ['mentor', 'Peer mentor pilot', 'Sign up to have a mentor or be one; launching once enough people join', 'mentor peer talk someone been there support buddy'],
-  ['picks', 'Picks that help', 'What has worked for Erin', 'products equipment picks erin list shopping amazon spoon'],
+  ['picks', 'Picks that help', 'Make and share your own list of what helps', 'products equipment picks list shopping amazon spoon'],
   ['espanol', 'Español', 'Recursos en español', 'spanish espanol español latino']
 ];
 var _gsIdx = null;
@@ -2839,6 +2839,11 @@ function lpContext(a) {
   var text = (block.innerText || block.textContent || '').replace(/\s+/g, ' ').trim();
   if (text.length > 360) { var at = text.indexOf((a.innerText || a.textContent || '').trim()); var st = Math.max(0, at - 180); text = (st ? '…' : '') + text.slice(st, st + 340).trim() + '…'; }
   return { title: head && !head.contains(a) ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 90) : '', text: text };
+}
+function erDirMatch(u) {
+  var k = erNorm(u), found = null;
+  try { dirResources().some(function(r) { if (r["Link to Resource"] && erNorm(r["Link to Resource"]) === k) { found = r; return true; } }); } catch (e) {}
+  return found;
 }
 function lpOpen(url, label, ctx) {
   var d = null; try { d = erDirMatch(url); } catch (e) {}
@@ -2972,7 +2977,7 @@ var YOU = {
     ['card', 'Make an emergency card', 'So ER staff know about HD'], ['#ssdi', 'Disability benefits', 'The short version of SSDI and SSI']]],
   living: ['&#128156;', 'Living with HD', 'Care, research and everyday tools that make life easier.', [
     ['#clinics', 'Your HD care team', 'Specialty clinics and supporting providers'], ['#trials', 'Clinical trials', 'What is open, where, and results so far'],
-    ['#picks', 'What has worked for Erin', 'Products and services that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
+    ['#picks', 'Picks that help', 'Make and share a list of products that help day to day'], ['easy', 'Bigger text and Listen', 'Make this site easier to use']]],
   caring: ['&#129309;', 'Caring for someone', 'Help for the person you love, and for you.', [
     ['#caregivers', 'Care at home', 'Help at home, and getting paid to care for family'], ['#ssdi', 'Benefits that pay', 'SSDI, SSI and the 29-month Medicare wait'],
     ['#ltc', 'Long-term care', 'In-home help to nursing care'], ['#planning', 'Legal and money planning', 'Power of attorney, directives, ABLE']]],
@@ -4756,181 +4761,8 @@ var PK_CATS = [
   ['help', 'Services & support', '#E8EEF8', '#1D4E89']
 ];
 var PK_COLORS = ['#5B2D8E', '#0F766E', '#C2410C', '#1D4E89', '#9D174D', '#B45309'];
-// Erin's picks. Larkin builds the list with "Make your own list", then sends the share link to publish it here.
-var ERIN_PICKS = {
-  p: { n: 'Erin', r: 'Living with HD', a: 'Shared by Larkin, his wife and caregiver.', c: '#1D4E89' },
-  i: []
-};
-// Erin's list lives in a Google Sheet (HDVA account). Larkin adds by pasting a link on this page;
-// it posts to a private Google Form, and only rows with the right passcode reach the published tab.
-var ER_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSzY-TRkO3OMCxJLJQTAWMI6ztn15Jln1gAps1Cd8AA7mqmWkMFB-XYvx7p1rZugaOL2PxczBrFiQ77/pub?gid=1369973937&single=true&output=csv';
-var ER_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdgt172WVhWe8gos_buToUIYRxT6E4MhoItxMimFDKK80fjUg/formResponse',
-  link: 'entry.535325685', name: 'entry.243964947', why: 'entry.1313267274', cat: 'entry.1029868451', act: 'entry.2051833890', pass: 'entry.575193985' };
-var ER_KEY = 'hdva_erin_v1', ER_PEND = 'hdva_erin_pending_v1', ER_PASS = 'hdva_erin_pass', ER_META = 'hdva_erin_meta_v1';
-var erLoaded = false, erLoading = false;
 function erLS(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 function erNorm(u) { try { var x = new URL(pkSafeUrl(u)); var path = x.pathname.replace(/\/$/, ''); var m = path.match(/\/(dp|gp\/product)\/([A-Z0-9]{10})/i); if (/amazon\./.test(x.host) && m) return 'amazon/' + m[2].toUpperCase(); return x.host.replace(/^www\./, '') + path; } catch (e) { return String(u || ''); } }
-function erParseCSV(t) {
-  var rows = [], row = [], f = '', q = false;
-  for (var i = 0; i < t.length; i++) {
-    var c = t[i];
-    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
-    else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
-    else f += c;
-  }
-  if (f || row.length) { row.push(f); rows.push(row); }
-  return rows;
-}
-function erGuessCat(text) {
-  var t = String(text || '').toLowerCase();
-  var rules = [['eat', /spoon|fork|cup|straw|plate|bowl|utensil|eat|meal|drink|food|bib|thicken|shake|nutrition/], ['safe', /grab|rail|fall|alarm|helmet|pad|mat|guard|safety|monitor|camera|bumper|lock/],
-    ['move', /walker|wheelchair|cane|transport|ride|van|ramp|lift|scooter|rollator|transfer|mobility|stair/], ['sleep', /bed|pillow|blanket|sleep|mattress|recliner|chair|cushion|weighted|comfort/],
-    ['mind', /phone|tablet|clock|calendar|memory|communicat|speech|reminder|watch|alexa|echo|picture/], ['dress', /shirt|shoe|sock|pants|cloth|dress|velcro|zipper|adaptive wear|robe/],
-    ['care', /caregiver|respite|glove|wipe|incontin|brief|bath|shower|commode/], ['help', /massage|symptom|in home|therapy|therapist|clinic|service|program|support|center|care|insurance|benefit|attorney|agency/],
-    ['joy', /game|music|puzzle|art|fun|book|movie|garden|dog|cat|outdoor|craft/]];
-  for (var i = 0; i < rules.length; i++) if (rules[i][1].test(t)) return rules[i][0];
-  return 'joy';
-}
-function erCatKey(v, fallbackText) {
-  v = String(v || '').trim().toLowerCase();
-  if (v) for (var i = 0; i < PK_CATS.length; i++) if (PK_CATS[i][0] === v || PK_CATS[i][1].toLowerCase() === v || PK_CATS[i][1].toLowerCase().indexOf(v) === 0) return PK_CATS[i][0];
-  return erGuessCat(fallbackText);
-}
-function erDirMatch(u) {
-  var k = erNorm(u), found = null;
-  try { dirResources().some(function(r) { if (r["Link to Resource"] && erNorm(r["Link to Resource"]) === k) { found = r; return true; } }); } catch (e) {}
-  return found;
-}
-function erSlugName(u) {
-  try {
-    var x = new URL(pkSafeUrl(u)), parts = x.pathname.split('/').filter(Boolean);
-    if (/amazon\./.test(x.host)) { var i = parts.findIndex(function(p) { return p === 'dp' || p === 'gp'; }); if (i > 0) return decodeURIComponent(parts[i - 1]).replace(/-/g, ' ').slice(0, 80); return ''; }
-    var last = parts.filter(function(p) { return !/^\d+$/.test(p) && !/\.(html?|php|aspx?)$/.test(p) || /[a-z]-[a-z]/i.test(p); }).pop() || '';
-    last = decodeURIComponent(last).replace(/\.(html?|php|aspx?)$/, '').replace(/[-_]+/g, ' ').trim();
-    return last.length > 3 && /[a-z]/i.test(last) ? last.charAt(0).toUpperCase() + last.slice(1) : '';
-  } catch (e) { return ''; }
-}
-function erMetaFetch(items) {
-  var meta = erLS(ER_META) || {}, need = items.filter(function(x) { return !meta[erNorm(x.u)] && !x._dir; }).slice(0, 6);
-  if (!need.length || typeof PROXY_BASE === 'undefined') return;
-  Promise.all(need.map(function(x) {
-    var ctl = new AbortController(); setTimeout(function() { ctl.abort(); }, 9000);
-    return fetch(PROXY_BASE + '/api/rss?url=' + encodeURIComponent(x.u), { signal: ctl.signal }).then(function(r) { return r.ok ? r.text() : ''; }).then(function(h) {
-      var pick = function(re) { var m = h.match(re); return m ? m[1].replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim() : ''; };
-      var title = pick(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i) || pick(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title/i) || pick(/<title[^>]*>([^<]+)/i);
-      var img = pick(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)/i) || pick(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image/i);
-      if (/page not found|404|robot|captcha|access denied/i.test(title)) title = '';
-      meta[erNorm(x.u)] = { t: title.slice(0, 90), i: /^https:\/\//.test(img) ? img : '' };
-    }).catch(function() { meta[erNorm(x.u)] = { t: '', i: '' }; });
-  })).then(function() { erLS(ER_META, meta); erBuild(); renderPicks(); });
-}
-function erRows() { return erLS(ER_KEY) || []; }
-function erBuild() {
-  var rows = erRows().concat((erLS(ER_PEND) || []).map(function(p) { return p.slice(0, 6).concat(['pending']); }));
-  var map = {}, order = [];
-  rows.forEach(function(r) {
-    var u = pkSafeUrl(r[1]); if (!u) return;
-    var key = erNorm(u), act = String(r[5] || '').trim().toLowerCase();
-    if (act === 'remove') { if (map[key]) { delete map[key]; order = order.filter(function(k) { return k !== key; }); } return; }
-    var prev = map[key];
-    map[key] = { u: u, n: String(r[2] || '').trim() || (prev && prev.n0) || '', n0: String(r[2] || '').trim() || (prev && prev.n0) || '', w: String(r[3] || '').trim() || (prev && prev.w) || '', c: String(r[4] || '').trim() || (prev && prev.c) || '', pending: r[6] === 'pending' };
-    if (!prev) order.push(key);
-  });
-  var meta = erLS(ER_META) || {};
-  ERIN_PICKS.i = order.reverse().map(function(key) {
-    var x = map[key], d = erDirMatch(x.u), m = meta[key] || {};
-    var n = x.n0 || (d && d["Resource"]) || m.t || erSlugName(x.u) || pkHost(x.u);
-    var img = m.i || '';
-    if (!img && d) { var ri = (typeof RES_IMG !== 'undefined') ? RES_IMG[d["Link to Resource"]] : ''; if (ri) img = String(ri); }
-    var w = x.w || (d && !x.w ? '' : '');
-    return { n: n.slice(0, 90), u: x.u, k: erCatKey(x.c, n + ' ' + (d ? d["Category"] : '')), w: w.slice(0, 300), img: img, _dir: !!d, pending: x.pending };
-  });
-  return ERIN_PICKS.i;
-}
-function erLoad() {
-  if (erLoading) return; erLoading = true;
-  erBuild();
-  fetch(ER_CSV + '&t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function(r) { return r.ok ? r.text() : Promise.reject(); }).then(function(t) {
-    var rows = erParseCSV(t).filter(function(r) { return r.length >= 2 && r[1]; });
-    erLS(ER_KEY, rows);
-    // drop pending items the sheet now has
-    var have = {}; rows.forEach(function(r) { have[erNorm(r[1]) + '|' + String(r[5] || '').toLowerCase()] = 1; });
-    var pend = (erLS(ER_PEND) || []).filter(function(p) { return !have[erNorm(p[1]) + '|' + String(p[5] || '').toLowerCase()] && Date.now() - (p[7] || 0) < 864e5; });
-    erLS(ER_PEND, pend);
-    erLoaded = true; erBuild(); renderPicks(); erMetaFetch(ERIN_PICKS.i);
-  }).catch(function() { erLoaded = true; renderPicks(); }).then(function() { erLoading = false; });
-}
-function erIsAdmin() { return !!erLS(ER_PASS); }
-function erAdminOpen() {
-  var f = document.getElementById('er-form'), b = document.getElementById('er-admin-toggle');
-  f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden));
-  if (!f.hidden) { erAdminSync(); document.getElementById('er-url').focus(); }
-}
-function erAdminSync() {
-  var sel = document.getElementById('er-cat');
-  if (sel && sel.options.length < 2) sel.innerHTML += PK_CATS.map(function(c) { return '<option value="' + c[0] + '">' + escHtml(c[1]) + '</option>'; }).join('');
-  var admin = erIsAdmin();
-  document.getElementById('er-pass-wrap').hidden = admin;
-  document.getElementById('er-lock').hidden = !admin;
-  if (admin) { document.getElementById('er-form').hidden = false; document.getElementById('er-admin-toggle').hidden = true; }
-}
-function erPost(link, name, why, cat, act, pass) {
-  var body = new URLSearchParams();
-  body.append(ER_FORM.link, link); body.append(ER_FORM.name, name || ''); body.append(ER_FORM.why, why || '');
-  body.append(ER_FORM.cat, cat || ''); body.append(ER_FORM.act, act); body.append(ER_FORM.pass, pass);
-  var pend = erLS(ER_PEND) || []; pend.push(['', link, name || '', why || '', cat || '', act, '', Date.now()]); erLS(ER_PEND, pend);
-  erBuild(); renderPicks();
-  return fetch(ER_FORM.url, { method: 'POST', mode: 'no-cors', body: body });
-}
-function erSubmit(e) {
-  e.preventDefault();
-  var msg = document.getElementById('er-msg'), uEl = document.getElementById('er-url');
-  var link = pkSafeUrl(uEl.value);
-  if (!link) { msg.style.color = '#B91C1C'; msg.textContent = 'That link does not look right. Copy it from the address bar and paste it here.'; uEl.focus(); return; }
-  var pass = erLS(ER_PASS) || document.getElementById('er-pass').value.trim().toLowerCase();
-  if (!pass) { msg.style.color = '#B91C1C'; msg.textContent = 'Enter the passcode once. This device will remember it.'; document.getElementById('er-pass').focus(); return; }
-  erLS(ER_PASS, pass);
-  var name = document.getElementById('er-name').value.trim(), why = document.getElementById('er-why').value.trim(), cat = document.getElementById('er-cat').value;
-  erPost(link, name, why, cat, 'add', pass).then(function() {
-    msg.style.color = ''; msg.textContent = 'Added! It shows here now and for everyone in about 5 minutes.';
-    uEl.value = ''; document.getElementById('er-name').value = ''; document.getElementById('er-why').value = ''; document.getElementById('er-cat').value = '';
-    erAdminSync(); var first = document.querySelector('#pk-erin-list .pk-item'); if (first) sparkle(first);
-  }).catch(function() { msg.style.color = '#B91C1C'; msg.textContent = 'Could not send. Check your connection and try again.'; });
-}
-function erRemove(i) {
-  var x = ERIN_PICKS.i[i], pass = erLS(ER_PASS); if (!x || !pass) return;
-  if (!window.confirm('Remove "' + x.n + '" from Erin\'s list?')) return;
-  erPost(x.u, '', '', '', 'remove', pass);
-}
-try { if (erIsAdmin()) setTimeout(erLoad, 400); } catch (e) {}
-function erPaste() {
-  var u = document.getElementById('er-url'), msg = document.getElementById('er-msg');
-  if (!navigator.clipboard || !navigator.clipboard.readText) { u.focus(); msg.textContent = 'Press and hold in the box, then tap Paste.'; return; }
-  navigator.clipboard.readText().then(function(x) { var m = String(x || '').match(/https?:\/\/\S+/); u.value = m ? m[0] : String(x || '').trim(); u.focus(); }).catch(function() { u.focus(); msg.textContent = 'Press and hold in the box, then tap Paste.'; });
-}
-function erOpenAdd(prefill) {
-  switchTab('picks', null);
-  var f = document.getElementById('er-form'); if (!f) return;
-  f.hidden = false; document.getElementById('er-admin-toggle').setAttribute('aria-expanded', 'true'); erAdminSync();
-  if (prefill) document.getElementById('er-url').value = prefill;
-  setTimeout(function() { document.getElementById('pk-erin').scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('er-url').focus(); }, 120);
-}
-(function() {
-  try {
-    var q = new URLSearchParams(location.search), shared = q.get('url') || ((q.get('text') || '').match(/https?:\/\/\S+/) || [])[0];
-    if (shared) { history.replaceState(null, '', location.pathname + '#picks'); setTimeout(function() { erOpenAdd(shared); }, 300); }
-    else if (/^#(add-erin|erin-add|addErin)$/i.test(location.hash)) setTimeout(function() { erOpenAdd(''); }, 300);
-  } catch (e) {}
-})();
-function erLock() { try { localStorage.removeItem(ER_PASS); } catch (e) {} location.reload(); }
-function erAddFromDir(i, btn) {
-  var r = shownResources[i], pass = erLS(ER_PASS); if (!r || !pass) return;
-  var u = pkSafeUrl(resUrl(r)); if (!u) return;
-  var on = ERIN_PICKS.i.some(function(x) { return erNorm(x.u) === erNorm(u); });
-  erPost(u, r["Resource"], '', 'help', on ? 'remove' : 'add', pass);
-  if (btn) { btn.classList.toggle('on', !on); btn.innerHTML = on ? '+ Erin' : '&#10003; Erin'; if (!on) sparkle(btn); }
-}
 var PK_KEY = 'hdva_picks_v1';
 var pkMine = null, pkFilter = '';
 function pkCat(k) { for (var i = 0; i < PK_CATS.length; i++) if (PK_CATS[i][0] === k) return PK_CATS[i]; return PK_CATS[PK_CATS.length - 1]; }
@@ -4968,7 +4800,7 @@ function pkItemsHtml(items, editable, filter, erin) {
     return '<div class="pk-item' + (x.pending ? ' pending' : '') + '">' +
       (img && /^https:\/\//.test(img) ? '<div class="pk-pic' + (logo ? ' logo' : '') + '" style="background-image:url(&quot;' + escHtml(img) + '&quot;)"></div>' : '') +
       '<span class="pk-cat" style="--cbg:' + c[2] + ';--cfg:' + c[3] + '">' + escHtml(c[1]) + '</span>' +
-      (editable ? '<button class="rm" type="button" aria-label="Remove ' + escHtml(x.n) + '" onclick="' + (erin ? 'erRemove' : 'pkRemove') + '(' + o.idx + ')">&times;</button>' : '') +
+      (editable ? '<button class="rm" type="button" aria-label="Remove ' + escHtml(x.n) + '" onclick="' + 'pkRemove' + '(' + o.idx + ')">&times;</button>' : '') +
       (x.pending ? '<span class="pend">Saving. Live for everyone in a few minutes</span>' : '') +
       '<b>' + escHtml(x.n) + '</b>' + (x.w ? '<p class="why' + (erin ? ' erin' : '') + '">' + escHtml(x.w) + '</p>' : '') +
       '<div class="pk-meta"><span>' + escHtml(host) + '</span>' + (x.u ? '<a class="go" href="' + escHtml(x.u) + '" target="_blank" rel="noopener nofollow">View</a>' : '') + '</div></div>';
@@ -4983,11 +4815,6 @@ function pkChipsHtml(items, target) {
 }
 function pkSetFilter(k) { pkFilter = k; renderPicks(); }
 function renderPicks() {
-  var erin = document.getElementById('pk-erin-list'); if (!erin) return;
-  if (!erLoaded && !erLoading) erLoad();
-  erin.innerHTML = pkProfileHtml(ERIN_PICKS.p) + (ERIN_PICKS.i.length ? pkChipsHtml(ERIN_PICKS.i) + pkItemsHtml(ERIN_PICKS.i, erIsAdmin(), pkFilter, true)
-    : '<div class="pk-empty">' + (erLoaded ? '<b>Coming soon</b>We are gathering what has worked for Erin. Check back soon, or start your own list below.' : 'Loading Erin\'s list…') + '</div>');
-  if (erIsAdmin()) erAdminSync();
   // shared list from a link
   var sh = document.getElementById('pk-shared');
   var q = new URLSearchParams(location.search).get('list');
