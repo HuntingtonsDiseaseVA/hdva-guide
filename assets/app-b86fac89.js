@@ -71,7 +71,7 @@ const CATEGORY_COLORS = {
 
 const EMBEDDED_RESOURCES = [
   // ── HD CLINICS & CENTERS OF EXCELLENCE ──────────────────────────────────
-  { Resource: "HDSA Center of Excellence — VCU", Category: "Support Groups & Organizations", Location: "Richmond", Tags: "Symptom Management, Mental Health Support, Trials, Caregiver Support", Description: "Designated HDSA Center of Excellence since 2015. Interdisciplinary HD clinic held first Wednesday of every month. Full team: neurology, PT, OT, speech, nutrition, social work, neuropsychology, psychiatry.", "Link to Resource": "https://parkinsons.vcu.edu/", Notes: "Director: Dr. Stephanie Bissonnette (804) 360-4669 | Clinic Coordinator: Brittany Gibson, MSN, CRRN (804) 627-1398 | Social Worker: Vondra Harrell (804) 364-6333 | Financial assist: VCC (804) 628-0600 | Clinical Trials: Vicente Traynham vicente.traynham@vcuhealth.org" },
+  { Resource: "HDSA Center of Excellence — VCU", Category: "Support Groups & Organizations", Location: "Richmond", Tags: "Symptom Management, Mental Health Support, Trials, Caregiver Support", Description: "Designated HDSA Center of Excellence since 2015. Interdisciplinary HD clinic on the first and third Wednesdays of each month: the whole team on the first, Dr. Bissonnette and genetic counseling on the third. Neurology, genetic counseling, psychiatry, psychological therapy, a dietitian, and referrals to rehabilitation (PM&R).", "Link to Resource": "https://parkinsons.vcu.edu/", Notes: "New patients: Ginger Norris, genetic counselor and research coordinator (804) 627-1398, or Cassandra Hammond, nurse navigator (804) 229-2669 (referrals, including PM&R) | Financial assist: VCC (804) 628-0600" },
   { Resource: "HDSA COE — University of Virginia", Category: "Support Groups & Organizations", Location: "Charlottesville", Tags: "Symptom Management, Trials, Genetic Counseling & Family Planning", Description: "Second HDSA-designated Center of Excellence in Virginia. Comprehensive specialist HD care.", "Link to Resource": "https://hdsa.org/hdsaceouva/", Notes: "" },
   { Resource: "Carilion Clinic HD Program — Roanoke", Category: "Support Groups & Organizations", Location: "Roanoke", Tags: "Symptom Management, Mental Health Support", Description: "Dedicated HD program serving western Virginia. Director Dr. Bonnie Hennig-Trestman has 20+ years HD experience. Also offers teletherapy to HD families across Virginia.", "Link to Resource": "https://www.carilionclinic.org/huntingtons-disease", Notes: "" },
   { Resource: "Georgetown HD Center (DC area)", Category: "Support Groups & Organizations", Location: "Washington DC area", Tags: "Symptom Management, Mental Health Support, Trials", Description: "HDSA Center of Excellence at MedStar Georgetown — ~2.5 hrs from Richmond. Full multidisciplinary HD team including neuropsychologists, genetic counselors, therapists, and a full-time social worker.", "Link to Resource": "https://neurology.georgetown.edu/hdcerc/", Notes: "Regional option for Northern VA families" },
@@ -103,7 +103,6 @@ const EMBEDDED_RESOURCES = [
 
   // ── HD COMMUNITY SUPPORT ─────────────────────────────────────────────────
   { Resource: "HDVA Facebook Group", Category: "Support Groups & Organizations", Location: "Virginia", Tags: "Caregiver Support", Description: "Online peer community for those affected by HD in Virginia — share resources, ask questions, connect with others.", "Link to Resource": "https://www.facebook.com/groups/1277295854467760/", Notes: "" },
-  { Resource: "Richmond HD Support Group (In-Person)", Category: "Support Groups & Organizations", Location: "Richmond", Tags: "Caregiver Support", Description: "In-person HD support group. 2nd Thursdays 4:00–5:30pm at VCU Short Pump Pavilion, 2nd Floor Conference Room.", "Link to Resource": "", Notes: "Contact: Vondra Harrell — Vondra.harrell@vcuhealth.org | 804-364-4115" },
   { Resource: "Huntingtons Disease Support Group 1 — Facebook", Category: "Support Groups & Organizations", Location: "National", Tags: "Caregiver Support", Description: "Online facebook group for the entire HD community — family, friends, caregivers, clinicians.", "Link to Resource": "https://www.facebook.com/share/g/1HqrtouMpm/", Notes: "" },
   { Resource: "Huntingtons Disease Support Group 2 — Facebook", Category: "Support Groups & Organizations", Location: "National", Tags: "Caregiver Support", Description: "Online facebook group for the entire HD community — family, friends, caregivers, clinicians.", "Link to Resource": "https://www.facebook.com/share/g/15kAc8tsqnw/", Notes: "" },
   { Resource: "Huntingtons Disease Support Group 3 — Facebook", Category: "Support Groups & Organizations", Location: "National", Tags: "Caregiver Support", Description: "Online facebook group for the entire HD community — family, friends, caregivers, clinicians.", "Link to Resource": "https://www.facebook.com/share/g/18Xj451CQS/", Notes: "" },
@@ -472,13 +471,13 @@ const centers = [
         practice: "HDSA Center of Excellence — Richmond",
         address: "11958 W. Broad St., Henrico, VA 23233",
         altAddress: "Clinic also at: 1001 E. Leigh St., Richmond, VA 23219",
-        phone: "(804) 360-4669",
+        phone: "(804) 627-1398",
         email: "pdcenter@vcuhealth.org",
         website: "https://parkinsons.vcu.edu/",
         badges: ["HDSA Center of Excellence", "HDSA CoE since 2015", "Parkinson's Foundation CoE"],
-        hdClinicDay: "1st Wednesday of every month — Short Pump Pavilion",
-        services: ["Interdisciplinary HD clinic", "Genetic testing & pre-symptomatic counseling", "PT, OT & speech therapy", "Neuropsychology & psychiatry", "Nutrition / dietetics", "Social work support", "Clinical research / trials", "HD Support Group (2nd Tuesday, 6pm monthly)"],
-        notes: "Director: Dr. Stephanie Bissonnette (804) 360-4669 | Genetic Counselor: Ginger Norris (804) 627-1398 | Social Worker: Vondra Harrell (804) 364-6333 | Financial assist: VCC (804) 628-0600 | Clinical Trials: Vicente Traynham vicente.traynham@vcuhealth.org",
+        hdClinicDay: "1st and 3rd Wednesday of every month: whole team on the 1st; Dr. Bissonnette and genetic counseling on the 3rd",
+        services: ["Interdisciplinary HD clinic", "Genetic testing & pre-symptomatic counseling", "PT, OT & speech therapy (PM&R referral)", "Neuropsychology, psychiatry & psychological therapy", "Dietitian", "Clinical research / trials"],
+        notes: "New patients: Ginger Norris, genetic counselor and research coordinator (804) 627-1398, or Cassandra Hammond, nurse navigator (804) 229-2669 | Financial assist: VCC (804) 628-0600",
         warning: null,
       },
       {
@@ -953,10 +952,10 @@ const vaTrialSites = [
     name: "VCU Parkinson's & Movement Disorders Center",
     subtitle: "HDSA Center of Excellence — Richmond",
     address: "11958 W. Broad St., Henrico, VA 23233",
-    phone: "(804) 360-4669",
-    email: "vicente.traynham@vcuhealth.org",
+    phone: "(804) 627-1398",
+    email: "",
     website: "https://parkinsons.vcu.edu/",
-    notes: "Clinical Trials Coordinator: Vicente Traynham | Ask your VCU HD neurologist about currently enrolling trials at this site",
+    notes: "Research Coordinator: Ginger Norris, contact for Enroll-HD and FALCON-HD | Ask your VCU HD neurologist about currently enrolling trials at this site",
     color: "#1e3a6e",
     accent: "#e8f0fa",
   },
@@ -1162,7 +1161,7 @@ function renderVATrialSites() {
       <div style="padding:14px 20px;font-size:13px;display:flex;flex-wrap:wrap;gap:14px;color:#555;background:${site.accent}">
         <span> ${site.address}</span>
         <span> ${site.phone}</span>
-        <span> <a href="mailto:${site.email}" style="color:${site.color}">${site.email}</a></span>
+        ${site.email ? `<span> <a href="mailto:${site.email}" style="color:${site.color}">${site.email}</a></span>` : ''}
         <span> <a href="${site.website}" target="_blank" style="color:${site.color}">Website</a></span>
       </div>
       <div style="padding:10px 20px 6px;font-size:12px;color:#5F5670;font-style:italic;background:${site.accent};border-top:1px solid ${site.color}22"> ${site.notes}</div>
@@ -2057,7 +2056,7 @@ KEY VA HD PROGRAMS:
 
 === HD CLINICS & DOCTORS TAB ===
 REGIONAL HD CENTERS:
-  * Central Virginia HD Centers: (804) 360-4669
+  * Central Virginia HD Centers: (804) 627-1398 (Ginger Norris) or (804) 229-2669 (Cassandra Hammond, nurse navigator)
   * VCU Parkinson's & Movement Disorders Center: (434) 297-5711
   * UVA Health Adult Neurology: (540) 224-5170
   * Southwest Virginia HD Providers: (919) 684-5713
@@ -2111,7 +2110,7 @@ KEY YOUTH CONTACTS:
   * NIH Clinical Center Bethesda MD: ~2 hrs from Richmond, no cost, travel reimbursement
 
 VA & NEARBY TRIAL SITES:
-  * VCU HD Center: (804) 360-4669 — Richmond
+  * VCU HD Center: (804) 627-1398 (Ginger Norris) or (804) 229-2669 (Cassandra Hammond, nurse navigator) — Richmond
   * UVA HD Center: (434) 297-5711 — Charlottesville
   * Johns Hopkins: Baltimore MD
   * Georgetown HD Clinic: Washington DC (~30 min from NoVA)
@@ -3126,31 +3125,24 @@ function textSubmit(e) {
 var VCU_HD_FUND = 'https://give.vcu.edu/campaigns/61954/donations/new?designation_id=23fdc5e5-aca2-4d61-907c-f53fc368bac0';
 var COE = [
   { id: 'vcu', short: 'VCU', where: 'Richmond area', name: 'VCU Health Huntington Disease Program', hdsa: true, give: { url: VCU_HD_FUND, label: 'Huntington\'s Disease Current Fund (MCV Foundation)' },
-    address: '11958 W. Broad St., Henrico, VA 23233', place: 'Parkinson\'s and Movement Disorders Center, Short Pump Pavilion', book: '(804) 360-4669', web: 'https://www.vcuhealth.org/services/parkinsons-and-movement-disorders-center/conditions-we-treat/huntington\'s-disease/',
+    address: '11958 W. Broad St., Henrico, VA 23233', place: 'Parkinson\'s and Movement Disorders Center, Short Pump Pavilion', book: '(804) 627-1398', web: 'https://www.vcuhealth.org/services/parkinsons-and-movement-disorders-center/conditions-we-treat/huntington\'s-disease/',
     team: [
-      { g: 'lead', n: 'Stephanie Bissonnette, DO, MPH', r: 'Program co-director, movement disorders neurologist' },
-      { g: 'gc', n: 'Ginger Norris, MGC, CGC', r: 'Program co-director, genetic counselor; testing and pre-symptomatic counseling' },
-      { g: 'lead', n: 'Kate Dieringer, FNP-C', r: 'Nurse practitioner, movement disorders' },
-      { g: 'lead', n: 'Mairead Busic, NP', r: 'Nurse practitioner, movement disorders' },
-      { g: 'lead', n: 'Brian D. Berman, MD, MS, FAAN', r: 'Director, Parkinson\'s and Movement Disorders Center' },
-      { g: 'psych', n: 'Robert B. Parkinson, PhD, LCP', r: 'Neuropsychologist' },
-      { g: 'psych', n: 'Sarah K. Lageman, PhD, ABPP-CN', r: 'Neuropsychologist' },
-      { g: 'psych', n: 'James "Trey" Bateman, MD, MPH', r: 'Behavioral neurologist' },
-      { g: 'rehab', n: 'Jessica Beekman, PT, DPT, NCS', r: 'Neuro physical therapist' },
-      { g: 'rehab', n: 'Alyssa Yeary, PT, DPT, NCS', r: 'Neuro physical therapist' },
-      { g: 'rehab', n: 'Stephanie Ross, PT, DPT, NCS', r: 'Neuro physical therapist' },
-      { g: 'rehab', n: 'Ashley Moneymaker, MS, OTR/L', r: 'Neuro occupational therapist' },
-      { g: 'rehab', n: 'Eric Handler, MEd, CCC-SLP', r: 'Speech-language pathologist' },
-      { g: 'rehab', n: 'Woodford A. Beach, PhD, CCC-SLP', r: 'Speech-language pathologist' },
-      { g: 'sw', n: 'Brittany Gibson, MSN, CRRN', r: 'Clinic coordinator and nurse navigator', ph: '(804) 627-1398' },
-      { g: 'sw', n: 'Annie Coy, BSN, RN, CNRN', r: 'Nurse navigator' },
-      { g: 'sw', n: 'Vondra Harrell, MSW', r: 'Social worker', ph: '(804) 364-6333', em: 'vondra.harrell@vcuhealth.org' },
-      { g: 'research', n: 'Vicente Traynham, BS', r: 'Clinical research coordinator', em: 'vicente.traynham@vcuhealth.org' }],
+      { g: 'lead', n: 'Stephanie Bissonnette, DO, MPH', r: 'Program co-director, movement disorders neurologist', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'gc', n: 'Ginger Norris, MGC, CGC', r: 'Program co-director and genetic counselor. First call for new patients; testing and pre-symptomatic counseling', ph: '(804) 627-1398' },
+      { g: 'lead', n: 'Mairead Busic, NP', r: 'Nurse practitioner, movement disorders', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'psych', n: 'Robert B. Parkinson, PhD, LCP', r: 'Neuropsychologist', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'psych', n: 'Sarah K. Lageman, PhD, ABPP-CN', r: 'Neuropsychologist', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'psych', n: 'James "Trey" Bateman, MD, MPH', r: 'Behavioral neurologist', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'psych', n: 'Lauren Mahoney, MD', r: 'Psychiatrist', via: 'New patients: call Ginger or Cassandra' },
+      { g: 'sw', n: 'Cassandra Hammond', r: 'Nurse navigator. Best first contact for new patients and for referrals, including rehabilitation (PM&R)', ph: '(804) 229-2669' },
+      { g: 'research', n: 'Ginger Norris, MGC, CGC', r: 'Research coordinator. Contact for Enroll-HD and FALCON-HD', ph: '(804) 627-1398' }],
     services: [
+      { g: 'rehab', n: 'VCU Physical Medicine and Rehabilitation (PM&R)', r: 'Physical, occupational and speech therapy. Ask Cassandra Hammond, the nurse navigator, for the referrals you need.', ph: '(804) 229-2669' },
+      { g: 'nutr', n: 'HD clinic dietitian', r: 'Part of the HD clinic team. Ask Ginger or Cassandra to set up a visit.' },
       { g: 'pharm', n: 'VCU Health Specialty Pharmacy', r: '1030 Wilmer Ave., Suite 300, Richmond. Weekdays 8 to 4:30; after hours press 1 for the on-call pharmacist.', ph: '1-877-814-3475' },
       { g: 'pall', n: 'VCU Health Palliative Care', r: 'Comfort and symptom care at any stage. Ask the HD team for a referral.', ph: '(804) 828-4624' }],
-    offers: ['Care for adult and juvenile onset HD', 'Genetic counseling and testing, including pre-symptomatic', 'Neurology, neuropsychology and psychiatry assessments', 'Physical, occupational and speech therapy', 'Clinical research and trials'],
-    good: ['VCU now has a dedicated Huntington\'s Disease Current Fund through the MCV Foundation. <a href="' + VCU_HD_FUND + '" target="_blank" rel="noopener" data-direct>Give to it here</a>; the fund is already selected for you.', 'No doctor\'s referral is needed. You can call and book for yourself or a family member.', 'HD clinic meets the first Wednesday of each month at Short Pump Pavilion.', 'HD support group meets the second Tuesday of each month at 6 pm.', 'Ask about financial assistance through Virginia Coordinated Care: (804) 628-0600.', 'Prescription refills, forms and nurse questions: call (804) 360-4669 and choose the option you need.', 'The team also sees patients at 1001 E. Leigh St., Richmond. General email: <a href="mailto:pdcenter@vcuhealth.org">pdcenter@vcuhealth.org</a>.'] },
+    offers: ['Care for adult and juvenile onset HD', 'Genetic counseling and testing, including pre-symptomatic', 'Neurology, neuropsychology and psychiatry assessments', 'Psychological therapy', 'Dietitian', 'Physical, occupational and speech therapy through referral', 'Clinical research and trials'],
+    good: ['VCU now has a dedicated Huntington\'s Disease Current Fund through the MCV Foundation. <a href="' + VCU_HD_FUND + '" target="_blank" rel="noopener" data-direct>Give to it here</a>; the fund is already selected for you.', 'No doctor\'s referral is needed. You can call and book for yourself or a family member.', 'New patients: call Ginger Norris at (804) 627-1398 or Cassandra Hammond, nurse navigator, at (804) 229-2669.', 'HD clinic meets the first and third Wednesday of each month. The whole team is there on the first Wednesday. Dr. Bissonnette and genetic counseling are there on the third.', 'Ask about financial assistance through Virginia Coordinated Care: (804) 628-0600.', 'Nurse questions: call Cassandra Hammond, nurse navigator, at (804) 229-2669.', 'The team also sees patients at 1001 E. Leigh St., Richmond. General email: <a href="mailto:pdcenter@vcuhealth.org">pdcenter@vcuhealth.org</a>.'] },
   { id: 'uva', short: 'UVA', where: 'Charlottesville', name: 'UVA Health HD Program, Parkinson\'s and Movement Disorders', hdsa: true,
     address: '1221 Lee St., Adult Neurology Clinic, 4th Floor, Charlottesville, VA 22903', place: 'UVA Primary Care Center building', book: '(434) 297-5711', web: 'https://www.uvahealth.com/conditions/parkinsons-movement-disorders',
     team: [
@@ -3234,7 +3226,7 @@ var COE = [
     offers: ['HD specialty neurology', 'Psychiatry and neuropsychology', 'Genetic counseling and testing', 'Clinical trials', 'Telehealth'],
     good: ['Free valet parking at the Vanderbilt-Ingram Cancer Center entrance; take the Preston Research Building elevators to floor B.', 'An option for far Southwest Virginia.', 'Partners with Erlanger Health System in Chattanooga for regional access.'] }
 ];
-var COE_CG = {"vcu": ["HD support group: second Tuesday of each month at 6 pm. Call (804) 360-4669 for details.", "Social worker Vondra Harrell helps with benefits, respite and planning: (804) 364-6333."], "uva": ["Caregivers can join UVA caregiver research studies through Enroll-HD. Ask the coordinator, Dana Morrissey.", "Social worker Laura Zbehlik: (434) 924-2706."], "carilion": ["Family support is built in: Dr. Hennig-Trestman teaches family-based ways to manage HD symptoms and helps families cope, including kids and teens.", "Call (540) 521-8306, in person or by video."], "georgetown": ["The HD-CERC hosts family events and a yearly Education Day for caregivers.", "Social worker Emily Weaver: (202) 687-1366."], "hopkins": ["Social worker Anjana Chacko helps with care planning and long-term care: (410) 955-2497."], "duke": ["Three social workers support families; start with coordinator Anne Kosem: (919) 681-2656."], "vanderbilt": ["Social workers Spencer Diehl and Ely Cancino support families: (615) 936-1924."]};
+var COE_CG = {"vcu": ["If you need caregiver support, call Cassandra Hammond, nurse navigator, at (804) 229-2669 for a referral."], "uva": ["Caregivers can join UVA caregiver research studies through Enroll-HD. Ask the coordinator, Dana Morrissey.", "Social worker Laura Zbehlik: (434) 924-2706."], "carilion": ["Family support is built in: Dr. Hennig-Trestman teaches family-based ways to manage HD symptoms and helps families cope, including kids and teens.", "Call (540) 521-8306, in person or by video."], "georgetown": ["The HD-CERC hosts family events and a yearly Education Day for caregivers.", "Social worker Emily Weaver: (202) 687-1366."], "hopkins": ["Social worker Anjana Chacko helps with care planning and long-term care: (410) 955-2497."], "duke": ["Three social workers support families; start with coordinator Anne Kosem: (919) 681-2656."], "vanderbilt": ["Social workers Spencer Diehl and Ely Cancino support families: (615) 936-1924."]};
 var COE_LOC = {"vcu": "Richmond", "uva": "Charlottesville", "carilion": "Roanoke", "georgetown": "Northern Virginia", "hopkins": "Northern Virginia", "duke": "Hampton Roads", "vanderbilt": ""};
 var COE_GROUPS = [['lead', 'Doctors and nurse practitioners'], ['gc', 'Genetic counseling'], ['psych', 'Psychiatry and psychology'], ['rehab', 'Physical, occupational and speech therapy'], ['nutr', 'Nutrition'], ['sw', 'Social work and care coordination'], ['research', 'Research team and trial contacts']];
 var COE_ASK = { gc: 'genetic counseling', psych: 'psychiatry or neuropsychology', rehab: 'physical, occupational or speech therapy', nutr: 'a dietitian (people with HD often need extra calories)', pall: 'palliative care', pharm: 'which specialty pharmacy to use' };
@@ -3242,7 +3234,7 @@ function coeInit(k) { return k.replace(/^(Dr\.?\s+)/, '').split(/\s+/).filter(fu
 
 function coePerson(t, c, tel) {
   return '<div class="coe-person"><div class="coe-ava" aria-hidden="true">' + escHtml(coeInit(t.n)) + '</div><div><b>' + escHtml(t.n) + '</b><span class="r">' + escHtml(t.r) + '</span><div class="c">' +
-    (t.ph ? '<a href="' + tel(t.ph) + '">Call ' + escHtml(t.ph) + '</a>' : '') + (t.em ? '<a href="mailto:' + escHtml(t.em) + '">Email</a>' : '') + (!t.ph && !t.em ? '<span class="via">Book through the clinic line</span>' : '') + '</div></div></div>';
+    (t.ph ? '<a href="' + tel(t.ph) + '">Call ' + escHtml(t.ph) + '</a>' : '') + (t.em ? '<a href="mailto:' + escHtml(t.em) + '">Email</a>' : '') + (!t.ph && !t.em ? '<span class="via">' + escHtml(t.via || 'Book through the clinic line') + '</span>' : '') + '</div></div></div>';
 }
 function coeTeamHtml(c) {
   var tel = function(p) { return 'tel:' + String(p).replace(/\D/g, ''); }, html = '', missing = [];
