@@ -4669,11 +4669,11 @@ document.addEventListener('DOMContentLoaded', buildProclamation);
 
 // Results reported so far, matched to trials by drug name. Reviewed December 2026.
 var TRIAL_RESULTS = [
-  { re: /AMT-?130/i, drug: 'AMT-130', txt: 'Three-year data showed about 75% slower disease progression at the high dose compared with a matched outside group. The FDA accepted uniQure’s application with priority review; a decision is expected by May 1, 2027.' },
+  { re: /AMT-?130/i, drug: 'AMT-130', txt: 'Three-year data showed about 75% slower disease progression at the high dose compared with a matched outside group; these results were peer reviewed and published in The Lancet Neurology in December 2026. The FDA accepted uniQure’s application with priority review; a decision is expected by May 1, 2027.' },
   { re: /votoplam|PTC518/i, drug: 'Votoplam', txt: 'In the 24-month Phase 2 PIVOT-HD study, the 10 mg dose slowed progression by about 52% (28% at 5 mg) compared with a natural history group, and safety looked good. The Phase 3 INVEST-HD trial compares 10 mg with placebo in about 770 people.' },
   { re: /SKY-?0515/i, drug: 'SKY-0515', txt: 'At 9 mg, SKY-0515 lowered mutant huntingtin protein by more than 60% through 15 months. Clinical scores held steady while a natural history group declined (small group of 15 people). No treatment-related serious side effects were reported.' },
   { re: /pridopidine/i, drug: 'Pridopidine', txt: 'The earlier PROOF-HD study missed its main goal, and European regulators did not approve it. A new confirmatory Phase 3 study, PRECISE-HD, has started in Europe.' },
-  { re: /brezosiran|ALN-?HTT/i, drug: 'Brezosiran', txt: 'Early testing lowered huntingtin in spinal fluid by up to about 64%. Alnylam plans a Phase 3 study in 2027.' }
+  { re: /brezosiran|ALN-?HTT/i, drug: 'Brezosiran', txt: 'Early testing lowered huntingtin in spinal fluid by up to about 64%. Alnylam plans a larger placebo-controlled study in 2027.' }
 ];
 function trialResult(s) {
   var ps = s.protocolSection || {}, blob = JSON.stringify((ps.armsInterventionsModule || {}).interventions || []) + ' ' + ((ps.identificationModule || {}).briefTitle || '') + ' ' + ((ps.identificationModule || {}).officialTitle || '');
