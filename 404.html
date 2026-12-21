@@ -1239,6 +1239,22 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-meet>summary{cursor:pointer;padding:12px 0;display:flex;flex-direction:column;gap:2px}.pl-meet>summary small{color:#6B5E7B}
 .pl-meet ol{margin:0 0 8px 22px;padding:0}.pl-notes{margin:0 0 8px}
 .pl-lead{font-size:16.5px;margin:0 0 12px}
+.sv-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14.5px;font-weight:700;color:#5B2D8E;background:#fff;border:1.5px solid #CDBDE2;border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer}
+.sv-btn:hover{border-color:#5B2D8E}
+.sv-btn[aria-pressed="true"]{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
+.sv-btn.btn-line{border-radius:12px;font-size:15px;padding:0 16px;min-height:44px;border-color:#5B2D8E}
+.rs .sv-btn{margin:4px 0 2px}
+.sv-box{background:#fff;border:1px solid #E7DFF0;border-radius:18px;margin-bottom:14px}
+.sv-box>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:17px;color:#2A1B3D;min-height:48px}
+.sv-box>summary::-webkit-details-marker{display:none}
+.sv-box>summary small{font-weight:600;color:#6B5E7B;font-size:14px}
+.sv-body{padding:0 16px 14px;display:grid;gap:12px}
+.sv-g h4{margin:0 0 6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:#6B5E7B}
+.sv-g ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sv-g li{border:1px solid #EFE7F7;background:#FBF9FD;border-radius:12px;padding:10px 12px;display:grid;gap:3px}
+.sv-g li a.sv-t{font-weight:700;font-size:16px;color:#2A1B3D;overflow-wrap:anywhere}
+.sv-g li small{color:#6B5E7B;font-size:14px}
+.sv-g .sv-acts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
 .ct-top{display:grid;gap:10px;margin-bottom:14px}
 .ct-who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .ct-who input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:10px 12px}
@@ -3576,6 +3592,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
     <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
       <div id="pl-today"></div>
+      <div id="pl-saved"></div>
       <div id="pl-projects"></div>
     </section>
 
@@ -4255,7 +4272,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-b86fac89.js"></script>
+<script defer src="assets/app-2142fc5d.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

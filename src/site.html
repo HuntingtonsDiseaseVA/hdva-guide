@@ -1230,6 +1230,22 @@ button.lnk{font:inherit;color:#5B2D8E;font-weight:600;background:none;border:non
 .pl-meet>summary{cursor:pointer;padding:12px 0;display:flex;flex-direction:column;gap:2px}.pl-meet>summary small{color:#6B5E7B}
 .pl-meet ol{margin:0 0 8px 22px;padding:0}.pl-notes{margin:0 0 8px}
 .pl-lead{font-size:16.5px;margin:0 0 12px}
+.sv-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14.5px;font-weight:700;color:#5B2D8E;background:#fff;border:1.5px solid #CDBDE2;border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer}
+.sv-btn:hover{border-color:#5B2D8E}
+.sv-btn[aria-pressed="true"]{background:#5B2D8E;color:#fff;border-color:#5B2D8E}
+.sv-btn.btn-line{border-radius:12px;font-size:15px;padding:0 16px;min-height:44px;border-color:#5B2D8E}
+.rs .sv-btn{margin:4px 0 2px}
+.sv-box{background:#fff;border:1px solid #E7DFF0;border-radius:18px;margin-bottom:14px}
+.sv-box>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:17px;color:#2A1B3D;min-height:48px}
+.sv-box>summary::-webkit-details-marker{display:none}
+.sv-box>summary small{font-weight:600;color:#6B5E7B;font-size:14px}
+.sv-body{padding:0 16px 14px;display:grid;gap:12px}
+.sv-g h4{margin:0 0 6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:#6B5E7B}
+.sv-g ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sv-g li{border:1px solid #EFE7F7;background:#FBF9FD;border-radius:12px;padding:10px 12px;display:grid;gap:3px}
+.sv-g li a.sv-t{font-weight:700;font-size:16px;color:#2A1B3D;overflow-wrap:anywhere}
+.sv-g li small{color:#6B5E7B;font-size:14px}
+.sv-g .sv-acts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
 .ct-top{display:grid;gap:10px;margin-bottom:14px}
 .ct-who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .ct-who input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;border:1px solid #D9CCE8;border-radius:12px;padding:10px 12px}
@@ -3566,6 +3582,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
     <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
       <div id="pl-today"></div>
+      <div id="pl-saved"></div>
       <div id="pl-projects"></div>
     </section>
 
@@ -5074,7 +5091,7 @@ function resCard(r) {
     (r["Location"] ? '<span class="shop-loc">' + escHtml(r._locLabel || r["Location"]) + '</span>' : '') +
     (r["Description"] ? '<p class="shop-desc">' + escHtml(r["Description"]) + '</p>' : '') +
     (tags.length ? '<div class="shop-tags">' + tags.map(function(t) { return '<span>' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
-    '<div class="shop-acts"><button type="button" class="shop-add' + (on ? ' on' : '') + '" onclick="resToggle(' + i + ',this)">' + (on ? '&#10003; On my list' : '&#9825; Add to list') + '</button>' +
+    '<div class="shop-acts"><button type="button" class="shop-add' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="resToggle(' + i + ',this)">' + (on ? '&#10003; Saved' : '&#9825; Save') + '</button>' +
     '<button type="button" class="shop-more" onclick="openResource(' + i + ')">Details</button>' + '</div></div></div>';
 }
 function resPickFrom(r) {
@@ -5087,8 +5104,8 @@ function resToggle(i, btn) {
   m.i.forEach(function(x, j) { if (x.n === n) at = j; });
   if (at >= 0) { m.i.splice(at, 1); } else { m.i.push(resPickFrom(r)); if (btn) sparkle(btn); }
   pkStore(); updateCart();
-  if (btn) { var on = at < 0; btn.classList.toggle('on', on); btn.innerHTML = on ? '&#10003; On my list' : '&#9825; Add to list'; }
-  var rb = document.getElementById('rd-add'); if (rb) { rb.textContent = at < 0 ? 'On my list' : 'Add to my list'; }
+  if (btn) { var on = at < 0; btn.classList.toggle('on', on); btn.innerHTML = on ? '&#10003; Saved' : '&#9825; Save'; btn.setAttribute('aria-pressed', String(on)); }
+  var rb = document.getElementById('rd-add'); if (rb) { rb.textContent = at < 0 ? 'Saved to My Plan' : 'Save to My Plan'; }
 }
 function updateCart() {
   var n = pkLoad().i.length, pill = document.getElementById('cart-pill'), c = document.getElementById('cart-n');
@@ -5106,7 +5123,7 @@ function openResource(i) {
     (r["Description"] ? '<div class="rd-body"><p>' + escHtml(r["Description"]) + '</p></div>' : '') +
     (notes.length ? '<h3>Good to know</h3><ul class="rd-sites">' + notes.map(function(x) { return '<li>' + escHtml(x) + '</li>'; }).join('') + '</ul>' : '') +
     (tags.length ? '<div class="shop-tags" style="margin:14px 0">' + tags.map(function(t) { return '<span>' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
-    '<div class="rd-cta"><button type="button" class="btn-plum" id="rd-add" onclick="resToggle(' + i + ');renderResources()">' + (on ? 'On my list' : 'Add to my list') + '</button>' + (url ? '<a class="btn-line" href="' + escHtml(url) + '" target="_blank" rel="noopener">Visit ' + escHtml(host) + '</a>' : '') + '</div>' +
+    '<div class="rd-cta"><button type="button" class="btn-plum" id="rd-add" onclick="resToggle(' + i + ');renderResources()">' + (on ? 'Saved to My Plan' : 'Save to My Plan') + '</button>' + (url ? '<a class="btn-line" href="' + escHtml(url) + '" target="_blank" rel="noopener">Visit ' + escHtml(host) + '</a>' : '') + '</div>' +
     '<div class="rd-credit">Listed in HDVA’s Virginia HD Resource Directory. Details can change, so call ahead. Something out of date? Email huntingtonsdiseaseva@gmail.com.</div>' + '<p class="rd-report"><button type="button" onclick="reportProblem(' + escHtml(JSON.stringify(String(r["Resource"]))).replace(/'/g, '&#39;') + ')">Something wrong with this listing? Tell us</button></p>');
 }
 
@@ -5361,7 +5378,7 @@ function trialCard(s) {
       ${startDate||completionDate ? `<p style="font-size:12px;color:#5F5670;margin-top:6px">${startDate?'Start: '+startDate:''}${startDate&&completionDate?' · ':''}${completionDate?'Est. Completion: '+completionDate:''}</p>` : ''}
       ${vaLocations.length ? `<p style="font-size:12px;color:#1a5c3a;margin-top:6px;font-weight:600"> Virginia: ${vaLocations.map(l=>`${l.facility||l.locationFacility||(l.city||l.locationCity)||''}`).join(', ')}</p>` : ''}
       ${centralContacts.length ? `<p style="font-size:12px;color:#555;margin-top:4px"> ${centralContacts[0].name||''}${centralContacts[0].phone?' · '+centralContacts[0].phone:''}${centralContacts[0].email?' · '+centralContacts[0].email:''}</p>` : ''}
-      <div style="margin-top:8px"><a href="https://clinicaltrials.gov/study/${nctId}" target="_blank" rel="noreferrer" style="font-size:13px;color:#1e3a6e;text-decoration:none"> clinicaltrials.gov/study/${nctId}</a></div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><a href="https://clinicaltrials.gov/study/${nctId}" target="_blank" rel="noreferrer" style="font-size:13px;color:#1e3a6e;text-decoration:none"> clinicaltrials.gov/study/${nctId}</a>${svBtn('trial', String(title).replace(/<[^>]*>/g, ''), 'https://clinicaltrials.gov/study/' + nctId, (overallStatus === 'RECRUITING' ? 'Recruiting' : 'Not yet recruiting') + (vaLocations.length ? ' · Virginia site' : ''))}</div>
     </div>
   </div>`;
 }
@@ -5664,7 +5681,7 @@ function openNews(i) {
     (it.img ? '<img class="rd-hero" src="' + escHtml(it.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
     '<div class="rd-body">' + (paras.length ? paras.map(function(x) { return '<p>' + escHtml(x) + '</p>'; }).join('') : '<p>This source shares headlines only. Read the full story on their site.</p>') + '</div>' +
     '<div class="rd-credit">This summary comes from <b>' + escHtml(it.sourceLabel) + '</b>' + (host ? ' (' + escHtml(host) + ')' : '') + ', shared through their public news feed. All credit belongs to the original publisher. The full article is on their website.</div>' +
-    '<div class="rd-cta"><a class="btn-plum" href="' + escHtml(it.link) + '" target="_blank" rel="noopener">Read the full story at ' + escHtml(it.sourceLabel) + '</a><button type="button" class="btn-line" onclick="closeReader()">Back to the news</button></div>');
+    '<div class="rd-cta"><a class="btn-plum" href="' + escHtml(it.link) + '" target="_blank" rel="noopener">Read the full story at ' + escHtml(it.sourceLabel) + '</a>' + svBtn('article', it.title, it.link, it.sourceLabel + (it.dateStr ? ' · ' + it.dateStr : ''), 'btn-line') + '<button type="button" class="btn-line" onclick="closeReader()">Back to the news</button></div>');
 }
 
 // ── HD YOUTH TAB ─────────────────────────────────────────────────────────
@@ -7680,6 +7697,44 @@ var PL_TPL = [
 function plId() { return Math.random().toString(36).slice(2, 9); }
 function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
 function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} plCloudQueue(); }
+// ── SAVED FOR LATER: trials, articles and research notes saved to My Plan (resources use the shared "My list") ──
+var SV_KINDS = [['trial', 'Clinical trials'], ['article', 'News articles'], ['research', 'Research notes'], ['guide', 'Guides']];
+function svKey(t, u) { var x = String(u || t || ''); var h = 0; for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; return 'v' + (h >>> 0).toString(36); }
+function svHas(t, u) { var d = plLoad(), k = svKey(t, u); return (d.sv || []).some(function(x) { return x.id === k; }); }
+function svBtn(kind, t, u, note, cls) {
+  var on = svHas(t, u);
+  return '<button type="button" class="sv-btn' + (cls ? ' ' + cls : '') + '" aria-pressed="' + on + '" data-k="' + escHtml(kind) + '" data-t="' + escHtml(t) + '" data-u="' + escHtml(u || '') + '" data-n="' + escHtml(note || '') + '" onclick="svToggle(this)">' + (on ? '&#10003; Saved to My Plan' : '&#9825; Save to My Plan') + '</button>';
+}
+function svToggle(b) {
+  var t = b.getAttribute('data-t'), u = b.getAttribute('data-u'), k = svKey(t, u), d = plLoad(); d.sv = d.sv || [];
+  var at = d.sv.map(function(x) { return x.id; }).indexOf(k), on = at < 0;
+  if (on) d.sv.unshift({ id: k, k: b.getAttribute('data-k'), t: String(t).slice(0, 200), u: String(u || '').slice(0, 500), n: String(b.getAttribute('data-n') || '').slice(0, 200), at: Date.now() });
+  else d.sv.splice(at, 1);
+  plSave(d);
+  document.querySelectorAll('.sv-btn').forEach(function(x) { if (svKey(x.getAttribute('data-t'), x.getAttribute('data-u')) === k) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = on ? '&#10003; Saved to My Plan' : '&#9825; Save to My Plan'; } });
+  if (on && typeof sparkle === 'function') try { sparkle(b); } catch (e) {}
+}
+function svRemove(id) { var d = plLoad(); d.sv = (d.sv || []).filter(function(x) { return x.id !== id; }); plSave(d); plSvRender(); }
+function svResRemove(n) { var m = pkLoad(); m.i = m.i.filter(function(x) { return x.n !== n; }); pkStore(); try { updateCart(); } catch (e) {} plSvRender(); }
+function svToProject(id) {
+  var d = plLoad(), it = (d.sv || []).filter(function(x) { return x.id === id; })[0]; if (!it) return;
+  if (it.k === 'trial') { tfToPlan(it.t); return; }
+  var steps = it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
+  d.p.unshift({ id: plId(), icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
+  plSave(d); plTab('projects'); plRender();
+}
+function plSvRender() {
+  var el = document.getElementById('pl-saved'); if (!el) return;
+  var d = plLoad(), sv = d.sv || [], res = []; try { res = pkLoad().i || []; } catch (e) {}
+  var n = sv.length + res.length, wasOpen = el.querySelector('details') && el.querySelector('details').open;
+  if (!n) { el.innerHTML = '<p class="pl-muted sv-empty">Tip: tap <b>&#9825; Save to My Plan</b> on any trial, news story, research note or resource and it will wait for you here.</p>'; return; }
+  var link = function(t, u) { var ext = /^https?:/.test(u || ''); return u ? '<a class="sv-t" href="' + escHtml(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(t) + '</a>' : '<span class="sv-t">' + escHtml(t) + '</span>'; };
+  var groups = SV_KINDS.map(function(K) {
+    var rows = sv.filter(function(x) { return x.k === K[0]; }); if (!rows.length) return '';
+    return '<div class="sv-g"><h4>' + K[1] + '</h4><ul>' + rows.map(function(x) { return '<li>' + link(x.t, x.u) + (x.n ? '<small>' + escHtml(x.n) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\')">Make it a project</button><button type="button" class="lnk" onclick="svRemove(\'' + x.id + '\')" aria-label="Remove ' + escHtml(x.t) + '">Remove</button></div></li>'; }).join('') + '</ul></div>';
+  }).join('') + (res.length ? '<div class="sv-g"><h4>Resources</h4><ul>' + res.map(function(x) { return '<li>' + link(x.n, x.u) + (x.w ? '<small>' + escHtml(x.w) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svResRemove(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\')" aria-label="Remove ' + escHtml(x.n) + '">Remove</button></div></li>'; }).join('') + '</ul><p class="pl-muted" style="margin:6px 0 0"><a href="#picks">Share your resource list</a></p></div>' : '');
+  el.innerHTML = '<details class="sv-box"' + (wasOpen ? ' open' : '') + '><summary>&#9825; Saved for later<small>' + n + ' saved</small></summary><div class="sv-body">' + groups + '</div></details>';
+}
 // ── ACCOUNT SYNC: optional sign-in (Google or email link) keeps the plan in Firebase so it follows the person ──
 var PL_FB = { apiKey: 'AIzaSyDarxhc4XQcFOJfWbOaercFZ1rKkO9YeMI', authDomain: 'hdva-guide.firebaseapp.com', projectId: 'hdva-guide', storageBucket: 'hdva-guide.firebasestorage.app', messagingSenderId: '503510751137', appId: '1:503510751137:web:1579bb0ae4ab2b25ce9de0' };
 var PL_FB_V = '10.14.1', PL_ACCT = 'hdva_plan_acct', PL_EMAIL = 'hdva_plan_email';
@@ -7743,11 +7798,14 @@ function plAcctRender() {
 }
 function plAcctPayload(d) {
   d = d || plLoad();
-  return JSON.stringify({ p: d.p, m: d.m, ct: d.ct || null, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
+  var pk = null; try { pk = pkLoad(); } catch (e) {}
+  return JSON.stringify({ p: d.p, m: d.m, ct: d.ct || null, sv: d.sv || [], pk: pk, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
 }
 function plMergePlans(a, b) {
   // a = cloud, b = this device. Keep every project and step from both; a step done on either side stays done.
-  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice(), ct: a.ct || b.ct || null };
+  var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice(), ct: a.ct || b.ct || null, sv: (a.sv || []).slice() };
+  (b.sv || []).forEach(function(x) { if (!out.sv.some(function(y) { return y.id === x.id; })) out.sv.push(x); });
+  if (a.pk || b.pk) { out.pk = JSON.parse(JSON.stringify(a.pk || b.pk)); if (a.pk && b.pk) (b.pk.i || []).forEach(function(x) { if (!out.pk.i.some(function(y) { return y.n === x.n; })) out.pk.i.push(x); }); }
   (b.p || []).forEach(function(lp) {
     var cp = out.p.filter(function(x) { return x.id === lp.id; })[0];
     if (!cp) { out.p.push(lp); return; }
@@ -7762,7 +7820,8 @@ function plMergePlans(a, b) {
   return out;
 }
 function plApplyRemote(o) {
-  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [], ct: o.ct || null })); } catch (e) {}
+  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [], ct: o.ct || null, sv: o.sv || [] })); } catch (e) {}
+  if (o.pk && Array.isArray(o.pk.i)) { try { pkMine = o.pk; localStorage.setItem(PK_KEY, JSON.stringify(o.pk)); updateCart(); } catch (e) {} }
   if (o.cal) plLS('hdva_plan_cal_v1', o.cal); if (o.role) plLS(PL_ROLE, o.role);
   if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plCtRender(); } catch (e) {} try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
 }
@@ -7778,11 +7837,11 @@ function plAcctChanged(u) {
     try { remote = data && data.plan ? JSON.parse(data.plan) : null; } catch (e) {}
     if (first) {
       first = false;
-      var local = plLoad();
+      var local = plLoad(); try { local.pk = JSON.parse(JSON.stringify(pkLoad())); } catch (e) {}
       if (!remote) { plCloudPush(true); return; }
-      var merged = local.p.length || local.m.length ? plMergePlans(remote, local) : remote;
+      var merged = local.p.length || local.m.length || (local.sv || []).length || (local.pk && local.pk.i.length) ? plMergePlans(remote, local) : remote;
       plApplyRemote(Object.assign({}, remote, merged));
-      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m) || JSON.stringify(merged.ct || null) !== JSON.stringify(remote.ct || null)) plCloudPush(true);
+      if (JSON.stringify(merged.p) !== JSON.stringify(remote.p) || JSON.stringify(merged.m) !== JSON.stringify(remote.m) || JSON.stringify(merged.ct || null) !== JSON.stringify(remote.ct || null) || JSON.stringify(merged.sv) !== JSON.stringify(remote.sv || []) || JSON.stringify(merged.pk || null) !== JSON.stringify(remote.pk || null)) plCloudPush(true);
       else plFb.last = data.plan;
       return;
     }
@@ -7893,7 +7952,7 @@ function plProj(pid, f, v) { var d = plLoad(), p = plFind(d, pid); if (!p) retur
 function plRender() {
   var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
   try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello');  } catch (e) {}
-  plRenderToday();
+  plRenderToday(); plSvRender();
   if (!d.p.length) {
     el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
   } else {
@@ -8192,7 +8251,7 @@ function plExport() {
 }
 function plImport(inp) {
   var f = inp.files && inp.files[0], msg = document.getElementById('pl-bk-msg'); if (!f) return;
-  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [], ct: o.ct || null }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
+  f.text().then(function(t) { var o = JSON.parse(t); if (!o || !Array.isArray(o.p)) throw 0; if (!window.confirm('Replace the plan on this device with the backup?')) return; plSave({ p: o.p, m: o.m || [], ct: o.ct || null, sv: o.sv || [] }); plRender(); msg.textContent = 'Your plan was restored.'; }).catch(function() { msg.textContent = 'That file did not look like a My HD Plan backup.'; });
   inp.value = '';
 }
 // "Add to My Plan" on guides: turns a guide's short version into a project.
@@ -8252,7 +8311,7 @@ function tfRun() {
     var link = tr.url || (tr.id ? 'https://clinicaltrials.gov/study/' + tr.id : '');
     return '<div class="tf-card tf-' + r.f + '"><span class="tf-fit">' + label + '</span><b>' + escHtml(tr.name) + '</b><span class="tf-kind">' + escHtml(tr.kind) + ' &middot; ' + escHtml(tr.phase) + '</span>' +
       '<p><b>Who it is for:</b> ' + escHtml(tr.need) + '</p><p><b>Nearest sites:</b> ' + escHtml(tr.near) + (tr.va ? ' <span class="tf-va">In Virginia</span>' : '') + '</p>' +
-      '<div class="tf-acts">' + (link ? '<a href="' + link + '" target="_blank" rel="noopener">Full details</a>' : '') + '<button type="button" class="lnk" onclick="tfToPlan(\'' + escHtml(tr.name).replace(/'/g, '') + '\')">Add to My Plan</button></div></div>';
+      '<div class="tf-acts">' + (link ? '<a href="' + link + '" target="_blank" rel="noopener">Full details</a>' : '') + svBtn('trial', tr.name, link || '#trials', tr.kind + ' · ' + tr.phase + (tr.va ? ' · In Virginia' : '')) + '<button type="button" class="lnk" onclick="tfToPlan(\'' + escHtml(tr.name).replace(/'/g, '') + '\')">Add to My Plan</button></div></div>';
   };
   var now = rows.filter(function(r) { return r.tr.st === 'now'; }).sort(function(a, b) { return rank[a.f] - rank[b.f]; });
   var soon = rows.filter(function(r) { return r.tr.st === 'soon'; }).sort(function(a, b) { return rank[a.f] - rank[b.f]; });
@@ -8380,6 +8439,11 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+document.querySelectorAll('details.rs').forEach(function(r) {
+  var b = r.querySelector('summary b'); if (!b) return;
+  var w = document.createElement('div'); w.innerHTML = svBtn('research', b.textContent.trim(), '#ev-research', (r.querySelector('.rs-tag') || {}).textContent || '');
+  r.appendChild(w.firstChild);
+});
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
@@ -9013,7 +9077,7 @@ function pkLoad() {
   if (!pkMine || !pkMine.p || !Array.isArray(pkMine.i)) pkMine = { p: { n: '', r: 'Living with HD', a: '', c: PK_COLORS[0] }, i: [] };
   return pkMine;
 }
-function pkStore() { try { localStorage.setItem(PK_KEY, JSON.stringify(pkMine)); } catch (e) {} }
+function pkStore() { try { localStorage.setItem(PK_KEY, JSON.stringify(pkMine)); } catch (e) {} try { plCloudQueue(); } catch (e) {} }
 function pkEncode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function pkDecode(str) {
   try {
