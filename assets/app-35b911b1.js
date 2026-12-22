@@ -3649,17 +3649,28 @@ function plAddStep(pid) {
 function plDelStep(pid, sid) { var d = plLoad(), p = plFind(d, pid); p.s = p.s.filter(function(s) { return s.id !== sid; }); plSave(d); plRender(); }
 function plDelProject(pid) { var d = plLoad(), p = plFind(d, pid); if (!p || !window.confirm('Remove "' + p.t + '" from your plan?')) return; d.p = d.p.filter(function(x) { return x.id !== pid; }); plSave(d); plRender(); }
 function plProgress(p) { var n = p.s.length, k = p.s.filter(function(s) { return s.done; }).length; return [k, n, n ? Math.round(k * 100 / n) : 0]; }
+function plNextSteps(d) {
+  var today = new Date().toISOString().slice(0, 10), all = [];
+  d.p.forEach(function(p, pi) { var first = true; p.s.forEach(function(x, si) { if (x.done) return; var r = x.due ? (x.due < today ? 0 : 1) : (first ? 2 : 3); first = false; all.push({ p: p, s: x, r: r, k: x.due || '', pi: pi, si: si }); }); });
+  all.sort(function(a, b) { return a.r - b.r || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.si - b.si || a.pi - b.pi; });
+  return all;
+}
 function plRenderToday() {
   var d = plLoad(), el = document.getElementById('pl-today'); if (!el) return;
   if (!d.p.length) { el.innerHTML = ''; return; }
-  var next = [], today = new Date().toISOString().slice(0, 10);
-  d.p.forEach(function(p) { var s = p.s.filter(function(x) { return !x.done; })[0]; if (s) next.push([p, s]); });
-  next.sort(function(a, b) { return (a[1].due || '9999') < (b[1].due || '9999') ? -1 : 1; });
+  var today = new Date().toISOString().slice(0, 10), wk = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  var tot = 0, dn = 0, late = 0, soon = 0;
+  d.p.forEach(function(p) { p.s.forEach(function(x) { tot++; if (x.done) dn++; else if (x.due) { if (x.due < today) late++; else if (x.due <= wk) soon++; } }); });
+  var pc = tot ? Math.round(dn * 100 / tot) : 0, next = plNextSteps(d).slice(0, 3);
   var up = d.m.filter(function(m) { return m.when && m.when.slice(0, 10) >= today; }).sort(function(a, b) { return a.when < b.when ? -1 : 1; })[0];
-  el.innerHTML = '<div class="pl-today"><h3>Today: your next 3 steps</h3>' + (next.length ? '<ul>' + next.slice(0, 3).map(function(n) {
-    return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n[1].t) + '" onclick="plToggle(\'' + n[0].id + '\',\'' + n[1].id + '\')"></button><span>' + plLink(n[1].h, n[1].t) + '<small>' + n[0].icon + ' ' + (n[0].f && n[0].t.indexOf(n[0].f) !== 0 ? escHtml(n[0].f) + ': ' : '') + escHtml(n[0].t) + (n[1].due ? ' &middot; due ' + escHtml(n[1].due) : '') + (n[1].who ? ' &middot; ' + escHtml(n[1].who) : '') + '</small></span></li>';
-  }).join('') + '</ul>' : '<p>Everything is checked off. Nice work.</p>') +
-    (up ? '<p class="pl-next-call"><b>Coming up:</b> ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</p>' : '') + '</div>';
+  var pills = (late ? '<li class="late">' + late + ' past due</li>' : '') + (soon ? '<li class="soon">' + soon + ' due this week</li>' : '') +
+    (up ? '<li>Coming up: ' + escHtml(up.t) + ', ' + escHtml(new Date(up.when).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</li>' : '');
+  el.innerHTML = '<div class="pl-dash"><div class="pl-dash-top"><div class="pl-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + ' percent done"><span><b>' + pc + '%</b><small>done</small></span></div>' +
+    '<div class="pl-dash-txt"><h3>' + (pc === 100 ? 'Everything is checked off' : pc >= 50 ? 'More than halfway there' : dn ? 'You are making progress' : 'Your plan is ready') + '</h3><p>' + dn + ' of ' + tot + ' steps done' + (d.p.length > 1 ? ' across ' + d.p.length + ' checklists' : '') + '</p>' + (pills ? '<ul class="pl-pills">' + pills + '</ul>' : '') + '</div></div>' +
+    (next.length ? '<h4 class="pl-dash-h">Do next</h4><ul class="pl-next">' + next.map(function(n) {
+      var late = n.s.due && n.s.due < today;
+      return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n.s.t) + '" onclick="plToggle(\'' + n.p.id + '\',\'' + n.s.id + '\')"></button><span>' + plLink(n.s.h, n.s.t) + '<small>' + n.p.icon + ' ' + escHtml(n.p.t) + (n.s.due ? ' &middot; <em class="' + (late ? 'late' : '') + '">' + (late ? 'was due ' : 'due ') + escHtml(plNice(n.s.due)) + '</em>' : '') + (n.s.who ? ' &middot; ' + escHtml(n.s.who) : '') + '</small></span></li>';
+    }).join('') + '</ul>' : '<p class="pl-dash-done">Nice work. Tell me above if something new comes up.</p>') + '</div>';
 }
 function plNice(d) { try { return new Date(d + 'T12:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d; } }
 function plMon(d) { var x = new Date(d + 'T12:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
@@ -3690,7 +3701,7 @@ function plRender() {
   try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello');  } catch (e) {}
   plRenderToday(); plSvRender();
   if (!d.p.length) {
-    el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Pick a project and we will lay out the steps.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a project</button></div>';
+    el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Tell me above what you need, or pick a ready-made checklist.</p><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a checklist</button></div>';
   } else {
     var people = []; d.p.forEach(function(p) { var f = p.f || 'Me'; if (people.indexOf(f) < 0) people.push(f); });
     var cur = ''; try { cur = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {} if (cur && people.indexOf(cur) < 0) cur = '';
@@ -3733,7 +3744,7 @@ function plRender() {
       var nextUp = open[0];
       return '<details class="pl-proj" data-id="' + p.id + '"' + (plOpenId === p.id ? ' open' : '') + ' ontoggle="plAcc(this)"><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt">' + (p.f ? '<span class="pl-for">' + escHtml(p.f) + '</span>' : '') + '<b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' done' + (nextUp ? ' &middot; Next: ' + escHtml(nextUp.t.length > 60 ? nextUp.t.slice(0, 58) + '...' : nextUp.t) : '') + '</small></span></summary>' +
         (p.chk ? '<p class="pl-chkline"><b>Next check-in:</b> ' + escHtml(p.chk) + '</p>' : '') + body +
-        '<div class="pl-acts"><button type="button" class="btn-plum" onclick="plUpdOpen(\'' + p.id + '\')">Got news? Update this</button></div>' +
+        '<div class="pl-acts"><button type="button" class="btn-plum" onclick="plAskAbout(\'' + p.id + '\')">Got news? Tell me</button></div>' +
         '<details class="pl-tools"><summary>More options</summary>' +
           '<div class="pl-views" role="group" aria-label="Show steps">' + views.map(function(v) { return '<button type="button" aria-pressed="' + (view === v[0]) + '" onclick="plView(\'' + p.id + '\',\'' + v[0] + '\')">' + v[1] + '</button>'; }).join('') + '</div>' +
           '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
@@ -3915,16 +3926,103 @@ function plAI(system, user, maxTok) {
 }
 function plJSON(txt) { var m = String(txt).match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch (e) { return null; } }
 var PL_SYS = 'You help people affected by Huntington\'s disease in Virginia organize their lives. Write at a 6th grade reading level, warm and calm, short sentences, no em dashes. Never give medical or legal advice; suggest asking their HD clinic, social worker or a lawyer. Reply ONLY with JSON: {"reply": "2 to 4 short sentences", "project": "short project name or empty", "steps": ["up to 6 short action steps, each starting with a verb"]}. The website hdvaguide.org has sections you can mention by name: Start Here, HD Clinics, SSDI, Medicare and Medicaid, Veterans, Legal and Financial Planning, Long-Term Care, Caregiving and In-Home Care, Clinical Trials, Guides for the hard parts.';
-var plPending = null;
+var plPending = null, plAskImgs = [], plAskPid = '', plProp = null;
+var PL_KW = [['ssdi', /disab|ssdi|\bssi\b|social security|can.?t work|stop(ped)? working|income/i], ['home', /home care|at home|aide|waiver|medicaid|ccc|in.home|nursing/i], ['paid', /paid|get pay|pay me|pay (a|the) family/i],
+  ['respite', /break|respite|tired|exhaust|burn|rest/i], ['trial', /trial|research|study|stud(y|ies)|amt|votoplam/i], ['va', /veteran|\bva\b|military|army|navy/i], ['legal', /legal|lawyer|attorney|power of|will\b|trust|guardian|money|financ/i],
+  ['testing', /gene|genetic|test|at risk/i], ['driving', /driv|car\b|dmv|licen/i], ['start', /diagnos|just found|new to|where do i start|first/i], ['contacts', /contact|doctor list|phone list/i], ['helper', /friend|neighbor|help (my|a) /i]];
+function plAskTry() {
+  var el = document.getElementById('pl-ask-try'); if (!el) return;
+  var ex = plLoad().p.length ? ['I finished the SSDI application', 'The VA appointment is next Tuesday', 'My sister will handle the paperwork'] : ['We just got the diagnosis', 'I need help paying for care at home', 'I can no longer work'];
+  el.innerHTML = '<span class="pl-muted">Try:</span>' + ex.map(function(x) { return '<button type="button" onclick="var i=document.getElementById(\'pl-ask-in\');i.value=this.textContent;i.focus()">' + escHtml(x) + '</button>'; }).join('');
+}
+function plAskAbout(pid) {
+  var p = plFind(plLoad(), pid); if (!p) return; plAskPid = pid;
+  var i = document.getElementById('pl-ask-in'), h = document.getElementById('pl-ask-hint');
+  if (h) h.innerHTML = 'Updating <b>' + escHtml(p.t) + '</b>. Tell me what happened, or paste a text, email or screenshot. <button type="button" class="lnk" onclick="plAskPid=\'\';plAskTry();this.parentNode.textContent=\'Tell me in your own words. I will make a checklist, check off what is done and add dates for you. Nothing changes until you say yes.\'">Not this one</button>';
+  document.getElementById('pl-ask').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function() { i.focus(); }, 350);
+}
+function plAskFiles(files) {
+  [].slice.call(files || []).filter(function(f) { return /^image\//.test(f.type); }).slice(0, 4 - plAskImgs.length).forEach(function(f) {
+    plImgToB64(f).then(function(b) { if (!b) return; plAskImgs.push(b); plAskThumbs(); });
+  });
+}
+function plAskThumbs() {
+  var el = document.getElementById('pl-ask-thumbs'); if (!el) return;
+  el.innerHTML = plAskImgs.map(function(b, i) { return '<span><img src="data:image/jpeg;base64,' + b + '" alt="Photo ' + (i + 1) + '"><button type="button" aria-label="Remove photo ' + (i + 1) + '" onclick="plAskImgs.splice(' + i + ',1);plAskThumbs()">&times;</button></span>'; }).join('');
+}
+function plSysBrain() {
+  return 'You are the helper inside My HD Plan, a free checklist for people affected by Huntington\'s disease in Virginia. Today is ' + new Date().toISOString().slice(0, 10) + '. The person tells you what they need or what happened, or pastes a text, email or screenshot. Understand what they really need, then keep their checklist up to date. ' +
+    'Write at a 6th grade reading level, warm and calm, short sentences, no em dashes. Never give medical or legal advice; suggest their HD clinic, social worker or a lawyer. If they sound in crisis or unsafe, tell them to call or text 988, or 911 in an emergency. ' +
+    'Only mark a step done, or add a date or helper, when the message clearly says so. Prefer updating an existing checklist over starting a new one. Start a new checklist only for a new need; use a ready-made template id when one fits, otherwise write up to 6 steps that each start with a verb. ' +
+    'The website has sections you can mention by name: Start Here, HD Clinics, SSDI, Medicare and Medicaid, Veterans, Legal and Financial Planning, Long-Term Care, Caregiving and In-Home Care, Clinical Trials, Guides for the hard parts. ' +
+    'Reply ONLY with JSON: {"reply": "2 to 3 short sentences to the person", "done": ["step ids that are now finished"], "update": [{"id": "step id", "due": "YYYY-MM-DD or empty", "who": "name or empty"}], "add": [{"p": "existing checklist id", "t": "new step starting with a verb", "due": "YYYY-MM-DD or empty", "who": "name or empty"}], "new": {"template": "template id or empty", "title": "short checklist name", "steps": ["only if no template"]} or null}. Use empty lists when nothing applies.';
+}
 function plAsk() {
   var i = document.getElementById('pl-ask-in'), q = i.value.trim(), out = document.getElementById('pl-ask-out');
-  if (!q) { i.focus(); return; }
-  out.innerHTML = '<p class="pl-muted">Thinking...</p>';
-  plAI(PL_SYS, q.slice(0, 2000)).then(function(t) {
-    var j = plJSON(t) || { reply: t, project: '', steps: [] };
-    plPending = { t: j.project || q.slice(0, 60), s: (j.steps || []).slice(0, 8) };
-    out.innerHTML = '<div class="pl-reply"><p>' + escHtml(j.reply || '') + '</p>' + (plPending.s.length ? '<ol>' + plPending.s.map(function(s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol><div class="pl-row"><button type="button" class="btn-plum" onclick="plAcceptPending()">Add these steps to my plan</button><button type="button" class="lnk" onclick="document.getElementById(\'pl-ask-out\').innerHTML=\'\'">No thanks</button></div>' : '') + '</div>';
-  }).catch(function() { out.innerHTML = '<p class="pl-muted">Sorry, I could not answer just now. Please try again, or pick a project below.</p>'; });
+  if (!q && !plAskImgs.length) { i.focus(); return; }
+  var d = plLoad();
+  out.innerHTML = '<p class="pl-muted pl-think">Reading and updating your plan...</p>';
+  var tr = document.getElementById('pl-ask-try'); if (tr) tr.innerHTML = '';
+  var lists = d.p.map(function(p) { return 'Checklist ' + p.id + ' | ' + p.t + (p.f ? ' | for ' + p.f : '') + '\n' + p.s.map(function(x) { return '  ' + x.id + ' | ' + (x.done ? 'DONE' : 'open') + ' | ' + x.t + (x.due ? ' | due ' + x.due : '') + (x.who ? ' | ' + x.who : ''); }).join('\n'); }).join('\n') || '(none yet)';
+  var tpls = PL_TPL.map(function(t) { return t.id + ': ' + t.t; }).join('\n');
+  var content = plAskImgs.map(function(b) { return { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b } }; });
+  content.push({ type: 'text', text: 'My checklists (step id | status | step | due | who):\n' + lists + '\n\nReady-made templates:\n' + tpls + '\n\n' + (plAskPid ? 'This message is about checklist ' + plAskPid + '.\n' : '') + 'My message:\n' + (q || '(see the photos)').slice(0, 12000) });
+  fetch(PROXY_BASE + '/api/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: AI_MODEL, max_tokens: 1500, system: plSysBrain(), messages: [{ role: 'user', content: content }] }) })
+    .then(function(r) { return r.json(); }).then(function(j) {
+      if (j.error) throw new Error('ai');
+      var o = plJSON(aiText(j)); if (!o) throw new Error('parse');
+      plShowProp(o, q);
+    }).catch(function() { plAskFallback(q); });
+}
+function plAskFallback(q) {
+  var out = document.getElementById('pl-ask-out'), d = plLoad();
+  var hit = PL_KW.filter(function(k) { return k[1].test(q || ''); }).map(function(k) { return k[0]; }).filter(function(id) { return !d.p.some(function(p) { return p.src === id; }); }).slice(0, 2);
+  out.innerHTML = '<div class="pl-reply"><p>I could not reach the AI helper just now.' + (hit.length ? ' These ready-made checklists may fit:' : ' You can pick a ready-made checklist instead.') + '</p>' +
+    (hit.length ? '<div class="pl-row">' + hit.map(function(id) { var t = PL_TPL.filter(function(x) { return x.id === id; })[0]; return '<button type="button" class="btn-plum" onclick="plAddTemplate(\'' + id + '\');document.getElementById(\'pl-ask-out\').innerHTML=\'\'">' + t.icon + ' ' + escHtml(t.t) + '</button>'; }).join('') + '</div>' : '<button type="button" class="btn-line" onclick="plTab(\'add\')">See ready-made checklists</button>') + '</div>';
+}
+function plShowProp(o, q) {
+  var d = plLoad(), out = document.getElementById('pl-ask-out'), byId = {}, pById = {};
+  d.p.forEach(function(p) { pById[p.id] = p; p.s.forEach(function(x) { byId[x.id] = { s: x, p: p }; }); });
+  var okDate = function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : ''; };
+  o.done = (o.done || []).filter(function(id) { return byId[id] && !byId[id].s.done; });
+  o.update = (o.update || []).filter(function(u) { return u && byId[u.id] && (okDate(u.due) || u.who); });
+  o.add = (o.add || []).filter(function(a) { return a && a.t && pById[a.p]; }).slice(0, 10);
+  var nw = o['new'] && (o['new'].template || o['new'].title) ? o['new'] : null, tp = null;
+  if (nw && nw.template) { tp = PL_TPL.filter(function(x) { return x.id === nw.template; })[0] || null; if (tp && d.p.some(function(p) { return p.src === tp.id; })) { nw = null; tp = null; } }
+  if (nw && !tp && !(nw.steps || []).length) nw = null;
+  o['new'] = nw; o.tp = tp; o.q = q; plProp = o;
+  var row = function(k, i, html) { return '<label class="pl-prop"><input type="checkbox" checked data-k="' + k + '" data-i="' + i + '"><span>' + html + '</span></label>'; };
+  var meta = function(x) { return x.due || x.who ? ' <small>' + (okDate(x.due) ? 'due ' + escHtml(plNice(x.due)) : '') + (okDate(x.due) && x.who ? ', ' : '') + (x.who ? escHtml(x.who) : '') + '</small>' : ''; };
+  var any = o.done.length || o.update.length || o.add.length || nw;
+  out.innerHTML = '<div class="pl-reply"><p>' + escHtml(o.reply || '') + '</p>' + (any ? '<div class="pl-props"><p class="pl-props-h">Here is what I will change:</p>' +
+    (nw ? row('new', 0, '<b>Start a checklist:</b> ' + (tp ? tp.icon + ' ' + escHtml(tp.t) + ' <small>' + tp.s.length + ' steps</small>' : escHtml(nw.title || 'New checklist') + '<ol>' + nw.steps.slice(0, 8).map(function(x) { return '<li>' + escHtml(x) + '</li>'; }).join('') + '</ol>')) : '') +
+    o.done.map(function(id, i) { return row('done', i, '<b>Check off:</b> ' + escHtml(byId[id].s.t)); }).join('') +
+    o.update.map(function(u, i) { return row('update', i, '<b>Update:</b> ' + escHtml(byId[u.id].s.t) + meta(u)); }).join('') +
+    o.add.map(function(a, i) { return row('add', i, '<b>Add to ' + escHtml(pById[a.p].t) + ':</b> ' + escHtml(a.t) + meta(a)); }).join('') +
+    '</div><div class="pl-row"><button type="button" class="btn-plum" onclick="plApplyProp()">Yes, update my plan</button><button type="button" class="lnk" onclick="plProp=null;document.getElementById(\'pl-ask-out\').innerHTML=\'\'">No thanks</button></div>' : '') + '</div>';
+}
+function plApplyProp() {
+  var o = plProp; if (!o) return;
+  var keep = function(k, i) { var c = document.querySelector('#pl-ask-out input[data-k="' + k + '"][data-i="' + i + '"]'); return !c || c.checked; };
+  var okDate = function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : ''; };
+  var d = plLoad(), n = 0, touched = {}, cf = ''; try { cf = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {}
+  var each = function(id, fn) { d.p.forEach(function(p) { p.s.forEach(function(x) { if (x.id === id) { fn(x); touched[p.id] = 1; } }); }); };
+  o.done.forEach(function(id, i) { if (keep('done', i)) each(id, function(x) { x.done = true; x.doneAt = Date.now(); n++; }); });
+  o.update.forEach(function(u, i) { if (keep('update', i)) each(u.id, function(x) { if (okDate(u.due)) x.due = u.due; if (u.who) x.who = String(u.who).slice(0, 60); n++; }); });
+  o.add.forEach(function(a, i) { if (!keep('add', i)) return; var p = plFind(d, a.p); if (!p) return; p.s.push({ id: plId(), t: String(a.t).slice(0, 200), h: '', g: '', done: false, due: okDate(a.due), who: String(a.who || '').slice(0, 60) }); touched[p.id] = 1; n++; });
+  var newId = '';
+  if (o['new'] && keep('new', 0)) {
+    var np = o.tp ? { id: plId(), src: o.tp.id, f: cf, icon: o.tp.icon, t: o.tp.t, c: Date.now(), s: o.tp.s.map(function(x) { return { id: plId(), t: x[0], h: x[1], done: false, due: '', who: '' }; }) }
+      : { id: plId(), f: cf, icon: '&#10024;', t: String(o['new'].title || 'New checklist').slice(0, 90), c: Date.now(), s: o['new'].steps.slice(0, 8).map(function(x) { return { id: plId(), t: String(x).slice(0, 140), h: '', done: false, due: '', who: '' }; }) };
+    d.p.unshift(np); newId = np.id; n++;
+  }
+  Object.keys(touched).forEach(function(pid) { var p = plFind(d, pid); if (!p) return; p.log = p.log || []; p.log.unshift({ at: Date.now(), t: String(o.reply || o.q || 'Update').slice(0, 400) }); p.log = p.log.slice(0, 50); });
+  plSave(d); plProp = null; plAskImgs = []; plAskThumbs(); plAskPid = '';
+  document.getElementById('pl-ask-in').value = '';
+  document.getElementById('pl-ask-out').innerHTML = '<p class="pl-ok">&#10003; Done. ' + n + ' change' + (n === 1 ? '' : 's') + ' made to your plan.</p>';
+  if (newId) plOpenId = newId;
+  plTab('projects'); plRender(); plAskTry();
+  var dash = document.querySelector('#pl-today .pl-dash'); if (dash) sparkle(dash);
 }
 function plAcceptPending(meetingId) {
   if (!plPending || !plPending.s.length) return;
@@ -4175,6 +4273,8 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+plAskTry();
+(function() { var t = document.getElementById('pl-ask-in'); if (t) t.addEventListener('paste', function(e) { var f = (e.clipboardData && e.clipboardData.files) || []; if (f.length) { e.preventDefault(); plAskFiles(f); } }); })();
 document.querySelectorAll('details.rs').forEach(function(r) {
   var b = r.querySelector('summary b'); if (!b) return;
   var w = document.createElement('div'); w.innerHTML = svBtn('research', b.textContent.trim(), '#ev-research', (r.querySelector('.rs-tag') || {}).textContent || '');
