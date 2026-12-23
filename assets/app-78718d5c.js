@@ -3659,15 +3659,18 @@ function plLink(href, text) {
 }
 function plTab(k) {
   if (k === 'today') { switchTab('home', null); return; }
-  ['profile', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) {
-    var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
-    if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
-  });
+  var TAB = { projects: 'projects', add: 'projects', needs: 'projects', contacts: 'contacts', meetings: 'contacts', profile: 'profile', team: 'profile' };
+  var SHOW = { projects: ['projects'], add: ['add'], needs: ['needs'], contacts: ['contacts', 'meetings'], meetings: ['contacts', 'meetings'], profile: ['profile', 'team'], team: ['profile', 'team'] };
+  var t = TAB[k] || 'projects', sh = SHOW[k] || ['projects'];
+  ['projects', 'contacts', 'profile'].forEach(function(x) { var b = document.getElementById('pl-t-' + x); if (b) b.setAttribute('aria-selected', String(x === t)); });
+  ['profile', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) { var p = document.getElementById('pl-p-' + x); if (p) p.hidden = sh.indexOf(x) < 0; });
   if (k === 'add') plRenderAdd();
-  if (k === 'profile') meRenderAll();
-  if (k === 'contacts') plCtRender();
+  if (t === 'profile') meRenderAll();
+  if (t === 'contacts') { plCtRender(); try { plRenderMeetings(); plCalRender(); } catch (e) {} }
   if (k === 'needs') naRender();
+  if (k === 'meetings' || k === 'team') { var e = document.getElementById('pl-p-' + k); if (e) setTimeout(function() { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 }
+function plAskShow(btn) { var a = document.getElementById('pl-ask'); if (!a) return; a.hidden = btn ? !a.hidden : false; if (btn) btn.setAttribute('aria-expanded', String(!a.hidden)); if (!a.hidden) { var i = document.getElementById('pl-ask-in'); if (i) setTimeout(function() { i.focus(); }, 50); } }
 var PL_KIT = [['Your care team', ['big-hd-team','big-social-worker','big-care-partner','big-contacts','big-swallow'], '#F4E6D6'], ['Money, insurance and legal plans', ['big-insurance','big-policies','big-ssdi','big-work','big-poa','big-directive','big-will','big-organize'], '#DCEAF7'], ['Safety and home', ['big-driving','big-home-safety','big-home'], '#E3F1E6'], ['Feeling supported', ['big-mental-health','big-community'], '#F5E1EC'], ['Looking ahead', ['big-trial','big-family'], '#EDE4F7']];
 function plKitHtml() {
   var d = plLoad(), have = {}; d.p.forEach(function(p) { if (p.src) have[p.src] = p.st || 'now'; });
@@ -3819,7 +3822,9 @@ function plTdRender() {
   // next step
   var nx = plNextSteps(d)[0];
   var step = nx ? '<div class="td-card"><span class="td-ic" style="background:#2A1747;color:#FFD45C" aria-hidden="true">&#10003;</span><div><b>Your next step</b><p>' + plLink(nx.s.h, nx.s.t) + '</p><small>' + nx.p.icon + ' ' + escHtml(nx.p.t) + '</small></div><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(nx.s.t) + '" onclick="plCardTick(\'' + nx.p.id + '\',\'' + nx.s.id + '\',this);setTimeout(plTdRender,500)"></button></div>'
-    : '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">&#127793;</span><div><b>Pick a goal to work on</b><p>Start with one of the 20 big goals after an HD diagnosis.</p></div><button type="button" class="btn-plum" onclick="plTab(\'add\')">See goals</button></div>';
+    : (function() { var pr = meGet(), sg = pr ? meSuggest(pr) : null, gid = sg && sg.goals.concat(sg.extra).filter(function(g) { return !sg.done[g]; })[0], t = gid && appTpl(gid);
+      return t ? '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">' + t.icon + '</span><div><b>A good place to start: ' + escHtml(t.t) + '</b><p>' + escHtml(t.why || '') + '</p></div><div class="td-two"><button type="button" class="btn-plum" onclick="plAddTemplate(\'' + gid + '\',\'now\');meRenderAll()">Start</button><button type="button" class="lnk" onclick="switchTab(\'plan\',null);plTab(\'add\')">See all goals</button></div></div>'
+        : '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">&#127793;</span><div><b>Pick a goal to work on</b><p>Start with one of the 20 big goals after an HD diagnosis.</p></div><button type="button" class="btn-plum" onclick="switchTab(\'plan\',null);plTab(\'add\')">See goals</button></div>'; })();
   var mood = t.mood[k];
   var check = '<div class="td-card td-mood"><span class="td-ic" style="background:#F5E1EC" aria-hidden="true">&#128172;</span><div><b>How are you today?</b><p class="pl-muted" style="margin:0">Private to you. Skip it any time.</p><div class="td-moods" role="group" aria-label="How are you today">' + TD_MOODS.map(function(m) { return '<button type="button" aria-pressed="' + (mood === m[0]) + '" onclick="plTdMood(\'' + m[0] + '\')"><span aria-hidden="true">' + m[1] + '</span>' + m[2] + '</button>'; }).join('') + '</div>' +
     (mood === 'hard' ? '<p class="td-hard">Hard days happen. Would one of these help? <a href="#caregivers">Caregiver support</a> &middot; <a href="#g-groups">Talk with others</a> &middot; In crisis, call or text <a href="tel:988">988</a>.</p>' : '') + '</div></div>';
@@ -4195,7 +4200,7 @@ function plAskAbout(pid) {
   var p = plFind(plLoad(), pid); if (!p) return; plAskPid = pid;
   var i = document.getElementById('pl-ask-in'), h = document.getElementById('pl-ask-hint');
   if (h) h.innerHTML = 'Updating <b>' + escHtml(p.t) + '</b>. Tell me what happened, or paste a text, email or screenshot. <button type="button" class="lnk" onclick="plAskPid=\'\';plAskTry();this.parentNode.textContent=\'Tell me in your own words, or add a photo of a letter or business card. I will make a checklist, check off what is done, add dates and save care team contacts for you. Nothing changes until you say yes.\'">Not this one</button>';
-  document.getElementById('pl-ask').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function() { i.focus(); }, 350);
+  plTab('projects'); plAskShow(); document.getElementById('pl-ask').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function() { i.focus(); }, 350);
 }
 function plAskFiles(files) {
   [].slice.call(files || []).filter(function(f) { return /^image\//.test(f.type); }).slice(0, 4 - plAskImgs.length).forEach(function(f) {
@@ -4942,7 +4947,7 @@ function meHomeHtml(d, p) {
   try { if (!nm && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
   return '<section class="me-home"><h1 class="me-hi">' + (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.</h1>' +
     '<div class="me-top"><button type="button" class="me-card" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span class="me-pi" aria-hidden="true">' + per.icon + '</span><span><small>Your HD profile</small><b>' + per.name + '</b><span class="pl-bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><small>' + pc + '% complete &middot; See your report</small></span></button>' + meQQHtml(p) + '</div>' +
-    (function() { var n = ((d.ct && d.ct.c) || []).length; return '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'contacts\')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>' + (n ? n + ' contacts &middot; tap to call, email or get directions' : 'Keep every doctor, pharmacy and therapist in one place') + '</small></span><span class="me-team-go">' + (n ? 'Open' : 'Start') + '</span></button>'; })() + '<div id="pl-td"></div></section>';
+    meNearHtml(p) + (mePersona(p) === 'young' ? '<a class="me-team" href="#youth"><span aria-hidden="true">&#11088;</span><span><b>HD Youth zone</b><small>Made for kids, teens and young adults in HD families</small></span><span class="me-team-go">Open</span></a>' : '') + (function() { var L = []; try { L = mePrograms(p); } catch (e) {} return L.length ? '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span aria-hidden="true">&#127979;</span><span><b>Virginia programs that may fit you</b><small>' + L.length + ' to look into, based on your answers</small></span><span class="me-team-go">See</span></button>' : ''; })() + (function() { var n = ((d.ct && d.ct.c) || []).length; return '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'contacts\')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>' + (n ? n + ' contacts &middot; tap to call, email or get directions' : 'Keep every doctor, pharmacy and therapist in one place') + '</small></span><span class="me-team-go">' + (n ? 'Open' : 'Start') + '</span></button>'; })() + '<div id="pl-td"></div></section>';
 }
 function meRenderAll() {
   var d = plLoad(), p = d.prof, pane = document.getElementById('pane-home');
@@ -4957,8 +4962,6 @@ function meRenderAll() {
 // ── LEARN (success kit) and FIND HELP
 var LR_ROWS = [
   ['start', 'Start here', 'The basics, one step at a time', '#FFF1C7', [['&#127793;', 'New to HD? Start here', 'Your first steps checklist', '#start'], ['&#128172;', 'Ask a question', 'Plain answers about HD in Virginia', '#search'], ['&#127919;', 'The 20 big goals', 'What to work on after a diagnosis', '#plan-goals'], ['&#128214;', 'Guides for the hard parts', 'Testing, work, driving and more', '#guides']]],
-  ['money', 'Money and benefits', 'Income, insurance and legal plans', '#DCEAF7', [['&#128176;', 'SSDI and SSI', 'Disability income and how to apply', '#ssdi'], ['&#127973;', 'Medicare and Medicaid', 'Coverage and the CCC Plus waiver', '#medicare'], ['&#127894;', 'Veterans', 'VA care, claims and caregiver support', '#veterans'], ['&#128221;', 'Legal and money planning', 'Power of attorney, directives, ABLE', '#planning'], ['&#128188;', 'Work, rights and leave', 'ADA, FMLA and what to do first', '#g-work']]],
-  ['care', 'Care at home', 'Help, breaks and getting paid', '#E3F1E6', [['&#127968;', 'Caregiving and care at home', 'Every option for help at home', '#caregivers'], ['&#129309;', 'Get paid to care for family', 'Medicaid, spouses and the VA', '#g-paid'], ['&#9749;', 'Respite: get a break', 'Vouchers, waiver hours, day programs', '#g-respite'], ['&#127970;', 'Long-term care', 'Assisted living, nursing homes, hospice', '#ltc'], ['&#128737;', 'A crisis plan', 'Before, during and after a hard moment', '#g-crisis']]],
   ['food', 'Food and recipes', 'Brain-healthy eating, calories and textures', '#F4E6D6', [['&#129379;', 'Food and brain health', 'What to eat at each stage', '#g-food'], ['&#127858;', 'Whole-family recipes', 'Salmon, lentil soup and more', '#g-rc-salmon'], ['&#129371;', 'Extra-calorie recipes', 'Shakes, fortified milk, creamy mash', '#g-rc-smoothie'], ['&#129379;', 'Softer textures', 'Soft, minced and pureed recipes', '#g-rc-chicken'], ['&#128166;', 'Swallowing and eating', 'Warning signs and safer meals', '#g-swallow']]],
   ['research', 'Research and trials', 'Hope, in plain words', '#EDE4F7', [['&#128300;', 'Could a trial fit me?', 'Trials enrolling now and coming soon', '#trials'], ['&#128240;', 'Research in plain words', 'Where treatments stand', '#ev-research'], ['&#128240;', 'HD news', 'The latest from trusted sources', '#news'], ['&#127909;', 'Talks and webinars', 'Watch experts explain', '#ev-watch'], ['&#129516;', 'Deciding about gene testing', 'Your choice, your timing', '#g-testing']]],
   ['stories', 'Stories and community', 'You are not alone', '#F5E1EC', [['&#127916;', 'Family stories', 'Short films from HD families', '#watch'], ['&#128248;', '#FacesofHD', 'The Virginia community mural', '#faces'], ['&#11088;', 'HD Youth', 'For kids, teens and young adults', '#youth'], ['&#128197;', 'Events', 'Education days, walks and talks', '#events'], ['&#128227;', 'Advocacy', 'Speak up for HD families', '#advocacy'], ['&#128525;', 'Picks that help', 'Products families recommend', '#picks']]],
@@ -4972,6 +4975,7 @@ function lrRender() {
   if (per) order.sort(function(a, b) { var ia = per.learn.indexOf(a[0]), ib = per.learn.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
   el.innerHTML = (per ? '<p class="lr-for">Arranged for you: <b>' + per.name + '</b>. <button type="button" class="lnk" onclick="switchTab(\'plan\',null);plTab(\'profile\')">See your profile</button></p>' : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Answer a few questions</button> and we will arrange these for you.</p>') + order.map(lrRowHtml).join('');
 }
+function meNearHtml(p) { var rh = p && REGION_HELP[p.region]; return rh ? '<div class="fh-me"><b>Near you</b><div class="me-near"><button type="button" class="me-near-c" onclick="' + rh[1] + '"><b>' + escHtml(rh[0]) + '</b><span>HD specialty care closest to you</span></button><button type="button" class="me-near-c" onclick="homeFilter(event,\'' + REGION_DIR[p.region] + '\',\'\')"><b>Services near you</b><span>Support groups, help at home and more</span></button></div></div>' : ''; }
 function fhRender() {
   var el = document.getElementById('fh-near'); if (!el) return;
   var p = meGet(), rh = p && REGION_HELP[p.region];
@@ -4979,7 +4983,7 @@ function fhRender() {
     : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Tell us where you are</button> and we will show help closest to you first.</p>';
 }
 // navigation groups for the four tabs
-var NAV_GROUP = { home: 'home', plan: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', events: 'help', learn: 'learn', start: 'learn', search: 'learn', ssdi: 'learn', medicare: 'learn', veterans: 'learn', planning: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', picks: 'learn' };
+var NAV_GROUP = { home: 'home', plan: 'plan', picks: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', ssdi: 'help', medicare: 'help', veterans: 'help', planning: 'help', learn: 'learn', start: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', events: 'learn' };
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); var g = NAV_GROUP[id] || ''; document.querySelectorAll('[data-grp]').forEach(function(a) { var on = a.getAttribute('data-grp') === g; a.classList.toggle('current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (id === 'learn') lrRender(); if (id === 'help') fhRender(); if (id === 'home') meRenderAll(); }; })();
 meRenderAll();
 
@@ -5031,15 +5035,105 @@ document.querySelectorAll('details.rs').forEach(function(r) {
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
-  planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
+  planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['clinics', 'caregivers', 'ssdi'], trials: ['news', 'clinics', 'advocacy'],
   news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
-  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');
   var d = document.createElement('nav'); d.className = 'kg'; d.setAttribute('aria-label', 'Keep going');
   d.innerHTML = '<h3>' + (pid === 'espanol' ? 'Siga explorando' : 'Keep going') + '</h3><div class="kg-row">' + cards + '</div>';
   p.appendChild(d);
+});
+
+// ── APP SHELL: every page sits inside one of the four tabs, with a way back and one next step ──
+var APP_TABS = { home: ['#home', 'Today'], plan: ['#plan', 'My Plan'], help: ['#help', 'Find help'], learn: ['#learn', 'Learn'] };
+var APP_NEXT = { clinics: 'big-hd-team', start: 'big-hd-team', caregivers: 'big-care-partner', ltc: 'big-home', ssdi: 'big-ssdi', medicare: 'big-insurance', planning: 'big-poa', veterans: 'big-policies', trials: 'big-trial', news: 'big-trial', youth: 'big-community', faces: 'big-community', photos: 'big-community', events: 'big-community', watch: 'big-community', advocacy: 'big-community', guides: 'big-mental-health', resources: 'big-contacts' };
+function appTpl(id) { return PL_TPL.filter(function(x) { return x.id === id; })[0]; }
+function appInPlan(id) { try { return plLoad().p.some(function(p) { return p.src === id; }); } catch (e) { return false; } }
+function appNextHtml(pid) {
+  var id = APP_NEXT[pid], t = id && appTpl(id), tab = APP_TABS[NAV_GROUP[pid]] || APP_TABS.home;
+  var card = t ? '<div class="an-card"><span class="an-ic" aria-hidden="true">' + t.icon + '</span><div class="an-tx"><small>A good next step</small><b>' + escHtml(t.t) + '</b><span>' + escHtml(t.why || '') + '</span></div><div class="an-acts">' +
+    (appInPlan(id) ? '<a class="btn-line" href="#plan">&#10003; In My Plan</a>' : '<button type="button" class="btn-plum" onclick="plAddTemplate(\'' + id + '\',\'now\');appNextRefresh()">Start this goal</button><button type="button" class="lnk" onclick="plAddTemplate(\'' + id + '\',\'later\');appNextRefresh()">Save for later</button>') + '</div></div>' : '';
+  return card + '<a class="an-back" href="' + tab[0] + '">&larr; Back to ' + tab[1] + '</a>';
+}
+function appNextRefresh() { document.querySelectorAll('.app-next').forEach(function(n) { n.innerHTML = appNextHtml(n.getAttribute('data-pid')); }); }
+function appShell(pid) {
+  if (!pid || /^(home|plan|help|learn)$/.test(pid)) return;
+  var p = document.getElementById('pane-' + pid); if (!p) return;
+  if (p.querySelector('.app-crumb')) { appNextRefresh(); return; }
+  var tab = APP_TABS[NAV_GROUP[pid]] || APP_TABS.home, h = p.querySelector('h2'), lbl = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+  var c = document.createElement('nav'); c.className = 'app-crumb'; c.setAttribute('aria-label', 'You are here');
+  c.innerHTML = '<a href="' + tab[0] + '"><span aria-hidden="true">&larr;</span> ' + tab[1] + '</a>' + (lbl ? '<span class="app-here">' + escHtml(lbl.slice(0, 60)) + '</span>' : '');
+  p.insertBefore(c, p.firstChild);
+  var n = document.createElement('div'); n.className = 'app-next'; n.setAttribute('data-pid', pid); n.innerHTML = appNextHtml(pid); p.appendChild(n);
+}
+(function() {
+  var o = switchTab;
+  switchTab = function(id, btn) {
+    if (id === 'picks' && !new URLSearchParams(location.search).get('list')) { o('plan', btn); plStageSet('col'); return; }
+    o(id, btn); try { appShell(id); } catch (e) {}
+  };
+  var ap = document.querySelector('.pane.active'); if (ap) { var id = ap.id.replace('pane-', ''); if (id === 'picks') switchTab('picks', null); else try { appShell(id); } catch (e) {} }
+})();
+
+// ── QUICK COURSES: each guide as short cards you tap or swipe through ──
+var GC_GOAL = { 'g-driving': 'big-driving', 'g-swallow': 'big-swallow', 'g-food': 'big-swallow', 'g-work': 'big-work', 'g-guardian': 'big-poa', 'g-crisis': 'big-mental-health', 'g-testing': 'big-family', 'g-juvenile': 'big-family', 'g-inhome': 'big-care-partner', 'g-paid': 'big-care-partner', 'g-respite': 'big-care-partner', 'g-training': 'big-care-partner', 'g-groups': 'big-community', 'g-hospice': 'big-directive' };
+var gc = { id: '', cards: [], i: 0, t: '' };
+function gcCards(a) {
+  var cards = [], sh = a.querySelector('.gd-short'), cur = null;
+  if (sh) { var ul = sh.querySelector('ul'); cards.push({ h: 'The short version', b: ul ? ul.outerHTML : sh.innerHTML }); }
+  Array.prototype.forEach.call(a.children, function(el) {
+    if (el.tagName === 'H4') { cur = cards.length < 7 ? { h: el.textContent, b: '', n: 0 } : null; if (cur) cards.push(cur); return; }
+    if (!cur || cur.n >= 2 || /gd-src|gd-short|gc-start/.test(el.className || '') || !/^(P|UL|OL|DIV|TABLE)$/.test(el.tagName)) return;
+    var c = el.cloneNode(true);
+    if (/^(UL|OL)$/.test(c.tagName)) Array.prototype.slice.call(c.children, 4).forEach(function(li) { li.remove(); });
+    c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(function(x) { x.removeAttribute('id'); }); c.querySelectorAll('.sv-btn,button').forEach(function(x) { x.remove(); });
+    cur.b += c.outerHTML; cur.n++;
+  });
+  return cards.filter(function(c) { return c.b; });
+}
+function gcDone() { try { return JSON.parse(localStorage.getItem('hdva_gc_done') || '[]'); } catch (e) { return []; } }
+function gcOpen(id) {
+  var a = document.getElementById(id); if (!a) return;
+  var h = a.querySelector('h3'); gc = { id: id, t: h ? h.textContent.trim() : 'Guide', cards: gcCards(a), i: 0, back: document.activeElement };
+  var box = document.getElementById('gc');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'gc'; box.className = 'gc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'gc-t');
+    box.innerHTML = '<div class="gc-bg" onclick="gcClose()"></div><div class="gc-panel"><div class="gc-top"><span class="gc-t" id="gc-t"></span><button type="button" class="gc-x" onclick="gcClose()" aria-label="Close quick course">&times;</button></div><div class="gc-dots" aria-hidden="true"></div><div class="gc-card" aria-live="polite"></div><div class="gc-nav"><button type="button" class="btn-line" id="gc-prev" onclick="gcGo(-1)">Back</button><button type="button" class="btn-plum" id="gc-next" onclick="gcGo(1)">Next</button></div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('keydown', function(e) { if (e.key === 'Escape') gcClose(); if (e.key === 'ArrowRight' && e.target.tagName !== 'INPUT') gcGo(1); if (e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT') gcGo(-1); });
+    var x0 = null, pn = box.querySelector('.gc-panel');
+    pn.addEventListener('touchstart', function(e) { x0 = e.touches[0].clientX; }, { passive: true });
+    pn.addEventListener('touchend', function(e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) gcGo(dx < 0 ? 1 : -1); }, { passive: true });
+  }
+  box.hidden = false; document.body.classList.add('gc-on'); gcRender(); box.querySelector('#gc-next').focus();
+}
+function gcClose() { var b = document.getElementById('gc'); if (b) b.hidden = true; document.body.classList.remove('gc-on'); if (gc.back && gc.back.focus) gc.back.focus(); }
+function gcGo(n) { var max = gc.cards.length; gc.i = Math.max(0, Math.min(max, gc.i + n)); gcRender(); }
+function gcRender() {
+  var box = document.getElementById('gc'), n = gc.cards.length, end = gc.i >= n;
+  box.querySelector('.gc-t').textContent = gc.t + ' \u00b7 quick course';
+  box.querySelector('.gc-dots').innerHTML = gc.cards.concat([0]).map(function(_, k) { return '<i class="' + (k <= gc.i ? 'on' : '') + '"></i>'; }).join('');
+  var card = box.querySelector('.gc-card');
+  if (!end) { var c = gc.cards[gc.i]; card.innerHTML = '<small class="gc-k">Card ' + (gc.i + 1) + ' of ' + n + '</small><h3>' + escHtml(c.h) + '</h3><div class="gc-b">' + c.b + '</div>'; }
+  else {
+    var done = gcDone(), first = done.indexOf(gc.id) < 0;
+    if (first) { done.push(gc.id); try { localStorage.setItem('hdva_gc_done', JSON.stringify(done)); } catch (e) {} try { var d = plLoad(); d.td = plTdGet(d); d.td.seeds += 1; plTdMark(d); plSave(d); } catch (e) {} }
+    var gid = GC_GOAL[gc.id], t = gid && appTpl(gid);
+    card.innerHTML = '<div class="gc-end"><span class="gc-tada" aria-hidden="true">&#127793;</span><h3>Nice work. You finished it.</h3><p>' + (first ? '+1 seed for your garden. ' : '') + 'Keep what helps:</p><div class="gc-acts">' +
+      (t ? (appInPlan(gid) ? '<a class="btn-line" href="#plan" onclick="gcClose()">&#10003; "' + escHtml(t.t) + '" is in My Plan</a>' : '<button type="button" class="btn-plum" onclick="plAddTemplate(\'' + gid + '\',\'now\');gcRender()">Start a goal: ' + escHtml(t.t) + '</button>') : '') +
+      svBtn('guide', gc.t, '#' + gc.id, 'Quick course') + '<button type="button" class="lnk" onclick="var id=gc.id;gcClose();goToEl(id)">Read the full guide</button></div></div>';
+  }
+  box.querySelector('#gc-prev').disabled = gc.i === 0;
+  var nx = box.querySelector('#gc-next'); nx.textContent = end ? 'Close' : gc.i === n - 1 ? 'Finish' : 'Next'; nx.onclick = end ? gcClose : function() { gcGo(1); };
+}
+document.querySelectorAll('.guide[id^="g-"]').forEach(function(a) {
+  var n = gcCards(a).length; if (n < 2) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'gc-start'; b.innerHTML = '&#9654; Quick course <small>' + n + ' short cards</small>';
+  b.onclick = function(e) { e.preventDefault(); e.stopPropagation(); gcOpen(a.id); };
+  var sum = a.querySelector(':scope > summary'), sh = a.querySelector(':scope > .gd-short'), h = a.querySelector(':scope > h3');
+  if (sh) a.insertBefore(b, sh); else if (sum) sum.insertAdjacentElement('afterend', b); else if (h) h.insertAdjacentElement('afterend', b);
 });
 
 // ── EASY MODE, READ ALOUD, TAP TO CALL, CALENDAR, REPORT, PRIVACY ────────

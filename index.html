@@ -1712,6 +1712,47 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
 /* Streamlined home (Dec 2026) */
 /* Noom-style personal app (Dec 2026) */
+/* App shell (Dec 2026) */
+.hero3 .hero-search,.hero3 .you2,#home-results,#you-path,#home-ik,#pane-home section[aria-labelledby="doors-h"],#pane-home section.rdir[aria-labelledby="rdir-h"]{display:none !important}
+.hero-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 6px}
+.hero-start{font:inherit;font-size:19px;font-weight:800;background:#2A1747;color:#fff;border:none;border-radius:16px;padding:14px 24px;cursor:pointer;display:grid;text-align:left;box-shadow:0 6px 18px rgba(42,23,71,.22)}
+.hero-start small{font-size:13.5px;font-weight:600;color:#E9DDF7}
+.hero-browse{font-size:16px;font-weight:700;color:#5B2D8E}
+.app-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0 4px;font-size:15px}
+.app-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#F3EEF9;color:#3B1F63;font-weight:700;text-decoration:none}
+.app-here{color:#6B5E7B}
+.app-next{margin:28px 0 8px;display:grid;gap:12px}
+.an-card{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:#FFF8E6;border:1px solid #F3E2B3;border-radius:18px;padding:16px 18px}
+.an-ic{font-size:32px}.an-tx{flex:1 1 240px;display:grid;gap:2px;min-width:0}
+.an-tx small{font-size:13px;font-weight:800;color:#8A5A00;text-transform:uppercase;letter-spacing:.04em}
+.an-tx b{font-size:18px;color:#2A1747}.an-tx span{font-size:15px;color:#4A3D5C}
+.an-acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.an-back{justify-self:start;font-weight:700;color:#5B2D8E;font-size:15.5px;padding:8px 0}
+.pl-goalbar{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.pl-goalbar button{min-height:44px}
+.pl-back{font:inherit;font-weight:700;font-size:15px;color:#3B1F63;background:#F3EEF9;border:none;border-radius:999px;min-height:40px;padding:0 14px;margin:0 0 12px;cursor:pointer}
+.pl-sub{margin-top:30px;padding-top:18px;border-top:1px solid #EDE6F4}
+.gc-start{font:inherit;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:8px;background:#2A1747;color:#fff;border:none;border-radius:999px;min-height:44px;padding:0 18px;margin:6px 0 12px;cursor:pointer}
+.gc-start small{font-weight:600;color:#E9DDF7;font-size:13.5px}
+.gc{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px}
+.gc[hidden]{display:none}
+.gc-bg{position:absolute;inset:0;background:rgba(30,16,52,.55)}
+.gc-panel{position:relative;background:#fff;border-radius:24px;width:min(560px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;padding:18px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.gc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gc-t{font-weight:800;color:#5B2D8E;font-size:14.5px}
+.gc-x{font-size:28px;line-height:1;background:none;border:none;color:#4A3D5C;cursor:pointer;min-width:44px;min-height:44px}
+.gc-dots{display:flex;gap:5px;margin:6px 0 12px}.gc-dots i{flex:1;height:5px;border-radius:3px;background:#EDE6F4}.gc-dots i.on{background:#5B2D8E}
+.gc-card{overflow:auto;flex:1;min-height:200px;font-size:17px;line-height:1.55}
+.gc-card h3{font-size:23px;margin:4px 0 10px;color:#2A1747}
+.gc-k{font-size:13px;font-weight:700;color:#6B5E7B}
+.gc-b ul{padding-left:20px}.gc-b li{margin:0 0 8px}
+.gc-end{text-align:center;padding:10px 0}.gc-tada{font-size:52px}
+.gc-acts{display:grid;gap:10px;justify-items:center;margin-top:10px}
+.gc-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.gc-nav button{min-width:110px;min-height:46px}
+.gc-nav button:disabled{opacity:.35}
+body.gc-on{overflow:hidden}
+
 .ct-keybox{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:14px 16px;display:grid;gap:10px}
 .ct-kh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
 .ct-kh b{font-size:17px;color:#2A1747}.ct-kh span{font-size:14px;color:#6B5E7B}
@@ -1727,6 +1768,9 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .me-team>span:nth-child(2){flex:1;display:grid;gap:2px}
 .me-team b{font-size:17px}.me-team small{font-size:14px;color:#4A3D5C}
 .me-team-go{font-weight:800;color:#5B2D8E}
+a.me-team{text-decoration:none;box-sizing:border-box}
+.td-two{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+@media (max-width:520px){.hdr-btn[onclick="window.print()"]{display:none}}
 
 .main-nav .nav-more{background:none;border:0;font:inherit;cursor:pointer}
 .main-nav a.current,.main-nav .nav-link.current{background:#F3ECFA}
@@ -1996,18 +2040,16 @@ body.ik-open{overflow:hidden}
   <a href="#learn" data-tab="learn" data-grp="learn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Learn</a>
 </nav>
 
-<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="All sections" hidden>
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet-backdrop" onclick="closeSheet()"></div>
   <div class="sheet-panel">
-    <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
+    <div class="sheet-head"><span>Menu</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Start here</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#search" data-tab="search">Ask a question</a><a href="#plan" data-tab="plan">My HD Plan</a><a href="#guides" data-tab="guides">Guides for the hard parts</a><a href="#g-food">Food, brain health and recipes</a></div>
-    <div class="sheet-group"><div class="sheet-label">Find care</div><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers">Caregiving and care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a></div>
-    <div class="sheet-group"><div class="sheet-label">Money &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a></div>
-    <div class="sheet-group"><div class="sheet-label">Research</div><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#ev-watch">Talks and webinars</a></div>
-    <div class="sheet-group"><div class="sheet-label">Community</div><a href="#events" data-tab="events">Events</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
-    <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
+    <a href="#home" data-tab="home" class="sheet-home">Today</a>
+    <div class="sheet-group"><div class="sheet-label">My Plan</div><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('projects');return false">My goals</a><a href="#picks">Saved</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('contacts');return false">My care team</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('profile');return false">My profile</a></div>
+    <div class="sheet-group"><div class="sheet-label">Find help</div><a href="#help" data-tab="help">Talk to someone</a><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you</a><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a><a href="#caregivers" data-tab="caregivers">Care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a><a href="#g-crisis">In a crisis</a></div>
+    <div class="sheet-group"><div class="sheet-label">Learn</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#guides" data-tab="guides">Guides and quick courses</a><a href="#g-food">Food and recipes</a><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#events" data-tab="events">Events and webinars</a><a href="#watch" data-tab="watch">Family stories</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a></div>
+    <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a><a href="privacy.html">Privacy</a></div>
   </div>
 </div>
 
@@ -2025,7 +2067,8 @@ body.ik-open{overflow:hidden}
       <div class="hero-text">
         <p class="kicker">Huntington's Disease Virginia</p>
         <h1>You are not facing HD alone.</h1>
-        <p class="hero-sub">Virginia families living with Huntington's disease, and the people who help them, all in one place. Ask anything in your own words.</p>
+        <p class="hero-sub">Virginia families living with Huntington's disease, and the people who help them, all in one place.</p>
+        <div class="hero-go"><button type="button" class="hero-start" onclick="meStart()">Get my personal plan <small>About 2 minutes</small></button><a class="hero-browse" href="#learn">Just browse</a></div>
         <form class="hero-search" role="search" onsubmit="homeAsk(event)">
           <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
@@ -2139,11 +2182,21 @@ body.ik-open{overflow:hidden}
       <a class="fh-card" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener"><span class="fh-ic" aria-hidden="true">&#128172;</span><b>HDVA Facebook group</b><small>Virginia families sharing what works</small></a>
       <a class="fh-card" href="#search"><span class="fh-ic" aria-hidden="true">&#10067;</span><b>Ask a question</b><small>Plain answers about HD in Virginia</small></a>
     </div></section>
-    <section class="fh-sec"><h3>Doctors and care</h3><div class="fh-grid">
+    <section class="fh-sec"><h3>Doctors and clinics</h3><div class="fh-grid">
       <a class="fh-card" href="#clinics"><span class="fh-ic" aria-hidden="true">&#129658;</span><b>HD clinics and doctors</b><small>VCU, UVA, Carilion and doctors near you</small></a>
-      <a class="fh-card" href="#caregivers"><span class="fh-ic" aria-hidden="true">&#127968;</span><b>Help at home</b><small>Aides, nurses, getting paid as a family caregiver</small></a>
+      <a class="fh-card" href="#g-swallow"><span class="fh-ic" aria-hidden="true">&#128483;&#65039;</span><b>Speech and swallowing</b><small>When to ask for a swallow test</small></a>
+    </div></section>
+    <section class="fh-sec"><h3>Money and benefits</h3><div class="fh-grid">
+      <a class="fh-card" href="#ssdi"><span class="fh-ic" aria-hidden="true">&#128176;</span><b>SSDI and SSI</b><small>Disability income and how to apply</small></a>
+      <a class="fh-card" href="#medicare"><span class="fh-ic" aria-hidden="true">&#127973;</span><b>Medicare and Medicaid</b><small>Coverage and the CCC Plus waiver</small></a>
+      <a class="fh-card" href="#veterans"><span class="fh-ic" aria-hidden="true">&#127894;</span><b>Veterans</b><small>VA care, claims and caregiver support</small></a>
+      <a class="fh-card" href="#planning"><span class="fh-ic" aria-hidden="true">&#128221;</span><b>Legal and money planning</b><small>Power of attorney, directives, ABLE accounts</small></a>
+    </div></section>
+    <section class="fh-sec"><h3>Care at home</h3><div class="fh-grid">
+      <a class="fh-card" href="#caregivers"><span class="fh-ic" aria-hidden="true">&#127968;</span><b>Help at home</b><small>Aides, nurses and every option for care at home</small></a>
+      <a class="fh-card" href="#g-paid"><span class="fh-ic" aria-hidden="true">&#129309;</span><b>Get paid to care for family</b><small>Medicaid, spouses and the VA</small></a>
+      <a class="fh-card" href="#g-respite"><span class="fh-ic" aria-hidden="true">&#9749;</span><b>Respite: get a break</b><small>Vouchers, waiver hours, day programs</small></a>
       <a class="fh-card" href="#ltc"><span class="fh-ic" aria-hidden="true">&#127970;</span><b>Long-term care</b><small>Assisted living, nursing homes and hospice</small></a>
-      <a class="fh-card" href="#events"><span class="fh-ic" aria-hidden="true">&#128197;</span><b>Events</b><small>Education days, walks and support meetings</small></a>
     </div></section>
     <section class="fh-sec rdir"><div class="rdir-top"><div><h3 style="margin:0 0 4px">Services near you</h3><p>More than 300 resources checked by HDVA. Pick a topic or a place.</p></div><a class="rdir-all" href="#resources">Browse all resources</a></div>
       <div class="rdir-row"><span class="rdir-l">By topic</span><div class="rdir-chips"><button type="button" onclick="homeFilter(event,'','Symptom Management')">Symptom help</button><button type="button" onclick="homeFilter(event,'','Support Groups &amp; Organizations')">Support groups</button><button type="button" onclick="homeFilter(event,'','In Home Assistance &amp; Care')">Help at home</button><button type="button" onclick="homeFilter(event,'','Caregiver Support')">Caregiver support</button><button type="button" onclick="homeFilter(event,'','Financial &amp; Legal')">Money and legal</button><button type="button" onclick="homeFilter(event,'','Home Accessibility, Safety &amp; Assistive Technology')">Home safety and equipment</button><button type="button" onclick="homeFilter(event,'','Mental Health Support')">Mental health</button><button type="button" onclick="homeFilter(event,'','Transportation')">Transportation</button><button type="button" onclick="homeFilter(event,'','Food &amp; Nutrition')">Food and nutrition</button><button type="button" onclick="homeFilter(event,'','Adult Day Programs')">Adult day programs</button><button type="button" onclick="homeFilter(event,'','Adaptive Clothing &amp; Medical Equipment')">Adaptive clothing</button><button type="button" onclick="homeFilter(event,'','Vehicle Modification')">Vehicle changes</button></div></div>
@@ -2170,7 +2223,7 @@ body.ik-open{overflow:hidden}
 
     <section class="pk-sec" id="pk-make">
       <h3>Make your own list</h3>
-      <p class="lede">Your list saves on this device. Add products here, or tap "Add to list" on anything in the <a href="#resources">Resource Directory</a>. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
+      <p class="lede">Your list saves on this device. Add products here, or tap "Save" on anything in the <a href="#resources">Resource Directory</a>. Everything you save also shows in My Plan under Saved. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
       <div class="pk-builder">
         <div class="pk-form">
           <h4>Your profile</h4>
@@ -4062,7 +4115,20 @@ body.ik-open{overflow:hidden}
       </div>
     </div>
 
-    <div class="pl-ask" id="pl-ask" role="search">
+
+    <div class="pl-tabs" role="tablist" aria-label="My plan sections">
+      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My goals</button>
+      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">My care team</button>
+      <button type="button" role="tab" id="pl-t-profile" aria-selected="false" onclick="plTab('profile')">My profile</button>
+    </div>
+
+    <section class="pl-panel" id="pl-p-profile" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
+      <div id="pl-prof"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
+      <div class="pl-goalbar" role="group" aria-label="Goal tools"><button type="button" class="btn-plum" onclick="plTab('add')">+ Add a goal</button><button type="button" class="btn-line" aria-expanded="false" aria-controls="pl-ask" onclick="plAskShow(this)">&#10024; Tell me what you need</button><button type="button" class="btn-line" onclick="plTab('needs')">Needs check</button></div>
+    <div class="pl-ask" id="pl-ask" role="search" hidden>
       <label for="pl-ask-in" class="pl-ask-label">What do you need, or what happened?</label>
       <p class="pl-ask-hint" id="pl-ask-hint">Tell me in your own words, or add a photo of a letter or business card. I will make a checklist, check off what is done, add dates and save care team contacts for you. Nothing changes until you say yes.</p>
       <textarea id="pl-ask-in" rows="2" placeholder="For example: I need help paying for care at home. Or: SSA called, the hearing is March 3."></textarea>
@@ -4075,28 +4141,13 @@ body.ik-open{overflow:hidden}
       <div class="pl-ask-try" id="pl-ask-try"></div>
       <div id="pl-ask-out" class="pl-ask-out" role="status" aria-live="polite"></div>
     </div>
-
-    <div class="pl-tabs" role="tablist" aria-label="My plan sections">
-      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My goals</button>
-      <button type="button" role="tab" id="pl-t-profile" aria-selected="false" onclick="plTab('profile')">My profile</button>
-      <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
-      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">My care team</button>
-      <button type="button" role="tab" id="pl-t-needs" aria-selected="false" onclick="plTab('needs')">Needs check</button>
-      <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
-      <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
-    </div>
-
-    <section class="pl-panel" id="pl-p-profile" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
-      <div id="pl-prof"></div>
-    </section>
-
-    <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
       <div id="pl-today"></div>
       <div id="pl-saved"></div>
       <div id="pl-projects"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-meetings" role="tabpanel" aria-labelledby="pl-t-meetings" hidden>
+    <section class="pl-panel" id="pl-p-meetings" role="tabpanel" aria-labelledby="pl-t-contacts" hidden>
+      <h3 class="pl-h pl-sub">Calls, appointments and notes</h3>
       <div class="pl-two">
         <div class="pl-box">
           <h3>Record a call or appointment</h3>
@@ -4123,7 +4174,8 @@ body.ik-open{overflow:hidden}
       <div id="pl-meetings"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-needs" role="tabpanel" aria-labelledby="pl-t-needs" hidden>
+    <section class="pl-panel" id="pl-p-needs" role="tabpanel" aria-labelledby="pl-t-projects" hidden>
+      <button type="button" class="pl-back" onclick="plTab('projects')">&larr; Back to my goals</button>
       <div id="na-root"></div>
     </section>
 
@@ -4131,7 +4183,8 @@ body.ik-open{overflow:hidden}
       <div id="pl-ct"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
+    <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-projects" hidden>
+      <button type="button" class="pl-back" onclick="plTab('projects')">&larr; Back to my goals</button>
       <div id="pl-kit"></div>
       <h3 class="gk-more-h">More ready-made checklists</h3>
       <div class="pl-roles" id="pl-roles" role="group" aria-label="I am"></div>
@@ -4142,7 +4195,8 @@ body.ik-open{overflow:hidden}
       </div>
     </section>
 
-    <section class="pl-panel" id="pl-p-team" role="tabpanel" aria-labelledby="pl-t-team" hidden>
+    <section class="pl-panel" id="pl-p-team" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
+      <h3 class="pl-h pl-sub">Helpers and who can see this</h3>
       <div class="pl-box">
         <h3>Get help from family and friends</h3>
         <p>People want to help but do not know how. Assign a step to someone by name, then send them a link to the project. They can see the steps, mark what they finished, and send it back to you.</p>
@@ -4778,7 +4832,7 @@ body.ik-open{overflow:hidden}
   </div>
 </footer>
 
-<script defer src="assets/app-0e9e5a89.js"></script>
+<script defer src="assets/app-78718d5c.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

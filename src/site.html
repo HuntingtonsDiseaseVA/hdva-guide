@@ -1705,6 +1705,47 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
 /* Streamlined home (Dec 2026) */
 /* Noom-style personal app (Dec 2026) */
+/* App shell (Dec 2026) */
+.hero3 .hero-search,.hero3 .you2,#home-results,#you-path,#home-ik,#pane-home section[aria-labelledby="doors-h"],#pane-home section.rdir[aria-labelledby="rdir-h"]{display:none !important}
+.hero-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 6px}
+.hero-start{font:inherit;font-size:19px;font-weight:800;background:#2A1747;color:#fff;border:none;border-radius:16px;padding:14px 24px;cursor:pointer;display:grid;text-align:left;box-shadow:0 6px 18px rgba(42,23,71,.22)}
+.hero-start small{font-size:13.5px;font-weight:600;color:#E9DDF7}
+.hero-browse{font-size:16px;font-weight:700;color:#5B2D8E}
+.app-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0 4px;font-size:15px}
+.app-crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#F3EEF9;color:#3B1F63;font-weight:700;text-decoration:none}
+.app-here{color:#6B5E7B}
+.app-next{margin:28px 0 8px;display:grid;gap:12px}
+.an-card{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:#FFF8E6;border:1px solid #F3E2B3;border-radius:18px;padding:16px 18px}
+.an-ic{font-size:32px}.an-tx{flex:1 1 240px;display:grid;gap:2px;min-width:0}
+.an-tx small{font-size:13px;font-weight:800;color:#8A5A00;text-transform:uppercase;letter-spacing:.04em}
+.an-tx b{font-size:18px;color:#2A1747}.an-tx span{font-size:15px;color:#4A3D5C}
+.an-acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.an-back{justify-self:start;font-weight:700;color:#5B2D8E;font-size:15.5px;padding:8px 0}
+.pl-goalbar{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.pl-goalbar button{min-height:44px}
+.pl-back{font:inherit;font-weight:700;font-size:15px;color:#3B1F63;background:#F3EEF9;border:none;border-radius:999px;min-height:40px;padding:0 14px;margin:0 0 12px;cursor:pointer}
+.pl-sub{margin-top:30px;padding-top:18px;border-top:1px solid #EDE6F4}
+.gc-start{font:inherit;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:8px;background:#2A1747;color:#fff;border:none;border-radius:999px;min-height:44px;padding:0 18px;margin:6px 0 12px;cursor:pointer}
+.gc-start small{font-weight:600;color:#E9DDF7;font-size:13.5px}
+.gc{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px}
+.gc[hidden]{display:none}
+.gc-bg{position:absolute;inset:0;background:rgba(30,16,52,.55)}
+.gc-panel{position:relative;background:#fff;border-radius:24px;width:min(560px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;padding:18px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.gc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gc-t{font-weight:800;color:#5B2D8E;font-size:14.5px}
+.gc-x{font-size:28px;line-height:1;background:none;border:none;color:#4A3D5C;cursor:pointer;min-width:44px;min-height:44px}
+.gc-dots{display:flex;gap:5px;margin:6px 0 12px}.gc-dots i{flex:1;height:5px;border-radius:3px;background:#EDE6F4}.gc-dots i.on{background:#5B2D8E}
+.gc-card{overflow:auto;flex:1;min-height:200px;font-size:17px;line-height:1.55}
+.gc-card h3{font-size:23px;margin:4px 0 10px;color:#2A1747}
+.gc-k{font-size:13px;font-weight:700;color:#6B5E7B}
+.gc-b ul{padding-left:20px}.gc-b li{margin:0 0 8px}
+.gc-end{text-align:center;padding:10px 0}.gc-tada{font-size:52px}
+.gc-acts{display:grid;gap:10px;justify-items:center;margin-top:10px}
+.gc-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.gc-nav button{min-width:110px;min-height:46px}
+.gc-nav button:disabled{opacity:.35}
+body.gc-on{overflow:hidden}
+
 .ct-keybox{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:14px 16px;display:grid;gap:10px}
 .ct-kh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
 .ct-kh b{font-size:17px;color:#2A1747}.ct-kh span{font-size:14px;color:#6B5E7B}
@@ -1720,6 +1761,9 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .me-team>span:nth-child(2){flex:1;display:grid;gap:2px}
 .me-team b{font-size:17px}.me-team small{font-size:14px;color:#4A3D5C}
 .me-team-go{font-weight:800;color:#5B2D8E}
+a.me-team{text-decoration:none;box-sizing:border-box}
+.td-two{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+@media (max-width:520px){.hdr-btn[onclick="window.print()"]{display:none}}
 
 .main-nav .nav-more{background:none;border:0;font:inherit;cursor:pointer}
 .main-nav a.current,.main-nav .nav-link.current{background:#F3ECFA}
@@ -1988,18 +2032,16 @@ body.ik-open{overflow:hidden}
   <a href="#learn" data-tab="learn" data-grp="learn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Learn</a>
 </nav>
 
-<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="All sections" hidden>
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet-backdrop" onclick="closeSheet()"></div>
   <div class="sheet-panel">
-    <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
+    <div class="sheet-head"><span>Menu</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Start here</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#search" data-tab="search">Ask a question</a><a href="#plan" data-tab="plan">My HD Plan</a><a href="#guides" data-tab="guides">Guides for the hard parts</a><a href="#g-food">Food, brain health and recipes</a></div>
-    <div class="sheet-group"><div class="sheet-label">Find care</div><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers">Caregiving and care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a></div>
-    <div class="sheet-group"><div class="sheet-label">Money &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a></div>
-    <div class="sheet-group"><div class="sheet-label">Research</div><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#ev-watch">Talks and webinars</a></div>
-    <div class="sheet-group"><div class="sheet-label">Community</div><a href="#events" data-tab="events">Events</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
-    <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
+    <a href="#home" data-tab="home" class="sheet-home">Today</a>
+    <div class="sheet-group"><div class="sheet-label">My Plan</div><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('projects');return false">My goals</a><a href="#picks">Saved</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('contacts');return false">My care team</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('profile');return false">My profile</a></div>
+    <div class="sheet-group"><div class="sheet-label">Find help</div><a href="#help" data-tab="help">Talk to someone</a><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you</a><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a><a href="#caregivers" data-tab="caregivers">Care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a><a href="#g-crisis">In a crisis</a></div>
+    <div class="sheet-group"><div class="sheet-label">Learn</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#guides" data-tab="guides">Guides and quick courses</a><a href="#g-food">Food and recipes</a><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#events" data-tab="events">Events and webinars</a><a href="#watch" data-tab="watch">Family stories</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a></div>
+    <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a><a href="privacy.html">Privacy</a></div>
   </div>
 </div>
 
@@ -2017,7 +2059,8 @@ body.ik-open{overflow:hidden}
       <div class="hero-text">
         <p class="kicker">Huntington's Disease Virginia</p>
         <h1>You are not facing HD alone.</h1>
-        <p class="hero-sub">Virginia families living with Huntington's disease, and the people who help them, all in one place. Ask anything in your own words.</p>
+        <p class="hero-sub">Virginia families living with Huntington's disease, and the people who help them, all in one place.</p>
+        <div class="hero-go"><button type="button" class="hero-start" onclick="meStart()">Get my personal plan <small>About 2 minutes</small></button><a class="hero-browse" href="#learn">Just browse</a></div>
         <form class="hero-search" role="search" onsubmit="homeAsk(event)">
           <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
@@ -2131,11 +2174,21 @@ body.ik-open{overflow:hidden}
       <a class="fh-card" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener"><span class="fh-ic" aria-hidden="true">&#128172;</span><b>HDVA Facebook group</b><small>Virginia families sharing what works</small></a>
       <a class="fh-card" href="#search"><span class="fh-ic" aria-hidden="true">&#10067;</span><b>Ask a question</b><small>Plain answers about HD in Virginia</small></a>
     </div></section>
-    <section class="fh-sec"><h3>Doctors and care</h3><div class="fh-grid">
+    <section class="fh-sec"><h3>Doctors and clinics</h3><div class="fh-grid">
       <a class="fh-card" href="#clinics"><span class="fh-ic" aria-hidden="true">&#129658;</span><b>HD clinics and doctors</b><small>VCU, UVA, Carilion and doctors near you</small></a>
-      <a class="fh-card" href="#caregivers"><span class="fh-ic" aria-hidden="true">&#127968;</span><b>Help at home</b><small>Aides, nurses, getting paid as a family caregiver</small></a>
+      <a class="fh-card" href="#g-swallow"><span class="fh-ic" aria-hidden="true">&#128483;&#65039;</span><b>Speech and swallowing</b><small>When to ask for a swallow test</small></a>
+    </div></section>
+    <section class="fh-sec"><h3>Money and benefits</h3><div class="fh-grid">
+      <a class="fh-card" href="#ssdi"><span class="fh-ic" aria-hidden="true">&#128176;</span><b>SSDI and SSI</b><small>Disability income and how to apply</small></a>
+      <a class="fh-card" href="#medicare"><span class="fh-ic" aria-hidden="true">&#127973;</span><b>Medicare and Medicaid</b><small>Coverage and the CCC Plus waiver</small></a>
+      <a class="fh-card" href="#veterans"><span class="fh-ic" aria-hidden="true">&#127894;</span><b>Veterans</b><small>VA care, claims and caregiver support</small></a>
+      <a class="fh-card" href="#planning"><span class="fh-ic" aria-hidden="true">&#128221;</span><b>Legal and money planning</b><small>Power of attorney, directives, ABLE accounts</small></a>
+    </div></section>
+    <section class="fh-sec"><h3>Care at home</h3><div class="fh-grid">
+      <a class="fh-card" href="#caregivers"><span class="fh-ic" aria-hidden="true">&#127968;</span><b>Help at home</b><small>Aides, nurses and every option for care at home</small></a>
+      <a class="fh-card" href="#g-paid"><span class="fh-ic" aria-hidden="true">&#129309;</span><b>Get paid to care for family</b><small>Medicaid, spouses and the VA</small></a>
+      <a class="fh-card" href="#g-respite"><span class="fh-ic" aria-hidden="true">&#9749;</span><b>Respite: get a break</b><small>Vouchers, waiver hours, day programs</small></a>
       <a class="fh-card" href="#ltc"><span class="fh-ic" aria-hidden="true">&#127970;</span><b>Long-term care</b><small>Assisted living, nursing homes and hospice</small></a>
-      <a class="fh-card" href="#events"><span class="fh-ic" aria-hidden="true">&#128197;</span><b>Events</b><small>Education days, walks and support meetings</small></a>
     </div></section>
     <section class="fh-sec rdir"><div class="rdir-top"><div><h3 style="margin:0 0 4px">Services near you</h3><p>More than 300 resources checked by HDVA. Pick a topic or a place.</p></div><a class="rdir-all" href="#resources">Browse all resources</a></div>
       <div class="rdir-row"><span class="rdir-l">By topic</span><div class="rdir-chips"><button type="button" onclick="homeFilter(event,'','Symptom Management')">Symptom help</button><button type="button" onclick="homeFilter(event,'','Support Groups &amp; Organizations')">Support groups</button><button type="button" onclick="homeFilter(event,'','In Home Assistance &amp; Care')">Help at home</button><button type="button" onclick="homeFilter(event,'','Caregiver Support')">Caregiver support</button><button type="button" onclick="homeFilter(event,'','Financial &amp; Legal')">Money and legal</button><button type="button" onclick="homeFilter(event,'','Home Accessibility, Safety &amp; Assistive Technology')">Home safety and equipment</button><button type="button" onclick="homeFilter(event,'','Mental Health Support')">Mental health</button><button type="button" onclick="homeFilter(event,'','Transportation')">Transportation</button><button type="button" onclick="homeFilter(event,'','Food &amp; Nutrition')">Food and nutrition</button><button type="button" onclick="homeFilter(event,'','Adult Day Programs')">Adult day programs</button><button type="button" onclick="homeFilter(event,'','Adaptive Clothing &amp; Medical Equipment')">Adaptive clothing</button><button type="button" onclick="homeFilter(event,'','Vehicle Modification')">Vehicle changes</button></div></div>
@@ -2162,7 +2215,7 @@ body.ik-open{overflow:hidden}
 
     <section class="pk-sec" id="pk-make">
       <h3>Make your own list</h3>
-      <p class="lede">Your list saves on this device. Add products here, or tap "Add to list" on anything in the <a href="#resources">Resource Directory</a>. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
+      <p class="lede">Your list saves on this device. Add products here, or tap "Save" on anything in the <a href="#resources">Resource Directory</a>. Everything you save also shows in My Plan under Saved. Share it with a link, or send it to HDVA to feature on the site. No account needed.</p>
       <div class="pk-builder">
         <div class="pk-form">
           <h4>Your profile</h4>
@@ -4054,7 +4107,20 @@ body.ik-open{overflow:hidden}
       </div>
     </div>
 
-    <div class="pl-ask" id="pl-ask" role="search">
+
+    <div class="pl-tabs" role="tablist" aria-label="My plan sections">
+      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My goals</button>
+      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">My care team</button>
+      <button type="button" role="tab" id="pl-t-profile" aria-selected="false" onclick="plTab('profile')">My profile</button>
+    </div>
+
+    <section class="pl-panel" id="pl-p-profile" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
+      <div id="pl-prof"></div>
+    </section>
+
+    <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
+      <div class="pl-goalbar" role="group" aria-label="Goal tools"><button type="button" class="btn-plum" onclick="plTab('add')">+ Add a goal</button><button type="button" class="btn-line" aria-expanded="false" aria-controls="pl-ask" onclick="plAskShow(this)">&#10024; Tell me what you need</button><button type="button" class="btn-line" onclick="plTab('needs')">Needs check</button></div>
+    <div class="pl-ask" id="pl-ask" role="search" hidden>
       <label for="pl-ask-in" class="pl-ask-label">What do you need, or what happened?</label>
       <p class="pl-ask-hint" id="pl-ask-hint">Tell me in your own words, or add a photo of a letter or business card. I will make a checklist, check off what is done, add dates and save care team contacts for you. Nothing changes until you say yes.</p>
       <textarea id="pl-ask-in" rows="2" placeholder="For example: I need help paying for care at home. Or: SSA called, the hearing is March 3."></textarea>
@@ -4067,28 +4133,13 @@ body.ik-open{overflow:hidden}
       <div class="pl-ask-try" id="pl-ask-try"></div>
       <div id="pl-ask-out" class="pl-ask-out" role="status" aria-live="polite"></div>
     </div>
-
-    <div class="pl-tabs" role="tablist" aria-label="My plan sections">
-      <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My goals</button>
-      <button type="button" role="tab" id="pl-t-profile" aria-selected="false" onclick="plTab('profile')">My profile</button>
-      <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
-      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">My care team</button>
-      <button type="button" role="tab" id="pl-t-needs" aria-selected="false" onclick="plTab('needs')">Needs check</button>
-      <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
-      <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
-    </div>
-
-    <section class="pl-panel" id="pl-p-profile" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
-      <div id="pl-prof"></div>
-    </section>
-
-    <section class="pl-panel" id="pl-p-projects" role="tabpanel" aria-labelledby="pl-t-projects">
       <div id="pl-today"></div>
       <div id="pl-saved"></div>
       <div id="pl-projects"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-meetings" role="tabpanel" aria-labelledby="pl-t-meetings" hidden>
+    <section class="pl-panel" id="pl-p-meetings" role="tabpanel" aria-labelledby="pl-t-contacts" hidden>
+      <h3 class="pl-h pl-sub">Calls, appointments and notes</h3>
       <div class="pl-two">
         <div class="pl-box">
           <h3>Record a call or appointment</h3>
@@ -4115,7 +4166,8 @@ body.ik-open{overflow:hidden}
       <div id="pl-meetings"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-needs" role="tabpanel" aria-labelledby="pl-t-needs" hidden>
+    <section class="pl-panel" id="pl-p-needs" role="tabpanel" aria-labelledby="pl-t-projects" hidden>
+      <button type="button" class="pl-back" onclick="plTab('projects')">&larr; Back to my goals</button>
       <div id="na-root"></div>
     </section>
 
@@ -4123,7 +4175,8 @@ body.ik-open{overflow:hidden}
       <div id="pl-ct"></div>
     </section>
 
-    <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
+    <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-projects" hidden>
+      <button type="button" class="pl-back" onclick="plTab('projects')">&larr; Back to my goals</button>
       <div id="pl-kit"></div>
       <h3 class="gk-more-h">More ready-made checklists</h3>
       <div class="pl-roles" id="pl-roles" role="group" aria-label="I am"></div>
@@ -4134,7 +4187,8 @@ body.ik-open{overflow:hidden}
       </div>
     </section>
 
-    <section class="pl-panel" id="pl-p-team" role="tabpanel" aria-labelledby="pl-t-team" hidden>
+    <section class="pl-panel" id="pl-p-team" role="tabpanel" aria-labelledby="pl-t-profile" hidden>
+      <h3 class="pl-h pl-sub">Helpers and who can see this</h3>
       <div class="pl-box">
         <h3>Get help from family and friends</h3>
         <p>People want to help but do not know how. Assign a step to someone by name, then send them a link to the project. They can see the steps, mark what they finished, and send it back to you.</p>
@@ -8431,15 +8485,18 @@ function plLink(href, text) {
 }
 function plTab(k) {
   if (k === 'today') { switchTab('home', null); return; }
-  ['profile', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) {
-    var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
-    if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
-  });
+  var TAB = { projects: 'projects', add: 'projects', needs: 'projects', contacts: 'contacts', meetings: 'contacts', profile: 'profile', team: 'profile' };
+  var SHOW = { projects: ['projects'], add: ['add'], needs: ['needs'], contacts: ['contacts', 'meetings'], meetings: ['contacts', 'meetings'], profile: ['profile', 'team'], team: ['profile', 'team'] };
+  var t = TAB[k] || 'projects', sh = SHOW[k] || ['projects'];
+  ['projects', 'contacts', 'profile'].forEach(function(x) { var b = document.getElementById('pl-t-' + x); if (b) b.setAttribute('aria-selected', String(x === t)); });
+  ['profile', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) { var p = document.getElementById('pl-p-' + x); if (p) p.hidden = sh.indexOf(x) < 0; });
   if (k === 'add') plRenderAdd();
-  if (k === 'profile') meRenderAll();
-  if (k === 'contacts') plCtRender();
+  if (t === 'profile') meRenderAll();
+  if (t === 'contacts') { plCtRender(); try { plRenderMeetings(); plCalRender(); } catch (e) {} }
   if (k === 'needs') naRender();
+  if (k === 'meetings' || k === 'team') { var e = document.getElementById('pl-p-' + k); if (e) setTimeout(function() { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 }
+function plAskShow(btn) { var a = document.getElementById('pl-ask'); if (!a) return; a.hidden = btn ? !a.hidden : false; if (btn) btn.setAttribute('aria-expanded', String(!a.hidden)); if (!a.hidden) { var i = document.getElementById('pl-ask-in'); if (i) setTimeout(function() { i.focus(); }, 50); } }
 var PL_KIT = [['Your care team', ['big-hd-team','big-social-worker','big-care-partner','big-contacts','big-swallow'], '#F4E6D6'], ['Money, insurance and legal plans', ['big-insurance','big-policies','big-ssdi','big-work','big-poa','big-directive','big-will','big-organize'], '#DCEAF7'], ['Safety and home', ['big-driving','big-home-safety','big-home'], '#E3F1E6'], ['Feeling supported', ['big-mental-health','big-community'], '#F5E1EC'], ['Looking ahead', ['big-trial','big-family'], '#EDE4F7']];
 function plKitHtml() {
   var d = plLoad(), have = {}; d.p.forEach(function(p) { if (p.src) have[p.src] = p.st || 'now'; });
@@ -8591,7 +8648,9 @@ function plTdRender() {
   // next step
   var nx = plNextSteps(d)[0];
   var step = nx ? '<div class="td-card"><span class="td-ic" style="background:#2A1747;color:#FFD45C" aria-hidden="true">&#10003;</span><div><b>Your next step</b><p>' + plLink(nx.s.h, nx.s.t) + '</p><small>' + nx.p.icon + ' ' + escHtml(nx.p.t) + '</small></div><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(nx.s.t) + '" onclick="plCardTick(\'' + nx.p.id + '\',\'' + nx.s.id + '\',this);setTimeout(plTdRender,500)"></button></div>'
-    : '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">&#127793;</span><div><b>Pick a goal to work on</b><p>Start with one of the 20 big goals after an HD diagnosis.</p></div><button type="button" class="btn-plum" onclick="plTab(\'add\')">See goals</button></div>';
+    : (function() { var pr = meGet(), sg = pr ? meSuggest(pr) : null, gid = sg && sg.goals.concat(sg.extra).filter(function(g) { return !sg.done[g]; })[0], t = gid && appTpl(gid);
+      return t ? '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">' + t.icon + '</span><div><b>A good place to start: ' + escHtml(t.t) + '</b><p>' + escHtml(t.why || '') + '</p></div><div class="td-two"><button type="button" class="btn-plum" onclick="plAddTemplate(\'' + gid + '\',\'now\');meRenderAll()">Start</button><button type="button" class="lnk" onclick="switchTab(\'plan\',null);plTab(\'add\')">See all goals</button></div></div>'
+        : '<div class="td-card"><span class="td-ic" style="background:#FFF1C7" aria-hidden="true">&#127793;</span><div><b>Pick a goal to work on</b><p>Start with one of the 20 big goals after an HD diagnosis.</p></div><button type="button" class="btn-plum" onclick="switchTab(\'plan\',null);plTab(\'add\')">See goals</button></div>'; })();
   var mood = t.mood[k];
   var check = '<div class="td-card td-mood"><span class="td-ic" style="background:#F5E1EC" aria-hidden="true">&#128172;</span><div><b>How are you today?</b><p class="pl-muted" style="margin:0">Private to you. Skip it any time.</p><div class="td-moods" role="group" aria-label="How are you today">' + TD_MOODS.map(function(m) { return '<button type="button" aria-pressed="' + (mood === m[0]) + '" onclick="plTdMood(\'' + m[0] + '\')"><span aria-hidden="true">' + m[1] + '</span>' + m[2] + '</button>'; }).join('') + '</div>' +
     (mood === 'hard' ? '<p class="td-hard">Hard days happen. Would one of these help? <a href="#caregivers">Caregiver support</a> &middot; <a href="#g-groups">Talk with others</a> &middot; In crisis, call or text <a href="tel:988">988</a>.</p>' : '') + '</div></div>';
@@ -8967,7 +9026,7 @@ function plAskAbout(pid) {
   var p = plFind(plLoad(), pid); if (!p) return; plAskPid = pid;
   var i = document.getElementById('pl-ask-in'), h = document.getElementById('pl-ask-hint');
   if (h) h.innerHTML = 'Updating <b>' + escHtml(p.t) + '</b>. Tell me what happened, or paste a text, email or screenshot. <button type="button" class="lnk" onclick="plAskPid=\'\';plAskTry();this.parentNode.textContent=\'Tell me in your own words, or add a photo of a letter or business card. I will make a checklist, check off what is done, add dates and save care team contacts for you. Nothing changes until you say yes.\'">Not this one</button>';
-  document.getElementById('pl-ask').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function() { i.focus(); }, 350);
+  plTab('projects'); plAskShow(); document.getElementById('pl-ask').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function() { i.focus(); }, 350);
 }
 function plAskFiles(files) {
   [].slice.call(files || []).filter(function(f) { return /^image\//.test(f.type); }).slice(0, 4 - plAskImgs.length).forEach(function(f) {
@@ -9714,7 +9773,7 @@ function meHomeHtml(d, p) {
   try { if (!nm && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
   return '<section class="me-home"><h1 class="me-hi">' + (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.</h1>' +
     '<div class="me-top"><button type="button" class="me-card" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span class="me-pi" aria-hidden="true">' + per.icon + '</span><span><small>Your HD profile</small><b>' + per.name + '</b><span class="pl-bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><small>' + pc + '% complete &middot; See your report</small></span></button>' + meQQHtml(p) + '</div>' +
-    (function() { var n = ((d.ct && d.ct.c) || []).length; return '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'contacts\')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>' + (n ? n + ' contacts &middot; tap to call, email or get directions' : 'Keep every doctor, pharmacy and therapist in one place') + '</small></span><span class="me-team-go">' + (n ? 'Open' : 'Start') + '</span></button>'; })() + '<div id="pl-td"></div></section>';
+    meNearHtml(p) + (mePersona(p) === 'young' ? '<a class="me-team" href="#youth"><span aria-hidden="true">&#11088;</span><span><b>HD Youth zone</b><small>Made for kids, teens and young adults in HD families</small></span><span class="me-team-go">Open</span></a>' : '') + (function() { var L = []; try { L = mePrograms(p); } catch (e) {} return L.length ? '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span aria-hidden="true">&#127979;</span><span><b>Virginia programs that may fit you</b><small>' + L.length + ' to look into, based on your answers</small></span><span class="me-team-go">See</span></button>' : ''; })() + (function() { var n = ((d.ct && d.ct.c) || []).length; return '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'contacts\')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>' + (n ? n + ' contacts &middot; tap to call, email or get directions' : 'Keep every doctor, pharmacy and therapist in one place') + '</small></span><span class="me-team-go">' + (n ? 'Open' : 'Start') + '</span></button>'; })() + '<div id="pl-td"></div></section>';
 }
 function meRenderAll() {
   var d = plLoad(), p = d.prof, pane = document.getElementById('pane-home');
@@ -9729,8 +9788,6 @@ function meRenderAll() {
 // ── LEARN (success kit) and FIND HELP
 var LR_ROWS = [
   ['start', 'Start here', 'The basics, one step at a time', '#FFF1C7', [['&#127793;', 'New to HD? Start here', 'Your first steps checklist', '#start'], ['&#128172;', 'Ask a question', 'Plain answers about HD in Virginia', '#search'], ['&#127919;', 'The 20 big goals', 'What to work on after a diagnosis', '#plan-goals'], ['&#128214;', 'Guides for the hard parts', 'Testing, work, driving and more', '#guides']]],
-  ['money', 'Money and benefits', 'Income, insurance and legal plans', '#DCEAF7', [['&#128176;', 'SSDI and SSI', 'Disability income and how to apply', '#ssdi'], ['&#127973;', 'Medicare and Medicaid', 'Coverage and the CCC Plus waiver', '#medicare'], ['&#127894;', 'Veterans', 'VA care, claims and caregiver support', '#veterans'], ['&#128221;', 'Legal and money planning', 'Power of attorney, directives, ABLE', '#planning'], ['&#128188;', 'Work, rights and leave', 'ADA, FMLA and what to do first', '#g-work']]],
-  ['care', 'Care at home', 'Help, breaks and getting paid', '#E3F1E6', [['&#127968;', 'Caregiving and care at home', 'Every option for help at home', '#caregivers'], ['&#129309;', 'Get paid to care for family', 'Medicaid, spouses and the VA', '#g-paid'], ['&#9749;', 'Respite: get a break', 'Vouchers, waiver hours, day programs', '#g-respite'], ['&#127970;', 'Long-term care', 'Assisted living, nursing homes, hospice', '#ltc'], ['&#128737;', 'A crisis plan', 'Before, during and after a hard moment', '#g-crisis']]],
   ['food', 'Food and recipes', 'Brain-healthy eating, calories and textures', '#F4E6D6', [['&#129379;', 'Food and brain health', 'What to eat at each stage', '#g-food'], ['&#127858;', 'Whole-family recipes', 'Salmon, lentil soup and more', '#g-rc-salmon'], ['&#129371;', 'Extra-calorie recipes', 'Shakes, fortified milk, creamy mash', '#g-rc-smoothie'], ['&#129379;', 'Softer textures', 'Soft, minced and pureed recipes', '#g-rc-chicken'], ['&#128166;', 'Swallowing and eating', 'Warning signs and safer meals', '#g-swallow']]],
   ['research', 'Research and trials', 'Hope, in plain words', '#EDE4F7', [['&#128300;', 'Could a trial fit me?', 'Trials enrolling now and coming soon', '#trials'], ['&#128240;', 'Research in plain words', 'Where treatments stand', '#ev-research'], ['&#128240;', 'HD news', 'The latest from trusted sources', '#news'], ['&#127909;', 'Talks and webinars', 'Watch experts explain', '#ev-watch'], ['&#129516;', 'Deciding about gene testing', 'Your choice, your timing', '#g-testing']]],
   ['stories', 'Stories and community', 'You are not alone', '#F5E1EC', [['&#127916;', 'Family stories', 'Short films from HD families', '#watch'], ['&#128248;', '#FacesofHD', 'The Virginia community mural', '#faces'], ['&#11088;', 'HD Youth', 'For kids, teens and young adults', '#youth'], ['&#128197;', 'Events', 'Education days, walks and talks', '#events'], ['&#128227;', 'Advocacy', 'Speak up for HD families', '#advocacy'], ['&#128525;', 'Picks that help', 'Products families recommend', '#picks']]],
@@ -9744,6 +9801,7 @@ function lrRender() {
   if (per) order.sort(function(a, b) { var ia = per.learn.indexOf(a[0]), ib = per.learn.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
   el.innerHTML = (per ? '<p class="lr-for">Arranged for you: <b>' + per.name + '</b>. <button type="button" class="lnk" onclick="switchTab(\'plan\',null);plTab(\'profile\')">See your profile</button></p>' : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Answer a few questions</button> and we will arrange these for you.</p>') + order.map(lrRowHtml).join('');
 }
+function meNearHtml(p) { var rh = p && REGION_HELP[p.region]; return rh ? '<div class="fh-me"><b>Near you</b><div class="me-near"><button type="button" class="me-near-c" onclick="' + rh[1] + '"><b>' + escHtml(rh[0]) + '</b><span>HD specialty care closest to you</span></button><button type="button" class="me-near-c" onclick="homeFilter(event,\'' + REGION_DIR[p.region] + '\',\'\')"><b>Services near you</b><span>Support groups, help at home and more</span></button></div></div>' : ''; }
 function fhRender() {
   var el = document.getElementById('fh-near'); if (!el) return;
   var p = meGet(), rh = p && REGION_HELP[p.region];
@@ -9751,7 +9809,7 @@ function fhRender() {
     : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Tell us where you are</button> and we will show help closest to you first.</p>';
 }
 // navigation groups for the four tabs
-var NAV_GROUP = { home: 'home', plan: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', events: 'help', learn: 'learn', start: 'learn', search: 'learn', ssdi: 'learn', medicare: 'learn', veterans: 'learn', planning: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', picks: 'learn' };
+var NAV_GROUP = { home: 'home', plan: 'plan', picks: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', ssdi: 'help', medicare: 'help', veterans: 'help', planning: 'help', learn: 'learn', start: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', events: 'learn' };
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); var g = NAV_GROUP[id] || ''; document.querySelectorAll('[data-grp]').forEach(function(a) { var on = a.getAttribute('data-grp') === g; a.classList.toggle('current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (id === 'learn') lrRender(); if (id === 'help') fhRender(); if (id === 'home') meRenderAll(); }; })();
 meRenderAll();
 
@@ -9803,15 +9861,105 @@ document.querySelectorAll('details.rs').forEach(function(r) {
 
 // ── KEEP GOING: related sections at the end of every page ───────────────
 var KG = { start: ['clinics', 'ssdi', 'resources'], ssdi: ['medicare', 'planning', 'veterans'], medicare: ['ssdi', 'ltc', 'resources'], veterans: ['ssdi', 'planning', 'resources'],
-  planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['picks', 'clinics', 'start'], trials: ['news', 'clinics', 'advocacy'],
+  planning: ['ltc', 'ssdi', 'start'], ltc: ['medicare', 'planning', 'resources'], clinics: ['trials', 'resources', 'start'], resources: ['clinics', 'caregivers', 'ssdi'], trials: ['news', 'clinics', 'advocacy'],
   news: ['trials', 'advocacy', 'events'], advocacy: ['events', 'trials', 'faces'], events: ['advocacy', 'photos', 'faces'], youth: ['faces', 'start', 'events'], faces: ['watch', 'photos', 'events'],
-  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], picks: ['resources', 'start', 'ltc'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
+  photos: ['faces', 'watch', 'events'], guides: ['start', 'planning', 'ltc'], caregivers: ['ltc', 'medicare', 'veterans'], watch: ['faces', 'start', 'events'], espanol: ['resources', 'clinics', 'ssdi'], search: ['start', 'resources', 'clinics'] };
 Object.keys(KG).forEach(function(pid) {
   var p = document.getElementById('pane-' + pid); if (!p) return;
   var cards = KG[pid].map(function(t) { var s = GS_SECTIONS.filter(function(x) { return x[0] === t; })[0]; return s ? '<a href="#' + (TAB_TO_HASH[t] || '#' + t).replace('#', '') + '"><b>' + escHtml(s[1]) + '</b><span>' + escHtml(s[2]) + '</span></a>' : ''; }).join('');
   var d = document.createElement('nav'); d.className = 'kg'; d.setAttribute('aria-label', 'Keep going');
   d.innerHTML = '<h3>' + (pid === 'espanol' ? 'Siga explorando' : 'Keep going') + '</h3><div class="kg-row">' + cards + '</div>';
   p.appendChild(d);
+});
+
+// ── APP SHELL: every page sits inside one of the four tabs, with a way back and one next step ──
+var APP_TABS = { home: ['#home', 'Today'], plan: ['#plan', 'My Plan'], help: ['#help', 'Find help'], learn: ['#learn', 'Learn'] };
+var APP_NEXT = { clinics: 'big-hd-team', start: 'big-hd-team', caregivers: 'big-care-partner', ltc: 'big-home', ssdi: 'big-ssdi', medicare: 'big-insurance', planning: 'big-poa', veterans: 'big-policies', trials: 'big-trial', news: 'big-trial', youth: 'big-community', faces: 'big-community', photos: 'big-community', events: 'big-community', watch: 'big-community', advocacy: 'big-community', guides: 'big-mental-health', resources: 'big-contacts' };
+function appTpl(id) { return PL_TPL.filter(function(x) { return x.id === id; })[0]; }
+function appInPlan(id) { try { return plLoad().p.some(function(p) { return p.src === id; }); } catch (e) { return false; } }
+function appNextHtml(pid) {
+  var id = APP_NEXT[pid], t = id && appTpl(id), tab = APP_TABS[NAV_GROUP[pid]] || APP_TABS.home;
+  var card = t ? '<div class="an-card"><span class="an-ic" aria-hidden="true">' + t.icon + '</span><div class="an-tx"><small>A good next step</small><b>' + escHtml(t.t) + '</b><span>' + escHtml(t.why || '') + '</span></div><div class="an-acts">' +
+    (appInPlan(id) ? '<a class="btn-line" href="#plan">&#10003; In My Plan</a>' : '<button type="button" class="btn-plum" onclick="plAddTemplate(\'' + id + '\',\'now\');appNextRefresh()">Start this goal</button><button type="button" class="lnk" onclick="plAddTemplate(\'' + id + '\',\'later\');appNextRefresh()">Save for later</button>') + '</div></div>' : '';
+  return card + '<a class="an-back" href="' + tab[0] + '">&larr; Back to ' + tab[1] + '</a>';
+}
+function appNextRefresh() { document.querySelectorAll('.app-next').forEach(function(n) { n.innerHTML = appNextHtml(n.getAttribute('data-pid')); }); }
+function appShell(pid) {
+  if (!pid || /^(home|plan|help|learn)$/.test(pid)) return;
+  var p = document.getElementById('pane-' + pid); if (!p) return;
+  if (p.querySelector('.app-crumb')) { appNextRefresh(); return; }
+  var tab = APP_TABS[NAV_GROUP[pid]] || APP_TABS.home, h = p.querySelector('h2'), lbl = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+  var c = document.createElement('nav'); c.className = 'app-crumb'; c.setAttribute('aria-label', 'You are here');
+  c.innerHTML = '<a href="' + tab[0] + '"><span aria-hidden="true">&larr;</span> ' + tab[1] + '</a>' + (lbl ? '<span class="app-here">' + escHtml(lbl.slice(0, 60)) + '</span>' : '');
+  p.insertBefore(c, p.firstChild);
+  var n = document.createElement('div'); n.className = 'app-next'; n.setAttribute('data-pid', pid); n.innerHTML = appNextHtml(pid); p.appendChild(n);
+}
+(function() {
+  var o = switchTab;
+  switchTab = function(id, btn) {
+    if (id === 'picks' && !new URLSearchParams(location.search).get('list')) { o('plan', btn); plStageSet('col'); return; }
+    o(id, btn); try { appShell(id); } catch (e) {}
+  };
+  var ap = document.querySelector('.pane.active'); if (ap) { var id = ap.id.replace('pane-', ''); if (id === 'picks') switchTab('picks', null); else try { appShell(id); } catch (e) {} }
+})();
+
+// ── QUICK COURSES: each guide as short cards you tap or swipe through ──
+var GC_GOAL = { 'g-driving': 'big-driving', 'g-swallow': 'big-swallow', 'g-food': 'big-swallow', 'g-work': 'big-work', 'g-guardian': 'big-poa', 'g-crisis': 'big-mental-health', 'g-testing': 'big-family', 'g-juvenile': 'big-family', 'g-inhome': 'big-care-partner', 'g-paid': 'big-care-partner', 'g-respite': 'big-care-partner', 'g-training': 'big-care-partner', 'g-groups': 'big-community', 'g-hospice': 'big-directive' };
+var gc = { id: '', cards: [], i: 0, t: '' };
+function gcCards(a) {
+  var cards = [], sh = a.querySelector('.gd-short'), cur = null;
+  if (sh) { var ul = sh.querySelector('ul'); cards.push({ h: 'The short version', b: ul ? ul.outerHTML : sh.innerHTML }); }
+  Array.prototype.forEach.call(a.children, function(el) {
+    if (el.tagName === 'H4') { cur = cards.length < 7 ? { h: el.textContent, b: '', n: 0 } : null; if (cur) cards.push(cur); return; }
+    if (!cur || cur.n >= 2 || /gd-src|gd-short|gc-start/.test(el.className || '') || !/^(P|UL|OL|DIV|TABLE)$/.test(el.tagName)) return;
+    var c = el.cloneNode(true);
+    if (/^(UL|OL)$/.test(c.tagName)) Array.prototype.slice.call(c.children, 4).forEach(function(li) { li.remove(); });
+    c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(function(x) { x.removeAttribute('id'); }); c.querySelectorAll('.sv-btn,button').forEach(function(x) { x.remove(); });
+    cur.b += c.outerHTML; cur.n++;
+  });
+  return cards.filter(function(c) { return c.b; });
+}
+function gcDone() { try { return JSON.parse(localStorage.getItem('hdva_gc_done') || '[]'); } catch (e) { return []; } }
+function gcOpen(id) {
+  var a = document.getElementById(id); if (!a) return;
+  var h = a.querySelector('h3'); gc = { id: id, t: h ? h.textContent.trim() : 'Guide', cards: gcCards(a), i: 0, back: document.activeElement };
+  var box = document.getElementById('gc');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'gc'; box.className = 'gc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'gc-t');
+    box.innerHTML = '<div class="gc-bg" onclick="gcClose()"></div><div class="gc-panel"><div class="gc-top"><span class="gc-t" id="gc-t"></span><button type="button" class="gc-x" onclick="gcClose()" aria-label="Close quick course">&times;</button></div><div class="gc-dots" aria-hidden="true"></div><div class="gc-card" aria-live="polite"></div><div class="gc-nav"><button type="button" class="btn-line" id="gc-prev" onclick="gcGo(-1)">Back</button><button type="button" class="btn-plum" id="gc-next" onclick="gcGo(1)">Next</button></div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('keydown', function(e) { if (e.key === 'Escape') gcClose(); if (e.key === 'ArrowRight' && e.target.tagName !== 'INPUT') gcGo(1); if (e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT') gcGo(-1); });
+    var x0 = null, pn = box.querySelector('.gc-panel');
+    pn.addEventListener('touchstart', function(e) { x0 = e.touches[0].clientX; }, { passive: true });
+    pn.addEventListener('touchend', function(e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) gcGo(dx < 0 ? 1 : -1); }, { passive: true });
+  }
+  box.hidden = false; document.body.classList.add('gc-on'); gcRender(); box.querySelector('#gc-next').focus();
+}
+function gcClose() { var b = document.getElementById('gc'); if (b) b.hidden = true; document.body.classList.remove('gc-on'); if (gc.back && gc.back.focus) gc.back.focus(); }
+function gcGo(n) { var max = gc.cards.length; gc.i = Math.max(0, Math.min(max, gc.i + n)); gcRender(); }
+function gcRender() {
+  var box = document.getElementById('gc'), n = gc.cards.length, end = gc.i >= n;
+  box.querySelector('.gc-t').textContent = gc.t + ' \u00b7 quick course';
+  box.querySelector('.gc-dots').innerHTML = gc.cards.concat([0]).map(function(_, k) { return '<i class="' + (k <= gc.i ? 'on' : '') + '"></i>'; }).join('');
+  var card = box.querySelector('.gc-card');
+  if (!end) { var c = gc.cards[gc.i]; card.innerHTML = '<small class="gc-k">Card ' + (gc.i + 1) + ' of ' + n + '</small><h3>' + escHtml(c.h) + '</h3><div class="gc-b">' + c.b + '</div>'; }
+  else {
+    var done = gcDone(), first = done.indexOf(gc.id) < 0;
+    if (first) { done.push(gc.id); try { localStorage.setItem('hdva_gc_done', JSON.stringify(done)); } catch (e) {} try { var d = plLoad(); d.td = plTdGet(d); d.td.seeds += 1; plTdMark(d); plSave(d); } catch (e) {} }
+    var gid = GC_GOAL[gc.id], t = gid && appTpl(gid);
+    card.innerHTML = '<div class="gc-end"><span class="gc-tada" aria-hidden="true">&#127793;</span><h3>Nice work. You finished it.</h3><p>' + (first ? '+1 seed for your garden. ' : '') + 'Keep what helps:</p><div class="gc-acts">' +
+      (t ? (appInPlan(gid) ? '<a class="btn-line" href="#plan" onclick="gcClose()">&#10003; "' + escHtml(t.t) + '" is in My Plan</a>' : '<button type="button" class="btn-plum" onclick="plAddTemplate(\'' + gid + '\',\'now\');gcRender()">Start a goal: ' + escHtml(t.t) + '</button>') : '') +
+      svBtn('guide', gc.t, '#' + gc.id, 'Quick course') + '<button type="button" class="lnk" onclick="var id=gc.id;gcClose();goToEl(id)">Read the full guide</button></div></div>';
+  }
+  box.querySelector('#gc-prev').disabled = gc.i === 0;
+  var nx = box.querySelector('#gc-next'); nx.textContent = end ? 'Close' : gc.i === n - 1 ? 'Finish' : 'Next'; nx.onclick = end ? gcClose : function() { gcGo(1); };
+}
+document.querySelectorAll('.guide[id^="g-"]').forEach(function(a) {
+  var n = gcCards(a).length; if (n < 2) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'gc-start'; b.innerHTML = '&#9654; Quick course <small>' + n + ' short cards</small>';
+  b.onclick = function(e) { e.preventDefault(); e.stopPropagation(); gcOpen(a.id); };
+  var sum = a.querySelector(':scope > summary'), sh = a.querySelector(':scope > .gd-short'), h = a.querySelector(':scope > h3');
+  if (sh) a.insertBefore(b, sh); else if (sum) sum.insertAdjacentElement('afterend', b); else if (h) h.insertAdjacentElement('afterend', b);
 });
 
 // ── EASY MODE, READ ALOUD, TAP TO CALL, CALENDAR, REPORT, PRIVACY ────────
