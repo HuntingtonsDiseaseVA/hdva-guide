@@ -2659,13 +2659,13 @@ var HASH_TO_TAB = {
   '#medicare':'medicare', '#trials':'trials', '#news':'news',
   '#youth':'youth', '#facesofhd':'faces', '#faces':'faces', '#advocacy':'advocacy', '#events':'events', '#clinics':'clinics',
   '#home':'home', '#photos':'photos', '#albums':'photos', '#search':'search', '#start':'start', '#starthere':'start', '#planning':'planning', '#legal':'planning',
-  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#plan':'plan', '#my-plan':'plan', '#myplan':'plan', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home'
+  '#ltc':'ltc', '#longtermcare':'ltc', '#espanol':'espanol', '#es':'espanol', '#picks':'picks', '#erinspicks':'picks', '#add-erin':'picks', '#watch':'watch', '#guides':'guides', '#plan':'plan', '#my-plan':'plan', '#myplan':'plan', '#caregivers':'caregivers', '#caregiver':'caregivers', '#respite':'caregivers', '#videos':'watch', '#stories':'watch', '#connect':'home', '#help':'help', '#find-help':'help', '#learn':'learn', '#today':'home'
 };
 var TAB_TO_HASH = {
   'resources':'#resources', 'veterans':'#veterans', 'ssdi':'#ssdi',
   'medicare':'#medicare', 'trials':'#trials', 'news':'#news',
   'youth':'#youth', 'faces':'#facesofhd', 'advocacy':'#advocacy', 'events':'#events', 'clinics':'#clinics',
-  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'plan':'#plan', 'caregivers':'#caregivers'
+  'home':'#home', 'photos':'#photos', 'search':'#search', 'start':'#start', 'planning':'#planning', 'ltc':'#ltc', 'espanol':'#espanol', 'picks':'#picks', 'watch':'#watch', 'guides':'#guides', 'plan':'#plan', 'caregivers':'#caregivers', 'help':'#help', 'learn':'#learn'
 };
 
 function switchTabByHash(hash) {
@@ -3572,12 +3572,13 @@ function plAcctRender() {
 function plAcctPayload(d) {
   d = d || plLoad();
   var pk = null; try { pk = pkLoad(); } catch (e) {}
-  return JSON.stringify({ p: d.p, m: d.m, ct: d.ct || null, na: d.na || null, sv: d.sv || [], td: d.td || null, pk: pk, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
+  return JSON.stringify({ p: d.p, m: d.m, ct: d.ct || null, na: d.na || null, sv: d.sv || [], td: d.td || null, prof: d.prof || null, pk: pk, cal: plLS('hdva_plan_cal_v1') || '', role: plLS(PL_ROLE) || '', who: plLS('hdva_plan_for') || '' });
 }
 function plMergePlans(a, b) {
   // a = cloud, b = this device. Keep every project and step from both; a step done on either side stays done.
   var out = { p: (a.p || []).map(function(p) { return JSON.parse(JSON.stringify(p)); }), m: (a.m || []).slice(), ct: a.ct || b.ct || null, na: (a.na && b.na ? ((a.na.u || 0) >= (b.na.u || 0) ? a.na : b.na) : (a.na || b.na || null)), sv: (a.sv || []).slice() };
   (b.sv || []).forEach(function(x) { if (!out.sv.some(function(y) { return y.id === x.id; })) out.sv.push(x); });
+  out.prof = (a.prof && b.prof) ? ((b.prof.at || 0) > (a.prof.at || 0) ? b.prof : a.prof) : (a.prof || b.prof || null);
   if (a.td || b.td) { var A = a.td || {}, B = b.td || {}; out.td = { seeds: Math.max(A.seeds || 0, B.seeds || 0), act: Object.assign({}, B.act || {}, A.act || {}), read: Object.assign({}, B.read || {}, A.read || {}), mood: Object.assign({}, B.mood || {}, A.mood || {}) }; }
   if (a.pk || b.pk) { out.pk = JSON.parse(JSON.stringify(a.pk || b.pk)); if (a.pk && b.pk) (b.pk.i || []).forEach(function(x) { if (!out.pk.i.some(function(y) { return y.n === x.n; })) out.pk.i.push(x); }); }
   (b.p || []).forEach(function(lp) {
@@ -3594,7 +3595,7 @@ function plMergePlans(a, b) {
   return out;
 }
 function plApplyRemote(o) {
-  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [], ct: o.ct || null, na: o.na || null, sv: o.sv || [], td: o.td || null })); } catch (e) {}
+  try { localStorage.setItem(PL_KEY, JSON.stringify({ p: o.p || [], m: o.m || [], ct: o.ct || null, na: o.na || null, sv: o.sv || [], td: o.td || null, prof: o.prof || null })); } catch (e) {}
   if (o.pk && Array.isArray(o.pk.i)) { try { pkMine = o.pk; localStorage.setItem(PK_KEY, JSON.stringify(o.pk)); updateCart(); } catch (e) {} }
   if (o.cal) plLS('hdva_plan_cal_v1', o.cal); if (o.role) plLS(PL_ROLE, o.role);
   if (typeof plRender === 'function' && document.getElementById('pl-projects')) { plRender(); try { plCtRender(); } catch (e) {} try { plRenderMeetings(); } catch (e) {} try { plCalRender(); } catch (e) {} }
@@ -3657,12 +3658,13 @@ function plLink(href, text) {
   return '<a href="' + escHtml(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(text) + '</a>';
 }
 function plTab(k) {
-  ['today', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) {
+  if (k === 'today') { switchTab('home', null); return; }
+  ['profile', 'projects', 'meetings', 'contacts', 'needs', 'add', 'team'].forEach(function(x) {
     var b = document.getElementById('pl-t-' + x), p = document.getElementById('pl-p-' + x);
     if (b) b.setAttribute('aria-selected', String(x === k)); if (p) p.hidden = x !== k;
   });
   if (k === 'add') plRenderAdd();
-  if (k === 'today') plTdRender();
+  if (k === 'profile') meRenderAll();
   if (k === 'contacts') plCtRender();
   if (k === 'needs') naRender();
 }
@@ -4721,6 +4723,220 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+
+// ════════ PERSONAL HD PROFILE: personas, intake, report, quick questions (Noom meets 23andMe, for HD) ════════
+var ME_Q = [
+  { id: 'for', q: 'Who are you here for?', sub: 'This helps us show what matters to you.', opts: [['me', 'Myself'], ['care', 'Someone I care for'], ['child', 'My child'], ['family', 'A family member or friend'], ['pro', 'I work with HD families']] },
+  { id: 'status', q: 'Where are you with HD?', sub: 'Pick the closest one. For someone you care for, answer for them.', when: function(p) { return p['for'] !== 'pro'; }, opts: [['sym', 'Has HD symptoms'], ['pos', 'Tested positive, no symptoms yet'], ['risk', 'At risk, has not tested'], ['testing', 'Thinking about testing'], ['jhd', 'Juvenile HD (symptoms before age 20)'], ['unsure', 'Not sure']] },
+  { id: 'stage', q: 'How are day-to-day things going?', sub: 'Every person with HD is different.', when: function(p) { return p.status === 'sym' || p.status === 'jhd'; }, opts: [['early', 'Mostly independent, still working or driving'], ['middle', 'Needs some help with daily life'], ['late', 'Needs help with most things'], ['unsure', 'Not sure']] },
+  { id: 'age', q: 'How old is the person with or at risk for HD?', when: function(p) { return p['for'] !== 'pro'; }, opts: [['u18', 'Under 18'], ['18-25', '18 to 25'], ['26-45', '26 to 45'], ['46-64', '46 to 64'], ['65', '65 or older']] },
+  { id: 'concerns', q: 'What is on your mind right now?', sub: 'Pick as many as you like.', multi: true, opts: [['money', 'Money and benefits'], ['insurance', 'Health or life insurance'], ['doctor', 'Finding a doctor who knows HD'], ['home', 'Help at home'], ['legal', 'Legal papers and planning'], ['work', 'Work'], ['driving', 'Driving and safety'], ['mood', 'Mood, worry or behavior changes'], ['food', 'Eating, swallowing or weight'], ['research', 'Research and clinical trials'], ['family', 'Telling family or gene risk'], ['alone', 'Feeling alone'], ['burnout', 'Caregiver stress']] },
+  { id: 'region', q: 'Where in Virginia are you?', sub: 'So we can show help nearby.', opts: [['richmond', 'Richmond and Central Virginia'], ['cville', 'Charlottesville and Shenandoah Valley'], ['roanoke', 'Roanoke and Southwest'], ['hampton', 'Hampton Roads and Williamsburg'], ['nova', 'Northern Virginia'], ['southside', 'Southside'], ['outside', 'Outside Virginia']] },
+  { id: 'facts', q: 'Do any of these fit?', sub: 'Pick any that apply. This helps us find programs you may qualify for.', multi: true, when: function(p) { return p['for'] !== 'pro'; }, opts: [['vet', 'A veteran is involved'], ['medicaid', 'Has Medicaid'], ['medicare', 'Has Medicare'], ['working', 'Still working'], ['alone', 'Lives alone'], ['kids', 'Children at home'], ['none', 'None of these']] },
+  { id: 'learn', q: 'How do you like to learn?', multi: true, opts: [['read', 'Short reads'], ['video', 'Videos'], ['people', 'Talking with people'], ['check', 'Checklists']] },
+  { id: 'name', q: 'What should we call you?', sub: 'Optional. Just for a friendly hello.', text: true }
+];
+var PERSONAS = {
+  'living-early': { icon: '&#127793;', name: 'Living with early HD', blurb: 'You are still doing most things on your own. This is the best time to build your team and get plans in place, at your own pace.', needs: ['An HD specialty team that knows you', 'Keeping your job and insurance as long as it works for you', 'Legal and money plans while decisions are easier', 'Support for mood and worry', 'A way into research'], goals: ['hd-team', 'social-worker', 'insurance', 'policies', 'poa', 'directive', 'work', 'care-partner', 'mental-health', 'trial', 'driving', 'contacts'], learn: ['start', 'money', 'research', 'food'] },
+  'living-middle': { icon: '&#129309;', name: 'Living with HD and needing more help', blurb: 'Daily life takes more help now. The right benefits and supports at home can make a big difference.', needs: ['Income support and benefits', 'Help at home', 'Safety at home and on the road', 'Safe eating and enough calories', 'Staying connected'], goals: ['social-worker', 'ssdi', 'home', 'home-safety', 'swallow', 'contacts', 'care-partner', 'mental-health', 'community', 'driving', 'poa', 'directive'], learn: ['care', 'money', 'food', 'stories'] },
+  'living-late': { icon: '&#128155;', name: 'Full-time care', blurb: 'Care is needed for most of the day. Focus on comfort, safety and support for the whole family.', needs: ['Enough help at home, or the right care setting', 'Safe eating and nutrition', 'Comfort and planning ahead', 'Breaks and support for caregivers'], goals: ['home', 'swallow', 'contacts', 'mental-health', 'community', 'social-worker'], learn: ['care', 'food', 'guides', 'stories'] },
+  'caregiver': { icon: '&#129730;', name: 'Caring for someone with HD', blurb: 'You are doing important, hard work. Let us help with the paperwork, the help at home, and care for you too.', needs: ['Understanding what is happening and what comes next', 'Benefits, paperwork and the authority to help', 'Help at home and getting paid as a family caregiver', 'Breaks (respite) and your own support', 'A care team you can call'], goals: ['social-worker', 'contacts', 'poa', 'directive', 'ssdi', 'home', 'mental-health', 'community', 'organize', 'home-safety', 'swallow'], extra: ['paid', 'respite'], learn: ['care', 'money', 'food', 'stories'] },
+  'premanifest': { icon: '&#129516;', name: 'Gene positive, no symptoms yet', blurb: 'You have time to plan calmly. Protect your options, stay healthy, and help shape research if you want to.', needs: ['Protecting insurance and income options', 'A baseline visit with an HD team', 'Research and Enroll-HD, if you choose', 'Healthy habits and support for worry', 'Family planning information'], goals: ['policies', 'insurance', 'hd-team', 'trial', 'poa', 'directive', 'organize', 'mental-health', 'community', 'family'], learn: ['start', 'research', 'food', 'money'] },
+  'at-risk': { icon: '&#129517;', name: 'At risk for HD', blurb: 'Whether and when to test is your choice. Here is what to know first, and people who understand.', needs: ['Information to decide about testing, at your pace', 'Insurance to think about before testing', 'Genetic counseling', 'People who understand'], goals: ['policies', 'mental-health', 'community', 'family', 'trial'], extra: ['testing'], learn: ['start', 'research', 'stories', 'food'] },
+  'young': { icon: '&#11088;', name: 'Young person in an HD family', blurb: 'You are not alone. There are other young people who get it, and help made just for you.', needs: ['Clear, age-right information', 'Friends who understand', 'Someone to talk to', 'Knowing testing can wait until you are ready'], goals: ['community', 'mental-health', 'family'], learn: ['stories', 'start', 'research'] },
+  'jhd-parent': { icon: '&#127752;', name: 'Parent of a child with juvenile HD', blurb: 'Juvenile HD is rare, and you should not have to figure it out alone. Here is where to start.', needs: ['A care team that knows juvenile HD', 'School supports and benefits for children', 'Help at home and breaks for you', 'Support for siblings'], goals: ['hd-team', 'social-worker', 'contacts', 'home', 'ssdi', 'mental-health', 'community'], extra: ['respite'], learn: ['care', 'money', 'stories'] },
+  'family-support': { icon: '&#128588;', name: 'Family member or friend', blurb: 'Thank you for showing up. Small, steady help means a lot.', needs: ['Understanding HD', 'Simple ways to help', 'Support for yourself'], goals: ['community', 'mental-health'], extra: ['helper'], learn: ['start', 'stories', 'care'] },
+  'pro': { icon: '&#129658;', name: 'Professional', blurb: 'Thank you for caring for Virginia HD families. Here are the clinics, programs and guides to share.', needs: ['Referral options and HD centers', 'Programs families qualify for', 'Plain-language guides to share'], goals: [], extra: ['care-team'], learn: ['start', 'care', 'money', 'research'] },
+  'exploring': { icon: '&#128075;', name: 'Learning about HD', blurb: 'Welcome. Start with the basics, then explore what fits.', needs: ['The basics of HD', 'Where to get help in Virginia'], goals: ['hd-team', 'community'], learn: ['start', 'stories'] }
+};
+var ME_CONCERN = { money: ['ssdi', 'insurance'], insurance: ['insurance', 'policies'], doctor: ['hd-team'], home: ['home'], legal: ['poa', 'directive', 'will'], work: ['work'], driving: ['driving'], mood: ['mental-health'], food: ['swallow'], research: ['trial'], family: ['family'], alone: ['community'], burnout: ['mental-health'] };
+var ME_QQ = [
+  { id: 'clinic', q: 'Do you (or your loved one) see an HD specialty clinic?', opts: [['yes', 'Yes'], ['no', 'Not yet'], ['unsure', 'Not sure']], add: { no: ['hd-team'], unsure: ['hd-team'] }, when: function(p) { return p['for'] !== 'pro' && p.status !== 'risk'; } },
+  { id: 'sw', q: 'Have you met an HD social worker?', opts: [['yes', 'Yes'], ['no', 'Not yet']], add: { no: ['social-worker'] }, when: function(p) { return p['for'] !== 'pro'; } },
+  { id: 'partner', q: 'Is there someone who helps with appointments and paperwork?', opts: [['yes', 'Yes'], ['no', 'Not yet']], add: { no: ['care-partner'] }, when: function(p) { return p['for'] === 'me'; } },
+  { id: 'poa', q: 'Is a durable power of attorney in place?', opts: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], add: { no: ['poa'], unsure: ['poa'] }, when: function(p) { return p['for'] !== 'pro' && p.age !== 'u18'; } },
+  { id: 'ad', q: 'Is there a written advance directive for health care wishes?', opts: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], add: { no: ['directive'], unsure: ['directive'] }, when: function(p) { return p['for'] !== 'pro' && p.age !== 'u18'; } },
+  { id: 'card', q: 'Do you carry an HD emergency card?', opts: [['yes', 'Yes'], ['no', 'No']], add: { no: ['contacts'] }, when: function(p) { return p.status === 'sym' || p.status === 'jhd'; } },
+  { id: 'swallow', q: 'Any coughing or choking at meals lately?', opts: [['yes', 'Yes'], ['no', 'No']], add: { yes: ['swallow'] }, tip: { yes: 'Tell the HD team soon. A speech therapist can check swallowing and make meals safer.' }, when: function(p) { return p.status === 'sym' || p.status === 'jhd'; } },
+  { id: 'weight', q: 'Any weight loss that was not planned?', opts: [['yes', 'Yes'], ['no', 'No']], add: { yes: ['swallow'] }, tip: { yes: 'Weight loss is common in HD. See Food and brain health for extra-calorie ideas, and ask for a dietitian.' }, when: function(p) { return p.status === 'sym' || p.status === 'jhd'; } },
+  { id: 'drive', q: 'Is the person with HD still driving?', opts: [['yes', 'Yes'], ['no', 'No']], add: { yes: ['driving'] }, when: function(p) { return p.status === 'sym' && p.age !== 'u18'; } },
+  { id: 'enroll', q: 'Have you heard of Enroll-HD, the research study families can join?', opts: [['yes', 'Yes, joined'], ['heard', 'Heard of it'], ['no', 'No']], add: { heard: ['trial'], no: ['trial'] }, when: function(p) { return p['for'] !== 'pro'; } },
+  { id: 'lifeins', q: 'Do you have life, disability or long-term care insurance?', opts: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], add: { no: ['policies'], unsure: ['policies'] }, when: function(p) { return p.status === 'pos' || p.status === 'risk' || p.status === 'testing' || (p.status === 'sym' && p.stage === 'early'); } },
+  { id: 'people', q: 'Do you feel you have people to lean on?', opts: [['yes', 'Yes'], ['some', 'Some'], ['no', 'Not really']], add: { no: ['community'], some: ['community'] } },
+  { id: 'break', q: 'As a caregiver, have you had a real break in the last month?', opts: [['yes', 'Yes'], ['no', 'No']], add: { no: ['mental-health'] }, xtra: { no: ['respite'] }, when: function(p) { return p['for'] === 'care' || p['for'] === 'child'; } },
+  { id: 'mood', q: 'In the last two weeks, have worry, sadness or irritability been hard to manage?', opts: [['yes', 'Yes'], ['some', 'Sometimes'], ['no', 'No']], add: { yes: ['mental-health'], some: ['mental-health'] }, tip: { yes: 'Thank you for sharing. These are common with HD and treatable. In a crisis, call or text 988.' } }
+];
+var REGION_HELP = {
+  richmond: ['VCU Health Huntington Disease Program', "goCenter('vcu')"], cville: ['UVA Health HD Program', "goCenter('uva')"], roanoke: ['Carilion Clinic HD Program', "goCenter('carilion')"],
+  hampton: ['HD doctors in Hampton Roads and Williamsburg', "switchTab('clinics',null);setTimeout(function(){goRegion('hamptonroads')},80)"], nova: ['HD care in Northern Virginia', "switchTab('clinics',null);setTimeout(function(){goRegion('northernva')},80)"],
+  southside: ['VCU and Carilion HD programs', "switchTab('clinics',null)"], outside: ['HD clinics near Virginia', "switchTab('clinics',null)"]
+};
+var REGION_DIR = { richmond: 'Richmond', cville: 'Charlottesville', roanoke: 'Roanoke', hampton: 'Hampton Roads', nova: 'Northern Virginia', southside: 'Virginia', outside: 'Virginia' };
+function meGet(d) { d = d || plLoad(); return d.prof || null; }
+function mePersona(p) {
+  if (!p) return null;
+  if (p['for'] === 'pro') return 'pro';
+  if (p.status === 'jhd' || (p['for'] === 'child' && p.status === 'sym')) return p['for'] === 'me' ? 'young' : 'jhd-parent';
+  if (p['for'] === 'me' && (p.age === 'u18' || p.age === '18-25') && p.status !== 'sym') return 'young';
+  if (p.status === 'sym') { var st = p.stage === 'late' ? 'late' : p.stage === 'middle' ? 'middle' : 'early'; if (p['for'] === 'me') return 'living-' + st; return st === 'late' ? 'living-late' : 'caregiver'; }
+  if (p.status === 'pos') return p['for'] === 'me' ? 'premanifest' : 'family-support';
+  if (p.status === 'risk' || p.status === 'testing') return p['for'] === 'me' ? 'at-risk' : 'family-support';
+  if (p['for'] === 'family') return 'family-support';
+  return 'exploring';
+}
+function meSuggest(p) {
+  var per = PERSONAS[mePersona(p)] || PERSONAS.exploring, out = [], xtra = (per.extra || []).slice();
+  var push = function(id) { if (out.indexOf(id) < 0) out.push(id); };
+  (p.concerns || []).forEach(function(c) { (ME_CONCERN[c] || []).forEach(push); if (c === 'burnout' && xtra.indexOf('respite') < 0) xtra.push('respite'); });
+  ME_QQ.forEach(function(q) { var a = (p.qa || {})[q.id]; if (a && q.add && q.add[a]) q.add[a].forEach(push); if (a && q.xtra && q.xtra[a]) q.xtra[a].forEach(function(x) { if (xtra.indexOf(x) < 0) xtra.push(x); }); });
+  per.goals.forEach(push);
+  if ((p.facts || []).indexOf('vet') > -1 && xtra.indexOf('va') < 0) xtra.unshift('va');
+  if ((p.facts || []).indexOf('working') > -1) push('work');
+  var done = {}; (plLoad().p || []).forEach(function(x) { if (x.src) done[x.src] = 1; });
+  return { goals: out.map(function(g) { return 'big-' + g; }).filter(function(g) { return PL_TPL.some(function(t) { return t.id === g; }); }), extra: xtra.filter(function(x) { return PL_TPL.some(function(t) { return t.id === x; }); }), done: done };
+}
+function mePrograms(p) {
+  var f = p.facts || [], per = mePersona(p), sym = p.status === 'sym' || p.status === 'jhd', L = [];
+  var add = function(t, why, href) { L.push([t, why, href]); };
+  if (f.indexOf('vet') > -1) { add('VA health care and benefits', 'Veterans with HD may qualify for VA care, disability pay and caregiver support.', '#veterans'); add('VA caregiver program (PCAFC)', 'A monthly stipend and support for family caregivers of eligible veterans.', '#g-paid'); }
+  if (sym && f.indexOf('medicaid') > -1) add('Medicaid CCC Plus waiver', 'Can pay for personal care at home, respite and some home changes.', '#g-inhome');
+  if (sym && f.indexOf('medicaid') < 0 && (p.stage === 'middle' || p.stage === 'late')) add('Apply for Virginia Medicaid', 'Medicaid is the main way to pay for long-term help at home in Virginia.', 'https://commonhelp.virginia.gov/');
+  if (sym && f.indexOf('medicare') < 0 && p.age !== 'u18') add('SSDI, then Medicare', 'Social Security disability pays monthly income, and Medicare starts after 2 years on SSDI.', '#ssdi');
+  if (f.indexOf('working') > -1) add('Your rights at work', 'Accommodations, FMLA leave and Virginia DARS job services.', '#g-work');
+  if (p.age && p.age !== '46-64' && p.age !== '65' && p['for'] !== 'pro') add('ABLEnow savings account', 'Starting in 2026, a disability that began before age 46 can qualify for this tax-advantaged account that protects benefits.', 'https://www.ablenow.com/');
+  if (per === 'caregiver' || per === 'living-late' || per === 'jhd-parent') { add('Virginia respite voucher', 'Money toward a short break for family caregivers.', 'https://www.vda.virginia.gov/vlrv.htm'); add('Get paid as a family caregiver', 'Consumer-directed care through Medicaid can pay family members.', '#g-paid'); }
+  if (per === 'premanifest' || per === 'at-risk') { add('Insurance before testing or symptoms', 'Life, disability and long-term care insurance are not protected by federal gene-privacy law.', '#g-testing'); add('Enroll-HD research study', 'Open to people with the gene, at risk, and family members.', 'https://www.enroll-hd.org/'); }
+  if (per === 'jhd-parent' || per === 'young') add('Juvenile HD and HD Youth', 'Information and community for children, teens and young adults.', per === 'young' ? '#youth' : '#g-juvenile');
+  if (f.indexOf('alone') > -1 && sym) add('Home safety and help at home', 'Living alone with HD is easier with a safety plan and check-ins.', '#g-inhome');
+  if (f.indexOf('kids') > -1) add('Talking with children about HD', 'HD Youth has help for kids and teens in HD families.', '#youth');
+  if ((p.concerns || []).indexOf('food') > -1) add('Food and brain health', 'Extra-calorie ideas and recipes for softer textures.', '#g-food');
+  return L;
+}
+function meCompletion(p) {
+  if (!p) return 0;
+  var ask = ME_Q.filter(function(q) { return !q.when || q.when(p); }), qq = ME_QQ.filter(function(q) { return !q.when || q.when(p); });
+  var n = ask.filter(function(q) { var v = p[q.id]; return Array.isArray(v) ? v.length : !!v; }).length + qq.filter(function(q) { return (p.qa || {})[q.id]; }).length;
+  return Math.round(n * 100 / (ask.length + qq.length));
+}
+function meNextQQ(p) { return ME_QQ.filter(function(q) { return (!q.when || q.when(p)) && !(p.qa || {})[q.id]; })[0] || null; }
+function meAnswerQQ(id, a) {
+  var d = plLoad(), p = d.prof; if (!p) return; p.qa = p.qa || {}; p.qa[id] = a; p.at = Date.now();
+  d.td = plTdGet(d); d.td.seeds += 1; plTdMark(d); plSave(d);
+  var q = ME_QQ.filter(function(x) { return x.id === id; })[0];
+  svToast2(q && q.tip && q.tip[a] ? q.tip[a] : 'Thanks! Your plan just got smarter. +1 seed');
+  meRenderAll();
+}
+function meQQHtml(p) {
+  var q = meNextQQ(p); if (!q) return '<div class="me-qq done"><b>Your profile is up to date.</b> We will ask new questions as things change.</div>';
+  return '<div class="me-qq"><span class="me-qq-k">Quick question &middot; +1 seed</span><b>' + escHtml(q.q) + '</b><div class="me-qq-opts">' + q.opts.map(function(o) { return '<button type="button" onclick="meAnswerQQ(\'' + q.id + '\',\'' + o[0] + '\')">' + escHtml(o[1]) + '</button>'; }).join('') + '<button type="button" class="lnk" onclick="meAnswerQQ(\'' + q.id + '\',\'skip\')">Skip</button></div></div>';
+}
+// ── intake dialog
+var meIk = { i: 0, a: {} };
+function meStart(edit) {
+  var d = plLoad(); meIk = { i: 0, a: edit && d.prof ? JSON.parse(JSON.stringify(d.prof)) : {} };
+  var el = document.getElementById('ik'); if (!el) return; el.hidden = false; document.body.classList.add('ik-open'); meIkRender();
+}
+function meIkSteps() { return ME_Q.filter(function(q) { return !q.when || q.when(meIk.a); }); }
+function meIkRender() {
+  var steps = meIkSteps(), q = steps[meIk.i], el = document.getElementById('ik-body'); if (!el) return;
+  if (!q) return meIkFinish();
+  var v = meIk.a[q.id], pc = Math.round(meIk.i * 100 / steps.length);
+  var body = q.text ? '<label class="sr-only" for="ik-name">Your first name</label><input id="ik-name" class="ik-text" maxlength="30" autocomplete="given-name" value="' + escHtml(v || '') + '" placeholder="First name">'
+    : '<div class="ik-opts' + (q.multi ? ' multi' : '') + '" role="group" aria-label="' + escHtml(q.q) + '">' + q.opts.map(function(o) { var on = q.multi ? (v || []).indexOf(o[0]) > -1 : v === o[0]; return '<button type="button" aria-pressed="' + on + '" onclick="meIkPick(\'' + q.id + '\',\'' + o[0] + '\')">' + escHtml(o[1]) + '</button>'; }).join('') + '</div>';
+  el.innerHTML = '<div class="ik-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '" aria-label="Progress"><i style="width:' + pc + '%"></i></div><p class="ik-step">Question ' + (meIk.i + 1) + ' of ' + steps.length + '</p><h2 id="ik-h">' + escHtml(q.q) + '</h2>' + (q.sub ? '<p class="ik-sub">' + escHtml(q.sub) + '</p>' : '') + body +
+    '<div class="ik-nav">' + (meIk.i ? '<button type="button" class="btn-line" onclick="meIk.i--;meIkRender()">Back</button>' : '<span></span>') + '<span><button type="button" class="lnk" onclick="meIkNext(true)">Skip</button> <button type="button" class="btn-plum" onclick="meIkNext()">' + (meIk.i === steps.length - 1 ? 'See my profile' : 'Next') + '</button></span></div>';
+  var f = el.querySelector('.ik-opts button, .ik-text'); if (f) f.focus();
+}
+function meIkPick(id, val) {
+  var q = ME_Q.filter(function(x) { return x.id === id; })[0];
+  if (q.multi) { var a = meIk.a[id] = meIk.a[id] || []; if (val === 'none') { meIk.a[id] = a.indexOf('none') > -1 ? [] : ['none']; } else { var i = a.indexOf(val); if (i > -1) a.splice(i, 1); else { a.push(val); var n = a.indexOf('none'); if (n > -1) a.splice(n, 1); } } meIkRender(); }
+  else { meIk.a[id] = val; meIkRender(); setTimeout(function() { meIkNext(); }, 220); }
+}
+function meIkNext(skip) {
+  var steps = meIkSteps(), q = steps[meIk.i];
+  if (q && q.text) { var t = document.getElementById('ik-name'); if (t && !skip) meIk.a.name = t.value.trim().slice(0, 30); }
+  meIk.i++; meIkRender();
+}
+function meIkClose() { var el = document.getElementById('ik'); if (el) el.hidden = true; document.body.classList.remove('ik-open'); try { localStorage.setItem('hdva_ik_later', String(Date.now())); } catch (e) {} meRenderAll(); }
+function meIkFinish() {
+  var d = plLoad(), first = !d.prof; meIk.a.qa = meIk.a.qa || (d.prof && d.prof.qa) || {}; meIk.a.v = 1; meIk.a.at = Date.now(); d.prof = meIk.a;
+  if (first) { d.td = plTdGet(d); d.td.seeds += 5; plTdMark(d); }
+  plSave(d);
+  var el = document.getElementById('ik-body');
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el) el.innerHTML = '<div class="ik-build"><div class="ik-dna" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><h2>Building your HD profile&hellip;</h2><p class="ik-sub">Matching your answers to Virginia programs, goals and guides.</p></div>';
+  setTimeout(function() { var x = document.getElementById('ik'); if (x) x.hidden = true; document.body.classList.remove('ik-open'); switchTab('plan', null); plTab('profile'); meRenderAll(); if (first) svToast2('Your HD profile is ready. +5 seeds to start your garden.'); window.scrollTo(0, 0); }, rm ? 200 : 1500);
+}
+function meAddGoal(id, st) { plAddTemplate(id, st || 'now'); meRenderAll(); }
+// ── report
+function meReportHtml(p) {
+  var key = mePersona(p), per = PERSONAS[key] || PERSONAS.exploring, sg = meSuggest(p), progs = mePrograms(p), pc = meCompletion(p);
+  var label = function(id, v) { var q = ME_Q.filter(function(x) { return x.id === id; })[0]; if (!q || !q.opts) return v; var o = q.opts.filter(function(x) { return x[0] === v; })[0]; return o ? o[1] : v; };
+  var chips = [];
+  if (p['for']) chips.push(label('for', p['for'])); if (p.status) chips.push(label('status', p.status)); if (p.stage) chips.push(label('stage', p.stage)); if (p.region) chips.push(label('region', p.region));
+  (p.concerns || []).forEach(function(c) { chips.push(label('concerns', c)); });
+  var byId = {}; PL_TPL.forEach(function(t) { byId[t.id] = t; });
+  var open = sg.goals.filter(function(g) { return !sg.done[g]; }), top = open.slice(0, 3), rest = open.slice(3);
+  var goalCard = function(id, big) { var t = byId[id]; if (!t) return ''; return '<article class="me-goal' + (big ? ' big' : '') + '"><span class="me-gi" aria-hidden="true">' + t.icon + '</span><div><b>' + escHtml(t.t) + '</b>' + (t.why ? '<p>' + escHtml(t.why) + '</p>' : '') + '<div class="me-acts"><button type="button" class="btn-plum" onclick="meAddGoal(\'' + id + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="meAddGoal(\'' + id + '\',\'later\')">Save for later</button></div></div></article>'; };
+  var rh = REGION_HELP[p.region];
+  var learn = (per.learn || []).map(function(k) { return LR_ROWS.filter(function(r) { return r[0] === k; })[0]; }).filter(Boolean);
+  return '<div class="me-rep">' +
+    '<header class="me-hero"><span class="me-pi" aria-hidden="true">' + per.icon + '</span><div><p class="me-k">Your HD profile' + (p.name ? ' &middot; ' + escHtml(p.name) : '') + '</p><h2>' + per.name + '</h2><p>' + per.blurb + '</p><div class="me-chips">' + chips.map(function(c) { return '<span>' + escHtml(c) + '</span>'; }).join('') + '</div></div></header>' +
+    '<div class="me-meter"><div><b>Profile ' + pc + '% complete</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '" aria-label="Profile complete"><i style="width:' + pc + '%"></i></span></div>' + meQQHtml(p) + '</div>' +
+    '<section class="me-sec"><h3>What people in your situation often need</h3><ul class="me-needs">' + per.needs.map(function(n) { return '<li>' + escHtml(n) + '</li>'; }).join('') + '</ul></section>' +
+    '<section class="me-sec"><h3>Your top next steps</h3>' + (top.length ? top.map(function(g) { return goalCard(g, true); }).join('') : '<p class="pl-stage-empty">You have started every goal we would suggest. Nice work! See them in <button type="button" class="lnk" onclick="plTab(\'projects\')">My goals</button>.</p>') +
+      (sg.extra.length ? '<p class="me-more-h">Also helpful for you</p>' + sg.extra.filter(function(x) { return !sg.done[x]; }).map(function(x) { return goalCard(x); }).join('') : '') +
+      (rest.length ? '<details class="me-rest"><summary>' + rest.length + ' more goals that fit you</summary>' + rest.map(function(g) { return goalCard(g); }).join('') + '</details>' : '') + '</section>' +
+    (progs.length ? '<section class="me-sec"><h3>Programs and help to look into</h3><p class="pl-muted">Based on your answers. You may qualify; the linked guides explain who does.</p><ul class="me-progs">' + progs.map(function(x) { var ext = /^https?:/.test(x[2]); return '<li><a href="' + escHtml(x[2]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + escHtml(x[0]) + '</b><span>' + escHtml(x[1]) + '</span></a></li>'; }).join('') + '</ul></section>' : '') +
+    (rh ? '<section class="me-sec"><h3>Near you</h3><div class="me-near"><button type="button" class="me-near-c" onclick="' + rh[1] + '"><b>' + escHtml(rh[0]) + '</b><span>HD specialty care closest to you</span></button><button type="button" class="me-near-c" onclick="homeFilter(event,\'' + REGION_DIR[p.region] + '\',\'\')"><b>Services near you</b><span>Support groups, help at home and more</span></button><a class="me-near-c" href="#events"><b>Events</b><span>Education days, walks and talks</span></a></div></section>' : '') +
+    (learn.length ? '<section class="me-sec"><h3>Your learning path</h3>' + learn.map(function(r) { return lrRowHtml(r); }).join('') + '</section>' : '') +
+    '<p class="me-fine">This profile is a starting point, not medical, legal or financial advice. It stays on this device unless you sign in, and then it is kept in your private HDVA account. <button type="button" class="lnk" onclick="meStart(true)">Change my answers</button> &middot; <button type="button" class="lnk" onclick="meStart()">Start over</button></p></div>';
+}
+function meHomeHtml(d, p) {
+  var key = mePersona(p), per = PERSONAS[key] || PERSONAS.exploring, pc = meCompletion(p), hr = new Date().getHours(), nm = p.name || '';
+  try { if (!nm && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
+  return '<section class="me-home"><h1 class="me-hi">' + (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.</h1>' +
+    '<div class="me-top"><button type="button" class="me-card" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span class="me-pi" aria-hidden="true">' + per.icon + '</span><span><small>Your HD profile</small><b>' + per.name + '</b><span class="pl-bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><small>' + pc + '% complete &middot; See your report</small></span></button>' + meQQHtml(p) + '</div>' +
+    '<div id="pl-td"></div></section>';
+}
+function meRenderAll() {
+  var d = plLoad(), p = d.prof, pane = document.getElementById('pane-home');
+  var box = document.getElementById('home-me'), cta = document.getElementById('home-ik');
+  if (pane) pane.classList.toggle('me', !!p);
+  if (box) box.innerHTML = p ? meHomeHtml(d, p) : '';
+  if (cta) cta.hidden = !!p;
+  var rep = document.getElementById('pl-prof'); if (rep) rep.innerHTML = p ? meReportHtml(p) : '<div class="me-empty"><span aria-hidden="true">&#129516;</span><h3>Get your personal HD profile</h3><p>Answer a few quick questions, about 2 minutes. We will match you with goals, Virginia programs, help nearby and things to learn.</p><button type="button" class="btn-plum" onclick="meStart()">Start my profile</button></div>';
+  try { plTdRender(); } catch (e) {}
+  try { fhRender(); lrRender(); } catch (e) {}
+}
+// ── LEARN (success kit) and FIND HELP
+var LR_ROWS = [
+  ['start', 'Start here', 'The basics, one step at a time', '#FFF1C7', [['&#127793;', 'New to HD? Start here', 'Your first steps checklist', '#start'], ['&#128172;', 'Ask a question', 'Plain answers about HD in Virginia', '#search'], ['&#127919;', 'The 20 big goals', 'What to work on after a diagnosis', '#plan-goals'], ['&#128214;', 'Guides for the hard parts', 'Testing, work, driving and more', '#guides']]],
+  ['money', 'Money and benefits', 'Income, insurance and legal plans', '#DCEAF7', [['&#128176;', 'SSDI and SSI', 'Disability income and how to apply', '#ssdi'], ['&#127973;', 'Medicare and Medicaid', 'Coverage and the CCC Plus waiver', '#medicare'], ['&#127894;', 'Veterans', 'VA care, claims and caregiver support', '#veterans'], ['&#128221;', 'Legal and money planning', 'Power of attorney, directives, ABLE', '#planning'], ['&#128188;', 'Work, rights and leave', 'ADA, FMLA and what to do first', '#g-work']]],
+  ['care', 'Care at home', 'Help, breaks and getting paid', '#E3F1E6', [['&#127968;', 'Caregiving and care at home', 'Every option for help at home', '#caregivers'], ['&#129309;', 'Get paid to care for family', 'Medicaid, spouses and the VA', '#g-paid'], ['&#9749;', 'Respite: get a break', 'Vouchers, waiver hours, day programs', '#g-respite'], ['&#127970;', 'Long-term care', 'Assisted living, nursing homes, hospice', '#ltc'], ['&#128737;', 'A crisis plan', 'Before, during and after a hard moment', '#g-crisis']]],
+  ['food', 'Food and recipes', 'Brain-healthy eating, calories and textures', '#F4E6D6', [['&#129379;', 'Food and brain health', 'What to eat at each stage', '#g-food'], ['&#127858;', 'Whole-family recipes', 'Salmon, lentil soup and more', '#g-rc-salmon'], ['&#129371;', 'Extra-calorie recipes', 'Shakes, fortified milk, creamy mash', '#g-rc-smoothie'], ['&#129379;', 'Softer textures', 'Soft, minced and pureed recipes', '#g-rc-chicken'], ['&#128166;', 'Swallowing and eating', 'Warning signs and safer meals', '#g-swallow']]],
+  ['research', 'Research and trials', 'Hope, in plain words', '#EDE4F7', [['&#128300;', 'Could a trial fit me?', 'Trials enrolling now and coming soon', '#trials'], ['&#128240;', 'Research in plain words', 'Where treatments stand', '#ev-research'], ['&#128240;', 'HD news', 'The latest from trusted sources', '#news'], ['&#127909;', 'Talks and webinars', 'Watch experts explain', '#ev-watch'], ['&#129516;', 'Deciding about gene testing', 'Your choice, your timing', '#g-testing']]],
+  ['stories', 'Stories and community', 'You are not alone', '#F5E1EC', [['&#127916;', 'Family stories', 'Short films from HD families', '#watch'], ['&#128248;', '#FacesofHD', 'The Virginia community mural', '#faces'], ['&#11088;', 'HD Youth', 'For kids, teens and young adults', '#youth'], ['&#128197;', 'Events', 'Education days, walks and talks', '#events'], ['&#128227;', 'Advocacy', 'Speak up for HD families', '#advocacy'], ['&#128525;', 'Picks that help', 'Products families recommend', '#picks']]],
+  ['guides', 'Guides for the hard parts', 'Plain-language help for big moments', '#E8EEF4', [['&#129490;', 'Juvenile HD', 'When symptoms start before age 20', '#g-juvenile'], ['&#128663;', 'Driving and HD', 'Warning signs and a driving test', '#g-driving'], ['&#9878;&#65039;', 'Guardianship and decisions', 'Easier options first', '#g-guardian'], ['&#128330;&#65039;', 'Hospice and grief', 'Comfort and support', '#g-hospice'], ['&#128101;', 'HD caregiver groups', 'Private groups for caregivers', '#g-groups']]]
+];
+function lrGo(h) { if (h === '#plan-goals') { switchTab('plan', null); plTab('add'); return false; } return true; }
+function lrRowHtml(r) { return '<div class="lr-sec"><div class="lr-h"><h3>' + r[1] + '</h3><span>' + r[2] + '</span></div><div class="lr-row">' + r[4].map(function(c) { return '<a class="lr-card" href="' + c[3] + '" onclick="return lrGo(\'' + c[3] + '\')"><span class="lr-art" style="background:' + r[3] + '" aria-hidden="true">' + c[0] + '</span><b>' + c[1] + '</b><small>' + c[2] + '</small></a>'; }).join('') + '</div></div>'; }
+function lrRender() {
+  var el = document.getElementById('lr-root'); if (!el) return;
+  var p = meGet(), per = p ? PERSONAS[mePersona(p)] : null, order = LR_ROWS.slice();
+  if (per) order.sort(function(a, b) { var ia = per.learn.indexOf(a[0]), ib = per.learn.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+  el.innerHTML = (per ? '<p class="lr-for">Arranged for you: <b>' + per.name + '</b>. <button type="button" class="lnk" onclick="switchTab(\'plan\',null);plTab(\'profile\')">See your profile</button></p>' : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Answer a few questions</button> and we will arrange these for you.</p>') + order.map(lrRowHtml).join('');
+}
+function fhRender() {
+  var el = document.getElementById('fh-near'); if (!el) return;
+  var p = meGet(), rh = p && REGION_HELP[p.region];
+  el.innerHTML = rh ? '<div class="fh-me"><b>Near you</b><div class="me-near"><button type="button" class="me-near-c" onclick="' + rh[1] + '"><b>' + escHtml(rh[0]) + '</b><span>HD specialty care closest to you</span></button><button type="button" class="me-near-c" onclick="homeFilter(event,\'' + REGION_DIR[p.region] + '\',\'\')"><b>Services near you</b><span>Support groups, help at home and more</span></button></div></div>'
+    : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Tell us where you are</button> and we will show help closest to you first.</p>';
+}
+// navigation groups for the four tabs
+var NAV_GROUP = { home: 'home', plan: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', events: 'help', learn: 'learn', start: 'learn', search: 'learn', ssdi: 'learn', medicare: 'learn', veterans: 'learn', planning: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', picks: 'learn' };
+(function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); var g = NAV_GROUP[id] || ''; document.querySelectorAll('[data-grp]').forEach(function(a) { var on = a.getAttribute('data-grp') === g; a.classList.toggle('current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (id === 'learn') lrRender(); if (id === 'help') fhRender(); if (id === 'home') meRenderAll(); }; })();
+meRenderAll();
 
 function rcFilter(b) {
   var c = b.getAttribute('data-rc');
