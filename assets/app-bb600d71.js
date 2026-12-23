@@ -2787,7 +2787,7 @@ var _gsT = null;
 function gsLive(q, boxId) { clearTimeout(_gsT); _gsT = setTimeout(function() { gsRender(q, boxId); }, 120); }
 function gsGo(n) {
   var it = _gsLast[n]; if (!it) return;
-  ['home-results', 'gs-modal-results'].forEach(function(id) { var b = document.getElementById(id); if (b) b.hidden = true; });
+  ['home-results', 'gs-modal-results', 'fh-results'].forEach(function(id) { var b = document.getElementById(id); if (b) b.hidden = true; });
   var hq = document.getElementById('home-q'); if (hq) hq.value = '';
   if (it.k === 'dir') { var i = shownResources.push(it.r) - 1; openResource(i); return; }
   if (it.url) { window.open(it.url, '_blank', 'noopener'); return; }
@@ -4983,7 +4983,7 @@ function fhRender() {
     : '<p class="lr-for"><button type="button" class="lnk" onclick="meStart()">Tell us where you are</button> and we will show help closest to you first.</p>';
 }
 // navigation groups for the four tabs
-var NAV_GROUP = { home: 'home', plan: 'plan', picks: 'plan', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', ssdi: 'help', medicare: 'help', veterans: 'help', planning: 'help', learn: 'learn', start: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', events: 'learn' };
+var NAV_GROUP = { home: 'home', plan: 'plan', picks: 'plan', search: 'help', help: 'help', clinics: 'help', resources: 'help', caregivers: 'help', ltc: 'help', ssdi: 'help', medicare: 'help', veterans: 'help', planning: 'help', learn: 'learn', start: 'learn', guides: 'learn', trials: 'learn', news: 'learn', watch: 'learn', faces: 'learn', photos: 'learn', youth: 'learn', advocacy: 'learn', events: 'learn' };
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); var g = NAV_GROUP[id] || ''; document.querySelectorAll('[data-grp]').forEach(function(a) { var on = a.getAttribute('data-grp') === g; a.classList.toggle('current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (id === 'learn') lrRender(); if (id === 'help') fhRender(); if (id === 'home') meRenderAll(); }; })();
 meRenderAll();
 
@@ -5047,7 +5047,7 @@ Object.keys(KG).forEach(function(pid) {
 });
 
 // ── APP SHELL: every page sits inside one of the four tabs, with a way back and one next step ──
-var APP_TABS = { home: ['#home', 'Today'], plan: ['#plan', 'My Plan'], help: ['#help', 'Find help'], learn: ['#learn', 'Learn'] };
+var APP_TABS = { home: ['#home', 'Today'], plan: ['#plan', 'My Plan'], help: ['#help', 'Ask & find help'], learn: ['#learn', 'Learn'] };
 var APP_NEXT = { clinics: 'big-hd-team', start: 'big-hd-team', caregivers: 'big-care-partner', ltc: 'big-home', ssdi: 'big-ssdi', medicare: 'big-insurance', planning: 'big-poa', veterans: 'big-policies', trials: 'big-trial', news: 'big-trial', youth: 'big-community', faces: 'big-community', photos: 'big-community', events: 'big-community', watch: 'big-community', advocacy: 'big-community', guides: 'big-mental-health', resources: 'big-contacts' };
 function appTpl(id) { return PL_TPL.filter(function(x) { return x.id === id; })[0]; }
 function appInPlan(id) { try { return plLoad().p.some(function(p) { return p.src === id; }); } catch (e) { return false; } }
@@ -5390,6 +5390,11 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { clo
 function openSheet() { var s = document.getElementById('nav-sheet'); s.hidden = false; var b = s.querySelector('.sheet-head button'); if (b) b.focus(); }
 function closeSheet() { var s = document.getElementById('nav-sheet'); if (s) s.hidden = true; }
 
+function fhAsk(e) {
+  e.preventDefault(); var q = document.getElementById('fh-q').value.trim(), first = document.querySelector('#fh-results .gs-item');
+  if (q && first && !first.classList.contains('gs-ask') && q.split(/\s+/).length < 4 && !/\?$/.test(q)) { first.click(); return; }
+  var h = document.getElementById('home-q'), r = document.getElementById('home-results'); if (r) r.innerHTML = ''; if (h) h.value = q; homeAsk(e);
+}
 function homeAsk(e) {
   e.preventDefault();
   var q0 = document.getElementById('home-q').value.trim();

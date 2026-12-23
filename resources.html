@@ -499,7 +499,7 @@ button.tab-btn.active[onclick*="espanol"]{background:linear-gradient(135deg,#b91
 .sheet-home{margin-top:2px}
 @media(max-width:1000px){
   .main-nav{display:none}
-  .bottom-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+  .bottom-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
   .bottom-bar a,.bottom-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:none;background:none;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;color:#6B5E7B;text-decoration:none;cursor:pointer}
   .bottom-bar svg{width:22px;height:22px}
   .bottom-bar .current{color:var(--plum);font-weight:800}
@@ -1768,6 +1768,8 @@ body.gc-on{overflow:hidden}
 .me-team>span:nth-child(2){flex:1;display:grid;gap:2px}
 .me-team b{font-size:17px}.me-team small{font-size:14px;color:#4A3D5C}
 .me-team-go{font-weight:800;color:#5B2D8E}
+.fh-ask{max-width:680px;margin:6px 0 4px}
+#fh-results{max-width:680px}
 a.me-team{text-decoration:none;box-sizing:border-box}
 .td-two{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 @media (max-width:520px){.hdr-btn[onclick="window.print()"]{display:none}}
@@ -2009,7 +2011,7 @@ body.ik-open{overflow:hidden}
       <span class="brand-name">Virginia HD<br/>Resource Guide</span>
     </a>
     <nav class="main-nav" aria-label="Main">
-<a href="#home" data-tab="home" data-grp="home" class="nav-top nav-link">Today</a><a href="#plan" data-tab="plan" data-grp="plan" class="nav-top nav-link nav-plan">My Plan</a><a href="#help" data-tab="help" data-grp="help" class="nav-top nav-link">Find help</a><a href="#learn" data-tab="learn" data-grp="learn" class="nav-top nav-link">Learn</a><button type="button" class="nav-top nav-link nav-more" onclick="openSheet()" aria-haspopup="dialog">More</button><a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
+<a href="#home" data-tab="home" data-grp="home" class="nav-top nav-link">Today</a><a href="#plan" data-tab="plan" data-grp="plan" class="nav-top nav-link nav-plan">My Plan</a><a href="#help" data-tab="help" data-grp="help" class="nav-top nav-link">Ask &amp; find help</a><a href="#learn" data-tab="learn" data-grp="learn" class="nav-top nav-link">Learn</a><button type="button" class="nav-top nav-link nav-more" onclick="openSheet()" aria-haspopup="dialog">More</button><a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
       <button class="hdr-btn hdr-menu" type="button" onclick="openSheet()" title="All sections" aria-label="All sections" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="hdr-btn-label">Menu</span></button>
@@ -2036,8 +2038,7 @@ body.ik-open{overflow:hidden}
 <nav class="bottom-bar" aria-label="Quick">
   <a href="#home" data-tab="home" data-grp="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.6-.7z"/></svg>Today</a>
   <a href="#plan" data-tab="plan" data-grp="plan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>My Plan</a>
-  <a href="#search" data-tab="search" class="bb-ask"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask</a>
-  <a href="#help" data-tab="help" data-grp="help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find help</a>
+  <a href="#help" data-tab="help" data-grp="help" class="bb-ask"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask &amp; find help</a>
   <a href="#learn" data-tab="learn" data-grp="learn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Learn</a>
 </nav>
 
@@ -2048,7 +2049,7 @@ body.ik-open{overflow:hidden}
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Today</a>
     <div class="sheet-group"><div class="sheet-label">My Plan</div><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('projects');return false">My goals</a><a href="#picks">Saved</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('contacts');return false">My care team</a><a href="#plan" onclick="closeSheet();switchTab('plan',null);plTab('profile');return false">My profile</a></div>
-    <div class="sheet-group"><div class="sheet-label">Find help</div><a href="#help" data-tab="help">Talk to someone</a><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you</a><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a><a href="#caregivers" data-tab="caregivers">Care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a><a href="#g-crisis">In a crisis</a></div>
+    <div class="sheet-group"><div class="sheet-label">Ask &amp; find help</div><a href="#search" data-tab="search">Ask a question</a><a href="#help" data-tab="help">Talk to someone</a><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you</a><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a><a href="#caregivers" data-tab="caregivers">Care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a><a href="#g-crisis">In a crisis</a></div>
     <div class="sheet-group"><div class="sheet-label">Learn</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#guides" data-tab="guides">Guides and quick courses</a><a href="#g-food">Food and recipes</a><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#events" data-tab="events">Events and webinars</a><a href="#watch" data-tab="watch">Family stories</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a><a href="privacy.html">Privacy</a></div>
   </div>
@@ -2172,7 +2173,9 @@ body.ik-open{overflow:hidden}
 
   <!-- FIND HELP -->
   <div id="pane-help" class="pane">
-    <div class="dir-header" style="padding-top:20px"><h2>Find help</h2><p>Doctors, people to talk to, services near you and help at home, all in one place.</p></div>
+    <div class="dir-header" style="padding-top:20px"><h2>Ask &amp; find help</h2><p>Ask anything in your own words, or pick from doctors, people to talk to, money help and services near you.</p></div>
+    <form class="hero-search fh-ask" role="search" onsubmit="fhAsk(event)"><label for="fh-q" class="sr-only">Ask a question</label><input id="fh-q" type="search" placeholder="Ask or search, like &quot;SSDI&quot; or &quot;ramp grants&quot;" autocomplete="off" oninput="gsLive(this.value,'fh-results')" aria-controls="fh-results"/><button type="submit">Ask</button></form>
+    <div class="gs-results" id="fh-results" role="listbox" aria-label="Search results" hidden></div>
     <button type="button" class="me-team" onclick="switchTab('plan',null);plTab('contacts')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>Your own directory of doctors, pharmacy, therapists and helpers, with phone, fax, email and address</small></span><span class="me-team-go">Open</span></button>
     <div id="fh-near"></div>
     <section class="fh-sec"><h3>Talk to someone</h3><div class="fh-grid">
@@ -2181,7 +2184,6 @@ body.ik-open{overflow:hidden}
       <button type="button" class="fh-card" onclick="openMentor('find')"><span class="fh-ic" aria-hidden="true">&#128155;</span><b>A peer mentor</b><small>Talk with someone who has been there (pilot)</small></button>
       <a class="fh-card" href="#g-groups"><span class="fh-ic" aria-hidden="true">&#128101;</span><b>Support groups</b><small>In person, online and caregiver-only groups</small></a>
       <a class="fh-card" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener"><span class="fh-ic" aria-hidden="true">&#128172;</span><b>HDVA Facebook group</b><small>Virginia families sharing what works</small></a>
-      <a class="fh-card" href="#search"><span class="fh-ic" aria-hidden="true">&#10067;</span><b>Ask a question</b><small>Plain answers about HD in Virginia</small></a>
     </div></section>
     <section class="fh-sec"><h3>Doctors and clinics</h3><div class="fh-grid">
       <a class="fh-card" href="#clinics"><span class="fh-ic" aria-hidden="true">&#129658;</span><b>HD clinics and doctors</b><small>VCU, UVA, Carilion and doctors near you</small></a>
@@ -4833,7 +4835,7 @@ body.ik-open{overflow:hidden}
   </div>
 </footer>
 
-<script defer src="assets/app-78718d5c.js"></script>
+<script defer src="assets/app-bb600d71.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
