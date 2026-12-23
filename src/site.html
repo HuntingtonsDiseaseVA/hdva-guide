@@ -1562,6 +1562,24 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .listen-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2A1B3D;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14.5px;font-weight:600}
 .listen-bar button{background:#FFD45C;color:#2A1B3D;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.site-foot,.listen-bar{display:none}}
+.rc-intro{margin:0 0 10px}
+.rc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.rc-filters button{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #D9CBEA;background:#fff;color:#2A1747;cursor:pointer}
+.rc-filters button[aria-pressed="true"]{background:#2A1747;color:#fff;border-color:#2A1747}
+.rc-list{display:grid;gap:10px}
+.rc{background:#fff;border:1px solid #E7DFF0;border-radius:16px}
+.rc>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:4px;min-height:48px}
+.rc>summary::-webkit-details-marker{display:none}
+.rc>summary b{font-size:17px;color:#2A1747}
+.rc>summary small{color:#6B5E7B;font-size:14px}
+.rc-tag{justify-self:start;font-size:12.5px;font-weight:800;color:#2A1747;border-radius:999px;padding:3px 10px}
+.rc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:0 16px}
+@media(max-width:640px){.rc-body{grid-template-columns:minmax(0,1fr)}}
+.rc-body h5{margin:0 0 6px;font-size:15px;color:#2A1747;text-transform:uppercase;letter-spacing:.05em}
+.rc-body ul,.rc-body ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:16px;line-height:1.45}
+.rc-tip{margin:12px 16px 8px;background:#F8F4FC;border-radius:12px;padding:10px 12px;font-size:15px}
+.rc .sv-btn{margin:4px 16px 14px}
+
 .td-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-bottom:6px}
 @media(max-width:700px){.td-top{grid-template-columns:minmax(0,1fr)}}
 .td-garden,.td-week{background:#fff;border:1px solid #E7DFF0;border-radius:20px;padding:16px}
@@ -1800,7 +1818,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <span class="brand-name">Virginia HD<br/>Resource Guide</span>
     </a>
     <nav class="main-nav" aria-label="Main">
-<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Start here<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start here</a><a href="#search" data-tab="search" role="menuitem">Ask a question</a><a href="#plan" data-tab="plan" role="menuitem">My HD Plan</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
+<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Start here<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start here</a><a href="#search" data-tab="search" role="menuitem">Ask a question</a><a href="#plan" data-tab="plan" role="menuitem">My HD Plan</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a><a href="#g-food" role="menuitem">Food, brain health and recipes</a></div></div>
 <div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Find care<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#clinics" data-tab="clinics" role="menuitem">HD clinics and doctors</a><a href="#resources" data-tab="resources" role="menuitem">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving and care at home</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-term care</a></div></div>
 <div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Money &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI and SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal and money planning</a></div></div>
 <div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#trials" data-tab="trials" role="menuitem">Clinical trials</a><a href="#ev-research" role="menuitem">Research in plain words</a><a href="#news" data-tab="news" role="menuitem">HD news</a><a href="#ev-watch" role="menuitem">Talks and webinars</a></div></div>
@@ -1842,7 +1860,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Start here</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#search" data-tab="search">Ask a question</a><a href="#plan" data-tab="plan">My HD Plan</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div>
+    <div class="sheet-group"><div class="sheet-label">Start here</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#search" data-tab="search">Ask a question</a><a href="#plan" data-tab="plan">My HD Plan</a><a href="#guides" data-tab="guides">Guides for the hard parts</a><a href="#g-food">Food, brain health and recipes</a></div>
     <div class="sheet-group"><div class="sheet-label">Find care</div><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers">Caregiving and care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a></div>
     <div class="sheet-group"><div class="sheet-label">Money &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a></div>
     <div class="sheet-group"><div class="sheet-label">Research</div><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#ev-watch">Talks and webinars</a></div>
@@ -3409,6 +3427,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <a href="#g-work"><b>Work, rights and leave</b><span>ADA, FMLA, and what to do before you stop working</span></a>
       <a href="#g-driving"><b>Driving and HD</b><span>Warning signs, a driving test, and DMV review</span></a>
       <a href="#g-swallow"><b>Swallowing and eating</b><span>Choking risk, weight and safer meals</span></a>
+      <a href="#g-food"><b>Food and brain health</b><span>Healthy eating, extra calories, softer textures and recipes</span></a>
       <a href="#g-crisis"><b>A crisis plan for behavior changes</b><span>Before, during and after a hard moment</span></a>
       <a href="#g-guardian"><b>Guardianship and decisions</b><span>Easier options first, and how court works</span></a>
       <a href="#g-hospice"><b>Hospice, end of life and grief</b><span>Comfort, planning ahead and support after</span></a>
@@ -3521,6 +3540,81 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <p>A feeding tube is a personal decision. Talk about it early, while the person with HD can share their wishes, and write those wishes into an advance directive. See <a href="#planning">Legal &amp; Financial Planning</a>.</p>
       <p class="gd-src">Sources: HDSA; American Speech-Language-Hearing Association.</p>
     </article>
+    <article class="guide" id="g-food">
+      <h3>Food and brain health</h3>
+      <div class="gd-short"><b>The short version</b><ul>
+        <li>What is good for your heart is good for your brain: vegetables, fruit, beans, whole grains, fish, nuts and olive oil.</li>
+        <li>No food or supplement has been proven to prevent or slow HD. Healthy eating still helps the whole family feel better.</li>
+        <li>After symptoms start, many people with HD need far more calories than usual. Weight loss is a sign to add calories, not cut them.</li>
+        <li>Never change food textures or thicken drinks on your own. A speech therapist tests swallowing and tells you the right IDDSI level.</li>
+      </ul></div>
+      <h4>Before symptoms: eat well as a family</h4>
+      <p>HD clinics suggest heart-healthy eating for people at risk and their families: plenty of vegetables, fruit, beans and whole grains, fish twice a week, nuts, and olive oil in place of butter. Keep a healthy weight and stay active. One study of people with the HD gene did not find that a Mediterranean diet delayed symptoms, so think of it as good everyday health, not a treatment.</p>
+      <h4>After symptoms start: keep weight up</h4>
+      <p>People with HD often weigh less than average and may burn more calories, possibly because of chorea and changes in metabolism. HDSA notes some evidence that staying a little above a typical weight may help. Ask your HD clinic for a dietitian who can set a target and check weight regularly.</p>
+      <ul><li>Eat 5 or 6 smaller meals and snacks instead of 3 big meals.</li><li>Add calories without adding bulk: butter, olive oil, cheese, gravy, sauces, nut butters, whole milk and fortified milk.</li><li>Keep easy snacks within reach, and offer a shake between meals.</li><li>Weighted utensils, cups with lids and a non-slip mat make meals easier with chorea.</li></ul>
+      <h4>When chewing or swallowing gets harder</h4>
+      <p>Swallowing changes can happen at any stage. A speech therapist may recommend a texture from the international IDDSI scale. Common food levels are <b>7 Regular or easy to chew</b>, <b>6 Soft and bite-sized</b> (soft, moist pieces no bigger than about 1.5 cm), <b>5 Minced and moist</b> (small soft lumps about 4 mm), and <b>4 Pureed</b> (smooth like pudding, no chewing). Drinks can be thickened from level 1 (slightly thick) to 4 (extremely thick). See <a href="#g-swallow">Swallowing and eating</a> for warning signs and safer meals.</p>
+      <h4>Recipes</h4>
+      <p class="rc-intro">Simple recipes for the whole family, extra calories, and softer textures. Tap a recipe to open it, and save the ones you like to My Plan. Check textures with your speech therapist.</p>
+      <div class="rc-filters" role="group" aria-label="Show recipes"><button type="button" aria-pressed="true" data-rc="all" onclick="rcFilter(this)">All recipes</button><button type="button" aria-pressed="false" data-rc="family" onclick="rcFilter(this)">Whole family, brain healthy</button><button type="button" aria-pressed="false" data-rc="cal" onclick="rcFilter(this)">Extra calories</button><button type="button" aria-pressed="false" data-rc="l6" onclick="rcFilter(this)">Soft and bite-sized (IDDSI 6)</button><button type="button" aria-pressed="false" data-rc="l5" onclick="rcFilter(this)">Minced and moist (IDDSI 5)</button><button type="button" aria-pressed="false" data-rc="l4" onclick="rcFilter(this)">Smooth / pureed (IDDSI 4)</button></div>
+      <div class="rc-list" id="rc-list">
+      <details class="rc" id="g-rc-salmon" data-cat="family"><summary><span class="rc-tag" style="background:#E3F1E6">Whole family, brain healthy</span><b>Sheet-pan salmon, sweet potatoes and green beans</b><small>Serves 4 &middot; 35 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>4 salmon fillets (about 5 oz each)</li><li>2 medium sweet potatoes, cut in 1-inch cubes</li><li>12 oz green beans, trimmed</li><li>3 tablespoons olive oil</li><li>1 lemon</li><li>1 teaspoon garlic powder, salt and pepper</li></ul></div><div><h5>Steps</h5><ol><li>Heat the oven to 425°F. Toss sweet potatoes with 2 tablespoons oil, salt and pepper on a sheet pan. Roast 15 minutes.</li><li>Push potatoes to the sides. Add salmon and green beans, drizzle with the rest of the oil, and season with garlic powder.</li><li>Roast 12 to 15 minutes, until the salmon flakes easily. Squeeze lemon over everything.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Fish like salmon twice a week is part of heart-healthy eating. For softer textures, flake the salmon and mash the sweet potato with a little extra oil.</p>
+      </details>
+      <details class="rc" id="g-rc-oats" data-cat="family"><summary><span class="rc-tag" style="background:#E3F1E6">Whole family, brain healthy</span><b>Overnight oats with berries and walnuts</b><small>Serves 2 &middot; 5 min + overnight</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>1 cup old-fashioned oats</li><li>1 cup milk or unsweetened soy milk</li><li>2 tablespoons chia seeds (optional)</li><li>1 cup berries, fresh or frozen</li><li>2 tablespoons chopped walnuts</li><li>1 teaspoon maple syrup or honey</li></ul></div><div><h5>Steps</h5><ol><li>Stir oats, milk, chia and maple syrup in a jar.</li><li>Cover and chill overnight.</li><li>Top with berries and walnuts in the morning.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Easy to make ahead on a busy morning. Leave out the nuts and seeds if chewing or swallowing is hard.</p>
+      </details>
+      <details class="rc" id="g-rc-lentil" data-cat="family"><summary><span class="rc-tag" style="background:#E3F1E6">Whole family, brain healthy</span><b>Lentil and vegetable soup</b><small>Serves 6 &middot; 45 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>2 tablespoons olive oil</li><li>1 onion, 2 carrots and 2 celery stalks, chopped</li><li>2 cloves garlic, minced</li><li>1 cup dry brown or green lentils, rinsed</li><li>1 can (14 oz) diced tomatoes</li><li>6 cups low-sodium broth</li><li>2 cups chopped spinach</li><li>1 teaspoon cumin, salt and pepper</li></ul></div><div><h5>Steps</h5><ol><li>Warm the oil in a large pot. Cook onion, carrot and celery 6 to 8 minutes until soft. Add garlic and cumin for 1 minute.</li><li>Add lentils, tomatoes and broth. Simmer 25 to 30 minutes until the lentils are tender.</li><li>Stir in spinach until wilted. Season to taste.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Freezes well. For a smooth version, blend until there are no lumps and check the texture your speech therapist recommends.</p>
+      </details>
+      <details class="rc" id="g-rc-chickpea" data-cat="family"><summary><span class="rc-tag" style="background:#E3F1E6">Whole family, brain healthy</span><b>Chickpea, spinach and tomato stew</b><small>Serves 4 &middot; 25 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>2 tablespoons olive oil</li><li>1 onion, chopped</li><li>2 cloves garlic, minced</li><li>2 cans (15 oz) chickpeas, drained</li><li>1 can (14 oz) crushed tomatoes</li><li>4 cups baby spinach</li><li>1 teaspoon smoked paprika, salt and pepper</li></ul></div><div><h5>Steps</h5><ol><li>Cook onion in oil until soft, about 6 minutes. Add garlic and paprika for 1 minute.</li><li>Add chickpeas and tomatoes. Simmer 10 minutes, mashing some chickpeas to thicken.</li><li>Stir in spinach. Serve with whole-grain bread or brown rice.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> A low-cost meatless meal the whole family can share.</p>
+      </details>
+      <details class="rc" id="g-rc-smoothie" data-cat="cal"><summary><span class="rc-tag" style="background:#FFF1C7">Extra calories</span><b>Peanut butter banana power shake</b><small>Serves 1 large &middot; 5 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>1 cup whole milk</li><li>1 ripe banana</li><li>2 tablespoons smooth peanut butter</li><li>1/4 cup whole-milk Greek yogurt or 1 scoop ice cream</li><li>1 tablespoon honey</li><li>Optional: 1/4 cup instant oats, blended in</li></ul></div><div><h5>Steps</h5><ol><li>Blend everything until completely smooth.</li><li>Serve right away.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> A calorie-dense snack between meals. This is a thin drink: if you have been told to thicken liquids, use your prescribed thickener to reach your level.</p>
+      </details>
+      <details class="rc" id="g-rc-milk" data-cat="cal"><summary><span class="rc-tag" style="background:#FFF1C7">Extra calories</span><b>Fortified milk (double-strength milk)</b><small>Serves 4 cups &middot; 5 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>4 cups whole milk</li><li>1 cup nonfat dry milk powder</li></ul></div><div><h5>Steps</h5><ol><li>Whisk the milk powder into the milk until dissolved.</li><li>Chill and use anywhere you would use milk: cereal, soups, puddings, mashed potatoes, shakes.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> A simple dietitian trick that adds protein and calories without making portions bigger.</p>
+      </details>
+      <details class="rc" id="g-rc-mash" data-cat="cal"><summary><span class="rc-tag" style="background:#FFF1C7">Extra calories</span><b>Extra-creamy loaded mashed potatoes</b><small>Serves 4 &middot; 30 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>2 pounds potatoes, peeled and cubed</li><li>4 tablespoons butter</li><li>1/2 cup sour cream</li><li>1/2 cup fortified milk, warmed</li><li>1 cup shredded cheddar</li><li>Salt and pepper</li></ul></div><div><h5>Steps</h5><ol><li>Boil potatoes until very tender, about 15 minutes. Drain.</li><li>Mash with butter, sour cream and warm milk until smooth.</li><li>Stir in cheese and season.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Smooth and moist, so it works for many texture levels. Leave out lumps of cheese for pureed diets and blend instead.</p>
+      </details>
+      <details class="rc" id="g-rc-eggs" data-cat="cal"><summary><span class="rc-tag" style="background:#FFF1C7">Extra calories</span><b>Soft cheesy scrambled eggs with avocado</b><small>Serves 2 &middot; 10 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>4 eggs</li><li>2 tablespoons cream or whole milk</li><li>1 tablespoon butter</li><li>1/4 cup shredded cheese</li><li>1/2 ripe avocado, mashed</li></ul></div><div><h5>Steps</h5><ol><li>Whisk eggs and cream. Melt butter in a pan on low heat.</li><li>Stir slowly until softly set and still moist. Stir in cheese.</li><li>Serve with mashed avocado on the side.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Low heat keeps eggs soft and moist, which makes them easier to chew and swallow.</p>
+      </details>
+      <details class="rc" id="g-rc-chicken" data-cat="l6"><summary><span class="rc-tag" style="background:#DCEAF7">Soft and bite-sized (IDDSI 6)</span><b>Tender shredded chicken with gravy and soft rice</b><small>Serves 4 &middot; 4 hours (slow cooker)</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>1.5 pounds boneless chicken thighs</li><li>1 cup low-sodium chicken broth</li><li>1 packet or jar of chicken gravy (about 1.5 cups)</li><li>1 teaspoon thyme, salt and pepper</li><li>2 cups cooked white rice, cooked extra soft</li></ul></div><div><h5>Steps</h5><ol><li>Put chicken, broth and seasonings in a slow cooker. Cook on low 4 hours, until very tender.</li><li>Shred with two forks into small pieces, about 1/2 inch (1.5 cm). Stir in warm gravy.</li><li>Serve over very soft rice with extra gravy so it stays moist.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> IDDSI level 6 means soft, tender, moist pieces no bigger than about 1.5 cm that break apart with the side of a fork.</p>
+      </details>
+      <details class="rc" id="g-rc-fish" data-cat="l6"><summary><span class="rc-tag" style="background:#DCEAF7">Soft and bite-sized (IDDSI 6)</span><b>Flaked baked cod with buttery carrots</b><small>Serves 4 &middot; 25 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>4 cod or tilapia fillets</li><li>2 tablespoons melted butter or olive oil</li><li>1 lemon</li><li>4 carrots, sliced thin</li><li>1 tablespoon butter</li><li>Salt and dill</li></ul></div><div><h5>Steps</h5><ol><li>Bake fish at 400°F with butter, lemon and dill 12 to 15 minutes until it flakes.</li><li>Boil carrots until very soft, 12 to 15 minutes, then toss with butter.</li><li>Flake the fish into small pieces and check for any bones. Serve with a spoonful of sauce or melted butter.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> Always check carefully for bones. Add a creamy sauce if the fish seems dry.</p>
+      </details>
+      <details class="rc" id="g-rc-cottage" data-cat="l5"><summary><span class="rc-tag" style="background:#EDE4F7">Minced and moist (IDDSI 5)</span><b>Minced beef cottage pie (no crust)</b><small>Serves 4 &middot; 40 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>1 pound lean ground beef</li><li>1 small onion, very finely chopped</li><li>1 cup beef broth</li><li>2 tablespoons tomato paste</li><li>1 tablespoon flour or cornstarch</li><li>1 cup peas or carrots, cooked very soft and mashed</li><li>Extra-creamy mashed potatoes (recipe above)</li></ul></div><div><h5>Steps</h5><ol><li>Brown beef and onion, breaking it into the smallest possible pieces. Pulse in a food processor if needed so pieces are about 4 mm.</li><li>Stir in tomato paste, flour and broth. Simmer until thick and moist with no thin liquid left.</li><li>Stir in mashed vegetables. Top with mashed potatoes and warm in the oven or microwave.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> IDDSI level 5: small soft lumps (about 4 mm), moist, with no separate thin liquid. Skip any crispy topping.</p>
+      </details>
+      <details class="rc" id="g-rc-squash" data-cat="l4"><summary><span class="rc-tag" style="background:#F5E1EC">Smooth / pureed (IDDSI 4)</span><b>Smooth butternut squash and chicken puree</b><small>Serves 4 &middot; 30 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>2 cups cooked, peeled butternut squash</li><li>1 cup cooked chicken, no skin or bone</li><li>1 cup warm low-sodium broth or fortified milk</li><li>2 tablespoons olive oil or butter</li><li>Pinch of salt and nutmeg</li></ul></div><div><h5>Steps</h5><ol><li>Blend chicken with half the broth until completely smooth.</li><li>Add squash, oil and seasoning. Blend again, adding liquid a spoonful at a time.</li><li>Check: it should hold its shape on a spoon, have no lumps, and the liquid should not separate.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> IDDSI level 4 is smooth like pudding, needs no chewing and is eaten with a spoon. Blend meats with broth or gravy, not water, for more calories.</p>
+      </details>
+      <details class="rc" id="g-rc-pudding" data-cat="l4"><summary><span class="rc-tag" style="background:#F5E1EC">Smooth / pureed (IDDSI 4)</span><b>Creamy fruit and yogurt pudding</b><small>Serves 2 &middot; 5 min</small></summary>
+        <div class="rc-body"><div><h5>You need</h5><ul><li>1 cup whole-milk Greek yogurt</li><li>1 ripe banana or 1 cup canned peaches, drained</li><li>1 tablespoon honey</li><li>1 tablespoon smooth nut butter (optional)</li></ul></div><div><h5>Steps</h5><ol><li>Blend everything until completely smooth with no bits.</li><li>Chill. Serve with a spoon.</li></ol></div></div>
+        <p class="rc-tip"><b>Tip:</b> A smooth snack with protein. Strain out any seeds or skins.</p>
+      </details>
+      </div>
+      <p class="gd-src">More: <a href="https://hdsa.org/find-help/living-well-with-hd/nutrition/" target="_blank" rel="noopener">HDSA nutrition and HD, including high-calorie recipes from the Columbia University HD Center of Excellence</a> &middot; <a href="https://iddsi.org/framework/" target="_blank" rel="noopener">IDDSI texture levels</a>. Not medical advice; your HD team and dietitian know your needs best.</p>
+    </article>
+
 
     <article class="guide" id="g-crisis">
       <h3>A crisis plan for behavior changes</h3>
@@ -7927,7 +8021,7 @@ var PL_TPL = [
   { id: 'big-driving', big: 13, icon: '&#128663;', t: 'Get a driving safety check', why: 'A choice now is easier than a crisis later.', for: 'living caregiver family', s: [['Read Driving and HD', '#g-driving'], ['Book a driving evaluation', '#g-driving'], ['Ask about a disabled parking placard (DMV form MED 10)', 'https://www.dmv.virginia.gov/licenses-ids/disability/apply-assist'], ['Plan other rides: Medicaid rides, paratransit, family', '#resources']] },
   { id: 'big-home-safety', big: 14, icon: '&#127968;', t: 'Make home safer', why: 'Fewer falls and more independence at home.', for: 'living caregiver family', s: [['Ask the HD team for an occupational therapy home check', '#clinics'], ['Add grab bars, rails and a shower chair', '#resources'], ['Borrow equipment to try from the Virginia Assistive Technology System', 'https://dars.virginia.gov/assistive-technology/'], ['Look at the Virginia Livable Home Tax Credit for bigger changes', 'https://dhcd.virginia.gov/LHTC']] },
   { id: 'big-mental-health', big: 15, icon: '&#127793;', t: 'Get mental health support', why: 'Mood changes, irritability and repeated worries are common in HD and treatable.', for: 'living caregiver family', s: [['Tell the HD team about mood, worry or sleep changes', '#clinics'], ['Find a counselor for you and one for the caregiver', ''], ['Save 988 (call or text) and your local CSB', 'https://988va.org/'], ['Read the crisis guide so you are ready', '#g-crisis']] },
-  { id: 'big-swallow', big: 16, icon: '&#129379;', t: 'Protect eating and swallowing', why: 'Early speech and nutrition help keeps meals safe and enjoyable.', for: 'living caregiver family', s: [['Ask the HD team for a speech therapy referral', '#clinics'], ['Ask about a swallow study if there is coughing at meals', '#g-swallow'], ['See a dietitian about calories and easier foods', ''], ['Try adaptive cups and utensils', '#resources']] },
+  { id: 'big-swallow', big: 16, icon: '&#129379;', t: 'Protect eating and swallowing', why: 'Early speech and nutrition help keeps meals safe and enjoyable.', for: 'living caregiver family', s: [['Ask the HD team for a speech therapy referral', '#clinics'], ['Ask about a swallow study if there is coughing at meals', '#g-swallow'], ['See a dietitian about calories and easier foods', ''], ['Try a recipe for your texture level', '#g-food'], ['Try adaptive cups and utensils', '#resources']] },
   { id: 'big-community', big: 17, icon: '&#129730;', t: 'Find your people', why: 'Nobody should do HD alone.', for: 'living caregiver family', s: [['Find a support group', '#g-groups'], ['Join the HDVA Facebook group', 'https://www.facebook.com/groups/1277295854467760/'], ['Sign up for the peer mentor list', '#stay-connected'], ['Add your photo to the #FacesofHD mural', '#faces']] },
   { id: 'big-home', big: 18, icon: '&#127970;', t: 'Plan help at home (Medicaid CCC Plus waiver)', why: 'Personal care hours, respite, equipment and pay for family caregivers.', for: 'living caregiver family', s: [['Read Care at home: every option', '#g-inhome'], ['Apply for Medicaid on CommonHelp if not covered', 'https://commonhelp.virginia.gov/'], ['Ask local Social Services for a long-term care screening', ''], ['Meet your Medicaid care coordinator', ''], ['Ask about paid family caregiving', '#g-paid']] },
   { id: 'big-trial', big: 19, icon: '&#128300;', t: 'Explore research and clinical trials', why: 'Research is moving fast, and families can help shape it.', for: 'living caregiver family', s: [['Read 2026 research in plain words', '#ev-research'], ['Check which trials might fit you', '#trials'], ['Ask the HD neurologist which trials fit', '#clinics'], ['Join Enroll-HD', 'https://www.enroll-hd.org/']] },
@@ -7963,7 +8057,7 @@ function plId() { return Math.random().toString(36).slice(2, 9); }
 function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
 function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} plCloudQueue(); }
 // ── SAVED FOR LATER: trials, articles and research notes saved to My Plan (resources use the shared "My list") ──
-var SV_KINDS = [['trial', 'Clinical trials'], ['article', 'News articles'], ['research', 'Research notes'], ['guide', 'Guides']];
+var SV_KINDS = [['recipe', 'Recipes'], ['trial', 'Clinical trials'], ['article', 'News articles'], ['research', 'Research notes'], ['guide', 'Guides']];
 function svKey(t, u) { var x = String(u || t || ''); var h = 0; for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; return 'v' + (h >>> 0).toString(36); }
 function svHas(t, u) { var d = plLoad(), k = svKey(t, u); return (d.sv || []).some(function(x) { return x.id === k; }); }
 function svBtn(kind, t, u, note, cls) {
@@ -7998,7 +8092,7 @@ function svToProject(id, st) {
   st = st || 'now';
   var d = plLoad(), it = (d.sv || []).filter(function(x) { return x.id === id; })[0]; if (!it) return;
   if (it.k === 'trial') { tfToPlan(it.t); var d2 = plLoad(); if (d2.p[0]) { d2.p[0].st = st; plSave(d2); } try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plRender(); return; }
-  var steps = it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
+  var steps = it.k === 'recipe' ? [['Shop for: ' + it.t, it.u], ['Make it: ' + it.t, it.u], ['Note how it went and any texture changes', '']] : it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
   try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {}
   d.p.unshift({ id: plId(), st: st, icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
   plSave(d); plTab('projects'); plRender();
@@ -8277,6 +8371,7 @@ function plTdLearn() {
   document.querySelectorAll('details.rs').forEach(function(r) { var b = r.querySelector('summary b'); if (b) L.push({ k: 'Research in plain words', t: b.textContent.trim(), h: '#ev-research', c: '#DDF0EA' }); });
   document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').forEach(function(g) { var h = g.querySelector('h3'); if (h) L.push({ k: 'Guide', t: (h.firstChild && h.firstChild.textContent || h.textContent).trim(), h: '#' + g.id, c: '#F4E6D6' }); });
   try { (VIDEOS.stories || []).forEach(function(v) { L.push({ k: 'Family story', t: v[1], h: '#watch', c: '#F5E1EC' }); }); } catch (e) {}
+  document.querySelectorAll('#rc-list .rc').forEach(function(r) { var b = r.querySelector('summary b'); if (b) L.push({ k: 'Recipe to try', t: b.textContent.trim(), h: '#' + r.id, c: '#E3F1E6' }); });
   return L;
 }
 function plDay(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -8329,7 +8424,7 @@ function plTdRender() {
   var check = '<div class="td-card td-mood"><span class="td-ic" style="background:#F5E1EC" aria-hidden="true">&#128172;</span><div><b>How are you today?</b><p class="pl-muted" style="margin:0">Private to you. Skip it any time.</p><div class="td-moods" role="group" aria-label="How are you today">' + TD_MOODS.map(function(m) { return '<button type="button" aria-pressed="' + (mood === m[0]) + '" onclick="plTdMood(\'' + m[0] + '\')"><span aria-hidden="true">' + m[1] + '</span>' + m[2] + '</button>'; }).join('') + '</div>' +
     (mood === 'hard' ? '<p class="td-hard">Hard days happen. Would one of these help? <a href="#caregivers">Caregiver support</a> &middot; <a href="#g-groups">Talk with others</a> &middot; In crisis, call or text <a href="tel:988">988</a>.</p>' : '') + '</div></div>';
   var learn = plTdPick(), read = t.read[k] || [];
-  var cards = learn.map(function(c) { var r = read.indexOf(c.id) > -1; return '<article class="td-learn"><div class="td-art" style="background:' + c.c + '"><span class="td-aic" aria-hidden="true">' + ({ 'Daily boost': '&#9728;&#65039;', 'Research in plain words': '&#128300;', 'Guide': '&#128216;', 'Family story': '&#127916;' }[c.k] || '&#10024;') + '</span><span class="td-tag">' + (r ? '&#10003; ' : '') + escHtml(c.k) + '</span></div><div class="td-lt"><h4>' + escHtml(c.t) + '</h4>' + (c.p ? '<p>' + escHtml(c.p) + '</p>' : '') + '<button type="button" class="' + (r ? 'lnk' : 'btn-line') + '" onclick="plTdRead(\'' + escHtml(c.id).replace(/'/g, '') + '\',\'' + (c.h || '') + '\')">' + (c.h ? (r ? 'Open again' : 'Read it') : (r ? 'Got it' : 'Got it, +1 seed')) + '</button></div></article>'; }).join('');
+  var cards = learn.map(function(c) { var r = read.indexOf(c.id) > -1; return '<article class="td-learn"><div class="td-art" style="background:' + c.c + '"><span class="td-aic" aria-hidden="true">' + ({ 'Daily boost': '&#9728;&#65039;', 'Research in plain words': '&#128300;', 'Guide': '&#128216;', 'Family story': '&#127916;', 'Recipe to try': '&#129379;' }[c.k] || '&#10024;') + '</span><span class="td-tag">' + (r ? '&#10003; ' : '') + escHtml(c.k) + '</span></div><div class="td-lt"><h4>' + escHtml(c.t) + '</h4>' + (c.p ? '<p>' + escHtml(c.p) + '</p>' : '') + '<button type="button" class="' + (r ? 'lnk' : 'btn-line') + '" onclick="plTdRead(\'' + escHtml(c.id).replace(/'/g, '') + '\',\'' + (c.h || '') + '\')">' + (c.h ? (r ? 'Open again' : 'Read it') : (r ? 'Got it' : 'Got it, +1 seed')) + '</button></div></article>'; }).join('');
   var nowCount = d.p.filter(function(p) { return (p.st || 'now') === 'now'; }).length, doneCount = d.p.filter(function(p) { return p.st === 'done'; }).length;
   var helpers = '<div class="td-card"><span class="td-ic" style="background:#DCEAF7" aria-hidden="true">&#129309;</span><div><b>Goals are easier with a helper</b><p>Share a goal with a family member or friend so they can help with a step.</p></div><button type="button" class="btn-line" onclick="plTab(\'team\')">Invite a helper</button></div>';
   el.innerHTML = '<div class="td-top"><div class="td-garden"><div class="td-gh"><b>Your garden</b><span><b>' + t.seeds + '</b> seeds planted' + (gd.beds ? ' &middot; ' + gd.beds + ' full garden bed' + (gd.beds > 1 ? 's' : '') : '') + '</span></div>' + gd.svg + '<p class="pl-muted">Every step, check-in and thing you learn plants a seed. Your garden never shrinks.</p></div>' +
@@ -9228,6 +9323,17 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+
+function rcFilter(b) {
+  var c = b.getAttribute('data-rc');
+  document.querySelectorAll('.rc-filters button').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+  document.querySelectorAll('#rc-list .rc').forEach(function(r) { r.hidden = c !== 'all' && r.getAttribute('data-cat') !== c; });
+}
+document.querySelectorAll('#rc-list .rc').forEach(function(r) {
+  var b = r.querySelector('summary b'), t = r.querySelector('.rc-tag'); if (!b) return;
+  var w = document.createElement('div'); w.innerHTML = svBtn('recipe', b.textContent.trim(), '#' + r.id, t ? t.textContent : 'Recipe');
+  r.appendChild(w.firstChild);
+});
 
 // ── Streamlined home helpers ──
 function goToEl(id) {

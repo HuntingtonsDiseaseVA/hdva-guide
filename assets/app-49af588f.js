@@ -3419,7 +3419,7 @@ var PL_TPL = [
   { id: 'big-driving', big: 13, icon: '&#128663;', t: 'Get a driving safety check', why: 'A choice now is easier than a crisis later.', for: 'living caregiver family', s: [['Read Driving and HD', '#g-driving'], ['Book a driving evaluation', '#g-driving'], ['Ask about a disabled parking placard (DMV form MED 10)', 'https://www.dmv.virginia.gov/licenses-ids/disability/apply-assist'], ['Plan other rides: Medicaid rides, paratransit, family', '#resources']] },
   { id: 'big-home-safety', big: 14, icon: '&#127968;', t: 'Make home safer', why: 'Fewer falls and more independence at home.', for: 'living caregiver family', s: [['Ask the HD team for an occupational therapy home check', '#clinics'], ['Add grab bars, rails and a shower chair', '#resources'], ['Borrow equipment to try from the Virginia Assistive Technology System', 'https://dars.virginia.gov/assistive-technology/'], ['Look at the Virginia Livable Home Tax Credit for bigger changes', 'https://dhcd.virginia.gov/LHTC']] },
   { id: 'big-mental-health', big: 15, icon: '&#127793;', t: 'Get mental health support', why: 'Mood changes, irritability and repeated worries are common in HD and treatable.', for: 'living caregiver family', s: [['Tell the HD team about mood, worry or sleep changes', '#clinics'], ['Find a counselor for you and one for the caregiver', ''], ['Save 988 (call or text) and your local CSB', 'https://988va.org/'], ['Read the crisis guide so you are ready', '#g-crisis']] },
-  { id: 'big-swallow', big: 16, icon: '&#129379;', t: 'Protect eating and swallowing', why: 'Early speech and nutrition help keeps meals safe and enjoyable.', for: 'living caregiver family', s: [['Ask the HD team for a speech therapy referral', '#clinics'], ['Ask about a swallow study if there is coughing at meals', '#g-swallow'], ['See a dietitian about calories and easier foods', ''], ['Try adaptive cups and utensils', '#resources']] },
+  { id: 'big-swallow', big: 16, icon: '&#129379;', t: 'Protect eating and swallowing', why: 'Early speech and nutrition help keeps meals safe and enjoyable.', for: 'living caregiver family', s: [['Ask the HD team for a speech therapy referral', '#clinics'], ['Ask about a swallow study if there is coughing at meals', '#g-swallow'], ['See a dietitian about calories and easier foods', ''], ['Try a recipe for your texture level', '#g-food'], ['Try adaptive cups and utensils', '#resources']] },
   { id: 'big-community', big: 17, icon: '&#129730;', t: 'Find your people', why: 'Nobody should do HD alone.', for: 'living caregiver family', s: [['Find a support group', '#g-groups'], ['Join the HDVA Facebook group', 'https://www.facebook.com/groups/1277295854467760/'], ['Sign up for the peer mentor list', '#stay-connected'], ['Add your photo to the #FacesofHD mural', '#faces']] },
   { id: 'big-home', big: 18, icon: '&#127970;', t: 'Plan help at home (Medicaid CCC Plus waiver)', why: 'Personal care hours, respite, equipment and pay for family caregivers.', for: 'living caregiver family', s: [['Read Care at home: every option', '#g-inhome'], ['Apply for Medicaid on CommonHelp if not covered', 'https://commonhelp.virginia.gov/'], ['Ask local Social Services for a long-term care screening', ''], ['Meet your Medicaid care coordinator', ''], ['Ask about paid family caregiving', '#g-paid']] },
   { id: 'big-trial', big: 19, icon: '&#128300;', t: 'Explore research and clinical trials', why: 'Research is moving fast, and families can help shape it.', for: 'living caregiver family', s: [['Read 2026 research in plain words', '#ev-research'], ['Check which trials might fit you', '#trials'], ['Ask the HD neurologist which trials fit', '#clinics'], ['Join Enroll-HD', 'https://www.enroll-hd.org/']] },
@@ -3455,7 +3455,7 @@ function plId() { return Math.random().toString(36).slice(2, 9); }
 function plLoad() { var d; try { d = JSON.parse(localStorage.getItem(PL_KEY) || 'null'); } catch (e) {} if (!d || !Array.isArray(d.p)) d = { p: [], m: [] }; if (!Array.isArray(d.m)) d.m = []; return d; }
 function plSave(d) { try { localStorage.setItem(PL_KEY, JSON.stringify(d)); } catch (e) {} plCloudQueue(); }
 // ── SAVED FOR LATER: trials, articles and research notes saved to My Plan (resources use the shared "My list") ──
-var SV_KINDS = [['trial', 'Clinical trials'], ['article', 'News articles'], ['research', 'Research notes'], ['guide', 'Guides']];
+var SV_KINDS = [['recipe', 'Recipes'], ['trial', 'Clinical trials'], ['article', 'News articles'], ['research', 'Research notes'], ['guide', 'Guides']];
 function svKey(t, u) { var x = String(u || t || ''); var h = 0; for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; return 'v' + (h >>> 0).toString(36); }
 function svHas(t, u) { var d = plLoad(), k = svKey(t, u); return (d.sv || []).some(function(x) { return x.id === k; }); }
 function svBtn(kind, t, u, note, cls) {
@@ -3490,7 +3490,7 @@ function svToProject(id, st) {
   st = st || 'now';
   var d = plLoad(), it = (d.sv || []).filter(function(x) { return x.id === id; })[0]; if (!it) return;
   if (it.k === 'trial') { tfToPlan(it.t); var d2 = plLoad(); if (d2.p[0]) { d2.p[0].st = st; plSave(d2); } try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plRender(); return; }
-  var steps = it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
+  var steps = it.k === 'recipe' ? [['Shop for: ' + it.t, it.u], ['Make it: ' + it.t, it.u], ['Note how it went and any texture changes', '']] : it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
   try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {}
   d.p.unshift({ id: plId(), st: st, icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
   plSave(d); plTab('projects'); plRender();
@@ -3769,6 +3769,7 @@ function plTdLearn() {
   document.querySelectorAll('details.rs').forEach(function(r) { var b = r.querySelector('summary b'); if (b) L.push({ k: 'Research in plain words', t: b.textContent.trim(), h: '#ev-research', c: '#DDF0EA' }); });
   document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').forEach(function(g) { var h = g.querySelector('h3'); if (h) L.push({ k: 'Guide', t: (h.firstChild && h.firstChild.textContent || h.textContent).trim(), h: '#' + g.id, c: '#F4E6D6' }); });
   try { (VIDEOS.stories || []).forEach(function(v) { L.push({ k: 'Family story', t: v[1], h: '#watch', c: '#F5E1EC' }); }); } catch (e) {}
+  document.querySelectorAll('#rc-list .rc').forEach(function(r) { var b = r.querySelector('summary b'); if (b) L.push({ k: 'Recipe to try', t: b.textContent.trim(), h: '#' + r.id, c: '#E3F1E6' }); });
   return L;
 }
 function plDay(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -3821,7 +3822,7 @@ function plTdRender() {
   var check = '<div class="td-card td-mood"><span class="td-ic" style="background:#F5E1EC" aria-hidden="true">&#128172;</span><div><b>How are you today?</b><p class="pl-muted" style="margin:0">Private to you. Skip it any time.</p><div class="td-moods" role="group" aria-label="How are you today">' + TD_MOODS.map(function(m) { return '<button type="button" aria-pressed="' + (mood === m[0]) + '" onclick="plTdMood(\'' + m[0] + '\')"><span aria-hidden="true">' + m[1] + '</span>' + m[2] + '</button>'; }).join('') + '</div>' +
     (mood === 'hard' ? '<p class="td-hard">Hard days happen. Would one of these help? <a href="#caregivers">Caregiver support</a> &middot; <a href="#g-groups">Talk with others</a> &middot; In crisis, call or text <a href="tel:988">988</a>.</p>' : '') + '</div></div>';
   var learn = plTdPick(), read = t.read[k] || [];
-  var cards = learn.map(function(c) { var r = read.indexOf(c.id) > -1; return '<article class="td-learn"><div class="td-art" style="background:' + c.c + '"><span class="td-aic" aria-hidden="true">' + ({ 'Daily boost': '&#9728;&#65039;', 'Research in plain words': '&#128300;', 'Guide': '&#128216;', 'Family story': '&#127916;' }[c.k] || '&#10024;') + '</span><span class="td-tag">' + (r ? '&#10003; ' : '') + escHtml(c.k) + '</span></div><div class="td-lt"><h4>' + escHtml(c.t) + '</h4>' + (c.p ? '<p>' + escHtml(c.p) + '</p>' : '') + '<button type="button" class="' + (r ? 'lnk' : 'btn-line') + '" onclick="plTdRead(\'' + escHtml(c.id).replace(/'/g, '') + '\',\'' + (c.h || '') + '\')">' + (c.h ? (r ? 'Open again' : 'Read it') : (r ? 'Got it' : 'Got it, +1 seed')) + '</button></div></article>'; }).join('');
+  var cards = learn.map(function(c) { var r = read.indexOf(c.id) > -1; return '<article class="td-learn"><div class="td-art" style="background:' + c.c + '"><span class="td-aic" aria-hidden="true">' + ({ 'Daily boost': '&#9728;&#65039;', 'Research in plain words': '&#128300;', 'Guide': '&#128216;', 'Family story': '&#127916;', 'Recipe to try': '&#129379;' }[c.k] || '&#10024;') + '</span><span class="td-tag">' + (r ? '&#10003; ' : '') + escHtml(c.k) + '</span></div><div class="td-lt"><h4>' + escHtml(c.t) + '</h4>' + (c.p ? '<p>' + escHtml(c.p) + '</p>' : '') + '<button type="button" class="' + (r ? 'lnk' : 'btn-line') + '" onclick="plTdRead(\'' + escHtml(c.id).replace(/'/g, '') + '\',\'' + (c.h || '') + '\')">' + (c.h ? (r ? 'Open again' : 'Read it') : (r ? 'Got it' : 'Got it, +1 seed')) + '</button></div></article>'; }).join('');
   var nowCount = d.p.filter(function(p) { return (p.st || 'now') === 'now'; }).length, doneCount = d.p.filter(function(p) { return p.st === 'done'; }).length;
   var helpers = '<div class="td-card"><span class="td-ic" style="background:#DCEAF7" aria-hidden="true">&#129309;</span><div><b>Goals are easier with a helper</b><p>Share a goal with a family member or friend so they can help with a step.</p></div><button type="button" class="btn-line" onclick="plTab(\'team\')">Invite a helper</button></div>';
   el.innerHTML = '<div class="td-top"><div class="td-garden"><div class="td-gh"><b>Your garden</b><span><b>' + t.seeds + '</b> seeds planted' + (gd.beds ? ' &middot; ' + gd.beds + ' full garden bed' + (gd.beds > 1 ? 's' : '') : '') + '</span></div>' + gd.svg + '<p class="pl-muted">Every step, check-in and thing you learn plants a seed. Your garden never shrinks.</p></div>' +
@@ -4720,6 +4721,17 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+
+function rcFilter(b) {
+  var c = b.getAttribute('data-rc');
+  document.querySelectorAll('.rc-filters button').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+  document.querySelectorAll('#rc-list .rc').forEach(function(r) { r.hidden = c !== 'all' && r.getAttribute('data-cat') !== c; });
+}
+document.querySelectorAll('#rc-list .rc').forEach(function(r) {
+  var b = r.querySelector('summary b'), t = r.querySelector('.rc-tag'); if (!b) return;
+  var w = document.createElement('div'); w.innerHTML = svBtn('recipe', b.textContent.trim(), '#' + r.id, t ? t.textContent : 'Recipe');
+  r.appendChild(w.firstChild);
+});
 
 // ── Streamlined home helpers ──
 function goToEl(id) {
