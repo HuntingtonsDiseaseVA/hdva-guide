@@ -1562,6 +1562,24 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .listen-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2A1B3D;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14.5px;font-weight:600}
 .listen-bar button{background:#FFD45C;color:#2A1B3D;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.site-foot,.listen-bar{display:none}}
+.pl-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:560px){.pl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl-tile{background:#fff;border:1px solid #E7DFF0;border-radius:16px;padding:12px 14px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:2px;min-height:72px}
+.pl-tile:hover{border-color:#5B2D8E}
+.pl-tile b{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1;color:#2A1747}
+.pl-tile span{font-size:14.5px;font-weight:600;color:#4A3D5C}
+.pl-stagebar{display:flex;gap:6px;flex-wrap:wrap;background:#F3ECFA;border-radius:999px;padding:5px;margin:4px 0 6px;width:max-content;max-width:100%}
+.pl-stagebar button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:9px 14px;min-height:44px;background:transparent;color:#3D2E52;cursor:pointer}
+.pl-stagebar button small{font-weight:700;color:#6B5E7B;margin-left:2px}
+.pl-stagebar button[aria-pressed="true"]{background:#2A1747;color:#fff}
+.pl-stagebar button[aria-pressed="true"] small{color:#FFD45C}
+@media(max-width:480px){.pl-stagebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:16px;width:auto}.pl-stagebar button{padding:8px 4px;font-size:14px;line-height:1.2;border-radius:12px}.pl-stagebar button small{display:block;margin:2px 0 0}}
+.pl-stage-empty{background:#fff;border:1px dashed #CDBDE2;border-radius:16px;padding:16px;font-size:16px;color:#3D2E52;margin:8px 0 14px}
+.pl-fin{background:#ECFDF3;border:1px solid #A7E3BF;border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15.5px;color:#14532D}
+.pl-stage-acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pl-save+.sv-btn{margin-left:8px}
+.hnx-dash a{color:#fff !important;font-weight:700}
+
 /* Streamlined home (Dec 2026) */
 .hero3{display:flex;gap:40px;flex-wrap:wrap;align-items:center;padding:40px 0 26px}
 .hero3 .hero-text{flex:1 1 460px}
@@ -7814,11 +7832,19 @@ function svToggle(b) {
 }
 function svRemove(id) { var d = plLoad(); d.sv = (d.sv || []).filter(function(x) { return x.id !== id; }); plSave(d); plSvRender(); }
 function svResRemove(n) { var m = pkLoad(); m.i = m.i.filter(function(x) { return x.n !== n; }); pkStore(); try { updateCart(); } catch (e) {} plSvRender(); }
-function svToProject(id) {
+function svResGoal(n, st) {
+  var r = (pkLoad().i || []).filter(function(x) { return x.n === n; })[0]; if (!r) return;
+  var d = plLoad();
+  d.p.unshift({ id: plId(), st: st, icon: '&#129309;', t: String(r.n).slice(0, 90), c: Date.now(), s: [['Look at ' + r.n, r.u || ''], ['Call or apply', ''], ['Write down what they said and what is next', '']].map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
+  plSave(d); try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plTab('projects'); plRender();
+}
+function svToProject(id, st) {
+  st = st || 'now';
   var d = plLoad(), it = (d.sv || []).filter(function(x) { return x.id === id; })[0]; if (!it) return;
-  if (it.k === 'trial') { tfToPlan(it.t); return; }
+  if (it.k === 'trial') { tfToPlan(it.t); var d2 = plLoad(); if (d2.p[0]) { d2.p[0].st = st; plSave(d2); } try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plRender(); return; }
   var steps = it.k === 'article' ? [['Read: ' + it.t, it.u], ['Write down questions for the HD clinic', ''], ['Talk it over with family or the care team', '']] : [['Read: ' + it.t, it.u], ['Decide on a next step', '']];
-  d.p.unshift({ id: plId(), icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
+  try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {}
+  d.p.unshift({ id: plId(), st: st, icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
   plSave(d); plTab('projects'); plRender();
 }
 function plSvRender() {
@@ -7829,9 +7855,9 @@ function plSvRender() {
   var link = function(t, u) { var ext = /^https?:/.test(u || ''); return u ? '<a class="sv-t" href="' + escHtml(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(t) + '</a>' : '<span class="sv-t">' + escHtml(t) + '</span>'; };
   var groups = SV_KINDS.map(function(K) {
     var rows = sv.filter(function(x) { return x.k === K[0]; }); if (!rows.length) return '';
-    return '<div class="sv-g"><h4>' + K[1] + '</h4><ul>' + rows.map(function(x) { return '<li>' + link(x.t, x.u) + (x.n ? '<small>' + escHtml(x.n) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\')">Make it a project</button><button type="button" class="lnk" onclick="svRemove(\'' + x.id + '\')" aria-label="Remove ' + escHtml(x.t) + '">Remove</button></div></li>'; }).join('') + '</ul></div>';
-  }).join('') + (res.length ? '<div class="sv-g"><h4>Resources</h4><ul>' + res.map(function(x) { return '<li>' + link(x.n, x.u) + (x.w ? '<small>' + escHtml(x.w) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svResRemove(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\')" aria-label="Remove ' + escHtml(x.n) + '">Remove</button></div></li>'; }).join('') + '</ul><p class="pl-muted" style="margin:6px 0 0"><a href="#picks">Share your resource list</a></p></div>' : '');
-  el.innerHTML = '<details class="sv-box"' + (wasOpen ? ' open' : '') + '><summary>&#9825; Saved for later<small>' + n + ' saved</small></summary><div class="sv-body">' + groups + '</div></details>';
+    return '<div class="sv-g"><h4>' + K[1] + '</h4><ul>' + rows.map(function(x) { return '<li>' + link(x.t, x.u) + (x.n ? '<small>' + escHtml(x.n) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\',\'later\')">Save as up next</button><button type="button" class="lnk" onclick="svRemove(\'' + x.id + '\')" aria-label="Remove ' + escHtml(x.t) + '">Remove</button></div></li>'; }).join('') + '</ul></div>';
+  }).join('') + (res.length ? '<div class="sv-g"><h4>Resources</h4><ul>' + res.map(function(x) { return '<li>' + link(x.n, x.u) + (x.w ? '<small>' + escHtml(x.w) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'later\')">Save as up next</button><button type="button" class="lnk" onclick="svResRemove(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\')" aria-label="Remove ' + escHtml(x.n) + '">Remove</button></div></li>'; }).join('') + '</ul><p class="pl-muted" style="margin:6px 0 0"><a href="#picks">Share your resource list</a></p></div>' : '');
+  el.innerHTML = '<details class="sv-box"' + (wasOpen ? ' open' : '') + '><summary>&#9825; My collection<small>' + n + ' saved</small></summary><p class="pl-muted" style="margin:0 16px 10px">Things you saved from around the guide. Turn any of them into a goal when you are ready.</p><div class="sv-body">' + groups + '</div></details>';
 }
 // ── ACCOUNT SYNC: optional sign-in (Google or email link) keeps the plan in Firebase so it follows the person ──
 var PL_FB = { apiKey: 'AIzaSyDarxhc4XQcFOJfWbOaercFZ1rKkO9YeMI', authDomain: 'hdva-guide.firebaseapp.com', projectId: 'hdva-guide', storageBucket: 'hdva-guide.firebasestorage.app', messagingSenderId: '503510751137', appId: '1:503510751137:web:1579bb0ae4ab2b25ce9de0' };
@@ -8015,7 +8041,7 @@ function plDelProject(pid) { var d = plLoad(), p = plFind(d, pid); if (!p || !wi
 function plProgress(p) { var n = p.s.length, k = p.s.filter(function(s) { return s.done; }).length; return [k, n, n ? Math.round(k * 100 / n) : 0]; }
 function plNextSteps(d) {
   var today = new Date().toISOString().slice(0, 10), all = [];
-  d.p.forEach(function(p, pi) { var first = true; p.s.forEach(function(x, si) { if (x.done) return; var r = x.due ? (x.due < today ? 0 : 1) : (first ? 2 : 3); first = false; all.push({ p: p, s: x, r: r, k: x.due || '', pi: pi, si: si }); }); });
+  d.p.forEach(function(p, pi) { if ((p.st || 'now') !== 'now') return; var first = true; p.s.forEach(function(x, si) { if (x.done) return; var r = x.due ? (x.due < today ? 0 : 1) : (first ? 2 : 3); first = false; all.push({ p: p, s: x, r: r, k: x.due || '', pi: pi, si: si }); }); });
   all.sort(function(a, b) { return a.r - b.r || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.si - b.si || a.pi - b.pi; });
   return all;
 }
@@ -8024,8 +8050,10 @@ function naDashLine(d) {
   return '<p class="pl-dash-na">&#129658; <b>Daily needs check:</b> ' + (last ? 'last saved ' + escHtml(new Date(last.at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })) + '. ' : 'symptoms, daily activities and ICD-10 codes in one summary. ') + '<button type="button" class="lnk" onclick="plTab(\'needs\');document.getElementById(\'pl-p-needs\').scrollIntoView({behavior:\'smooth\'})">' + (last ? 'Update it' : 'Take the check') + '</button></p>';
 }
 function plRenderToday() {
-  var d = plLoad(), el = document.getElementById('pl-today'); if (!el) return;
-  if (!d.p.length) { el.innerHTML = ''; return; }
+  var d0 = plLoad(), el = document.getElementById('pl-today'); if (!el) return;
+  var tiles = plStageTiles(d0);
+  var d = { p: d0.p.filter(function(p) { return (p.st || 'now') === 'now'; }), m: d0.m };
+  if (!d.p.length) { el.innerHTML = tiles; return; }
   var today = new Date().toISOString().slice(0, 10), wk = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   var tot = 0, dn = 0, late = 0, soon = 0;
   d.p.forEach(function(p) { p.s.forEach(function(x) { tot++; if (x.done) dn++; else if (x.due) { if (x.due < today) late++; else if (x.due <= wk) soon++; } }); });
@@ -8038,7 +8066,7 @@ function plRenderToday() {
     (next.length ? '<h4 class="pl-dash-h">Do next</h4><ul class="pl-next">' + next.map(function(n) {
       var late = n.s.due && n.s.due < today;
       return '<li><button type="button" class="pl-chk" aria-label="Mark done: ' + escHtml(n.s.t) + '" onclick="plToggle(\'' + n.p.id + '\',\'' + n.s.id + '\')"></button><span>' + plLink(n.s.h, n.s.t) + '<small>' + n.p.icon + ' ' + escHtml(n.p.t) + (n.s.due ? ' &middot; <em class="' + (late ? 'late' : '') + '">' + (late ? 'was due ' : 'due ') + escHtml(plNice(n.s.due)) + '</em>' : '') + (n.s.who ? ' &middot; ' + escHtml(n.s.who) : '') + '</small></span></li>';
-    }).join('') + '</ul>' : '<p class="pl-dash-done">Nice work. Tell me above if something new comes up.</p>') + naDashLine(d) + '</div>';
+    }).join('') + '</ul>' : '<p class="pl-dash-done">Nice work. Tell me above if something new comes up.</p>') + naDashLine(d0) + '</div>' + tiles;
 }
 function plNice(d) { try { return new Date(d + 'T12:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d; } }
 function plMon(d) { var x = new Date(d + 'T12:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
@@ -8052,6 +8080,25 @@ function plWeek(d) {
 }
 function plWeekSort(k) { if (k === 'Past due') return -2; if (k === 'This week') return -1; if (k === 'Next week') return 0; if (k === 'No date yet') return 1e13; if (k === 'Done') return 2e13; var m = k.match(/^Week of (.*)$/); return m ? new Date(m[1]).getTime() : 1e12; }
 var plOpenId = '', plAll = {}, plGoalOpen = {};
+// ── GOAL STAGES: working on now, up next, accomplished (kept forever with their notes) ──
+var PL_STAGES = [['now', 'Working on now'], ['later', 'Up next'], ['done', 'Accomplished']];
+function plStageGet() { try { return localStorage.getItem('hdva_plan_stage') || 'now'; } catch (e) { return 'now'; } }
+function plStageSet(st) { try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plTab('projects'); plRender(); var el = document.getElementById('pl-stagebar'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function plStageCount(d, st) { return d.p.filter(function(p) { return (p.st || 'now') === st; }).length; }
+function plStageTiles(d) {
+  var col = 0; try { col = (d.sv || []).length + ((pkLoad().i || []).length); } catch (e) {}
+  if (!d.p.length && !col) return '';
+  var t = function(n, lbl, on) { return '<button type="button" class="pl-tile" onclick="' + on + '"><b>' + n + '</b><span>' + lbl + '</span></button>'; };
+  return '<div class="pl-tiles" role="group" aria-label="My HD Plan at a glance">' + t(plStageCount(d, 'now'), 'working on now', "plStageSet('now')") + t(plStageCount(d, 'later'), 'up next', "plStageSet('later')") + t(plStageCount(d, 'done'), 'accomplished', "plStageSet('done')") + t(col, 'in my collection', "plOpenCollection()") + '</div>';
+}
+function plOpenCollection() { plTab('projects'); var b = document.querySelector('#pl-saved details'); if (b) { b.open = true; b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+function plSetStage(pid, st) {
+  var d = plLoad(), p = plFind(d, pid); if (!p) return;
+  p.st = st; if (st === 'done') p.doneAt = Date.now(); else delete p.doneAt;
+  p.log = p.log || []; p.log.unshift({ at: Date.now(), t: st === 'done' ? 'Marked accomplished' : st === 'later' ? 'Moved to up next' : 'Moved to working on now' });
+  plSave(d); plOpenId = ''; plRender();
+  var m = document.getElementById('pl-stage-msg'); if (m) m.textContent = st === 'done' ? '"' + p.t + '" is in Accomplished. Everything about it is saved there.' : st === 'later' ? '"' + p.t + '" moved to Up next.' : '"' + p.t + '" moved to Working on now.';
+}
 function plAddStepTo(pid, txt, g) { txt = String(txt || '').trim(); if (!txt) return; var d = plLoad(), p = plFind(d, pid); if (!p) return; p.s.push({ id: plId(), t: txt.slice(0, 200), h: '', g: g || '', done: false, due: '', who: '' }); plGoalOpen[pid + '|' + (g || 'Other steps')] = true; plSave(d); plRender(); }
 function plAddGoal(pid) {
   var i = document.getElementById('pl-goal-' + pid), g = i.value.trim(); if (!g) { i.focus(); return; }
@@ -8074,7 +8121,12 @@ function plRender() {
     var people = []; d.p.forEach(function(p) { var f = p.f || 'Me'; if (people.indexOf(f) < 0) people.push(f); });
     var cur = ''; try { cur = localStorage.getItem('hdva_plan_for') || ''; } catch (e) {} if (cur && people.indexOf(cur) < 0) cur = '';
     var chips = people.length > 1 ? '<div class="pl-people" role="group" aria-label="Whose plans to show"><span class="pl-muted">Show:</span>' + [['', 'Everyone']].concat(people.map(function(x) { return [x, x]; })).map(function(c) { var n = c[0] ? d.p.filter(function(p) { return (p.f || 'Me') === c[0]; }).length : d.p.length; return '<button type="button" aria-pressed="' + (cur === c[0]) + '" onclick="plSetFor(\'' + c[0].replace(/'/g, "\\'") + '\')">' + escHtml(c[1]) + ' <small>' + n + '</small></button>'; }).join('') + '</div>' : '';
-    el.innerHTML = chips + d.p.filter(function(p) { return !cur || (p.f || 'Me') === cur; }).map(function(p) {
+    var stg = plStageGet(), cnt = {}; PL_STAGES.forEach(function(x) { cnt[x[0]] = plStageCount(d, x[0]); });
+    var bar = '<div class="pl-stagebar" id="pl-stagebar" role="group" aria-label="Which goals to show">' + PL_STAGES.map(function(x) { return '<button type="button" aria-pressed="' + (stg === x[0]) + '" onclick="plStageSet(\'' + x[0] + '\')">' + x[1] + ' <small>' + cnt[x[0]] + '</small></button>'; }).join('') + '</div><p class="pl-muted" id="pl-stage-msg" role="status"></p>';
+    var list = d.p.filter(function(p) { return (p.st || 'now') === stg && (!cur || (p.f || 'Me') === cur); });
+    if (stg === 'done') list.sort(function(a, b) { return (b.doneAt || 0) - (a.doneAt || 0); });
+    var emptyMsg = { now: 'Nothing in progress. Pick something from Up next, your collection, or <button type="button" class="lnk" onclick="plTab(\'add\')">a ready-made checklist</button>.', later: 'Nothing waiting. When you save a goal for later, it lands here.', done: 'When you finish a goal, tap <b>Mark accomplished</b>. It moves here with all its steps and notes, so you never lose what you learned.' };
+    el.innerHTML = bar + chips + (list.length ? '' : '<p class="pl-stage-empty">' + emptyMsg[stg] + '</p>') + list.map(function(p) {
       var pr = plProgress(p), view = p.view || (p.s.some(function(s) { return s.g; }) ? 'goals' : 'list');
       var stepHtml = function(s) {
         return '<li class="' + (s.done ? 'done' : '') + '"><button type="button" class="pl-chk' + (s.done ? ' on' : '') + '" aria-pressed="' + s.done + '" aria-label="' + (s.done ? 'Done: ' : 'Mark done: ') + escHtml(s.t) + '" onclick="plToggle(\'' + p.id + '\',\'' + s.id + '\')"></button>' +
@@ -8110,9 +8162,12 @@ function plRender() {
       if (done.length && view !== 'goals') body += '<details class="pl-done"><summary>' + done.length + ' done</summary><ul class="pl-steps">' + done.map(stepHtml).join('') + '</ul></details>';
       var views = (p.s.some(function(s) { return s.g; }) ? [['goals', 'By goal']] : []).concat([['list', 'Next steps'], ['week', 'By week'], ['person', 'By person']]);
       var nextUp = open[0];
-      return '<details class="pl-proj" data-id="' + p.id + '"' + (plOpenId === p.id ? ' open' : '') + ' ontoggle="plAcc(this)"><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt">' + (p.f ? '<span class="pl-for">' + escHtml(p.f) + '</span>' : '') + '<b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + pr[0] + ' of ' + pr[1] + ' done' + (nextUp ? ' &middot; Next: ' + escHtml(nextUp.t.length > 60 ? nextUp.t.slice(0, 58) + '...' : nextUp.t) : '') + '</small></span></summary>' +
+      return '<details class="pl-proj" data-id="' + p.id + '"' + (plOpenId === p.id ? ' open' : '') + ' ontoggle="plAcc(this)"><summary><span class="pl-ico" aria-hidden="true">' + p.icon + '</span><span class="pl-pt">' + (p.f ? '<span class="pl-for">' + escHtml(p.f) + '</span>' : '') + '<b>' + escHtml(p.t) + '</b><span class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pr[2] + '" aria-label="Progress"><i style="width:' + pr[2] + '%"></i></span><small>' + ((p.st || 'now') === 'done' ? '&#10003; Accomplished' + (p.doneAt ? ' ' + escHtml(new Date(p.doneAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })) : '') + ' &middot; ' : '') + pr[0] + ' of ' + pr[1] + ' done' + (nextUp && (p.st || 'now') !== 'done' ? ' &middot; Next: ' + escHtml(nextUp.t.length > 60 ? nextUp.t.slice(0, 58) + '...' : nextUp.t) : '') + '</small></span></summary>' +
         (p.chk ? '<p class="pl-chkline"><b>Next check-in:</b> ' + escHtml(p.chk) + '</p>' : '') + body +
-        '<div class="pl-acts"><button type="button" class="btn-plum" onclick="plAskAbout(\'' + p.id + '\')">Got news? Tell me</button></div>' +
+        ((p.st || 'now') !== 'done' && p.s.length && !open.length ? '<div class="pl-fin"><b>Every step is done.</b> Mark this goal accomplished? It stays saved with all its notes.<button type="button" class="btn-plum" onclick="plSetStage(\'' + p.id + '\',\'done\')">Mark accomplished</button></div>' : '') +
+        '<div class="pl-acts pl-stage-acts">' + ((p.st || 'now') === 'done'
+          ? '<button type="button" class="btn-line" onclick="plSetStage(\'' + p.id + '\',\'now\')">Reopen this goal</button>'
+          : '<button type="button" class="btn-plum" onclick="plAskAbout(\'' + p.id + '\')">Got news? Tell me</button>' + ((p.st || 'now') === 'later' ? '<button type="button" class="btn-line" onclick="plSetStage(\'' + p.id + '\',\'now\')">Start working on it</button>' : '<button type="button" class="btn-line" onclick="plSetStage(\'' + p.id + '\',\'later\')">Move to up next</button>') + (open.length ? '<button type="button" class="lnk" onclick="plSetStage(\'' + p.id + '\',\'done\')">Mark accomplished</button>' : '')) + '</div>' +
         '<details class="pl-tools"><summary>More options</summary>' +
           '<div class="pl-views" role="group" aria-label="Show steps">' + views.map(function(v) { return '<button type="button" aria-pressed="' + (view === v[0]) + '" onclick="plView(\'' + p.id + '\',\'' + v[0] + '\')">' + v[1] + '</button>'; }).join('') + '</div>' +
           '<div class="pl-row pl-addrow"><input id="pl-add-' + p.id + '" aria-label="Add a step to ' + escHtml(p.t) + '" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){event.preventDefault();plAddStep(\'' + p.id + '\')}"><button type="button" class="btn-line" onclick="plAddStep(\'' + p.id + '\')">Add</button></div>' +
@@ -8479,6 +8534,7 @@ function plImport(inp) {
 }
 // "Add to My Plan" on guides: turns a guide's short version into a project.
 function plFromGuide(gid) {
+  try { localStorage.setItem('hdva_plan_stage', 'now'); } catch (e) {}
   var g = document.getElementById(gid); if (!g) return;
   var h = g.querySelector('h3'), items = [].map.call(g.querySelectorAll('.gd-short li'), function(li) { return li.textContent.trim(); });
   var d = plLoad(); if (d.p.some(function(p) { return p.src === 'guide:' + gid; })) { switchTab('plan', null); plRender(); return; }
@@ -8489,6 +8545,7 @@ document.querySelectorAll('article.guide[id^="g-"], details.guide[id^="g-"]').fo
   var sh = g.querySelector('.gd-short'); if (!sh) return;
   var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-save'; b.innerHTML = '&#43; Add to My Plan'; b.setAttribute('aria-label', 'Add this guide to My Plan as a checklist');
   b.onclick = function() { plFromGuide(g.id); }; sh.insertAdjacentElement('afterend', b);
+  var h3 = g.querySelector('h3, summary b, summary'); var w = document.createElement('span'); w.innerHTML = svBtn('guide', (h3 ? h3.textContent : 'Guide').trim().slice(0, 120), '#' + g.id, 'Guide on hdvaguide.org'); b.insertAdjacentElement('afterend', w.firstChild);
 });
 // ── TRIAL FINDER: plain-language fit check (checked against ClinicalTrials.gov, Dec 15 2026) ──
 var TF = { who: '', tfc: null };
@@ -8867,18 +8924,23 @@ function goToEl(id) {
   setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   return false;
 }
+function homeDashLine(d) {
+  var c = function(st) { return d.p.filter(function(p) { return (p.st || 'now') === st; }).length; }, col = 0; try { col = (d.sv || []).length + (pkLoad().i || []).length; } catch (e) {}
+  var a = function(st, n, lbl) { return '<a href="#plan" onclick="try{localStorage.setItem(\'hdva_plan_stage\',\'' + st + '\')}catch(e){}">' + n + ' ' + lbl + '</a>'; };
+  return '<p class="hnx-s hnx-dash">' + a('now', c('now'), 'in progress') + ' &middot; ' + a('later', c('later'), 'up next') + ' &middot; ' + a('done', c('done'), 'accomplished') + ' &middot; ' + col + ' collected</p>';
+}
 function renderHomeNext() {
   var box = document.getElementById('home-next'); if (!box) return;
   var d = null; try { d = plLoad(); } catch (e) {}
   var nx = null;
-  if (d && d.p) d.p.some(function(p) { var st = (p.s || []).filter(function(x) { return !x.done; })[0]; if (st) { var done = (p.s || []).filter(function(x) { return x.done; }).length; nx = { t: st.t, p: p.t, n: done, of: (p.s || []).length }; return true; } return false; });
+  if (d && d.p) d.p.some(function(p) { if ((p.st || 'now') !== 'now') return false; var st = (p.s || []).filter(function(x) { return !x.done; })[0]; if (st) { var done = (p.s || []).filter(function(x) { return x.done; }).length; nx = { t: st.t, p: p.t, n: done, of: (p.s || []).length }; return true; } return false; });
   var hr = new Date().getHours(), nm = ''; try { if (plFb && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
   var role = ''; try { role = localStorage.getItem(YOU_KEY) || ''; } catch (e) {}
   var greet = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.';
   var sub = { diagnosed: 'We are glad you found us. Take it one step at a time.', living: 'Here is a good place to keep your next steps.', caring: 'Caring is hard work, and you do not have to do it alone.', atrisk: 'Take your time. Here is a good place to start.', veteran: 'Here is a good place to keep your next steps.', teen: 'You are not alone in this.', pro: 'Thank you for helping Virginia HD families.' };
   box.innerHTML = (nx || role || nm ? '<p class="home-greet">' + greet + (nx ? '' : ' ' + (sub[role] || '')) + '</p>' : '') + (nx
-    ? '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">Your next step</p><p class="hnx-t">' + escHtml(nx.t) + '</p><p class="hnx-s">From "' + escHtml(nx.p) + '" in My HD Plan &middot; ' + nx.n + ' of ' + nx.of + ' steps done</p></div><a class="hnx-go" href="#plan">Open My Plan</a></div>'
-    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>');
+    ? '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">Your next step</p><p class="hnx-t">' + escHtml(nx.t) + '</p><p class="hnx-s">From "' + escHtml(nx.p) + '" in My HD Plan &middot; ' + nx.n + ' of ' + nx.of + ' steps done</p>' + homeDashLine(d) + '</div><a class="hnx-go" href="#plan">Open My Plan</a></div>'
+    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">' + (d && (d.p || []).length ? 'Pick what to work on next.' : 'Keep your next steps, saved trials and care contacts in one place.') + '</p><p class="hnx-s">Free. Works on any phone or computer.</p>' + (d && ((d.p || []).length || (d.sv || []).length) ? homeDashLine(d) : '') + '</div><a class="hnx-go" href="#plan">' + (d && (d.p || []).length ? 'Open My Plan' : 'Start my plan') + '</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>');
 }
 try { renderHomeNext(); } catch (e) {}
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); if (id === 'home') try { renderHomeNext(); } catch (e) {} }; })();
