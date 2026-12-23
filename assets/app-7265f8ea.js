@@ -3564,6 +3564,7 @@ function plApplyRemote(o) {
 }
 function plAcctChanged(u) {
   plFb.user = u || null;
+  try { renderHomeNext(); } catch (e) {}
   if (plFb.unsub) { plFb.unsub(); plFb.unsub = null; }
   plAcctRender();
   if (!u) return;
@@ -4510,9 +4511,13 @@ function renderHomeNext() {
   var d = null; try { d = plLoad(); } catch (e) {}
   var nx = null;
   if (d && d.p) d.p.some(function(p) { var st = (p.s || []).filter(function(x) { return !x.done; })[0]; if (st) { var done = (p.s || []).filter(function(x) { return x.done; }).length; nx = { t: st.t, p: p.t, n: done, of: (p.s || []).length }; return true; } return false; });
-  box.innerHTML = nx
+  var hr = new Date().getHours(), nm = ''; try { if (plFb && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
+  var role = ''; try { role = localStorage.getItem(YOU_KEY) || ''; } catch (e) {}
+  var greet = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.';
+  var sub = { diagnosed: 'We are glad you found us. Take it one step at a time.', living: 'Here is a good place to keep your next steps.', caring: 'Caring is hard work, and you do not have to do it alone.', atrisk: 'Take your time. Here is a good place to start.', veteran: 'Here is a good place to keep your next steps.', teen: 'You are not alone in this.', pro: 'Thank you for helping Virginia HD families.' };
+  box.innerHTML = (nx || role || nm ? '<p class="home-greet">' + greet + (nx ? '' : ' ' + (sub[role] || '')) + '</p>' : '') + (nx
     ? '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">Your next step</p><p class="hnx-t">' + escHtml(nx.t) + '</p><p class="hnx-s">From "' + escHtml(nx.p) + '" in My HD Plan &middot; ' + nx.n + ' of ' + nx.of + ' steps done</p></div><a class="hnx-go" href="#plan">Open My Plan</a></div>'
-    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>';
+    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>');
 }
 try { renderHomeNext(); } catch (e) {}
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); if (id === 'home') try { renderHomeNext(); } catch (e) {} }; })();

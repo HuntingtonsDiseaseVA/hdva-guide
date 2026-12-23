@@ -1563,6 +1563,38 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .listen-bar button{background:#FFD45C;color:#2A1B3D;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.site-foot,.listen-bar{display:none}}
 /* Streamlined home (Dec 2026) */
+.hero3{display:flex;gap:40px;flex-wrap:wrap;align-items:center;padding:40px 0 26px}
+.hero3 .hero-text{flex:1 1 460px}
+.hero3 .you2{justify-content:flex-start}
+.hero3 .you-chips{gap:8px}
+.hero3 .you-chips button{min-height:44px;padding:0 14px;font-size:15px}
+.hero-faces{flex:1 1 360px;min-width:0;max-width:460px}
+.hero-faces .more{display:inline-block;margin-top:10px;font-weight:700}
+.home-greet{margin:0 0 10px;font-family:'Fraunces',Georgia,serif;font-size:24px;color:var(--plum-dk)}
+.comm{margin-bottom:40px}
+.comm-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.comm-grid{grid-template-columns:minmax(0,1fr)}}
+.comm-photo{position:relative;display:block;border-radius:22px;overflow:hidden;min-height:320px;background:#2A1747;text-decoration:none}
+.comm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comm-cap{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(26,14,44,.88));color:#fff;display:flex;flex-direction:column;gap:4px}
+.comm-cap b{font-family:'Fraunces',Georgia,serif;font-size:23px;line-height:1.2}
+.comm-cap span{font-size:14.5px;color:#EDE4F7}
+.comm-cap .comm-go{margin-top:6px;font-weight:800;color:#FFD45C}
+.comm-side{display:grid;gap:16px}
+.comm-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink) !important}
+.comm-card b{display:block;font-size:18px;color:var(--plum-dk);margin-bottom:3px}
+.comm-card span span,.comm-you>span{font-size:15px;color:var(--ink-2);line-height:1.45}
+.comm-thumb{position:relative;flex:0 0 132px;height:84px;border-radius:12px;overflow:hidden;background:#EADCF6}
+.comm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.comm-play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(42,23,71,.85)}
+.comm-play::after{content:'';position:absolute;left:16px;top:12px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.comm-you{flex-direction:column;align-items:flex-start;gap:6px}
+.comm-strip{display:flex;margin-bottom:4px}
+.comm-strip img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-right:-10px;box-shadow:0 0 0 1px var(--line)}
+.comm-acts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:4px}
+.comm-acts a{font-weight:700}
+@media(max-width:560px){.hero3{padding:20px 0 16px;gap:18px}.hero3 h1{font-size:34px}.hero-faces{max-width:none}.comm-photo{min-height:240px}.comm-thumb{flex-basis:104px;height:70px}}
+
 .hero2{display:block;max-width:860px;margin:0 auto;text-align:center;padding:44px 0 28px}
 .hero2 h1{font-size:52px}
 .hero2 .hero-sub{max-width:640px;margin:14px auto 22px}
@@ -1690,19 +1722,26 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
   <!-- HOME (Option A) -->
   <div id="pane-home" class="pane active home">
-    <section class="hero hero2">
-      <h1>You are not facing HD alone.</h1>
-      <p class="hero-sub">Virginia's free guide for Huntington's disease families. Ask anything in your own words, or pick a door below.</p>
-      <form class="hero-search" role="search" onsubmit="homeAsk(event)">
+    <section class="hero hero3">
+      <div class="hero-text">
+        <p class="kicker">Huntington's Disease Virginia</p>
+        <h1>You are not facing HD alone.</h1>
+        <p class="hero-sub">Virginia families living with Huntington's disease, and the people who help them, all in one place. Ask anything in your own words.</p>
+        <form class="hero-search" role="search" onsubmit="homeAsk(event)">
           <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
           <input id="home-q" type="search" placeholder="Search or ask, like &quot;SSDI&quot; or &quot;ramp grants&quot;" autocomplete="off" oninput="gsLive(this.value,'home-results')" aria-controls="home-results"/>
           <button type="submit">Search</button>
         </form>
         <div class="gs-results" id="home-results" role="listbox" aria-label="Search results" hidden></div>
-      <div class="you2"><span class="you2-l" id="you-h">I am:</span><div class="you-chips" role="group" aria-labelledby="you-h" id="you-chips"></div></div>
-      <div class="you-path" id="you-path" aria-live="polite"></div>
+        <div class="you2"><span class="you2-l" id="you-h">I am:</span><div class="you-chips" role="group" aria-labelledby="you-h" id="you-chips"></div></div>
+      </div>
+      <div class="hero-faces">
+        <div class="face-mosaic" id="home-faces" role="group" aria-label="Faces from the Virginia HD community"><div class="fm"><img src="photos/awareness-day-2026/DSC09295-t.jpg" alt="" loading="eager" decoding="async"/></div><div class="fm"><img src="photos/awareness-day-2026/DSC09305-t.jpg" alt="" loading="eager" decoding="async"/></div><div class="fm"><img src="photos/awareness-day-2026/DSC09350-t.jpg" alt="" loading="eager" decoding="async"/></div><div class="fm"><img src="photos/awareness-day-2026-jth/JTH-50-t.jpg" alt="" loading="lazy" decoding="async"/></div><div class="fm"><img src="photos/awareness-day-2026/DSC09370-t.jpg" alt="" loading="lazy" decoding="async"/></div><div class="fm"><img src="photos/awareness-day-2026-jth/JTH-02-t.jpg" alt="" loading="lazy" decoding="async"/></div></div>
+        <a class="more" href="#faces">Visit the #FacesofHD mural and share your photo</a>
+      </div>
     </section>
+    <div class="you-path" id="you-path" aria-live="polite"></div>
 
     <div class="home-next" id="home-next"></div>
 
@@ -1723,6 +1762,28 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <div class="tn-head"><h2 class="h-sec">Latest HD news</h2><a href="#news">All news</a></div>
         <div class="hn-list" id="home-news" aria-live="polite"><div class="hn-skel"></div><div class="hn-skel"></div><div class="hn-skel"></div></div>
         <p class="tn-tip">Tap a story to read a short summary, then <b>&#9825; Save to My Plan</b> to keep it.</p>
+      </div>
+    </section>
+
+    <section class="comm" aria-labelledby="comm-h">
+      <h2 class="h-sec" id="comm-h">Our community</h2>
+      <div class="comm-grid">
+        <a class="comm-photo" href="#photos">
+          <img src="photos/awareness-day-2026-jth/JTH-33.jpg" alt="A room full of people making heart shapes with their hands at Virginia HD Awareness and Education Day" loading="lazy" decoding="async"/>
+          <span class="comm-cap"><b>Virginia HD Awareness &amp; Education Day</b><span>May 15, 2026 in Richmond &middot; Photo by Julianne Tripp Hillian, JTH Photography</span><span class="comm-go">See the photo album</span></span>
+        </a>
+        <div class="comm-side">
+          <a class="comm-card" href="#watch">
+            <span class="comm-thumb"><img src="https://i.ytimg.com/vi/Kr6F4pTyfcU/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"/><span class="comm-play" aria-hidden="true"></span></span>
+            <span><b>Stories from HD families</b><span>"Carol and Richard: A Love Story" and more short films from American families.</span></span>
+          </a>
+          <div class="comm-card comm-you">
+            <div class="comm-strip" aria-hidden="true"><img src="photos/awareness-day-2026/DSC09305-t.jpg" alt="" loading="lazy"/><img src="photos/awareness-day-2026/DSC09350-t.jpg" alt="" loading="lazy"/><img src="photos/awareness-day-2026-jth/JTH-50-t.jpg" alt="" loading="lazy"/></div>
+            <b>You belong here</b>
+            <span>Add your photo to the #FacesofHD mural, or talk with someone who has been there.</span>
+            <div class="comm-acts"><a href="#faces">Add my photo</a><button type="button" class="lnk" onclick="openMentor('find')">Find a peer mentor</button></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1756,7 +1817,6 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
         <a class="btn-line" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">Join the Facebook group</a>
         <button class="btn-line" type="button" onclick="openMentor('find')">Talk with a peer mentor</button>
         <button class="btn-line" type="button" onclick="openTexts()">Text me reminders</button>
-        <a class="btn-line" href="#faces">#FacesofHD mural</a>
       </div>
     </section>
   </div>
@@ -7865,6 +7925,7 @@ function plApplyRemote(o) {
 }
 function plAcctChanged(u) {
   plFb.user = u || null;
+  try { renderHomeNext(); } catch (e) {}
   if (plFb.unsub) { plFb.unsub(); plFb.unsub = null; }
   plAcctRender();
   if (!u) return;
@@ -8811,9 +8872,13 @@ function renderHomeNext() {
   var d = null; try { d = plLoad(); } catch (e) {}
   var nx = null;
   if (d && d.p) d.p.some(function(p) { var st = (p.s || []).filter(function(x) { return !x.done; })[0]; if (st) { var done = (p.s || []).filter(function(x) { return x.done; }).length; nx = { t: st.t, p: p.t, n: done, of: (p.s || []).length }; return true; } return false; });
-  box.innerHTML = nx
+  var hr = new Date().getHours(), nm = ''; try { if (plFb && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
+  var role = ''; try { role = localStorage.getItem(YOU_KEY) || ''; } catch (e) {}
+  var greet = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.';
+  var sub = { diagnosed: 'We are glad you found us. Take it one step at a time.', living: 'Here is a good place to keep your next steps.', caring: 'Caring is hard work, and you do not have to do it alone.', atrisk: 'Take your time. Here is a good place to start.', veteran: 'Here is a good place to keep your next steps.', teen: 'You are not alone in this.', pro: 'Thank you for helping Virginia HD families.' };
+  box.innerHTML = (nx || role || nm ? '<p class="home-greet">' + greet + (nx ? '' : ' ' + (sub[role] || '')) + '</p>' : '') + (nx
     ? '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">Your next step</p><p class="hnx-t">' + escHtml(nx.t) + '</p><p class="hnx-s">From "' + escHtml(nx.p) + '" in My HD Plan &middot; ' + nx.n + ' of ' + nx.of + ' steps done</p></div><a class="hnx-go" href="#plan">Open My Plan</a></div>'
-    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>';
+    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>');
 }
 try { renderHomeNext(); } catch (e) {}
 (function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); if (id === 'home') try { renderHomeNext(); } catch (e) {} }; })();
