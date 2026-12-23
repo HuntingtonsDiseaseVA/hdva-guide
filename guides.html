@@ -1569,6 +1569,65 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .listen-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2A1B3D;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14.5px;font-weight:600}
 .listen-bar button{background:#FFD45C;color:#2A1B3D;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.site-foot,.listen-bar{display:none}}
+/* Streamlined home (Dec 2026) */
+.hero2{display:block;max-width:860px;margin:0 auto;text-align:center;padding:44px 0 28px}
+.hero2 h1{font-size:52px}
+.hero2 .hero-sub{max-width:640px;margin:14px auto 22px}
+.hero2 .hero-search{text-align:left}
+.hero2 .gs-results{text-align:left}
+.you2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+.you2-l{font-size:16px;color:var(--ink-2);font-weight:600}
+.hero2 .you-path{text-align:left}
+.home-next{margin:6px 0 36px}
+.hnx{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;background:#2A1747;color:#fff;border-radius:22px;padding:22px 26px}
+.hnx-tx{flex:1 1 380px;min-width:0}
+.hnx-k{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFD45C}
+.hnx-t{margin:0;font-family:'Fraunces',Georgia,serif;font-size:25px;line-height:1.25}
+.hnx-s{margin:6px 0 0;font-size:15.5px;color:#DCD0EC}
+.hnx-go{background:#FFD45C;color:#2A1747 !important;font-weight:800;border-radius:999px;padding:13px 22px;text-decoration:none;white-space:nowrap}
+.hnx-alt{color:#fff !important;font-weight:600;font-size:16px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:40px}
+@media(max-width:960px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.doors{grid-template-columns:minmax(0,1fr)}}
+.mo svg{flex:0 0 auto}
+.door{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.door-top{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--plum-dk) !important}
+.door-ic{width:52px;height:52px;border-radius:15px;background:var(--db);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.door-t{font-size:19px;font-weight:800;line-height:1.2}
+.door ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.door li a{display:flex;align-items:center;min-height:40px;font-size:16px;font-weight:600;color:var(--dc) !important;text-decoration:none;border-bottom:1px solid #F1ECF6}
+.door li:last-child a{border-bottom:0}
+.door li a:hover{text-decoration:underline}
+.tn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-bottom:40px}
+@media(max-width:860px){.tn{grid-template-columns:minmax(0,1fr)}}
+.tn-trials{background:var(--plum-dk);color:#fff;border-radius:22px;padding:22px}
+.tn-news{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.tn-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.home .tn-head h2.h-sec{margin:0;display:flex;align-items:center;gap:10px;font-size:26px}
+.home .tn-trials h2.h-sec{color:#fff}
+.tn-trials .tn-head a{color:#fde047 !important;font-weight:700}
+.tn-news .tn-head a{font-weight:700}
+.tn-nums{display:flex;gap:26px;flex-wrap:wrap}
+.tn-trials .tr-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tn-acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.tn-fit{background:#FFD45C;color:#2A1747 !important;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none}
+.tn-acts a:not(.tn-fit){color:#fff !important;font-weight:600}
+.tn-trials .tr-asof{color:#CFC2E3;font-size:13px;margin:12px 0 0}
+.tn-tip{margin:12px 0 0;font-size:14.5px;color:#6B5E7B}
+.month{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:40px}
+.mo{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink) !important}
+.mo:hover{border-color:#CDBDE2}
+.mo b{display:block;font-size:17.5px;color:var(--plum-dk)}
+.mo span span{font-size:15px;color:var(--ink-2)}
+.stay{margin-bottom:24px}
+.stay-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.stay-row .btn-line,.stay-row summary{min-height:48px;display:inline-flex;align-items:center}
+.stay-su{flex:1 1 100%}
+.stay-su summary{list-style:none;cursor:pointer;width:max-content}
+.stay-su summary::-webkit-details-marker{display:none}
+.stay-su .cx-card{margin-top:12px;max-width:720px}
+.stay-su:not([open]){flex:0 0 auto}
+@media(max-width:560px){.hero2{padding:22px 0 18px}.hero2 h1{font-size:34px}.hnx{padding:18px}.hnx-t{font-size:21px}.door{padding:16px 18px}.tn-trials,.tn-news{padding:18px}}
 </style>
 <script>try{if(localStorage.getItem('hdva_easy'))document.documentElement.classList.add('easy')}catch(e){}</script>
 <script>window.START_TAB='guides'</script>
@@ -1583,10 +1642,11 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       <span class="brand-name">Virginia HD<br/>Resource Guide</span>
     </a>
     <nav class="main-nav" aria-label="Main">
-<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#plan" data-tab="plan" role="menuitem">My HD Plan</a><a href="#start" data-tab="start" role="menuitem">New to HD? Start Here</a><a href="#search" data-tab="search" role="menuitem">Ask a Question</a><a href="#clinics" data-tab="clinics" role="menuitem">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources" role="menuitem">Resource Directory</a></div></div>
-<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Care &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI / SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-Term Care</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
-<div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research &amp; news<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#news" data-tab="news" role="menuitem">HD News</a><a href="#trials" data-tab="trials" role="menuitem">Clinical Trials</a></div></div>
-<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo Albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#events" data-tab="events" role="menuitem">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
+<div class="nav-group" data-group="0"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Start here<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#start" data-tab="start" role="menuitem">New to HD? Start here</a><a href="#search" data-tab="search" role="menuitem">Ask a question</a><a href="#plan" data-tab="plan" role="menuitem">My HD Plan</a><a href="#guides" data-tab="guides" role="menuitem">Guides for the hard parts</a></div></div>
+<div class="nav-group" data-group="1"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Find care<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#clinics" data-tab="clinics" role="menuitem">HD clinics and doctors</a><a href="#resources" data-tab="resources" role="menuitem">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers" role="menuitem">Caregiving and care at home</a><a href="#ltc" data-tab="ltc" role="menuitem">Long-term care</a></div></div>
+<div class="nav-group" data-group="2"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Money &amp; benefits<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#ssdi" data-tab="ssdi" role="menuitem">SSDI and SSI</a><a href="#medicare" data-tab="medicare" role="menuitem">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans" role="menuitem">Veterans</a><a href="#planning" data-tab="planning" role="menuitem">Legal and money planning</a></div></div>
+<div class="nav-group" data-group="3"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Research<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#trials" data-tab="trials" role="menuitem">Clinical trials</a><a href="#ev-research" role="menuitem">Research in plain words</a><a href="#news" data-tab="news" role="menuitem">HD news</a><a href="#ev-watch" role="menuitem">Talks and webinars</a></div></div>
+<div class="nav-group" data-group="4"><button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(this)">Community<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu" role="menu"><a href="#events" data-tab="events" role="menuitem">Events</a><a href="#faces" data-tab="faces" role="menuitem">#FacesofHD</a><a href="#watch" data-tab="watch" role="menuitem">Video stories</a><a href="#photos" data-tab="photos" role="menuitem">Photo albums</a><a href="#youth" data-tab="youth" role="menuitem">HD Youth</a><a href="#advocacy" data-tab="advocacy" role="menuitem">Advocacy</a><a href="#picks" data-tab="picks" role="menuitem">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener" role="menuitem">HDVA Facebook group &#8599;</a></div></div>
       <a href="#plan" data-tab="plan" class="nav-top nav-link nav-plan">My Plan</a><a href="#espanol" data-tab="espanol" class="nav-top nav-link" lang="es">Español</a>
     </nav>
     <div class="header-actions">
@@ -1612,10 +1672,10 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
 <nav class="bottom-bar" aria-label="Quick">
   <a href="#home" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
-  <a href="#resources" data-tab="resources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find help</a>
+  <a href="#search" data-tab="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Ask</a>
   <a href="#plan" data-tab="plan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>My Plan</a>
-  <a href="#faces" data-tab="faces"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/></svg>Community</a>
-  <button type="button" onclick="openSheet()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+  <a href="#clinics" data-tab="clinics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find care</a>
+  <button type="button" onclick="openSheet()" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 </nav>
 
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="All sections" hidden>
@@ -1624,7 +1684,11 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     <div class="sheet-head"><span>All sections</span><button type="button" onclick="closeSheet()" aria-label="Close menu">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#home" data-tab="home" class="sheet-home">Home</a>
-    <div class="sheet-group"><div class="sheet-label">Get started</div><a href="#plan" data-tab="plan">My HD Plan</a><a href="#start" data-tab="start">New to HD? Start Here</a><a href="#search" data-tab="search">Ask a Question</a><a href="#clinics" data-tab="clinics">HD Clinics &amp; Doctors</a><a href="#resources" data-tab="resources">Resource Directory</a></div><div class="sheet-group"><div class="sheet-label">Care &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI / SSI</a><a href="#medicare" data-tab="medicare">Medicare &amp; Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal &amp; Financial Planning</a><a href="#ltc" data-tab="ltc">Long-Term Care</a><a href="#caregivers" data-tab="caregivers">Caregiving &amp; In-Home Care</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div><div class="sheet-group"><div class="sheet-label">Research &amp; news</div><a href="#news" data-tab="news">HD News</a><a href="#trials" data-tab="trials">Clinical Trials</a></div><div class="sheet-group"><div class="sheet-label">Community</div><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo Albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#events" data-tab="events">Events, talks &amp; research news</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
+    <div class="sheet-group"><div class="sheet-label">Start here</div><a href="#start" data-tab="start">New to HD? Start here</a><a href="#search" data-tab="search">Ask a question</a><a href="#plan" data-tab="plan">My HD Plan</a><a href="#guides" data-tab="guides">Guides for the hard parts</a></div>
+    <div class="sheet-group"><div class="sheet-label">Find care</div><a href="#clinics" data-tab="clinics">HD clinics and doctors</a><a href="#resources" data-tab="resources">Services near you (directory)</a><a href="#caregivers" data-tab="caregivers">Caregiving and care at home</a><a href="#ltc" data-tab="ltc">Long-term care</a></div>
+    <div class="sheet-group"><div class="sheet-label">Money &amp; benefits</div><a href="#ssdi" data-tab="ssdi">SSDI and SSI</a><a href="#medicare" data-tab="medicare">Medicare and Medicaid</a><a href="#veterans" data-tab="veterans">Veterans</a><a href="#planning" data-tab="planning">Legal and money planning</a></div>
+    <div class="sheet-group"><div class="sheet-label">Research</div><a href="#trials" data-tab="trials">Clinical trials</a><a href="#ev-research">Research in plain words</a><a href="#news" data-tab="news">HD news</a><a href="#ev-watch">Talks and webinars</a></div>
+    <div class="sheet-group"><div class="sheet-label">Community</div><a href="#events" data-tab="events">Events</a><a href="#faces" data-tab="faces">#FacesofHD</a><a href="#watch" data-tab="watch">Video stories</a><a href="#photos" data-tab="photos">Photo albums</a><a href="#youth" data-tab="youth">HD Youth</a><a href="#advocacy" data-tab="advocacy">Advocacy</a><a href="#picks" data-tab="picks">Picks that help</a><a href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">HDVA Facebook group &#8599;</a></div>
     <div class="sheet-group"><a href="#espanol" data-tab="espanol" lang="es">Español</a></div>
   </div>
 </div>
@@ -1635,162 +1699,55 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
   <!-- HOME (Option A) -->
   <div id="pane-home" class="pane home">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">Huntington's Disease Virginia</p>
-        <h1>You are not facing HD alone.</h1>
-        <p class="hero-sub">Virginia's free guide for families living with Huntington's disease: clinics, benefits, care and community, all in one place.</p>
-        <form class="hero-search" role="search" onsubmit="homeAsk(event)">
+    <section class="hero hero2">
+      <h1>You are not facing HD alone.</h1>
+      <p class="hero-sub">Virginia's free guide for Huntington's disease families. Ask anything in your own words, or pick a door below.</p>
+      <form class="hero-search" role="search" onsubmit="homeAsk(event)">
           <svg width="22" height="22" style="color:#5B2D8E;flex-shrink:0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="home-q" class="sr-only" style="position:absolute;left:-9999px">Ask a question</label>
           <input id="home-q" type="search" placeholder="Search or ask, like &quot;SSDI&quot; or &quot;ramp grants&quot;" autocomplete="off" oninput="gsLive(this.value,'home-results')" aria-controls="home-results"/>
           <button type="submit">Search</button>
         </form>
         <div class="gs-results" id="home-results" role="listbox" aria-label="Search results" hidden></div>
-        <p class="hero-crisis">In crisis? Call or text <strong>988</strong>. Emergency: <strong>911</strong>.</p>
-      </div>
-      <div class="hero-faces">
-        <div class="face-mosaic" id="home-faces" role="group" aria-label="Faces from the #FacesofHD community mural">
-          <div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div><div class="fm"></div>
-        </div>
-        <a class="more" href="#faces">Visit the #FacesofHD mural and share your photo</a>
-      </div>
-    </section>
-
-    <div class="home-plan"><div><b>My HD Plan</b><span>Save what matters to you, check off steps, record a doctor's call and get the to-do list written for you.</span></div><a href="#plan">Open my plan</a></div>
-
-    <section class="you" id="you" aria-labelledby="you-h">
-      <h2 class="h-sec" id="you-h">What brings you here?</h2>
-      <p class="you-sub">Pick one and we'll show you the best place to start. You can change it any time.</p>
-      <div class="you-chips" role="group" aria-label="Choose what brings you here" id="you-chips"></div>
+      <div class="you2"><span class="you2-l" id="you-h">I am:</span><div class="you-chips" role="group" aria-labelledby="you-h" id="you-chips"></div></div>
       <div class="you-path" id="you-path" aria-live="polite"></div>
     </section>
 
-    <section class="hc" aria-labelledby="hc-h">
-      <div class="hc-top"><h2 class="h-sec" id="hc-h">HD Centers of Excellence</h2><a href="#clinics" class="hc-all">See every center and care team</a></div>
-      <p class="hc-sub">Specialty teams for HD: neurology, psychiatry, genetic counseling, therapy and social work in one place. Tap a center to meet the team.</p>
-      <div class="hc-grid" id="home-centers"></div>
-      <p class="hc-near">Not near a center? <a href="#clinics" onclick="setTimeout(function(){goRegion('hamptonroads')},80)">Hampton Roads &amp; Williamsburg</a>, <a href="#clinics" onclick="setTimeout(function(){goRegion('northernva')},80)">Northern Virginia</a> and other areas have local doctors who treat HD.</p>
+    <div class="home-next" id="home-next"></div>
+
+    <section aria-labelledby="doors-h">
+      <h2 class="h-sec" id="doors-h">What do you need?</h2>
+      <div class="doors"><div class="door" style="--dc:#C2410C;--db:#FCE9DE"><a class="door-top" href="#clinics"><span class="door-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="door-t">Find care</span></a><ul><li><a href="#clinics">HD clinics and doctors</a></li><li><a href="#caregivers">Help at home</a></li><li><a href="#ltc">Long-term care</a></li><li><a href="#resources">Services near you</a></li></ul></div><div class="door" style="--dc:#1D4E89;--db:#E2EAF6"><a class="door-top" href="#ssdi"><span class="door-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h3"/></svg></span><span class="door-t">Money &amp; benefits</span></a><ul><li><a href="#ssdi">SSDI and SSI</a></li><li><a href="#medicare">Medicare and Medicaid</a></li><li><a href="#veterans">Veterans</a></li><li><a href="#planning">Legal and money planning</a></li></ul></div><div class="door" style="--dc:#0F6B5C;--db:#DDF0EA"><a class="door-top" href="#trials"><span class="door-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F6B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg></span><span class="door-t">Research</span></a><ul><li><a href="#trials">Clinical trials</a></li><li><a href="#ev-research">Research in plain words</a></li><li><a href="#news">HD news</a></li></ul></div><div class="door" style="--dc:#8A3B7A;--db:#F4E1EF"><a class="door-top" href="#events"><span class="door-ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A3B7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span class="door-t">Community</span></a><ul><li><a href="#events">Events near you</a></li><li><a href="#faces">#FacesofHD</a></li><li><a href="#watch">Video stories</a></li><li><a href="#advocacy">Advocacy</a></li></ul></div></div>
     </section>
 
-    <h2 class="h-sec">Free and low-cost help worth knowing</h2>
-    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Three services HD families in Virginia tell us made a real difference.</p>
-    <div class="fh-grid">
-      <div class="fh" style="--fh:#0F766E;--fh-bg:#E6F4F1">
-        <span class="fh-tag">Testing &amp; trials</span>
-        <h3>HD Genetics</h3>
-        <p>Founded by an HD family. Private, at-home HD genetic testing with a genetic counselor before and after, all done virtually.</p>
-        <ul>
-          <li><b>Free:</b> help finding and joining an HD clinical trial if you are already diagnosed</li>
-          <li>Testing is about $750 all-in, with financial aid through Help4HD</li>
-        </ul>
-        <div class="fh-cta"><a href="https://hdgenetics.com/get-started/" target="_blank" rel="noopener">Get started</a><a class="ghost" href="https://hdgenetics.com/" target="_blank" rel="noopener">Learn more</a></div>
+    <section class="tn" aria-label="Clinical trials and news">
+      <div class="tn-trials">
+        <div class="tn-head"><h2 class="h-sec"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg> Clinical trials</h2><a href="#trials">All trials</a></div>
+        <div class="tn-nums"><div class="rs-live-num"><b id="home-trials-n">&nbsp;</b><span>HD trials recruiting or opening soon</span></div><div class="rs-live-num"><b id="home-trials-va">&nbsp;</b><span>with a site in Virginia</span></div></div>
+        <div class="tr-cards" id="home-trials-list"><span class="hn-skel" style="display:block;height:120px"></span></div>
+        <div class="tn-acts"><a class="tn-fit" href="#trials" onclick="return goToEl('trial-finder')">Could a trial fit me?</a><a href="#ev-research">2026 research in plain words</a></div>
+        <p class="tr-asof" id="home-trials-asof"></p>
       </div>
-      <div class="fh" style="--fh:#5B2D8E;--fh-bg:#F1EAFB">
-        <span class="fh-tag">Free</span>
-        <h3>Ask Allison</h3>
-        <p>Allison Bartlett, Esq. is a disability attorney at HDSA who helps HD families, free of charge.</p>
-        <ul>
-          <li>SSDI and SSI applications, denials and appeals</li>
-          <li>Insurance during the Medicare waiting period</li>
-        </ul>
-        <div class="fh-cta"><a href="https://hdsa.org/find-help/healthcare-and-future-planning/ask-allison/" target="_blank" rel="noopener">Ask Allison</a><a class="ghost" href="#ssdi">SSDI guide</a></div>
+      <div class="tn-news">
+        <div class="tn-head"><h2 class="h-sec">Latest HD news</h2><a href="#news">All news</a></div>
+        <div class="hn-list" id="home-news" aria-live="polite"><div class="hn-skel"></div><div class="hn-skel"></div><div class="hn-skel"></div></div>
+        <p class="tn-tip">Tap a story to read a short summary, then <b>&#9825; Save to My Plan</b> to keep it.</p>
       </div>
-      <div class="fh" style="--fh:#C2410C;--fh-bg:#FDEEE6">
-        <span class="fh-tag">Often covered by Medicare</span>
-        <h3>Solace</h3>
-        <p>A personal patient advocate (a nurse or care expert) who coordinates appointments, fights insurance denials and handles the paperwork with you.</p>
-        <ul>
-          <li>Covered by Medicare and many Medicare Advantage plans</li>
-          <li>Check your eligibility online in a few minutes</li>
-        </ul>
-        <div class="fh-cta"><a href="https://www.solace.health/" target="_blank" rel="noopener">Find an advocate</a></div>
+    </section>
+
+    <section aria-labelledby="month-h">
+      <h2 class="h-sec" id="month-h">Coming up</h2>
+      <div class="month">
+        <a class="mo" href="#events"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B2D8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Events</b><span>Education days, walks and conferences for HD families</span></span></a>
+        <a class="mo" href="#ev-online"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B2D8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span><b>Free online talks</b><span>Webinars and recorded talks you can watch from home</span></span></a>
+        <a class="mo" href="#advocacy"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B2D8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><span><b>Make your voice heard</b><span>Ready-to-send messages to lawmakers, about two minutes</span></span></a>
       </div>
-    </div>
-    <div class="band">
-      <div class="band-inner">
-        <div class="band-news">
-          <div class="sec-head"><h2 class="h-sec">Latest HD news</h2><a href="#news">All news</a></div>
-          <div class="hn-list" id="home-news" aria-live="polite">
-            <div class="hn-skel"></div><div class="hn-skel"></div><div class="hn-skel"></div>
-          </div>
-        </div>
-        <div class="band-side">
-          <div class="side-card side-dark">
-            <p class="k">Events</p>
-            <p class="t">Education days, awareness walks and conferences for HD families.</p>
-            <a href="#events">See upcoming events</a>
-          </div>
-          <div class="side-card side-lav">
-            <p class="t">Make your voice heard</p>
-            <p>Speak up for HD families in Richmond and Washington. Ready-to-send messages take about two minutes.</p>
-            <a href="#advocacy">Take action</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
 
-
-    <h2 class="h-sec">Research right now</h2>
-    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">There has never been more happening in HD research. Here is where the leading treatments stand. <span style="color:#6B5E7B">Updated December 2026.</span></p>
-    <div class="rs-grid">
-      <a class="rs-card" href="#advocacy"><span class="rs-tag t1">FDA decision by May 1, 2027</span><b>AMT-130</b><small>uniQure &middot; one-time gene therapy</small><p>Application accepted with priority review after HD families pushed back on an FDA reversal.</p></a>
-      <a class="rs-card" href="#trials"><span class="rs-tag t2">Phase 3</span><b>Votoplam</b><small>Novartis &middot; daily pill</small><p>Lowers huntingtin protein. Now in the INVEST-HD trial.</p></a>
-      <a class="rs-card" href="#trials"><span class="rs-tag t2">Phase 2/3</span><b>SKY-0515</b><small>Skyhawk &middot; daily pill</small><p>Early data compared well with natural history. FALCON-HD is enrolling, including US sites.</p></a>
-      <a class="rs-card" href="#trials"><span class="rs-tag t3">Phase 3 planned 2027</span><b>Brezosiran</b><small>Alnylam &middot; spinal injection</small><p>Lowered huntingtin in spinal fluid by up to about 64% in early testing.</p></a>
-    </div>
-    <div class="rs-live">
-      <div class="rs-live-num"><b id="home-trials-n">&nbsp;</b><span>HD trials recruiting or opening soon</span></div>
-      <div class="rs-live-num"><b id="home-trials-va">&nbsp;</b><span>with a site in Virginia</span></div>
-      <a class="rs-live-cta" href="#trials">See every trial</a>
-      <div class="tr-cards" id="home-trials-list" style="grid-column:1/-1"><span class="hn-skel" style="display:block;height:120px"></span></div>
-      <p class="tr-asof" id="home-trials-asof" style="grid-column:1/-1"></p>
-    </div>
-
-    <h2 class="h-sec">Find help near you</h2>
-    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Clinics, support groups and services by region.</p>
-    <div class="regions">
-      <button type="button" onclick="homeFilter(event,'Richmond','')">Richmond</button>
-      <button type="button" onclick="homeFilter(event,'Charlottesville','')">Charlottesville</button>
-      <button type="button" onclick="homeFilter(event,'Roanoke','')">Roanoke</button>
-      <button type="button" onclick="homeFilter(event,'Hampton Roads','')">Hampton Roads</button>
-      <button type="button" onclick="homeFilter(event,'Northern Virginia','')">Northern Virginia</button>
-      <button type="button" onclick="homeFilter(event,'Virginia','')">Statewide</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="stat-res">&nbsp;</b><span>resources in the directory</span></div>
-      <div class="stat"><b id="stat-faces">&nbsp;</b><span>faces in the #FacesofHD mural</span></div>
-      <div class="stat"><b>3</b><span>HD specialty centers in Virginia</span></div>
-    </div>
-
-    <h2 class="h-sec">Browse by topic</h2>
-    <div class="topics">
-<a class="topic" href="#start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><div><b>New to HD? Start Here</b><span>A first-steps checklist and emergency card</span></div></a>
-<a class="topic" href="#search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><div><b>Ask a Question</b><span>Ask in your own words, get pointed to help</span></div></a>
-<a class="topic" href="#clinics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M12 7v6M9 10h6"/></svg><div><b>HD Clinics &amp; Doctors</b><span>VCU, UVA, Carilion and specialists</span></div></a>
-<a class="topic" href="#resources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><div><b>Resource Directory</b><span>Hundreds of services, searchable by area</span></div></a>
-<a class="topic" href="#ssdi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h3"/></svg><div><b>SSDI / SSI</b><span>Disability benefits, step by step</span></div></a>
-<a class="topic" href="#medicare"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 9v6M9 12h6"/></svg><div><b>Medicare &amp; Medicaid</b><span>Coverage and the 29-month wait</span></div></a>
-<a class="topic" href="#veterans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>Veterans</b><span>VA care, caregiver program, claims</span></div></a>
-<a class="topic" href="#planning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg><div><b>Legal &amp; Financial Planning</b><span>Directives, power of attorney, ABLE</span></div></a>
-<a class="topic" href="#ltc"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>Long-Term Care</b><span>In-home help to nursing care</span></div></a>
-<a class="topic" href="#trials"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg><div><b>Clinical Trials</b><span>Live trials and research near you</span></div></a>
-<a class="topic" href="#news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>HD News</b><span>The latest research and community news</span></div></a>
-<a class="topic" href="#youth"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg><div><b>HD Youth</b><span>For kids, teens and young adults</span></div></a>
-<a class="topic" href="#faces"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><div><b>#FacesofHD</b><span>Our community mural; add your photo</span></div></a>
-<a class="topic" href="#photos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><div><b>Photo Albums</b><span>Moments from our community events</span></div></a>
-<a class="topic" href="#events"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Events</b><span>Education days, walks and conferences</span></div></a>
-<a class="topic" href="#advocacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><div><b>Advocacy</b><span>Make your voice heard</span></div></a>
-<a class="topic" href="#espanol" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Español</b><span>Recursos en español</span></div></a>
-<a class="topic" href="#picks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div><b>Picks that help</b><span>Make and share your own list of what helps</span></div></a>
-    </div>
-
-    <h2 class="h-sec" id="stay-connected">Stay connected</h2>
-    <div class="connect">
-      <div class="cx-card">
-        <h3>Get HDVA updates</h3>
-        <p>Events, research news and ways to help, a few times a year. We never share your information.</p>
-        <form class="su-form" id="su-form" onsubmit="submitSignup(event)">
+    <section class="stay" id="stay-connected" aria-labelledby="stay-h">
+      <h2 class="h-sec" id="stay-h">Stay connected</h2>
+      <div class="stay-row">
+        <details class="stay-su"><summary class="btn-plum">Get HDVA updates</summary><div class="cx-card"><form class="su-form" id="su-form" onsubmit="submitSignup(event)">
           <label>First name<input id="su-name" autocomplete="given-name" required></label>
           <label>Email<input id="su-email" type="email" autocomplete="email" required></label>
           <label>ZIP code<input id="su-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
@@ -1804,32 +1761,13 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
           <div class="full"><button class="btn-plum" type="submit">Sign me up</button></div>
           <p id="su-msg" aria-live="polite"></p>
           <p class="su-privacy full">We only use this to send HDVA updates. We never sell or share it, and you can unsubscribe any time. <a href="#" onclick="openPrivacy();return false">Privacy</a></p>
-        </form>
+        </form></div></details>
+        <a class="btn-line" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">Join the Facebook group</a>
+        <button class="btn-line" type="button" onclick="openMentor('find')">Talk with a peer mentor</button>
+        <button class="btn-line" type="button" onclick="openTexts()">Text me reminders</button>
+        <a class="btn-line" href="#faces">#FacesofHD mural</a>
       </div>
-      <div>
-        <div class="cx-card cx-fb">
-          <h3>Join the HDVA Facebook group</h3>
-          <p>Ask questions, share what is working and meet other Virginia HD families.</p>
-          <a class="btn-plum" href="https://www.facebook.com/groups/1277295854467760/" target="_blank" rel="noopener">Join the group</a>
-        </div>
-        <div class="cx-card cx-picks">
-          <h3>Share what works for you</h3>
-          <p>Make a list of the products and tips that help your family, then share it with one link.</p>
-          <a class="btn-line" href="#picks">See Picks that help</a>
-        </div>
-        <div class="cx-card cx-mentor">
-          <span class="pilot-tag">Pilot: building the list</span>
-          <h3>Talk with someone who's been there</h3>
-          <p>HDVA is starting a peer mentor pilot: Virginia HD family members who listen and share what they've learned. We're gathering people who want a mentor and people who want to be one, and we'll launch once enough people sign up.</p>
-          <button class="btn-plum" type="button" onclick="openMentor('find')">I'd like a mentor</button> <button class="btn-line" type="button" onclick="openMentor('be')">I'd like to mentor</button>
-        </div>
-        <div class="cx-card cx-text">
-          <h3>Get text reminders</h3>
-          <p>A few texts a month at most: events near you, advocacy days and important research news.</p>
-          <button class="btn-line" type="button" onclick="openTexts()">Text me reminders</button>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 
   <!-- PICKS -->
@@ -2029,6 +1967,42 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
       </div>
     </div>
     <p class="mini-note">Other free cards: <a href="https://www.carilionclinic.org/sites/default/files/2021-06/HD%20Patient%20Card_0.pdf" target="_blank" rel="noopener">Carilion HD patient card</a> and <a href="https://www.carilionclinic.org/sites/default/files/2021-06/HD%20Caregiver%20Card_0.pdf" target="_blank" rel="noopener">Carilion HD caregiver card</a>. For police and first-responder education, see the <a href="https://depts.washington.edu/hdcoe/living-with-hd/interacting-with-law-enforcement" target="_blank" rel="noopener">UW HD Center guide to interacting with law enforcement</a>.</p>
+    <section class="start-free">
+    <h2 class="h-sec" style="font-family:Fraunces,Georgia,serif;font-size:28px;color:#2A1747;margin:32px 0 12px">Free and low-cost help worth knowing</h2>
+    <p style="margin:-8px 0 16px;font-size:16px;color:#4A3D5C">Three services HD families in Virginia tell us made a real difference.</p>
+    <div class="fh-grid">
+      <div class="fh" style="--fh:#0F766E;--fh-bg:#E6F4F1">
+        <span class="fh-tag">Testing &amp; trials</span>
+        <h3>HD Genetics</h3>
+        <p>Founded by an HD family. Private, at-home HD genetic testing with a genetic counselor before and after, all done virtually.</p>
+        <ul>
+          <li><b>Free:</b> help finding and joining an HD clinical trial if you are already diagnosed</li>
+          <li>Testing is about $750 all-in, with financial aid through Help4HD</li>
+        </ul>
+        <div class="fh-cta"><a href="https://hdgenetics.com/get-started/" target="_blank" rel="noopener">Get started</a><a class="ghost" href="https://hdgenetics.com/" target="_blank" rel="noopener">Learn more</a></div>
+      </div>
+      <div class="fh" style="--fh:#5B2D8E;--fh-bg:#F1EAFB">
+        <span class="fh-tag">Free</span>
+        <h3>Ask Allison</h3>
+        <p>Allison Bartlett, Esq. is a disability attorney at HDSA who helps HD families, free of charge.</p>
+        <ul>
+          <li>SSDI and SSI applications, denials and appeals</li>
+          <li>Insurance during the Medicare waiting period</li>
+        </ul>
+        <div class="fh-cta"><a href="https://hdsa.org/find-help/healthcare-and-future-planning/ask-allison/" target="_blank" rel="noopener">Ask Allison</a><a class="ghost" href="#ssdi">SSDI guide</a></div>
+      </div>
+      <div class="fh" style="--fh:#C2410C;--fh-bg:#FDEEE6">
+        <span class="fh-tag">Often covered by Medicare</span>
+        <h3>Solace</h3>
+        <p>A personal patient advocate (a nurse or care expert) who coordinates appointments, fights insurance denials and handles the paperwork with you.</p>
+        <ul>
+          <li>Covered by Medicare and many Medicare Advantage plans</li>
+          <li>Check your eligibility online in a few minutes</li>
+        </ul>
+        <div class="fh-cta"><a href="https://www.solace.health/" target="_blank" rel="noopener">Find an advocate</a></div>
+      </div>
+    </div>
+    </section>
   </div>
 
   <!-- LEGAL & FINANCIAL PLANNING -->
@@ -4334,7 +4308,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-4bbf8552.js"></script>
+<script defer src="assets/app-90be91e1.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>

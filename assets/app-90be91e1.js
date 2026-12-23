@@ -4497,6 +4497,25 @@ function plUpdApply() {
 }
 plOpenShared();
 plCtOpenShared();
+
+// ── Streamlined home helpers ──
+function goToEl(id) {
+  var el = document.getElementById(id); if (!el) return true;
+  var pane = el.closest('.pane'); if (pane) switchTab(pane.id.replace('pane-', ''), null);
+  setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  return false;
+}
+function renderHomeNext() {
+  var box = document.getElementById('home-next'); if (!box) return;
+  var d = null; try { d = plLoad(); } catch (e) {}
+  var nx = null;
+  if (d && d.p) d.p.some(function(p) { var st = (p.s || []).filter(function(x) { return !x.done; })[0]; if (st) { var done = (p.s || []).filter(function(x) { return x.done; }).length; nx = { t: st.t, p: p.t, n: done, of: (p.s || []).length }; return true; } return false; });
+  box.innerHTML = nx
+    ? '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">Your next step</p><p class="hnx-t">' + escHtml(nx.t) + '</p><p class="hnx-s">From "' + escHtml(nx.p) + '" in My HD Plan &middot; ' + nx.n + ' of ' + nx.of + ' steps done</p></div><a class="hnx-go" href="#plan">Open My Plan</a></div>'
+    : '<div class="hnx"><div class="hnx-tx"><p class="hnx-k">My HD Plan</p><p class="hnx-t">Keep your next steps, saved trials and care contacts in one place.</p><p class="hnx-s">Free. Works on any phone or computer.</p></div><a class="hnx-go" href="#plan">Start my plan</a><a class="hnx-alt" href="#start">New to HD? Start here</a></div>';
+}
+try { renderHomeNext(); } catch (e) {}
+(function() { var o = switchTab; switchTab = function(id, btn) { o(id, btn); if (id === 'home') try { renderHomeNext(); } catch (e) {} }; })();
 plAskTry();
 (function() { var t = document.getElementById('pl-ask-in'); if (t) t.addEventListener('paste', function(e) { var f = (e.clipboardData && e.clipboardData.files) || []; if (f.length) { e.preventDefault(); plAskFiles(f); } }); })();
 document.querySelectorAll('details.rs').forEach(function(r) {
@@ -5027,7 +5046,7 @@ function renderHomeTrials() {
   n.textContent = allLiveTrials.length;
   document.getElementById('home-trials-va').textContent = va.length;
   var score = function(s) { return (isVA(s) ? 100 : 0) + (trialResult(s) ? 50 : 0) + (/3/.test(trialPhase(s)) ? 20 : /2/.test(trialPhase(s)) ? 10 : 0) + (((s.protocolSection || {}).designModule || {}).studyType === 'INTERVENTIONAL' ? 5 : 0); };
-  var pick = allLiveTrials.slice().sort(function(a, b) { return score(b) - score(a); }).slice(0, 4);
+  var pick = allLiveTrials.slice().sort(function(a, b) { return score(b) - score(a); }).slice(0, 3);
   document.getElementById('home-trials-list').innerHTML = pick.map(function(s) {
     var ps = s.protocolSection || {}, id = ps.identificationModule || {}, st = (ps.statusModule || {}).overallStatus || '', r = trialResult(s);
     return '<button type="button" class="tr-card" onclick="openTrial(\'' + escHtml(id.nctId || '') + '\')"><div class="tags"><span>' + escHtml(trialPhase(s)) + '</span><span class="rec">' + (st === 'RECRUITING' ? 'Recruiting' : 'Opening soon') + '</span>' + (isVA(s) ? '<span class="va">Virginia site</span>' : '') + '</div>' +
