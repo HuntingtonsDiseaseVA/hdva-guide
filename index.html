@@ -1569,6 +1569,26 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 .listen-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2A1B3D;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14.5px;font-weight:600}
 .listen-bar button{background:#FFD45C;color:#2A1B3D;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
 @media print{.site-foot,.listen-bar{display:none}}
+.gk-head h3{margin:0 0 6px;font-family:'Fraunces',Georgia,serif;font-size:26px;color:#2A1747}
+.gk-head p{margin:0 0 6px;font-size:16px;color:#4A3D5C}
+.gk-prog{color:#2A1747 !important}
+.gk-sec{margin:18px 0 4px}
+.gk-sec-h{margin:0 0 10px;font-family:'Fraunces',Georgia,serif;font-size:21px;color:#2A1747}
+.gk-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;overscroll-behavior-x:contain}
+.gk-card{flex:0 0 250px;scroll-snap-align:start;background:#fff;border:1px solid #E7DFF0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.gk-art{height:118px;position:relative;display:flex;align-items:center;justify-content:center}
+.gk-ic{font-size:52px;line-height:1}
+.gk-n{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.85);color:#2A1747;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.gk-tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gk-tx h4{margin:0;font-size:17.5px;line-height:1.25;color:#2A1747}
+.gk-tx p{margin:0;font-size:15px;line-height:1.45;color:#4A3D5C}
+.gk-tx small{font-size:13.5px;color:#6B5E7B}
+.gk-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:8px}
+.gk-acts .btn-plum{min-height:44px;padding:0 16px}
+.gk-in{margin-top:auto;padding-top:8px;font-weight:800;color:#166534;font-size:15px}
+.gk-more-h{margin:26px 0 10px;font-size:18px;color:#2A1747}
+@media(max-width:640px){.gk-card{flex-basis:78%}}
+
 .pl-tip{background:#FFF9E6;border:1px solid #F3DFA2;border-radius:14px;padding:10px 14px;font-size:15px;color:#5C4400;margin:6px 0 10px}
 .pl-cards-wrap{margin:8px 0 16px}
 .pl-cards-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -3798,7 +3818,8 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
     </section>
 
     <section class="pl-panel" id="pl-p-add" role="tabpanel" aria-labelledby="pl-t-add" hidden>
-      <p class="pl-lead">Pick what you are working on. Each one comes with the steps already written out. You can change them any time.</p>
+      <div id="pl-kit"></div>
+      <h3 class="gk-more-h">More ready-made checklists</h3>
       <div class="pl-roles" id="pl-roles" role="group" aria-label="I am"></div>
       <div class="pl-tpls" id="pl-tpls"></div>
       <div class="pl-box" style="margin-top:16px">
@@ -4443,7 +4464,7 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
   </div>
 </footer>
 
-<script defer src="assets/app-a1984744.js"></script>
+<script defer src="assets/app-001ca23b.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
