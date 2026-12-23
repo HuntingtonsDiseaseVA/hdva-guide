@@ -839,7 +839,7 @@ function resToggle(i, btn) {
   var m = pkLoad(), n = r["Resource"], at = -1;
   m.i.forEach(function(x, j) { if (x.n === n) at = j; });
   if (at >= 0) { m.i.splice(at, 1); } else { m.i.push(resPickFrom(r)); if (btn) sparkle(btn); }
-  pkStore(); updateCart();
+  pkStore(); updateCart(); try { svToast(at < 0); } catch (e) {}
   if (btn) { var on = at < 0; btn.classList.toggle('on', on); btn.innerHTML = on ? '&#10003; Saved' : '&#9825; Save'; btn.setAttribute('aria-pressed', String(on)); }
   var rb = document.getElementById('rd-add'); if (rb) { rb.textContent = at < 0 ? 'Saved to My Plan' : 'Save to My Plan'; }
 }
@@ -3450,9 +3450,16 @@ function svToggle(b) {
   plSave(d);
   document.querySelectorAll('.sv-btn').forEach(function(x) { if (svKey(x.getAttribute('data-t'), x.getAttribute('data-u')) === k) { x.setAttribute('aria-pressed', String(on)); x.innerHTML = on ? '&#10003; Saved to My Plan' : '&#9825; Save to My Plan'; } });
   if (on && typeof sparkle === 'function') try { sparkle(b); } catch (e) {}
+  svToast(on);
 }
-function svRemove(id) { var d = plLoad(); d.sv = (d.sv || []).filter(function(x) { return x.id !== id; }); plSave(d); plSvRender(); }
-function svResRemove(n) { var m = pkLoad(); m.i = m.i.filter(function(x) { return x.n !== n; }); pkStore(); try { updateCart(); } catch (e) {} plSvRender(); }
+function svToast(on) {
+  var t = document.getElementById('sv-toast');
+  if (!t) { t = document.createElement('div'); t.id = 'sv-toast'; t.className = 'sv-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.innerHTML = on ? '&#10003; Saved to My Plan <a href="#plan" onclick="try{localStorage.setItem(\'hdva_plan_stage\',\'col\')}catch(e){};setTimeout(function(){plStageSet(\'col\')},120)">See it</a>' : 'Removed from My Plan';
+  t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function() { t.classList.remove('on'); }, 4500);
+}
+function svRemove(id) { var d = plLoad(); d.sv = (d.sv || []).filter(function(x) { return x.id !== id; }); plSave(d); plRender(); }
+function svResRemove(n) { var m = pkLoad(); m.i = m.i.filter(function(x) { return x.n !== n; }); pkStore(); try { updateCart(); } catch (e) {} plRender(); }
 function svResGoal(n, st) {
   var r = (pkLoad().i || []).filter(function(x) { return x.n === n; })[0]; if (!r) return;
   var d = plLoad();
@@ -3468,17 +3475,18 @@ function svToProject(id, st) {
   d.p.unshift({ id: plId(), st: st, icon: '&#128278;', t: it.t.slice(0, 90), c: Date.now(), s: steps.map(function(x) { return { id: plId(), t: x[0].slice(0, 200), h: x[1], done: false, due: '', who: '' }; }) });
   plSave(d); plTab('projects'); plRender();
 }
-function plSvRender() {
-  var el = document.getElementById('pl-saved'); if (!el) return;
+function plSvRender() { var el = document.getElementById('pl-saved'); if (el) el.innerHTML = ''; }
+function plSvHtml() {
+  var el = { querySelector: function() { return null; } };
   var d = plLoad(), sv = d.sv || [], res = []; try { res = pkLoad().i || []; } catch (e) {}
   var n = sv.length + res.length, wasOpen = el.querySelector('details') && el.querySelector('details').open;
-  if (!n) { el.innerHTML = '<p class="pl-muted sv-empty">Tip: tap <b>&#9825; Save to My Plan</b> on any trial, news story, research note or resource and it will wait for you here.</p>'; return; }
+  if (!n) return '<p class="pl-stage-empty">Nothing saved yet. Tap <b>&#9825; Save to My Plan</b> on any resource, guide, trial, news story or research note and it will show up here. <a href="#resources">Browse resources</a></p>';
   var link = function(t, u) { var ext = /^https?:/.test(u || ''); return u ? '<a class="sv-t" href="' + escHtml(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escHtml(t) + '</a>' : '<span class="sv-t">' + escHtml(t) + '</span>'; };
   var groups = SV_KINDS.map(function(K) {
     var rows = sv.filter(function(x) { return x.k === K[0]; }); if (!rows.length) return '';
     return '<div class="sv-g"><h4>' + K[1] + '</h4><ul>' + rows.map(function(x) { return '<li>' + link(x.t, x.u) + (x.n ? '<small>' + escHtml(x.n) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="svToProject(\'' + x.id + '\',\'later\')">Save as up next</button><button type="button" class="lnk" onclick="svRemove(\'' + x.id + '\')" aria-label="Remove ' + escHtml(x.t) + '">Remove</button></div></li>'; }).join('') + '</ul></div>';
-  }).join('') + (res.length ? '<div class="sv-g"><h4>Resources</h4><ul>' + res.map(function(x) { return '<li>' + link(x.n, x.u) + (x.w ? '<small>' + escHtml(x.w) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'later\')">Save as up next</button><button type="button" class="lnk" onclick="svResRemove(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\')" aria-label="Remove ' + escHtml(x.n) + '">Remove</button></div></li>'; }).join('') + '</ul><p class="pl-muted" style="margin:6px 0 0"><a href="#picks">Share your resource list</a></p></div>' : '');
-  el.innerHTML = '<details class="sv-box"' + (wasOpen ? ' open' : '') + '><summary>&#9825; My collection<small>' + n + ' saved</small></summary><p class="pl-muted" style="margin:0 16px 10px">Things you saved from around the guide. Turn any of them into a goal when you are ready.</p><div class="sv-body">' + groups + '</div></details>';
+  }).join('') + (res.length ? '<div class="sv-g"><h4>Resources</h4><ul>' + res.slice().reverse().map(function(x) { return '<li>' + link(x.n, x.u) + (x.w ? '<small>' + escHtml(x.w) + '</small>' : '') + '<div class="sv-acts"><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'now\')">Start this goal</button><button type="button" class="lnk" onclick="svResGoal(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\',\'later\')">Save as up next</button><button type="button" class="lnk" onclick="svResRemove(\'' + escHtml(x.n).replace(/'/g, '&#39;') + '\')" aria-label="Remove ' + escHtml(x.n) + '">Remove</button></div></li>'; }).join('') + '</ul><p class="pl-muted" style="margin:6px 0 0"><a href="#picks">Share your resource list</a></p></div>' : '');
+  return '<div class="sv-box sv-open"><p class="pl-muted" style="margin:0 0 10px">Everything you saved from around the guide, newest first. Turn any of them into a goal when you are ready.</p><div class="sv-body">' + groups + '</div></div>';
 }
 // ── ACCOUNT SYNC: optional sign-in (Google or email link) keeps the plan in Firebase so it follows the person ──
 var PL_FB = { apiKey: 'AIzaSyDarxhc4XQcFOJfWbOaercFZ1rKkO9YeMI', authDomain: 'hdva-guide.firebaseapp.com', projectId: 'hdva-guide', storageBucket: 'hdva-guide.firebasestorage.app', messagingSenderId: '503510751137', appId: '1:503510751137:web:1579bb0ae4ab2b25ce9de0' };
@@ -3702,17 +3710,18 @@ function plWeek(d) {
 function plWeekSort(k) { if (k === 'Past due') return -2; if (k === 'This week') return -1; if (k === 'Next week') return 0; if (k === 'No date yet') return 1e13; if (k === 'Done') return 2e13; var m = k.match(/^Week of (.*)$/); return m ? new Date(m[1]).getTime() : 1e12; }
 var plOpenId = '', plAll = {}, plGoalOpen = {};
 // ── GOAL STAGES: working on now, up next, accomplished (kept forever with their notes) ──
-var PL_STAGES = [['now', 'Working on now'], ['later', 'Up next'], ['done', 'Accomplished']];
+var PL_STAGES = [['col', 'Saved'], ['now', 'Working on now'], ['later', 'Up next'], ['done', 'Accomplished']];
 function plStageGet() { try { return localStorage.getItem('hdva_plan_stage') || 'now'; } catch (e) { return 'now'; } }
 function plStageSet(st) { try { localStorage.setItem('hdva_plan_stage', st); } catch (e) {} plTab('projects'); plRender(); var el = document.getElementById('pl-stagebar'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function plStageCount(d, st) { return d.p.filter(function(p) { return (p.st || 'now') === st; }).length; }
+function plColCount(d) { var n = (d.sv || []).length; try { n += (pkLoad().i || []).length; } catch (e) {} return n; }
+function plStageCount(d, st) { if (st === 'col') return plColCount(d); return d.p.filter(function(p) { return (p.st || 'now') === st; }).length; }
 function plStageTiles(d) {
   var col = 0; try { col = (d.sv || []).length + ((pkLoad().i || []).length); } catch (e) {}
   if (!d.p.length && !col) return '';
   var t = function(n, lbl, on) { return '<button type="button" class="pl-tile" onclick="' + on + '"><b>' + n + '</b><span>' + lbl + '</span></button>'; };
-  return '<div class="pl-tiles" role="group" aria-label="My HD Plan at a glance">' + t(plStageCount(d, 'now'), 'working on now', "plStageSet('now')") + t(plStageCount(d, 'later'), 'up next', "plStageSet('later')") + t(plStageCount(d, 'done'), 'accomplished', "plStageSet('done')") + t(col, 'in my collection', "plOpenCollection()") + '</div>';
+  return '<div class="pl-tiles" role="group" aria-label="My HD Plan at a glance">' + t(plStageCount(d, 'now'), 'working on now', "plStageSet('now')") + t(plStageCount(d, 'later'), 'up next', "plStageSet('later')") + t(plStageCount(d, 'done'), 'accomplished', "plStageSet('done')") + t(col, 'saved', "plOpenCollection()") + '</div>';
 }
-function plOpenCollection() { plTab('projects'); var b = document.querySelector('#pl-saved details'); if (b) { b.open = true; b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+function plOpenCollection() { plStageSet('col'); }
 function plSetStage(pid, st) {
   var d = plLoad(), p = plFind(d, pid); if (!p) return;
   p.st = st; if (st === 'done') p.doneAt = Date.now(); else delete p.doneAt;
@@ -3736,7 +3745,8 @@ function plRender() {
   var d = plLoad(), el = document.getElementById('pl-projects'); if (!el) return;
   try { var r = localStorage.getItem(PL_ROLE); var h = document.getElementById('pl-hello');  } catch (e) {}
   plRenderToday(); plSvRender();
-  if (!d.p.length) {
+  var stg0 = plStageGet();
+  if (!d.p.length && !(stg0 === 'col' || plColCount(d))) {
     el.innerHTML = '<div class="pl-empty"><p><b>Start with one thing.</b> Tell me above what you need, or pick a ready-made checklist.</p><div class="pl-row" style="justify-content:center"><button type="button" class="btn-plum" onclick="plTab(\'add\')">Pick a checklist</button><button type="button" class="btn-line" onclick="plTab(\'needs\')">Take the daily needs check</button></div></div>';
   } else {
     var people = []; d.p.forEach(function(p) { var f = p.f || 'Me'; if (people.indexOf(f) < 0) people.push(f); });
@@ -3747,6 +3757,7 @@ function plRender() {
     var list = d.p.filter(function(p) { return (p.st || 'now') === stg && (!cur || (p.f || 'Me') === cur); });
     if (stg === 'done') list.sort(function(a, b) { return (b.doneAt || 0) - (a.doneAt || 0); });
     var emptyMsg = { now: 'Nothing in progress. Pick something from Up next, your collection, or <button type="button" class="lnk" onclick="plTab(\'add\')">a ready-made checklist</button>.', later: 'Nothing waiting. When you save a goal for later, it lands here.', done: 'When you finish a goal, tap <b>Mark accomplished</b>. It moves here with all its steps and notes, so you never lose what you learned.' };
+    if (stg === 'col') { el.innerHTML = bar + plSvHtml(true); plRenderMeetings(); return; }
     el.innerHTML = bar + chips + (list.length ? '' : '<p class="pl-stage-empty">' + emptyMsg[stg] + '</p>') + list.map(function(p) {
       var pr = plProgress(p), view = p.view || (p.s.some(function(s) { return s.g; }) ? 'goals' : 'list');
       var stepHtml = function(s) {
