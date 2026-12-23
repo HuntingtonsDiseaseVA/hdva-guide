@@ -4018,7 +4018,7 @@ function plCtLines(r, links) {
   ph('', r.ph); ph('Cell: ', r.cell); if (r.fax) out.push('<div class="ct-line">Fax: ' + escHtml(r.fax) + '</div>');
   if (r.em) out.push('<div class="ct-line">' + (links ? '<a href="mailto:' + escHtml(r.em) + '">' + escHtml(r.em) + '</a>' : escHtml(r.em)) + '</div>');
   if (r.web) { var u = /^https?:/i.test(r.web) ? r.web : 'https://' + r.web; out.push('<div class="ct-line">' + (links ? '<a href="' + escHtml(u) + '" target="_blank" rel="noopener">' + escHtml(r.web) + '</a>' : escHtml(r.web)) + '</div>'); }
-  if (r.addr) out.push('<div class="ct-line">' + escHtml(r.addr) + '</div>');
+  if (r.addr) out.push('<div class="ct-line">' + escHtml(r.addr) + (links ? ' <a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(r.addr) + '" target="_blank" rel="noopener">Directions</a>' : '') + '</div>');
   if (r.note) out.push('<div class="ct-line"><i>' + escHtml(r.note) + '</i></div>');
   return out.join('');
 }
@@ -4029,11 +4029,37 @@ function plCtForm(g, r) {
     f('web', 'Website or portal address', 'url') + f('addr', 'Address') + '<label>Notes<textarea data-k="note" rows="2" placeholder="Best times to call, who to ask for, referral numbers">' + escHtml(r.note || '') + '</textarea></label>' +
     '<p class="ct-warn" hidden></p><div class="pl-row"><button type="button" class="btn-plum" onclick="plCtSave(this)">Save</button><button type="button" class="btn-line" onclick="plCtEdit=null;plCtRender()">Cancel</button>' + (r.id ? '<button type="button" class="lnk" onclick="plCtDel(\'' + r.id + '\')">Remove</button>' : '') + '</div></div>';
 }
+var CT_KEY = [['main', 'Emergency contact'], ['hd', 'HD doctor (neurologist)'], ['hd', 'Nurse navigator'], ['hd', 'HD social worker'], ['doc', 'Primary care doctor'], ['rx', 'Pharmacy'], ['hd', 'Speech therapist'], ['ben', 'Health insurance']];
+function plCtKeyHtml(c) {
+  var roles = c.c.map(function(r) { return (r.role || '').toLowerCase(); }), n = 0;
+  var chips = CT_KEY.map(function(k) { var on = roles.indexOf(k[1].toLowerCase()) > -1; if (on) n++; return on ? '<span class="ct-key on">&#10003; ' + k[1] + '</span>' : '<button type="button" class="ct-key" onclick="plCtOpen(\'' + k[0] + '\',\'\',\'' + k[1] + '\')">+ ' + k[1] + '</button>'; }).join('');
+  var va = COE.filter(function(x) { return x.address; });
+  return '<div class="ct-keybox"><div class="ct-kh"><b>Key contacts</b><span>' + n + ' of ' + CT_KEY.length + ' added &middot; each one plants a seed</span></div><span class="pl-bar" aria-hidden="true"><i style="width:' + Math.round(n * 100 / CT_KEY.length) + '%"></i></span><div class="ct-keys">' + chips + '</div>' +
+    '<div class="ct-clinic"><label for="ct-coe">Add your HD clinic in one tap</label><div class="pl-row"><select id="ct-coe">' + va.map(function(x) { return '<option value="' + x.id + '">' + escHtml(x.short + ' (' + x.where + ')') + '</option>'; }).join('') + '</select><button type="button" class="btn-line" onclick="plCtAddClinic(document.getElementById(\'ct-coe\').value)">Add clinic and team</button></div></div></div>' +
+    (c.c.length > 4 ? '<div class="ct-search"><label for="ct-q" class="sr-only">Search your care team</label><input id="ct-q" type="search" placeholder="Search your care team: name, role or phone" oninput="plCtSearch(this.value)"></div>' : '');
+}
+function plCtSearch(q) {
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#pl-ct .ct-g').forEach(function(g) { var any = false; g.querySelectorAll('.ct-card').forEach(function(cd) { var m = !q || cd.textContent.toLowerCase().indexOf(q) > -1; cd.hidden = !m; if (m) any = true; }); g.hidden = !!q && !any; if (q && any) g.open = true; });
+}
+function plCtAddClinic(id) {
+  var x = COE.filter(function(c) { return c.id === id; })[0]; if (!x) return;
+  var d = plLoad(); d.ct = plCtGet(d); var have = d.ct.c.map(function(r) { return (r.name || '').toLowerCase(); }), added = 0;
+  var add = function(r) { if (have.indexOf((r.name || '').toLowerCase()) > -1) return; r.id = plId(); d.ct.c.push(r); have.push((r.name || '').toLowerCase()); added++; };
+  add({ g: 'hd', role: 'Clinic main line', name: x.name, ph: x.book || '', addr: x.address || '', web: x.web || '', note: x.place || '' });
+  var roleOf = function(m) { var r = (m.r || '').toLowerCase(); if (/neurologist/.test(r) && m.g === 'lead') return 'HD doctor (neurologist)'; if (/nurse navigator/.test(r)) return 'Nurse navigator'; if (/social work/.test(r)) return 'HD social worker'; if (/genetic counselor/.test(r)) return 'Genetic counselor'; if (/psychiatrist/.test(r)) return 'Psychiatrist or psychologist'; return (m.r || '').split(/[.,]/)[0].slice(0, 60); };
+  (x.team || []).forEach(function(m) { add({ g: 'hd', role: roleOf(m), name: m.n, ph: m.ph || x.book || '', addr: x.address || '', note: m.via || '' }); });
+  var grp = { rehab: 'home', pharm: 'rx', pall: 'doc', nutr: 'hd' };
+  (x.services || []).forEach(function(m) { add({ g: grp[m.g] || 'doc', role: m.g === 'pharm' ? 'Specialty pharmacy' : m.g === 'nutr' ? 'Dietitian' : m.g === 'pall' ? 'Palliative care' : 'Therapy (PT, OT, speech)', name: m.n, ph: m.ph || '', note: m.r || '' }); });
+  if (added) { d.td = plTdGet(d); d.td.seeds += Math.min(added, 5); plTdMark(d); }
+  plSave(d); plCtRender(); svToast2(added ? 'Added ' + added + ' contacts from ' + x.short + '. +' + Math.min(added, 5) + ' seeds. Remove any you do not need.' : 'That clinic is already in your care team.');
+}
 function plCtRender() {
   var el = document.getElementById('pl-ct'); if (!el) return;
   var shared = plCtShared, c = shared || plCtGet(), ro = !!shared, open = plCtEdit ? plCtEdit.g : null;
   var head = ro ? '<div class="ct-banner"><b>Someone shared a medical contact sheet' + (c.who ? ' for ' + escHtml(c.who) : '') + ' with you.</b><div class="ct-acts"><button type="button" class="btn-plum" onclick="plCtKeep()">Keep a copy in my plan</button><button type="button" class="btn-line" onclick="plCtPrint()">Print</button><button type="button" class="lnk" onclick="plCtShared=null;plCtRender()">Close</button></div></div>'
     : '<div class="ct-top"><p class="pl-lead" style="margin:0">One page with every doctor, nurse, therapist and helper. Share it with family, give it to a new doctor, or print it for the fridge and the hospital bag.</p>' +
+      plCtKeyHtml(c) +
       '<div class="ct-who"><label for="ct-who" class="pl-muted">This sheet is for</label><input id="ct-who" value="' + escHtml(c.who || '') + '" placeholder="Name of the person with HD" onchange="plCtWho(this.value)"></div>' +
       (c.c.length ? '<div class="ct-acts"><button type="button" class="btn-plum" onclick="plCtShare()">Share</button><button type="button" class="btn-line" onclick="plCtPrint()">Print or save as PDF</button><button type="button" class="btn-line" onclick="plCtCopy()">Copy as text</button></div><p id="ct-msg" class="pl-muted" role="status"></p>' : '') + '</div>';
   el.innerHTML = head + CT_GROUPS.map(function(G) {
@@ -4059,8 +4085,8 @@ function plCtSave(btn) {
   if (CT_SECRET.test(all)) { w.hidden = false; w.textContent = 'This looks like a password or private number. Please leave those out: this sheet is meant to be shared. Keep passwords in a password manager.'; return; }
   if (!r.name && !r.ph && !r.em && !r.web) { w.hidden = false; w.textContent = 'Add at least a name, phone, email or web address.'; return; }
   var d = plLoad(); d.ct = plCtGet(d); var i = d.ct.c.map(function(x) { return x.id; }).indexOf(r.id);
-  if (i > -1) d.ct.c[i] = r; else d.ct.c.push(r);
-  plSave(d); plCtEdit = { g: r.g, id: null }; plCtEdit = null; plCtRender();
+  var isNew = i < 0; if (!isNew) d.ct.c[i] = r; else { d.ct.c.push(r); d.td = plTdGet(d); d.td.seeds += 1; plTdMark(d); }
+  plSave(d); plCtEdit = null; plCtRender(); if (isNew) svToast2('+1 seed. Your care team is growing.');
   var g = document.querySelectorAll('.ct-g')[CT_GROUPS.map(function(x) { return x[0]; }).indexOf(r.g)]; if (g) g.open = true;
 }
 function plCtDel(id) { var d = plLoad(); d.ct = plCtGet(d); d.ct.c = d.ct.c.filter(function(x) { return x.id !== id; }); plSave(d); plCtEdit = null; plCtRender(); }
@@ -4916,7 +4942,7 @@ function meHomeHtml(d, p) {
   try { if (!nm && plFb.user && plFb.user.displayName) nm = plFb.user.displayName.split(' ')[0]; } catch (e) {}
   return '<section class="me-home"><h1 class="me-hi">' + (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (nm ? ', ' + escHtml(nm) : '') + '.</h1>' +
     '<div class="me-top"><button type="button" class="me-card" onclick="switchTab(\'plan\',null);plTab(\'profile\')"><span class="me-pi" aria-hidden="true">' + per.icon + '</span><span><small>Your HD profile</small><b>' + per.name + '</b><span class="pl-bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><small>' + pc + '% complete &middot; See your report</small></span></button>' + meQQHtml(p) + '</div>' +
-    '<div id="pl-td"></div></section>';
+    (function() { var n = ((d.ct && d.ct.c) || []).length; return '<button type="button" class="me-team" onclick="switchTab(\'plan\',null);plTab(\'contacts\')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>' + (n ? n + ' contacts &middot; tap to call, email or get directions' : 'Keep every doctor, pharmacy and therapist in one place') + '</small></span><span class="me-team-go">' + (n ? 'Open' : 'Start') + '</span></button>'; })() + '<div id="pl-td"></div></section>';
 }
 function meRenderAll() {
   var d = plLoad(), p = d.prof, pane = document.getElementById('pane-home');

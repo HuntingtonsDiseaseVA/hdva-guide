@@ -1712,6 +1712,22 @@ a.tel-link{color:inherit;font-weight:700;text-decoration:underline;text-decorati
 
 /* Streamlined home (Dec 2026) */
 /* Noom-style personal app (Dec 2026) */
+.ct-keybox{background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.ct-kh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.ct-kh b{font-size:17px;color:#2A1747}.ct-kh span{font-size:14px;color:#6B5E7B}
+.ct-keys{display:flex;flex-wrap:wrap;gap:8px}
+.ct-key{font:inherit;font-size:14.5px;font-weight:600;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px dashed #B9A3D6;background:#fff;color:#5B2D8E;cursor:pointer;display:inline-flex;align-items:center}
+.ct-key.on{border:1.5px solid #A7E3BF;background:#ECFDF3;color:#14532D;cursor:default}
+.ct-clinic{display:grid;gap:6px;border-top:1px solid #F1ECF6;padding-top:10px}
+.ct-clinic label{font-size:15px;font-weight:700;color:#2A1747}
+.ct-clinic select{font:inherit;font-size:16px;min-height:44px;border:1px solid #D9CCE8;border-radius:12px;padding:0 10px;flex:1 1 200px;min-width:0;background:#fff}
+.ct-search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:46px;border:1.5px solid #D9CCE8;border-radius:12px;padding:0 14px}
+.me-team{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #E7DFF0;border-radius:18px;padding:14px 16px;margin:0 0 14px;cursor:pointer;color:#2A1747}
+.me-team>span:first-child{font-size:30px}
+.me-team>span:nth-child(2){flex:1;display:grid;gap:2px}
+.me-team b{font-size:17px}.me-team small{font-size:14px;color:#4A3D5C}
+.me-team-go{font-weight:800;color:#5B2D8E}
+
 .main-nav .nav-more{background:none;border:0;font:inherit;cursor:pointer}
 .main-nav a.current,.main-nav .nav-link.current{background:#F3ECFA}
 .hdr-menu{display:none}
@@ -2114,6 +2130,7 @@ body.ik-open{overflow:hidden}
   <!-- FIND HELP -->
   <div id="pane-help" class="pane">
     <div class="dir-header" style="padding-top:20px"><h2>Find help</h2><p>Doctors, people to talk to, services near you and help at home, all in one place.</p></div>
+    <button type="button" class="me-team" onclick="switchTab('plan',null);plTab('contacts')"><span aria-hidden="true">&#128199;</span><span><b>My care team</b><small>Your own directory of doctors, pharmacy, therapists and helpers, with phone, fax, email and address</small></span><span class="me-team-go">Open</span></button>
     <div id="fh-near"></div>
     <section class="fh-sec"><h3>Talk to someone</h3><div class="fh-grid">
       <a class="fh-card" href="https://calendly.com/aebartlett/disability-phone-consultation" target="_blank" rel="noopener"><span class="fh-ic" aria-hidden="true">&#9878;&#65039;</span><b>Ask Allison</b><small>Free call with HDSA's disability attorney about SSDI, insurance and benefits</small></a>
@@ -4064,7 +4081,7 @@ body.ik-open{overflow:hidden}
       <button type="button" role="tab" id="pl-t-projects" aria-selected="true" onclick="plTab('projects')">My goals</button>
       <button type="button" role="tab" id="pl-t-profile" aria-selected="false" onclick="plTab('profile')">My profile</button>
       <button type="button" role="tab" id="pl-t-meetings" aria-selected="false" onclick="plTab('meetings')">Calls &amp; calendar</button>
-      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">Care contacts</button>
+      <button type="button" role="tab" id="pl-t-contacts" aria-selected="false" onclick="plTab('contacts')">My care team</button>
       <button type="button" role="tab" id="pl-t-needs" aria-selected="false" onclick="plTab('needs')">Needs check</button>
       <button type="button" role="tab" id="pl-t-add" aria-selected="false" onclick="plTab('add')">+ Add</button>
       <button type="button" role="tab" id="pl-t-team" aria-selected="false" onclick="plTab('team')">Helpers</button>
@@ -4762,7 +4779,7 @@ body.ik-open{overflow:hidden}
   </div>
 </footer>
 
-<script defer src="assets/app-39ce6ad6.js"></script>
+<script defer src="assets/app-0e9e5a89.js"></script>
 
 <div class="rd" id="reader" role="dialog" aria-modal="true" aria-labelledby="rd-title" hidden>
   <div class="rd-bg" onclick="closeReader()"></div>
